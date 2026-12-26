@@ -594,6 +594,18 @@ static Poly *begin_poly(void) {
 
 static void emit_tri(const Vtx *a, const Vtx *b, const Vtx *c) {
     if (!ta.cur || g_nvtx + 3 > MAX_VTX) return;
+    /* Back-face culling (ISP word bits 28-27): 2 drops triangles whose screen
+     * area is negative, 3 those whose area is positive. One-sided geometry
+     * depends on it: a door the camera has walked through, or the dark hull
+     * around a tunnel, must not be drawn from behind. Sprites are never culled. */
+    { static int mode = -1;               /* TOTD_CULL=0 off, 2 inverted (debug) */
+      if (mode < 0) { const char *e = getenv("TOTD_CULL"); mode = e ? atoi(e) : 1; }
+      int cull = (ta.isp >> 27) & 3;
+      if (mode && cull >= 2 && ta.mode != 2) {
+          float area = (b->x - a->x) * (c->y - a->y) - (c->x - a->x) * (b->y - a->y);
+          if (mode == 2) area = -area;
+          if (cull == 2 ? area < 0 : area > 0) return;
+      } }
     Vtx *o = &g_vtx[g_nvtx];
     o[0] = *a; o[1] = *b; o[2] = *c;
     if (!(ta.pcw & 2)) {            /* flat shading: the last vertex colours the triangle */

@@ -22,7 +22,7 @@ Work in progress, playable.
 | Boot, title, menus, chapter select | Working |
 | Chapter 1 including the boss | Played through start to finish |
 | Chapters 2–6 | Start and play; unattended runs get well into chapter 2 and load the later chapters, none played through yet |
-| Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency. Missing: fog, shadow volumes |
+| Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency, back-face culling. Missing: fog, shadow volumes |
 | Keyboard | Working (PC keyboard is presented as the Dreamcast keyboard). Measured 48–65 ms from key down to the letter on screen, of which 48 ms (3 frames) is inside the game's own code |
 | Sound | Music, voices and effects through a software AICA mixer. Missing: DSP effects (reverb). Still being checked |
 | Saving | Not yet — there is no memory card, so progress is not kept |
@@ -104,6 +104,7 @@ Set as environment variables before starting `bin\totd.exe disc`:
 | `TOTD_MUTE=1`, `TOTD_WAV=file`, `TOTD_AUDIOLOG=1` | Sound off, record the mix, log channel activity |
 | `TOTD_PERF=1` | Per-frame timing |
 | `TOTD_VERIFY=leaf` | Differential verification of leaf functions (`all`, `abi` also exist; slow) |
+| `TOTD_CULL=0` | Draw back faces too (culling off) |
 | `TOTD_NOSORT=1` | Draw translucent polygons in submission order |
 
 ## Legal
