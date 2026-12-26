@@ -866,8 +866,33 @@ typedef struct {
     int used;
 } TexEntry;
 #define TEX_SLOTS 4096
-static TexEntry g_tex[TEX_SLOTS];
 static unsigned g_frame;
+static TexEntry g_tex[TEX_SLOTS];
+static int g_tex_count;
+static unsigned tex_slot(uint64_t key) { return (unsigned)((key * 0x9E3779B97F4A7C15ull) >> 52); }
+/* The table never used to forget a texture, so after about twenty minutes of
+ * play every slot was taken and each texture the game loaded after that drew
+ * as nothing: the scenery of later chapters went black. When the table is
+ * three quarters full, drop what has not been drawn for ten seconds. */
+static void tex_purge(void) {
+    static TexEntry keep[TEX_SLOTS];
+    int before = g_tex_count, age = 600;
+    for (;;) {
+        memset(keep, 0, sizeof keep); g_tex_count = 0;
+        for (int i = 0; i < TEX_SLOTS; i++) {
+            TexEntry *c = &g_tex[i];
+            if (!c->used) continue;
+            if ((int)(g_frame - c->checked_frame) > age) { glDeleteTextures(1, &c->tex); c->used = 0; continue; }
+            unsigned slot = tex_slot(c->key);
+            while (keep[slot & (TEX_SLOTS - 1)].used) slot++;
+            keep[slot & (TEX_SLOTS - 1)] = *c; g_tex_count++;
+        }
+        memcpy(g_tex, keep, sizeof keep);
+        if (g_tex_count <= TEX_SLOTS / 2 || age <= 1) break;
+        age /= 4;                                  /* still crowded: be less patient */
+    }
+    if (getenv("TOTD_TEXLOG")) printf("[TEX] cache purge at frame %d: %d -> %d textures\n", (int)g_frame, before, g_tex_count);
+}
 static uint32_t *g_texbuf;          /* 1024x1024 RGBA scratch */
 static uint32_t g_twid[1024];
 static int g_aniso;
@@ -1025,7 +1050,8 @@ static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
     const uint8_t *vram = sh4_get_vram_ptr();
     int fmt = (tcw >> 27) & 7;
     uint64_t key = ((uint64_t)tcw << 8) | (tsp & 0x3F);
-    unsigned slot = (unsigned)((key * 0x9E3779B97F4A7C15ull) >> 52);
+    if (g_tex_count >= TEX_SLOTS * 3 / 4) { static int off = -1; if (off < 0) off = getenv("TOTD_TEX_NOPURGE") ? 1 : 0; if (!off) tex_purge(); }
+    unsigned slot = tex_slot(key);
     TexEntry *e = NULL;
     for (int probe = 0; probe < TEX_SLOTS; probe++) {
         TexEntry *c = &g_tex[(slot + probe) & (TEX_SLOTS - 1)];
@@ -1048,7 +1074,7 @@ static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
     e->checked_frame = g_frame;
     if (e->used && e->hash == hsh) return e->tex;
 
-    if (!e->used) { glGenTextures(1, &e->tex); e->used = 1; e->key = key; }
+    if (!e->used) { glGenTextures(1, &e->tex); e->used = 1; e->key = key; g_tex_count++; }
     e->hash = hsh;
     decode_texture(tsp, tcw, &e->w, &e->h);
     glBindTexture(GL_TEXTURE_2D, e->tex);
@@ -1303,6 +1329,7 @@ static void background_color(float *rgb) {
 }
 
 /* TOTD_SHOT_MS="5000,9000": save build/shots/sNNNNNN.ppm at those times. */
+static int g_stat_nvtx, g_stat_base, g_stat_offs, g_stat_polys[5];
 static void dump_floats(void) {
     const char *e = getenv("TOTD_DUMPF");
     while (e && *e) {
@@ -1315,11 +1342,11 @@ static void dump_floats(void) {
     }
 }
 static void maybe_screenshot(void) {
-    static uint32_t times[64]; static int n = -1, next = 0;
+    static uint32_t times[1024]; static int n = -1, next = 0;
     if (n < 0) {
         n = 0;
         const char *e = getenv("TOTD_SHOT_MS");
-        while (e && *e && n < 64) { char *end; times[n++] = (uint32_t)strtoul(e, &end, 10); e = (*end == ',') ? end + 1 : ""; }
+        while (e && *e && n < 1024) { char *end; times[n++] = (uint32_t)strtoul(e, &end, 10); e = (*end == ',') ? end + 1 : ""; }
     }
     uint32_t ms = (uint32_t)(now_us() / 1000);
     if (next < n && ms >= times[next]) {
@@ -1328,6 +1355,8 @@ static void maybe_screenshot(void) {
         next++;
         pvr2_screenshot(path);
         dump_floats();
+        printf("[LIGHT] %u ms: %d verts, mean base colour %d, mean offset colour %d, polys %d/%d/%d/%d/%d tex %d\n", times[next - 1],
+               g_stat_nvtx, g_stat_base, g_stat_offs, g_stat_polys[0], g_stat_polys[1], g_stat_polys[2], g_stat_polys[3], g_stat_polys[4], g_tex_count);
         if (getenv("TOTD_RAMDUMP")) {
             extern uint8_t *sh4_get_ram_ptr(void);
             snprintf(path, sizeof path, "build/shots/r%06u.bin", times[next - 1]);
@@ -1419,6 +1448,13 @@ static void pvr2_render_frame_(void) {
       } }
     maybe_screenshot();
 
+    if (g_nvtx > 2000) {              /* a gameplay frame: remember how bright its vertices were */
+        unsigned long long sb = 0, so = 0;
+        for (int i = 0; i < g_nvtx; i += 7) { sb += g_vtx[i].base[0] + g_vtx[i].base[1] + g_vtx[i].base[2]; so += g_vtx[i].offs[0] + g_vtx[i].offs[1] + g_vtx[i].offs[2]; }
+        int cnt = (g_nvtx + 6) / 7;
+        g_stat_nvtx = g_nvtx; g_stat_base = (int)(sb / (3ull * cnt)); g_stat_offs = (int)(so / (3ull * cnt));
+        for (int i = 0; i < 5 && i < PVR2_NUM_LISTS; i++) g_stat_polys[i] = g_npoly[i];
+    }
     g_nvtx = 0;
     for (int i = 0; i < PVR2_NUM_LISTS; i++) g_npoly[i] = 0;
     ta.cur = NULL; ta.strip_n = 0;
