@@ -25,7 +25,7 @@ Work in progress, playable.
 | Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency, back-face culling. Missing: fog, shadow volumes |
 | Keyboard | Working (PC keyboard is presented as the Dreamcast keyboard). Measured 48–65 ms from key down to the letter on screen, of which 48 ms (3 frames) is inside the game's own code |
 | Sound | Music, voices and effects through a software AICA mixer. Missing: DSP effects (reverb). Still being checked |
-| Saving | Not yet — there is no memory card, so progress is not kept |
+| Saving | Working. The game saves to a virtual memory card (a VMU in the controller in port C, where the game asks for it), kept in `save\memcard.bin` |
 
 Tested only with the **US release, product MK-51144, version V1.004**, as a GDI
 dump. Other regions and versions will most likely not work without changes.
@@ -68,7 +68,23 @@ Double-click `play.cmd`. A log is written to `build\play.log`.
 | Letters, digits, punctuation | Type |
 | Arrow keys | Menus |
 | F11 or Alt+Enter | Fullscreen |
+| F9 | Pause / resume (the game also pauses by itself when another window is in front) |
+| F10 | Mute |
+| Ctrl+Up / Ctrl+Down | Volume |
+| F12 | Screenshot to `screenshots\` |
 | Alt+F4 | Quit |
+
+### Saves and settings
+
+The game saves the way it does on a Dreamcast: at start-up it looks for a memory
+card, offers to create its save file (22 blocks), and loads it on later runs.
+The card is the file `save\memcard.bin` (a 128 KB VMU image); copy it to back up
+your progress. `TOTD_MEMCARD=path`
+uses another file and `TOTD_MEMCARD=none` plays without a card.
+
+`save\settings.ini` keeps fullscreen, volume, mute, window size and whether to
+pause when the window loses focus. The game writes it; edit it while the game is
+closed.
 
 ## How it works
 
@@ -82,6 +98,10 @@ Double-click `play.cmd`. A log is written to `build\play.log`.
   right set is switched in when the game loads it from disc.
 - `src/gfx_win32.c` — window, keyboard, and an OpenGL renderer for the PowerVR2
   display lists (no SDL or other libraries: Win32, WGL and winmm only).
+- `src/main.c` — boot, the game's two interrupt dispatchers, and host-side
+  support for the game's `setjmp`/`longjmp` use: its task scheduler unwinds with
+  them, and its memory card library switches between cooperative threads with
+  them, which get a Windows fiber each.
 - `src/audio_win32.c` — 64-channel AICA mixer (PCM, ADPCM, looping, envelopes).
 - `src/sh4_verify.c` — a differential checker that runs recompiled functions
   against a reference interpreter, used to find recompiler bugs.
@@ -104,6 +124,7 @@ Set as environment variables before starting `bin\totd.exe disc`:
 | `TOTD_MUTE=1`, `TOTD_WAV=file`, `TOTD_AUDIOLOG=1` | Sound off, record the mix, log channel activity |
 | `TOTD_PERF=1` | Per-frame timing |
 | `TOTD_VERIFY=leaf` | Differential verification of leaf functions (`all`, `abi` also exist; slow) |
+| `TOTD_MEMCARD=file` | Memory card image to use (`none` for no card); `DCRECOMP_VMULOG=1` logs every card command |
 | `TOTD_CULL=0` | Draw back faces too (culling off) |
 | `TOTD_NOSORT=1` | Draw translucent polygons in submission order |
 

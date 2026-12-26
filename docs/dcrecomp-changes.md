@@ -36,6 +36,16 @@ They are general fixes and could go upstream. Eight files differ from upstream
 
 - `dcrecomp_maple_kb_hook`, called before each keyboard read is answered, so the
   front end can present key presses in typed order, one per read.
+- Maple replies carry the addresses the right way round: recipient (the host),
+  then sender (the device, with a bit for each sub-device plugged into it). They
+  were swapped, which a game only notices when it looks for a memory card.
+- Maple command lists are walked by instruction: only a transfer has a frame
+  after its header, a NOP is one word. Requests placed after NOPs were skipped.
+- Memory card (`dc_maple_attach_vmu`): a VMU as a sub-device, 128 KB in a file,
+  with media info, block read, phased block write and write-complete. The screen
+  and clock functions answer but do nothing.
+- The controller's device description uses the real layout (function data,
+  area code, name, licence, currents).
 - Maple keyboard device (`DCRECOMP_KBLAT` logs when a key first reaches the game's bus read).
 - GD-ROM: raw track files mounted by frame address; read hook.
 - AICA: register read/write hooks so an external mixer can follow channel state.

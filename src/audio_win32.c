@@ -255,6 +255,18 @@ void totd_audio_shutdown(void) {
 
 enum { NB = 4, FR = 882 };
 
+/* Set from the window: master volume 0-100, and pause (no mixing, so every
+ * voice stays exactly where it was). */
+volatile LONG totd_audio_volume = 100, totd_audio_paused = 0;
+static void mix_out(int16_t *out, int frames) {
+    if (totd_audio_paused) { memset(out, 0, sizeof(int16_t) * 2 * (size_t)frames); return; }
+    mix(out, frames);
+    int vol = (int)totd_audio_volume;
+    if (vol >= 100) return;
+    int g = vol * vol * 256 / 10000;                 /* squared: even steps sound even */
+    for (int i = 0; i < frames * 2; i++) out[i] = (int16_t)((out[i] * g) >> 8);
+}
+
 static DWORD WINAPI audio_thread(LPVOID arg) {
     static int16_t buf[NB][FR * 2];
     static WAVEHDR hdr[NB];
@@ -280,7 +292,7 @@ static DWORD WINAPI audio_thread(LPVOID arg) {
             int did = 0;
             for (int i = 0; i < NB; i++) {
                 if (hdr[i].dwFlags & WHDR_DONE) {
-                    mix(buf[i], FR);
+                    mix_out(buf[i], FR);
                     hdr[i].dwFlags &= ~WHDR_DONE;
                     waveOutWrite(h, &hdr[i], sizeof hdr[i]);
                     did = 1;

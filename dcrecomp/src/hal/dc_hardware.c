@@ -984,6 +984,136 @@ void dc_maple_poll(DCHardware *hw) {
 }
 
 /* Process Maple DMA command table */
+/* ---- Memory card (a VMU: storage, with a blank screen and a fixed clock) ----
+ * 256 blocks of 512 bytes kept in a file. Protocol after Flycast's
+ * maple_sega_vmu: 0x0A media info, 0x0B block read, 0x0C block write in four
+ * 128-byte phases, 0x0D write-complete check. */
+#define VMU_SIZE (256 * 512)
+static uint8_t *g_vmu[4];
+static char g_vmu_path[4][512];
+static int g_vmu_dirty[4];
+
+static void vmu_format(uint8_t *d) {
+    memset(d, 0, VMU_SIZE);
+    uint8_t *root = d + 255 * 512, *fat = d + 254 * 512;
+    memset(root, 0x55, 16);
+    static const uint8_t media[24] = { 0xFF,0x00, 0x00,0x00, 0xFF,0x00, 0xFE,0x00, 0x01,0x00, 0xFD,0x00,
+                                       0x0D,0x00, 0x00,0x00, 0xC8,0x00, 0x1F,0x00, 0x00,0x00, 0x80,0x00 };
+    memcpy(root + 0x40, media, 24);
+    root[0x30] = 0x19; root[0x31] = 0x99; root[0x32] = 0x11; root[0x33] = 0x27;   /* BCD date */
+    for (int i = 0; i < 256; i++) { fat[i * 2] = 0xFC; fat[i * 2 + 1] = 0xFF; }     /* free */
+    for (int b = 253; b > 241; b--) { fat[b * 2] = (uint8_t)(b - 1); fat[b * 2 + 1] = 0; }   /* directory chain */
+    fat[241 * 2] = 0xFA; fat[241 * 2 + 1] = 0xFF;
+    fat[254 * 2] = 0xFA; fat[254 * 2 + 1] = 0xFF;
+    fat[255 * 2] = 0xFA; fat[255 * 2 + 1] = 0xFF;
+}
+
+static void vmu_flush(int port) {
+    /* Write beside the card and swap it in, so a crash mid-write cannot leave
+     * half a card. */
+    char tmp[530];
+    snprintf(tmp, sizeof tmp, "%s.tmp", g_vmu_path[port]);
+    FILE *f = fopen(tmp, "wb");
+    if (!f) { printf("[VMU] cannot write %s\n", tmp); return; }
+    size_t n = fwrite(g_vmu[port], 1, VMU_SIZE, f);
+    fclose(f);
+    if (n != VMU_SIZE) { printf("[VMU] short write to %s\n", tmp); remove(tmp); return; }
+    remove(g_vmu_path[port]);
+    if (rename(tmp, g_vmu_path[port]) != 0) printf("[VMU] cannot replace %s\n", g_vmu_path[port]);
+}
+
+void dc_maple_attach_vmu(DCHardware *hw, int port, const char *path) {
+    (void)hw;
+    if (port < 0 || port >= 4 || !path) return;
+    if (!g_vmu[port]) g_vmu[port] = (uint8_t *)malloc(VMU_SIZE);
+    if (!g_vmu[port]) return;
+    snprintf(g_vmu_path[port], sizeof g_vmu_path[port], "%s", path);
+    FILE *f = fopen(path, "rb");
+    size_t got = f ? fread(g_vmu[port], 1, VMU_SIZE, f) : 0;
+    if (f) fclose(f);
+    if (got != VMU_SIZE) { vmu_format(g_vmu[port]); vmu_flush(port); printf("[VMU] new memory card: %s\n", path); }
+    else printf("[VMU] memory card: %s\n", path);
+}
+
+static void vmu_command(int port, uint32_t command, const uint32_t *req, uint32_t *resp,
+                        uint32_t src, uint32_t dst) {
+    enum { F_STORAGE = 0x02000000, F_LCD = 0x04000000, F_CLOCK = 0x08000000 };
+    uint8_t *d = g_vmu[port];
+    uint32_t words = req[0] >> 24;                 /* request data words */
+    uint32_t func = words >= 1 ? req[1] : 0;
+    uint32_t loc = words >= 2 ? req[2] : 0;        /* bytes: partition, phase, block hi, block lo */
+    uint32_t block = ((loc >> 16) & 0xFF) << 8 | (loc >> 24), phase = (loc >> 8) & 0xFF;
+    uint8_t *rb = (uint8_t *)resp;
+    uint32_t ack = 0x07 | (src << 8) | (dst << 16), err = 0xFE | (src << 8) | (dst << 16);
+    { static int n; static int on = -1; if (on < 0) on = getenv("DCRECOMP_VMULOG") ? 1 : 0;
+      if (on && n < 4000) { n++; printf("[VMU] cmd %02X func %08X block %u phase %u words %u\n", command, func, block, phase, words); } }
+    switch (command) {
+    case 0x01:                                     /* device info */
+        resp[0] = 0x05 | (src << 8) | (dst << 16) | (0x1C << 24);
+        resp[1] = F_STORAGE | F_LCD | F_CLOCK;
+        resp[2] = 0x403F7E7E;                      /* clock */
+        resp[3] = 0x00100500;                      /* 48x32 screen */
+        resp[4] = 0x00410F00;                      /* storage: 512-byte blocks, 4 write phases, 1 read */
+        memset(&rb[20], 0x20, 92);
+        rb[20] = 0xFF; rb[21] = 0x00;
+        memcpy(&rb[22], "Visual Memory", 13);
+        memcpy(&rb[52], "Produced By or Under License From SEGA ENTERPRISES,LTD.", 55);
+        rb[112] = 0x7C; rb[113] = 0x00; rb[114] = 0x82; rb[115] = 0x00;
+        break;
+    case 0x03: case 0x05:
+        resp[0] = ack;
+        break;
+    case 0x09:                                     /* condition: the card's own buttons, none held */
+        if (func != F_CLOCK) { resp[0] = err; break; }
+        resp[0] = 0x08 | (src << 8) | (dst << 16) | (2u << 24);
+        resp[1] = F_CLOCK; resp[2] = 0xFF;
+        break;
+    case 0x0A:                                     /* media info */
+        if (func == F_STORAGE) {
+            resp[0] = 0x08 | (src << 8) | (dst << 16) | (7u << 24);
+            resp[1] = F_STORAGE;
+            memcpy(&resp[2], d + 255 * 512 + 0x40, 24);
+        } else if (func == F_LCD) {
+            resp[0] = 0x08 | (src << 8) | (dst << 16) | (2u << 24);
+            resp[1] = F_LCD; resp[2] = 47 | (31 << 8) | (0x10 << 16) | (2u << 24);
+        } else resp[0] = err;
+        break;
+    case 0x0B:                                     /* block read */
+        if (func == F_STORAGE && block <= 255) {
+            resp[0] = 0x08 | (src << 8) | (dst << 16) | (130u << 24);
+            resp[1] = F_STORAGE; resp[2] = loc;
+            memcpy(&resp[3], d + block * 512, 512);
+        } else if (func == F_LCD) {
+            resp[0] = 0x08 | (src << 8) | (dst << 16) | (50u << 24);
+            resp[1] = F_LCD; resp[2] = loc;
+            memset(&resp[3], 0, 192);
+        } else if (func == F_CLOCK) {              /* date and time: fixed */
+            static const uint8_t t[8] = { 0xCF, 0x07, 12, 18, 12, 0, 0, 5 };   /* 1999-12-18 12:00:00 */
+            resp[0] = 0x08 | (src << 8) | (dst << 16) | (3u << 24);
+            resp[1] = F_CLOCK; memcpy(&resp[2], t, 8);
+        } else resp[0] = err;
+        break;
+    case 0x0C: {                                   /* block write, one phase */
+        uint32_t len = words >= 2 ? (words - 2) * 4 : 0, at = block * 512 + phase * 128;
+        if (func == F_LCD || func == F_CLOCK) { resp[0] = ack; break; }       /* screen picture, clock set */
+        if (func != F_STORAGE || block > 255 || at + len > VMU_SIZE) { resp[0] = err; break; }
+        memcpy(d + at, &req[3], len);
+        g_vmu_dirty[port] = 1;
+        resp[0] = ack;
+        break; }
+    case 0x0D:                                     /* write complete */
+        if (g_vmu_dirty[port]) { g_vmu_dirty[port] = 0; vmu_flush(port); }
+        resp[0] = ack;
+        break;
+    case 0x0E:                                     /* set condition: the beeper */
+        resp[0] = ack;
+        break;
+    default:
+        resp[0] = 0xFD | (src << 8) | (dst << 16); /* unknown command */
+        break;
+    }
+}
+
 /* Called just before a keyboard condition read is answered, so a front end can
  * present key events one read at a time. */
 void (*dcrecomp_maple_kb_hook)(MapleKeyboard *kb, int port);
@@ -992,6 +1122,14 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
     if (!ram) return;
 
     uint32_t addr = mdstar & 0x1FFFFFFF;
+    { static int n; static int on = -1; if (on < 0) on = getenv("DCRECOMP_MAPLERAW") ? 1 : 0;
+      static uint32_t prev[2][24]; int changed = 0, w = (addr >> 13) & 1;
+      for (int i = 0; i < 24; i++) { uint32_t v = *(uint32_t *)(ram + ((addr + i * 4) & 0x01FFFFFF)); if (v != prev[w][i]) changed = 1; prev[w][i] = v; }
+      if (on && (n % 300) == 5) printf("[MAPLERAW] masks IML2 %08X IML4 %08X IML6 %08X pending %08X\n", hw->hw_regs[hw_reg_idx(0x005F6910)],
+              hw->hw_regs[hw_reg_idx(0x005F6920)], hw->hw_regs[hw_reg_idx(0x005F6930)], hw->sb_istnrm);
+      if (on && (n < 6 || changed)) { printf("[MAPLERAW] %d @%08X:", n, addr);
+          for (int i = 0; i < 24; i++) printf(" %08X", *(uint32_t *)(ram + ((addr + i * 4) & 0x01FFFFFF))); printf("\n"); }
+      n++; }
     bool last = false;
     int cmd_count = 0;
     static int maple_log = 0;
@@ -1026,8 +1164,10 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
             }
 
             /* Maple response: byte0=response_code, byte1=src, byte2=dst, byte3=len_words */
-            uint32_t src_addr = reci;
-            uint32_t dst_addr = (frame_header >> 16) & 0xFF;
+            /* Reply frame: code, recipient (the host), sender (the device, with a
+             * bit for each sub-device plugged into it), length. */
+            uint32_t src_addr = (frame_header >> 16) & 0xFF;
+            uint32_t dst_addr = reci;
             uint8_t *resp_bytes = (uint8_t *)resp;
             uint8_t *in_bytes = (uint8_t *)p_data;
 
@@ -1035,6 +1175,11 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
             bool has_device = (port < 4) && hw->controller_connected[port];
 
             /* Non-main-unit subdevices (reci & 0x1F != 0) or no device â†’ -1 */
+            /* A memory card in the first slot of this port's device. */
+            if (has_device && g_vmu[port] && (reci & 0x20)) dst_addr |= 0x01;
+            if (has_device && g_vmu[port] && (reci & 0x1F) == 0x01) {
+                vmu_command(port, command, p_data, resp, src_addr, dst_addr);
+            } else
             if (!has_device || (reci & 0x1F) != 0) {
                 resp[0] = (uint32_t)-1;
             } else if (hw->port_device[port] == MAPLE_DEV_KEYBOARD) {
@@ -1083,22 +1228,19 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
                 case 0x01: { /* MDC_DeviceRequest - get device info */
                     /* MDRS_DeviceStatus (0x05), 28 words of device info */
                     resp[0] = 0x05 | (src_addr << 8) | (dst_addr << 16) | (0x1C << 24);
-                    /* Function types: controller (bit 0) */
-                    resp[1] = 0x01000000; /* ft0 = Controller */
-                    resp[2] = 0x00000000; /* ft1 = none */
-                    resp[3] = 0x00000000; /* ft2 = none */
-                    /* Function definition block 0: controller capabilities
-                     * Bits[31:24] = 0xFF = all standard buttons
-                     * Bits[23:20] = 0x0  = R trigger present
-                     * Bits[19:16] = 0x6  = L trigger + analog axes */
-                    resp[4] = 0xFE060000;
-                    resp[5] = 0x00000000;
-                    resp[6] = 0x00000000;
-                    /* Product name (30 bytes) + license (60 bytes) + current */
-                    memset(&resp[7], 0x20, 84);
-                    memcpy(&resp[7], "Dreamcast Controller          ", 30);
-                    memcpy(&resp[15], "Produced By or Under License From SEGA ENTERPRISES,LTD.   ", 58);
-                    resp[29] = 0x01AE; /* standby 430mA / max 430mA */
+                    /* Layout: function word, three function-data words, area code,
+                     * connector direction, 30-byte name, 60-byte licence, two currents. */
+                    resp[1] = 0x01000000;      /* controller */
+                    resp[2] = 0xFE060F00;      /* buttons, triggers and stick it has */
+                    resp[3] = 0;
+                    resp[4] = 0;
+                    memset(&resp_bytes[20], 0x20, 92);
+                    resp_bytes[20] = 0xFF;     /* area: all regions */
+                    resp_bytes[21] = 0x00;     /* expansion sockets on top */
+                    memcpy(&resp_bytes[22], "Dreamcast Controller", 20);
+                    memcpy(&resp_bytes[52], "Produced By or Under License From SEGA ENTERPRISES,LTD.", 55);
+                    resp_bytes[112] = 0xAE; resp_bytes[113] = 0x01;
+                    resp_bytes[114] = 0xF4; resp_bytes[115] = 0x01;
                     break;
                 }
 
@@ -1190,8 +1332,9 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
         }
         /* else: NOP, Reset, SDCKB - just skip */
 
-        /* Advance to next descriptor */
-        addr += 8 + plen * 4;
+        /* Advance to the next instruction: a transfer is two header words plus
+         * its frame, every other instruction (NOP, reset, light-gun) one word. */
+        addr += (maple_op == 0) ? 8 + plen * 4 : 4;
     }
 }
 

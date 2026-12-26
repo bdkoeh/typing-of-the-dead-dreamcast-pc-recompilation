@@ -213,6 +213,8 @@ void dc_maple_poll(DCHardware *hw);
 void dc_maple_dma(DCHardware *hw, uint32_t mdstar);
 MapleController* dc_maple_get_controller(DCHardware *hw, int port);
 void dc_maple_set_device(DCHardware *hw, int port, int device);
+/* Put a memory card, kept in the file at path, in the first slot of a port's device. */
+void dc_maple_attach_vmu(DCHardware *hw, int port, const char *path);
 const uint32_t *dc_hw_regs(DCHardware *hw);
 extern void (*dcrecomp_ta_hook)(const uint32_t *data);
 MapleKeyboard *dc_maple_get_keyboard(DCHardware *hw, int port);

@@ -41,3 +41,7 @@ bin/
 build_setup.log
 __pycache__/
 *.pyc
+
+# Memory card, settings, screenshots
+save/
+screenshots/

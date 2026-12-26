@@ -216,6 +216,80 @@ void func_8C06A636(SH4CPU *cpu) {
     printf("[LONGJMP] no host frame for guest sp %08X\n", sp);
 }
 
+/* A second setjmp/longjmp pair: the C library's (0x8C06F9D4 / 0x8C06F960),
+ * used by the memory card library. That library runs each drive's work on a
+ * cooperative thread with a stack of its own: a tick, called from the bus
+ * interrupt, setjmps and then longjmps into each thread that is due, and a
+ * thread waits by setjmp-ing its own buffer and longjmp-ing back to the tick.
+ * Jumping *into* a context like that is not an unwind, so host longjmp alone
+ * cannot do it. Each guest thread therefore gets a Windows fiber:
+ *   - a guest setjmp records a host jmp_buf and the fiber it was made on;
+ *   - a guest longjmp to a buffer of this fiber is a host longjmp;
+ *   - to a buffer of another fiber, a switch to it, which then longjmps;
+ *   - to a buffer nothing has setjmp-ed with its current contents (a new
+ *     thread: the library fills in a stack pointer and entry point by hand),
+ *     a new fiber that calls the entry point.
+ * Buffers are matched by address plus the stack pointer and return address
+ * stored in them, because the library reuses thread slots. */
+typedef struct { uint32_t buf, sp, pr; void *fiber; jmp_buf host; } CoSlot;
+static CoSlot g_co[96];
+static void *g_co_main;
+static CoSlot *g_co_resume;
+static SH4CPU *g_co_cpu;
+static void co_init(void) {
+    if (g_co_main) return;
+    g_co_main = ConvertThreadToFiber(NULL);
+    if (!g_co_main) g_co_main = GetCurrentFiber();
+}
+static CoSlot *co_find(uint32_t buf) {
+    CoSlot *spare = NULL;
+    for (int i = 0; i < 96; i++) {
+        if (g_co[i].buf == buf) return &g_co[i];
+        if (!g_co[i].buf && !spare) spare = &g_co[i];
+    }
+    if (!spare) { printf("[CO] out of jmp_buf slots\n"); spare = &g_co[0]; }
+    memset(spare, 0, sizeof *spare);
+    spare->buf = buf;
+    return spare;
+}
+jmp_buf *totd_co_setjmp(SH4CPU *cpu) {
+    co_init();
+    CoSlot *s = co_find(cpu->r[4]);
+    s->sp = cpu->r[15]; s->pr = cpu->pr; s->fiber = GetCurrentFiber();
+    return &s->host;
+}
+static void CALLBACK co_fiber_main(void *arg) {
+    SH4CPU *cpu = g_co_cpu;
+    (void)arg;
+    cpu->pc = cpu->pr;                  /* the entry point the library put in the buffer */
+    sh4_call_indirect(cpu);
+    printf("[CO] a memory card thread returned from its entry point\n");
+    for (;;) SwitchToFiber(g_co_main);
+}
+/* Running again on this fiber: whoever switched here named the buffer to resume. */
+static void co_arrive(void) {
+    CoSlot *s = g_co_resume;
+    g_co_resume = NULL;
+    if (s) longjmp(s->host, 1);
+    printf("[CO] fiber resumed with nothing to resume\n");
+}
+void func_8C06F960(SH4CPU *cpu) {
+    uint32_t buf = cpu->r[4];
+    co_init();
+    func_8C06F960_orig(cpu);            /* restores the guest registers, sets r0 */
+    CoSlot *s = co_find(buf);
+    int live = s->fiber && s->sp == sh4_read32(cpu, buf) && s->pr == sh4_read32(cpu, buf + 8);
+    if (live && s->fiber == GetCurrentFiber()) longjmp(s->host, 1);
+    if (live) { g_co_resume = s; SwitchToFiber(s->fiber); co_arrive(); return; }
+    if (s->fiber && s->fiber != g_co_main && s->fiber != GetCurrentFiber()) DeleteFiber(s->fiber);
+    s->fiber = CreateFiber(1 << 20, co_fiber_main, NULL);
+    s->sp = s->pr = 0xFFFFFFFFu;        /* not resumable until the thread setjmps it itself */
+    if (!s->fiber) { printf("[CO] cannot create a fiber\n"); return; }
+    g_co_cpu = cpu; g_co_resume = NULL;
+    SwitchToFiber(s->fiber);
+    co_arrive();
+}
+
 /* Debug aid: on a call to an address with no code, show registers and the
  * object r14 points at (usually the table the null pointer came from). */
 void totd_null_call(SH4CPU *cpu) {
@@ -306,6 +380,18 @@ static DCHardware *g_hw = NULL;
  * explicitly. Reproduce the pushes here rather than editing generated code.
  */
 static void cc_irq_handler(SH4CPU *cpu) {
+    /* The game routes Holly's interrupts to two levels. Level 13 (video) goes
+     * to the dispatcher below. Level 11 - controller bus transfer finished,
+     * disc and sound events - has its own, func_8C10670A, which takes the
+     * interrupt code (0x360) in r4 and walks the handler chains the game
+     * registered. The memory card library runs entirely off that one: without
+     * it a card is detected on the bus and never mounted. */
+    { uint32_t nrm = dc_hw_get_istnrm(g_hw), ext = dc_hw_get_istext(g_hw);
+      if (!(nrm & dc_hw_read32(g_hw, 0x005F6930)) && !(ext & dc_hw_read32(g_hw, 0x005F6934)) &&
+          ((nrm & dc_hw_read32(g_hw, 0x005F6920)) || (ext & dc_hw_read32(g_hw, 0x005F6924)))) {
+          static int off = -1; if (off < 0) off = getenv("TOTD_NO_IRL11") ? 1 : 0;
+          if (!off) { cpu->r[4] = 0x360; func_8C10670A(cpu); return; }
+      } }
     for (int i = 14; i >= 8; i--) {
         cpu->r[15] -= 4;
         sh4_write32(cpu, cpu->r[15], cpu->r[i]);
@@ -423,6 +509,14 @@ int main(int argc, char *argv[]) {
     /* Port A: keyboard (player 1). Port B: a pad for anything that wants one. */
     dc_maple_set_device(g_hw, 0, MAPLE_DEV_KEYBOARD);
     dc_maple_set_device(g_hw, 1, MAPLE_DEV_CONTROLLER);
+    /* Port C: the pad the game wants its memory card in ("Controller with memory
+     * card -> Port C or D"). */
+    dc_maple_set_device(g_hw, 2, MAPLE_DEV_CONTROLLER);
+    /* A memory card in that pad, kept in save\memcard.bin (TOTD_MEMCARD=path
+     * to use another file, TOTD_MEMCARD=none for no card). */
+    { const char *mc = getenv("TOTD_MEMCARD");
+      if (!mc) { CreateDirectoryA("save", NULL); mc = "save/memcard.bin"; }
+      if (strcmp(mc, "none")) dc_maple_attach_vmu(g_hw, 2, mc); }
     dc_aica_init(g_hw);
     dc_gdrom_init(g_hw);
 

@@ -11,6 +11,7 @@
 #include "hal/dc_bios.h"
 #include "hal/dc_hardware.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* 128KB, the size of a Dreamcast's flash. Erased flash reads as 0xFF; starting

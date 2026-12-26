@@ -158,6 +158,68 @@ static uint64_t now_us(void) {
     return (uint64_t)((t.QuadPart - g_qp0.QuadPart) * 1000000 / g_qpf.QuadPart);
 }
 
+/* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
+extern volatile LONG totd_audio_volume, totd_audio_paused;   /* audio_win32.c */
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height; } g_set = { 0, 100, 0, 1, 0, 0 };
+static bool g_paused, g_auto_paused, g_want_shot;
+static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
+static const char *const SETTINGS_PATH = "save/settings.ini";
+
+static void settings_load(void) {
+    FILE *f = fopen(SETTINGS_PATH, "r");
+    char line[128];
+    if (!f) return;
+    while (fgets(line, sizeof line, f)) {
+        char key[64]; int v;
+        if (sscanf(line, " %63[a-z_] = %d", key, &v) != 2) continue;
+        if (!strcmp(key, "fullscreen")) g_set.fullscreen = v != 0;
+        else if (!strcmp(key, "volume")) g_set.volume = v < 0 ? 0 : v > 100 ? 100 : v;
+        else if (!strcmp(key, "muted")) g_set.muted = v != 0;
+        else if (!strcmp(key, "pause_on_focus_loss")) g_set.pause_on_focus_loss = v != 0;
+        else if (!strcmp(key, "window_width")) g_set.width = v;
+        else if (!strcmp(key, "window_height")) g_set.height = v;
+    }
+    fclose(f);
+}
+
+static void settings_save(void) {
+    if (!g_ui) return;
+    CreateDirectoryA("save", NULL);
+    FILE *f = fopen(SETTINGS_PATH, "w");
+    if (!f) return;
+    if (!g_fullscreen && g_win_w >= 320 && g_win_h >= 240) { g_set.width = g_win_w; g_set.height = g_win_h; }
+    fprintf(f, "# The Typing of the Dead - settings. Written by the game; edit while it is closed.\n"
+               "fullscreen = %d            # 1 = start in fullscreen (F11 or Alt+Enter toggles)\n"
+               "volume = %d               # 0-100 (Ctrl+Up / Ctrl+Down)\n"
+               "muted = %d                 # F10 toggles\n"
+               "pause_on_focus_loss = %d   # 1 = pause when another window is in front\n"
+               "window_width = %d\n"
+               "window_height = %d\n",
+            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height);
+    fclose(f);
+}
+
+static void apply_volume(void) {
+    InterlockedExchange(&totd_audio_volume, g_set.muted ? 0 : g_set.volume);
+}
+
+static void update_title(void) {
+    char t[160];
+    if (!g_hwnd) return;
+    snprintf(t, sizeof t, "The Typing of the Dead%s%s", g_paused ? "  -  paused (F9 to resume)" : "",
+             g_set.muted ? "  -  muted (F10)" : "");
+    if (!g_paused && !g_set.muted && g_set.volume != 100) snprintf(t + strlen(t), sizeof t - strlen(t), "  -  volume %d", g_set.volume);
+    SetWindowTextA(g_hwnd, t);
+}
+
+static void set_paused(bool on, bool automatic) {
+    if (!g_ui || on == g_paused) return;
+    g_paused = on;
+    g_auto_paused = on && automatic;
+    InterlockedExchange(&totd_audio_paused, on ? 1 : 0);
+    update_title();
+}
+
 /* Virtual key (plus the extended-key flag) to USB HID usage code, which is
  * what a Dreamcast keyboard reports. */
 static int vk_to_hid(WPARAM vk, LPARAM lp) {
@@ -221,6 +283,7 @@ static void toggle_fullscreen(void) {
                          mi.rcMonitor.bottom - mi.rcMonitor.top,
                          SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
             g_fullscreen = true;
+            ShowCursor(FALSE);
         }
     } else {
         SetWindowLongPtr(g_hwnd, GWL_STYLE, style | WS_OVERLAPPEDWINDOW);
@@ -228,7 +291,9 @@ static void toggle_fullscreen(void) {
         SetWindowPos(g_hwnd, NULL, 0, 0, 0, 0,
                      SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
         g_fullscreen = false;
+        ShowCursor(TRUE);
     }
+    settings_save();
 }
 
 static void update_mods(void) {
@@ -244,6 +309,7 @@ static void update_mods(void) {
 static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
     switch (msg) {
     case WM_CLOSE:
+        settings_save();
         g_quit = true;
         return 0;
     case WM_SIZE:
@@ -256,13 +322,30 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         memset(g_keydown, 0, sizeof g_keydown);
         g_mods = 0;
         kq_reset();
+        if (g_set.pause_on_focus_loss) set_paused(true, true);
+        return 0;
+    case WM_SETFOCUS:
+        if (g_auto_paused) set_paused(false, false);
         return 0;
     case WM_SYSKEYDOWN:
         if (wp == VK_RETURN && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
-        if (wp == VK_F4) { g_quit = true; return 0; }
+        if (wp == VK_F4) { settings_save(); g_quit = true; return 0; }
         /* fall through */
     case WM_KEYDOWN: {
         if (wp == VK_F11 && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
+        /* Keys the player's side keeps for itself; the game never sees them. */
+        if (wp == VK_F9) { if (!(lp & (1 << 30))) set_paused(!g_paused, false); return 0; }
+        if (wp == VK_F10) { if (!(lp & (1 << 30))) { g_set.muted = !g_set.muted; apply_volume(); update_title(); settings_save(); } return 0; }
+        if (wp == VK_F12) { if (!(lp & (1 << 30))) g_want_shot = true; return 0; }
+        if ((wp == VK_UP || wp == VK_DOWN) && (GetKeyState(VK_CONTROL) & 0x8000)) {
+            g_set.volume += wp == VK_UP ? 10 : -10;
+            if (g_set.volume > 100) g_set.volume = 100;
+            if (g_set.volume < 0) g_set.volume = 0;
+            g_set.muted = 0;
+            apply_volume(); update_title(); settings_save();
+            return 0;
+        }
+        if (g_paused) return 0;
         int hid = vk_to_hid(wp, lp);
         update_mods();
         if (hid && !g_keydown[hid]) { g_keydown[hid] = 1; lat_key(); kq_push(hid, 1); }
@@ -286,6 +369,9 @@ int platform_init(int width, int height, const char *title) {
     QueryPerformanceFrequency(&g_qpf);
     QueryPerformanceCounter(&g_qp0);
     g_hidden = getenv("TOTD_HIDDEN") != NULL;
+    g_ui = !g_hidden || getenv("TOTD_TEST_UI") != NULL;
+    if (g_ui) settings_load();
+    apply_volume();
     SetProcessDPIAware();
 
     WNDCLASSA wc = { 0 };
@@ -301,6 +387,9 @@ int platform_init(int width, int height, const char *title) {
     int scale = 1;
     while (640 * (scale + 1) <= sw - 80 && 480 * (scale + 1) <= sh - 120) scale++;
     g_win_w = 640 * scale; g_win_h = 480 * scale;
+    if (g_set.width >= 320 && g_set.height >= 240 && g_set.width <= sw && g_set.height <= sh) {
+        g_win_w = g_set.width; g_win_h = g_set.height;       /* the size the player left it at */
+    }
     RECT r = { 0, 0, g_win_w, g_win_h };
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
     g_hwnd = CreateWindowA("TotdWindow", title, WS_OVERLAPPEDWINDOW,
@@ -324,7 +413,11 @@ int platform_init(int width, int height, const char *title) {
            (const char *)glGetString(GL_RENDERER));
     if (!load_gl()) return -1;
     if (wglSwapIntervalEXT_) wglSwapIntervalEXT_(0);
-    if (!g_hidden) { ShowWindow(g_hwnd, SW_SHOW); SetForegroundWindow(g_hwnd); }
+    if (!g_hidden) {
+        ShowWindow(g_hwnd, SW_SHOW); SetForegroundWindow(g_hwnd);
+        if (g_set.fullscreen) toggle_fullscreen();
+        update_title();
+    }
     return 0;
 }
 
@@ -505,6 +598,22 @@ bool platform_poll_events(DCHardware *hw) {
         if (msg.message == WM_QUIT) g_quit = true;
         TranslateMessage(&msg);
         DispatchMessage(&msg);
+    }
+    if (g_paused && !g_quit) {
+        /* Hold the whole machine here: no game code runs, and the time spent is
+         * taken out of the clock everything else is paced by. */
+        LARGE_INTEGER p0, p1;
+        QueryPerformanceCounter(&p0);
+        while (g_paused && !g_quit) {
+            MsgWaitForMultipleObjects(0, NULL, FALSE, 100, QS_ALLINPUT);
+            while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+                if (msg.message == WM_QUIT) g_quit = true;
+                TranslateMessage(&msg);
+                DispatchMessage(&msg);
+            }
+        }
+        QueryPerformanceCounter(&p1);
+        g_qp0.QuadPart += p1.QuadPart - p0.QuadPart;
     }
     if (g_quit) { fflush(stdout); ExitProcess(0); }
 
@@ -1315,6 +1424,42 @@ static void pvr2_render_frame_(void) {
     ta.cur = NULL; ta.strip_n = 0;
 }
 
+/* F12: the frame as rendered, to screenshots\totd-<date>-<time>.bmp. */
+static void save_screenshot_bmp(void) {
+    if (!g_fbo) return;
+    int w = g_fbo_w, h = g_fbo_h, row = (w * 3 + 3) & ~3;
+    uint8_t *px = calloc((size_t)row, (size_t)h);
+    if (!px) return;
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, g_fbo);
+    glPixelStorei(GL_PACK_ALIGNMENT, 4);
+    glReadPixels(0, 0, w, h, 0x80E0 /* GL_BGR */, GL_UNSIGNED_BYTE, px);
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+    SYSTEMTIME st; GetLocalTime(&st);
+    char path[128];
+    CreateDirectoryA("screenshots", NULL);
+    snprintf(path, sizeof path, "screenshots/totd-%04d%02d%02d-%02d%02d%02d.bmp",
+             st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+    FILE *f = fopen(path, "wb");
+    if (f) {
+        uint32_t size = (uint32_t)row * (uint32_t)h;
+        uint8_t hd[54] = { 'B', 'M' };
+        uint32_t v;
+        v = 54 + size; memcpy(hd + 2, &v, 4);
+        v = 54; memcpy(hd + 10, &v, 4);
+        v = 40; memcpy(hd + 14, &v, 4);
+        v = (uint32_t)w; memcpy(hd + 18, &v, 4);
+        v = (uint32_t)h; memcpy(hd + 22, &v, 4);          /* positive height: rows bottom-up, as OpenGL reads them */
+        hd[26] = 1; hd[28] = 24;
+        memcpy(hd + 34, &size, 4);
+        fwrite(hd, 1, 54, f);
+        fwrite(px, 1, size, f);
+        fclose(f);
+        printf("[GFX] screenshot %s\n", path);
+    }
+    free(px);
+}
+
 void platform_swap_buffers(void) {
     if (!g_hdc) return;
     if (g_have_frame && g_fbo) {
@@ -1329,6 +1474,7 @@ void platform_swap_buffers(void) {
         glBlitFramebuffer(0, 0, g_fbo_w, g_fbo_h, x0, y0, x0 + vw, y0 + vh, GL_COLOR_BUFFER_BIT, GL_LINEAR);
         glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
     }
+    if (g_want_shot) { g_want_shot = false; save_screenshot_bmp(); }
     SwapBuffers(g_hdc);
     if (g_lat_state == 2) {
         glFinish();
