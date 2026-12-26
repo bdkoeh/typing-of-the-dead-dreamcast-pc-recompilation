@@ -31,6 +31,7 @@ extern void (*dc_aica_write_hook)(uint32_t off, uint32_t val);
 
 typedef struct {
     volatile LONG cmd;      /* 1 = key on, 2 = key off (set by the emulation thread) */
+    volatile LONG starting; /* keyed on, not yet picked up by the mixer thread */
     int keyed;              /* emulation thread's view of KYONB */
     int active;
     uint32_t pos;           /* current sample */
@@ -104,6 +105,7 @@ static void mix(int16_t *out, int frames) {
         int fmt = (r0 >> 7) & 3;
         uint32_t sa = ((r0 & 0x7F) << 16) | reg(n, 0x04);
         if (cmd == 1) {
+            InterlockedExchange(&c->starting, 0);
             c->active = 1; c->pos = 0; c->phase = 0; c->eg = 0; c->att = 96.0f;
             c->ad_sig = 0; c->ad_step = 127; c->lp_valid = 0; c->prev = 0;
             c->lp_flag = 0;
@@ -206,14 +208,17 @@ static unsigned g_rekeys_fwd(void) { return g_rekeys; }
 static void on_write(uint32_t off, uint32_t val) {
     static uint8_t own[NCH];             /* channel's own register 0 written since its last start */
     if (off < 0x2000 && (off & 0x7F) == 0) own[off >> 7] = 1;
+    if (g_log >= 3 && off < 0x2000 && (off & 0x7F) < 4)
+        printf("[KEYW] ch %2u off+%u val %04X (reg now %04X, keyed %d, ended %ld)\n", (unsigned)(off >> 7), (unsigned)(off & 0x7F), (unsigned)val,
+               (unsigned)dc_aica_reg_read(off & ~0x7Fu) & 0xFFFF, g_ch[off >> 7].keyed, (long)g_ch[off >> 7].ended);
     if (off < 0x2000 && (off & 0x7F) == 0 && (val & 0x8000)) {
         for (int n = 0; n < NCH; n++) {
             int kb = (dc_aica_reg_read((uint32_t)n * 0x80) >> 14) & 1;
-            if (kb && !g_ch[n].keyed) { own[n] = 0; g_ch[n].keyed = 1; g_keyons++; InterlockedExchange(&g_ch[n].cmd, 1); }
-            else if (!kb && g_ch[n].keyed) { g_ch[n].keyed = 0; InterlockedExchange(&g_ch[n].cmd, 2); }
+            if (kb && !g_ch[n].keyed) { own[n] = 0; g_ch[n].keyed = 1; g_keyons++; InterlockedExchange(&g_ch[n].starting, 1); InterlockedExchange(&g_ch[n].cmd, 1); }
+            else if (!kb && g_ch[n].keyed) { g_ch[n].keyed = 0; InterlockedExchange(&g_ch[n].cmd, 2); InterlockedExchange(&g_ch[n].starting, 0); }
             /* A channel that finished its sample and whose key-on register the driver
              * has written again is restarted, even with no key off in between. */
-            else if (kb && g_ch[n].keyed && own[n] && InterlockedExchange(&g_ch[n].ended, 0)) { g_keyons++; g_rekeys++; InterlockedExchange(&g_ch[n].cmd, 1); own[n] = 0; }
+            else if (kb && g_ch[n].keyed && own[n] && InterlockedExchange(&g_ch[n].ended, 0)) { g_keyons++; g_rekeys++; InterlockedExchange(&g_ch[n].starting, 1); InterlockedExchange(&g_ch[n].cmd, 1); own[n] = 0; }
         }
     }
 }
@@ -225,6 +230,15 @@ static int on_read(uint32_t off, uint32_t *val) {
     int n = (int)((dc_aica_reg_read(0x280C) >> 8) & 0x3F);
     g_in_hook = 0;
     Chan *c = &g_ch[n];
+    /* A channel the driver has just keyed on is in its attack phase from that
+     * moment, whether or not the mixer thread has got to it yet. Reporting the
+     * previous sound's state here (finished, silent) made the driver free the
+     * voice it had just started: music tracks and effects cut off at once. */
+    if (c->starting) {
+        if (off == 0x2814) *val = 0;
+        else *val = 0x1FFF;                      /* attack, loop end not reached */
+        return 1;
+    }
     if (off == 0x2814) { *val = c->pos & 0xFFFF; return 1; }
     {
         uint32_t lvl = (uint32_t)(c->att * (8191.0f / 96.0f));
