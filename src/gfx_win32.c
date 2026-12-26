@@ -106,6 +106,7 @@ static bool g_quit, g_hidden, g_fullscreen;
 static WINDOWPLACEMENT g_prev_place = { sizeof(WINDOWPLACEMENT) };
 static LARGE_INTEGER g_qpf, g_qp0;
 static uint8_t g_keydown[256];       /* by HID usage code */
+static void lat_key(void);
 static uint32_t g_key_at[256];      /* ms when it went down */
 static uint32_t g_key_release[256]; /* ms at which a deferred release applies, 0 = none */
 #define KEY_MIN_HOLD_MS 50           /* a tap shorter than the game's poll interval must still be seen */
@@ -223,7 +224,7 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_KEYDOWN: {
         if (wp == VK_F11 && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
         int hid = vk_to_hid(wp, lp);
-        if (hid) { if (!g_keydown[hid]) g_key_at[hid] = (uint32_t)(now_us() / 1000); g_keydown[hid] = 1; g_key_release[hid] = 0; }
+        if (hid) { if (!g_keydown[hid]) { g_key_at[hid] = (uint32_t)(now_us() / 1000); lat_key(); } g_keydown[hid] = 1; g_key_release[hid] = 0; }
         update_mods();
         return 0;
     }
@@ -336,6 +337,31 @@ static int ap_key(int c, int *shift) {
     }
     return 0;
 }
+/* TOTD_LATENCY=1: time from a key going down to the game accepting the letter
+ * (a word box's accepted-count byte rising) and to the frame after that being
+ * presented. Printed as [LAT] lines; works for real and auto-typed keys. */
+static int g_lat = -1, g_lat_state, g_lat_sum;
+static uint64_t g_lat_t0, g_lat_acc;
+static void lat_key(void) {
+    if (g_lat < 0) g_lat = getenv("TOTD_LATENCY") ? 1 : 0;
+    if (g_lat && g_lat_state <= 1) { g_lat_t0 = now_us(); g_lat_state = 1; }
+}
+static void lat_poll(void) {
+    if (g_lat <= 0) return;
+    const uint8_t *ram = sh4_get_ram_ptr();
+    int sum = 0; uint32_t t = 0x0C5DBA48;
+    for (int n = 0; n < 512; n++) {
+        t = ap_r32(ram, t + 0x18);
+        if (!ap_isram(t) || t == 0x0C5DBA48) break;
+        if (ap_r32(ram, t) == 0x0C052E46) sum += ram[(t + 0x95) & 0xFFFFFF];
+    }
+    if (g_lat_state == 1) {
+        uint64_t now = now_us();
+        if (sum > g_lat_sum) { g_lat_acc = now; g_lat_state = 2; }
+        else if (now - g_lat_t0 > 500000) g_lat_state = 0;
+    }
+    g_lat_sum = sum;
+}
 /* Returns the HID code to hold this poll (0 = none); *shift set when Shift is needed. */
 static int autoplay(int *shift) {
     static uint32_t cur_task, last_word_ms, last_enter_ms;
@@ -344,7 +370,7 @@ static int autoplay(int *shift) {
     const uint8_t *ram = sh4_get_ram_ptr();
     uint32_t ms = (uint32_t)(now_us() / 1000);
     *shift = 0;
-    static uint32_t key_at;
+    static uint32_t key_at, skip_task, skip_at, prog_task, prog_at; static int prog_idx;
     if (phase) {                          /* hold the key 70 ms, then 50 ms with nothing held */
         if (ms - key_at < 70) { *shift = key_shift; return key; }
         if (ms - key_at < 120) return 0;
@@ -368,6 +394,7 @@ static int autoplay(int *shift) {
         }
         if (!ok || len == 0 || src[len] != 0) continue;
         if (ap_r32(ram, t + 0x9C) == 9) continue;          /* already shot */
+        if (t == skip_task && ms - skip_at < 4000) continue; /* made no progress on it: try the others */
         int typed = ram[(t + 0x95) & 0xFFFFFF];
         if (typed >= len) continue;
         memcpy(text, up, (size_t)len); text[len] = 0;
@@ -383,6 +410,12 @@ static int autoplay(int *shift) {
     if (found) {
         last_word_ms = ms;
         idx = ram[(cur_task + 0x95) & 0xFFFFFF];           /* letters the game has accepted */
+        /* A box that takes no letters for 1.5 s is not the live one (the game leaves
+         * finished boxes in the ring now and then): set it aside for a while. */
+        if (prog_task != cur_task || prog_idx != idx) { prog_task = cur_task; prog_idx = idx; prog_at = ms; }
+        else if (ms - prog_at > 1500) { skip_task = cur_task; skip_at = ms; prog_task = 0; cur_task = 0;
+            if (g_auto_log) printf("[AUTO] %u ms: no progress on \"%s\", setting it aside\n", ms, cur_text);
+            return 0; }
         if (idx >= (int)strlen(cur_text)) return 0;
         key = ap_key(cur_text[idx], &key_shift);
         if (g_auto_log > 1) {
@@ -391,17 +424,25 @@ static int autoplay(int *shift) {
             printf("\n");
         }
         if (!key) return 0;
-        phase = 1; key_at = ms;
+        phase = 1; key_at = ms; lat_key();
         *shift = key_shift;
         return key;
     }
     cur_task = 0;
     /* Nothing to type: tap Enter now and then to get through menus and cutscenes. */
     if (ms - last_word_ms > 2500 && ms - last_enter_ms > 1500) {
-        static unsigned taps;             /* a letter and Left now and then: name entry and its yes/no box */
-        last_enter_ms = ms; { static const uint8_t cyc[6] = { 0x28, 0x28, 0x04, 0x28, 0x52, 0x28 };  /* Enter Enter A Enter Up Enter */
-          key = cyc[taps++ % 6];
-          if (key == 0x52 && getenv("TOTD_AUTOPLAY_LEFT")) key = 0x50; }   /* Left: later chapter in chapter select */ key_shift = 0; phase = 1; key_at = ms;
+        /* Idle keys, cycled: get through menus, name entry and its yes/no box.
+         * TOTD_AUTOPLAY_IDLE=28,04,1C,... (HID codes in hex) replaces the cycle. */
+        static unsigned taps; static uint8_t cyc[32]; static int ncyc;
+        if (!ncyc) {
+            const char *e = getenv("TOTD_AUTOPLAY_IDLE");
+            if (!e) e = getenv("TOTD_AUTOPLAY_LEFT") ? "28,28,04,28,50,28" : "28,28,04,28,52,28";
+            while (*e && ncyc < 32) { char *end; unsigned long v = strtoul(e, &end, 16);
+                if (end == e) break; cyc[ncyc++] = (uint8_t)v; e = (*end == ',') ? end + 1 : end; }
+            if (!ncyc) cyc[ncyc++] = 0x28;
+        }
+        last_enter_ms = ms; key = cyc[taps++ % ncyc];
+        key_shift = 0; phase = 1; key_at = ms;
         return key;
     }
     return 0;
@@ -429,6 +470,7 @@ bool platform_poll_events(DCHardware *hw) {
     if (g_auto < 0) { const char *e = getenv("TOTD_AUTOPLAY"); g_auto = e ? 1 : 0; g_auto_log = e ? atoi(e) : 0; }
     if (g_auto) { int sh; int k = autoplay(&sh); if (k) held[k] = 1; if (sh) auto_mods = 0x02; }
 
+    lat_poll();
     MapleKeyboard *kb = dc_maple_get_keyboard(hw, 0);
     if (kb) {
         int n = 0;
@@ -1229,6 +1271,13 @@ void platform_swap_buffers(void) {
         glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
     }
     SwapBuffers(g_hdc);
+    if (g_lat_state == 2) {
+        glFinish();
+        uint64_t now = now_us();
+        printf("[LAT] accepted %.1f ms, frame presented %.1f ms after key down (down at %llu us)\n",
+               (g_lat_acc - g_lat_t0) / 1000.0, (now - g_lat_t0) / 1000.0, (unsigned long long)g_lat_t0);
+        g_lat_state = 0;
+    }
 }
 
 int pvr2_screenshot(const char *path) {

@@ -29,7 +29,7 @@ They are general fixes and could go upstream. Eight files differ from upstream
 
 ## Hardware layer (`src/hal/`)
 
-- Maple keyboard device.
+- Maple keyboard device (`DCRECOMP_KBLAT` logs when a key first reaches the game's bus read).
 - GD-ROM: raw track files mounted by frame address; read hook.
 - AICA: register read/write hooks so an external mixer can follow channel state.
 - PVR2 tile accelerator: packet hook for an external renderer; CH2-DMA logging.

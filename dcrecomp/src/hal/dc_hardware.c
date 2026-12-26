@@ -1058,6 +1058,8 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
                 case 0x09:
                     if (p_data[1] == 0x40000000) {
                         resp[0] = 0x08 | (src_addr << 8) | (dst_addr << 16) | (0x03 << 24);
+                        { static int on = -1; static uint8_t last; if (on < 0) on = getenv("DCRECOMP_KBLAT") ? 1 : 0;
+                          if (on && kb->keys[0] != last) { last = kb->keys[0]; printf("[KBDMA] %llu us key %02X\n", (unsigned long long)platform_get_ticks_us(), last); } }
                         resp[1] = 0x40000000;
                         resp[2] = (uint32_t)kb->modifiers | ((uint32_t)kb->leds << 8)
                                 | ((uint32_t)kb->keys[0] << 16) | ((uint32_t)kb->keys[1] << 24);
