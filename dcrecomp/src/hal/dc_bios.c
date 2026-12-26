@@ -350,7 +350,7 @@ static int gdc_exec(SH4CPU *cpu, uint32_t cmd, uint32_t param) {
 
 static int syscall_gdrom(SH4CPU *cpu) {
     { static int n = 0, cap = -1; if (cap < 0) cap = getenv("DCRECOMP_GDLOG") ? 100000 : 60;
-      if (n < cap && cpu->r[7] != 2) { n++; printf("[BIOS] gdrom call r7=%u r6=%d r4=0x%08X r5=0x%08X pr=0x%08X\n", cpu->r[7], (int)cpu->r[6], cpu->r[4], cpu->r[5], cpu->pr); } }
+      if (n < cap && cpu->r[7] != 2 && cpu->r[7] != 5) { n++; printf("[BIOS] gdrom call r7=%u r6=%d r4=0x%08X r5=0x%08X pr=0x%08X\n", cpu->r[7], (int)cpu->r[6], cpu->r[4], cpu->r[5], cpu->pr); } }
     switch (cpu->r[7]) {
     case 0: {   /* ReqCmd(cmd, param) -> request id, 0 on refusal */
         static int reqlog = 0;
@@ -408,6 +408,22 @@ static int syscall_gdrom(SH4CPU *cpu) {
         g_gdc_next_id = 1;
         g_gdc_active_id = 0;
         return 0;
+    case 5: {   /* G1DmaEnd(func, param): called from the driver's interrupt
+                 * handler. Acknowledges the transfer-end interrupt, then runs
+                 * the caller's function. Without the acknowledge the interrupt
+                 * stays pending and is taken again as soon as it returns. */
+        extern void sh4_call_indirect(SH4CPU *cpu);
+        uint32_t fn = cpu->r[4], arg = cpu->r[5];
+        dc_hw_write32(sh4_get_hardware(), 0x005F6900, 1u << 14);
+        if (fn) {
+            uint32_t pr = cpu->pr;
+            cpu->r[4] = arg;
+            cpu->pc = fn;
+            sh4_call_indirect(cpu);
+            cpu->pr = pr;
+        }
+        return 0;
+    }
     case 4:     /* GetDrvStat(stat[2]): standby, and a GD-ROM in the drive */
         if (cpu->r[4]) {
             /* Drive status: 0 busy, 1 pause, 2 standby, 3 play, 4 seek,
