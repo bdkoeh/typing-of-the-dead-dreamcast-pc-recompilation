@@ -1,0 +1,43 @@
+# Disc images and extracted game data (copyrighted)
+disc/
+extracted/
+*.chd
+*.cue
+*.bin
+*.gdi
+*.iso
+
+# Build artifacts
+build/
+*.o
+*.obj
+*.exe
+*.dll
+*.pdb
+*.lib
+*.ilk
+
+# IDE
+.vs/
+.vscode/
+*.sln
+*.vcxproj*
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Recompiled game source. This is a machine translation of the game's own
+# executable - a derivative of it - so it is not distributed here. Generate it
+# from your own copy of the disc: see the build steps in README.md.
+src/game/
+include/game/
+
+# Built game executable (contains recompiled, copyrighted game code)
+bin/
+
+# Local logs
+build_setup.log
+__pycache__/
+*.pyc

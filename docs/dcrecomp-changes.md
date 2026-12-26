@@ -1,0 +1,37 @@
+# Changes to dcrecomp
+
+`dcrecomp/` is [sp00nznet/dcrecomp](https://github.com/sp00nznet/dcrecomp) at commit
+`3c60e6f` (2026-10-20) plus the changes below, all made to get this game running.
+They are general fixes and could go upstream. Eight files differ from upstream
+(about 520 added lines).
+
+## Recompiler (`tools/static_recompile.py`)
+
+- **Functions that begin in a delay slot.** When a detected function start is the
+  delay slot of the previous function's last instruction, the two are merged and
+  the address becomes a mid-function entry. Before this, a `jsr`/`bsr` at the end
+  of a chunk set `pc`/`pr` and then fell through without making the call (312
+  cases in this game; one of them left the opaque display list switched off).
+- Delay-slot instructions that are also branch targets get their own entry.
+- Literal-pool detection, including literals that sit in an `rts` delay slot
+  position, so data is not decoded as code.
+- `braf` jump tables are emitted as an inline `switch`.
+
+## Runtime (`src/recompiler/sh4_cpu.c`, `include/recompiler/sh4_cpu.h`)
+
+- Interrupt delivery saves and restores the pending jump target (`cpu->pc`, the
+  latch between `jsr @rN` and the dispatch after its delay slot), the store
+  queues and `QACR`. An interrupt landing in a delay slot used to redirect the
+  interrupted jump.
+- Hooks: store-queue bursts, crash callback, memory watch.
+- Diagnostics behind environment variables (`DCRECOMP_SQHIST`, `DCRECOMP_SQCHK`,
+  `DCRECOMP_WATCH`).
+
+## Hardware layer (`src/hal/`)
+
+- Maple keyboard device.
+- GD-ROM: raw track files mounted by frame address; read hook.
+- AICA: register read/write hooks so an external mixer can follow channel state.
+- PVR2 tile accelerator: packet hook for an external renderer; CH2-DMA logging.
+- `CMakeLists.txt`: `DCRECOMP_EXTERNAL_BACKEND` to build the core without the
+  SDL2 platform layer.

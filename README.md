@@ -1,0 +1,116 @@
+# The Typing of the Dead — Dreamcast to PC static recompilation
+
+A **native Windows build of *The Typing of the Dead*** (Sega Dreamcast, US release),
+made by statically recompiling the game's SH-4 machine code to C. It is **not an
+emulator**: the game's own code runs directly on your PC's processor, with a small
+OpenGL renderer, your PC keyboard standing in for the Dreamcast keyboard, and a
+software mixer for the Dreamcast sound chip.
+
+**You must bring your own disc image.** This repository contains no game code, no
+game data and no executable. A setup script translates *your* copy of the game on
+your machine.
+
+![Chapter 1 gameplay](docs/screenshots/gameplay-1.png)
+![Chapter 1 gameplay](docs/screenshots/gameplay-2.png)
+
+## Status
+
+Work in progress, playable.
+
+| | |
+| --- | --- |
+| Boot, title, menus, chapter select | Working |
+| Chapter 1 including the boss | Played through start to finish |
+| Chapters 2–6 | Start and play; not yet played through |
+| Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency. Missing: fog, shadow volumes |
+| Keyboard | Working (PC keyboard is presented as the Dreamcast keyboard) |
+| Sound | Music, voices and effects through a software AICA mixer. Missing: DSP effects (reverb). Still being checked |
+| Saving | Not yet — there is no memory card, so progress is not kept |
+
+Tested only with the **US release, product MK-51144, version V1.004**, as a GDI
+dump. Other regions and versions will most likely not work without changes.
+
+## What you need
+
+- Windows 10 or 11, 64-bit, with a graphics driver that supports OpenGL 3.3
+- Your own GDI dump of the game (a `.gdi` file and its track files)
+- [Visual Studio Build Tools 2022 or newer](https://visualstudio.microsoft.com/downloads/)
+  with the *Desktop development with C++* workload (this includes CMake and Ninja)
+- [Python 3.9+](https://www.python.org/)
+- About 3 GB of free disk space
+
+## Build
+
+```
+git clone https://github.com/bdkoeh/typing-of-the-dead-dreamcast-pc-recompilation
+cd typing-of-the-dead-dreamcast-pc-recompilation
+python tools\setup.py "D:\path\to\folder with the .gdi"
+```
+
+Setup takes roughly 20–30 minutes and does three things, all locally:
+
+1. **disc** — copies the dump's data tracks to `disc\gdi` and extracts the three
+   program files the recompiler reads.
+2. **recompile** — translates the game's SH-4 code to C (about 300 MB of generated
+   source in `src\game`).
+3. **build** — compiles everything into `bin\totd.exe`.
+
+Each step can be repeated alone with `--only disc`, `--only recompile` or
+`--only build`.
+
+## Play
+
+Double-click `play.cmd`. A log is written to `build\play.log`.
+
+| Key | Action |
+| --- | --- |
+| Enter | Start, confirm, skip cutscene |
+| Letters, digits, punctuation | Type |
+| Arrow keys | Menus |
+| F11 or Alt+Enter | Fullscreen |
+| Alt+F4 | Quit |
+
+## How it works
+
+- **[dcrecomp](https://github.com/sp00nznet/dcrecomp)** (in `dcrecomp/`, patched —
+  see [docs/dcrecomp-changes.md](docs/dcrecomp-changes.md)) translates SH-4 code
+  to C functions ahead of time and supplies the Dreamcast hardware layer,
+  including an ARM7 core that runs the game's real sound driver.
+- The game is several programs: `1ST_READ.BIN`, two that load over part of it
+  (`PRG.AFS`: the game proper and a test menu) and six per-chapter boss programs
+  (`BOSS.AFS`). Each is recompiled separately (`tools/build_overlay.py`) and the
+  right set is switched in when the game loads it from disc.
+- `src/gfx_win32.c` — window, keyboard, and an OpenGL renderer for the PowerVR2
+  display lists (no SDL or other libraries: Win32, WGL and winmm only).
+- `src/audio_win32.c` — 64-channel AICA mixer (PCM, ADPCM, looping, envelopes).
+- `src/sh4_verify.c` — a differential checker that runs recompiled functions
+  against a reference interpreter, used to find recompiler bugs.
+- `entries.txt` — addresses of functions that are only reached through pointers,
+  which the recompiler cannot discover by itself.
+
+## Debugging switches
+
+Set as environment variables before starting `bin\totd.exe disc`:
+
+| Variable | Effect |
+| --- | --- |
+| `TOTD_AUTOPLAY=1` | Auto-typist: reads the words the game asks for and types them (for unattended testing) |
+| `TOTD_HIDDEN=1` | No window; render off-screen |
+| `TOTD_SHOT_MS=30000,60000` | Save screenshots (PPM) to `build\shots` at these times; `tools\shots.py` converts them to PNG |
+| `TOTD_KEYS=9000:28,12000:0B` | Scripted key presses: `time_ms:HID code in hex` |
+| `TOTD_MUTE=1`, `TOTD_WAV=file`, `TOTD_AUDIOLOG=1` | Sound off, record the mix, log channel activity |
+| `TOTD_PERF=1` | Per-frame timing |
+| `TOTD_VERIFY=leaf` | Differential verification of leaf functions (`all`, `abi` also exist; slow) |
+| `TOTD_NOSORT=1` | Draw translucent polygons in submission order |
+
+## Legal
+
+This project is not affiliated with or endorsed by SEGA. *The Typing of the Dead*
+is a trademark of SEGA. No copyrighted game material is distributed here: the
+recompiled source, the disc files and the executable are produced on your
+computer from your own copy and are excluded from version control — please do
+not share them.
+
+The code in this repository is licensed under the **GNU General Public License,
+version 2** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), the licence of
+dcrecomp, which it builds on.

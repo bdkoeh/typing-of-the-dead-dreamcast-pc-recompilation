@@ -1,0 +1,1288 @@
+/**
+ * Native Windows backend for the Typing of the Dead port.
+ *
+ * Replaces dcrecomp's SDL2/GLEW backend with:
+ *   - a Win32 window and WGL OpenGL context (no external libraries)
+ *   - PC keyboard -> Dreamcast (Maple) keyboard on port A
+ *   - a PowerVR2 renderer: parses the tile-accelerator packet stream itself,
+ *     decodes textures out of video memory and draws with shaders at the
+ *     window's resolution
+ */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <GL/gl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <math.h>
+
+#include "recompiler/sh4_cpu.h"
+#include "hal/dc_hardware.h"
+#include "hal/pvr2.h"
+#include "platform/platform.h"
+
+/* ------------------------------------------------------------------ */
+/* OpenGL beyond 1.1, loaded by hand                                   */
+/* ------------------------------------------------------------------ */
+typedef char GLchar;
+typedef ptrdiff_t GLsizeiptr;
+#define GL_FRAGMENT_SHADER 0x8B30
+#define GL_VERTEX_SHADER 0x8B31
+#define GL_COMPILE_STATUS 0x8B81
+#define GL_LINK_STATUS 0x8B82
+#define GL_ARRAY_BUFFER 0x8892
+#define GL_STREAM_DRAW 0x88E0
+#define GL_FRAMEBUFFER 0x8D40
+#define GL_READ_FRAMEBUFFER 0x8CA8
+#define GL_DRAW_FRAMEBUFFER 0x8CA9
+#define GL_RENDERBUFFER 0x8D41
+#define GL_COLOR_ATTACHMENT0 0x8CE0
+#define GL_DEPTH_ATTACHMENT 0x8D00
+#define GL_DEPTH_COMPONENT32F 0x8CAC
+#define GL_TEXTURE0 0x84C0
+#define GL_CLAMP_TO_EDGE 0x812F
+#define GL_MIRRORED_REPEAT 0x8370
+#define GL_BGRA 0x80E1
+#define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
+
+#define GLFUNCS \
+    X(GLuint, glCreateShader, (GLenum)) \
+    X(void, glShaderSource, (GLuint, GLsizei, const GLchar *const *, const GLint *)) \
+    X(void, glCompileShader, (GLuint)) \
+    X(void, glGetShaderiv, (GLuint, GLenum, GLint *)) \
+    X(void, glGetShaderInfoLog, (GLuint, GLsizei, GLsizei *, GLchar *)) \
+    X(GLuint, glCreateProgram, (void)) \
+    X(void, glAttachShader, (GLuint, GLuint)) \
+    X(void, glBindAttribLocation, (GLuint, GLuint, const GLchar *)) \
+    X(void, glLinkProgram, (GLuint)) \
+    X(void, glGetProgramiv, (GLuint, GLenum, GLint *)) \
+    X(void, glUseProgram, (GLuint)) \
+    X(GLint, glGetUniformLocation, (GLuint, const GLchar *)) \
+    X(void, glUniform1i, (GLint, GLint)) \
+    X(void, glUniform1f, (GLint, GLfloat)) \
+    X(void, glUniform2f, (GLint, GLfloat, GLfloat)) \
+    X(void, glGenBuffers, (GLsizei, GLuint *)) \
+    X(void, glBindBuffer, (GLenum, GLuint)) \
+    X(void, glBufferData, (GLenum, GLsizeiptr, const void *, GLenum)) \
+    X(void, glEnableVertexAttribArray, (GLuint)) \
+    X(void, glVertexAttribPointer, (GLuint, GLint, GLenum, GLboolean, GLsizei, const void *)) \
+    X(void, glGenFramebuffers, (GLsizei, GLuint *)) \
+    X(void, glBindFramebuffer, (GLenum, GLuint)) \
+    X(void, glFramebufferTexture2D, (GLenum, GLenum, GLenum, GLuint, GLint)) \
+    X(void, glGenRenderbuffers, (GLsizei, GLuint *)) \
+    X(void, glBindRenderbuffer, (GLenum, GLuint)) \
+    X(void, glRenderbufferStorage, (GLenum, GLenum, GLsizei, GLsizei)) \
+    X(void, glFramebufferRenderbuffer, (GLenum, GLenum, GLenum, GLuint)) \
+    X(void, glBlitFramebuffer, (GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum)) \
+    X(void, glActiveTexture, (GLenum)) \
+    X(void, glGenerateMipmap, (GLenum))
+
+#define X(ret, name, args) static ret (APIENTRY *name) args;
+GLFUNCS
+#undef X
+static BOOL (APIENTRY *wglSwapIntervalEXT_)(int);
+
+static int load_gl(void) {
+    int ok = 1;
+#define X(ret, name, args) \
+    name = (void *)wglGetProcAddress(#name); \
+    if (!name) { printf("[GFX] missing %s\n", #name); ok = 0; }
+    GLFUNCS
+#undef X
+    wglSwapIntervalEXT_ = (void *)wglGetProcAddress("wglSwapIntervalEXT");
+    return ok;
+}
+
+/* ------------------------------------------------------------------ */
+/* Window                                                              */
+/* ------------------------------------------------------------------ */
+static HWND g_hwnd;
+static HDC g_hdc;
+static HGLRC g_glrc;
+static int g_win_w = 1280, g_win_h = 960;
+static bool g_quit, g_hidden, g_fullscreen;
+static WINDOWPLACEMENT g_prev_place = { sizeof(WINDOWPLACEMENT) };
+static LARGE_INTEGER g_qpf, g_qp0;
+static uint8_t g_keydown[256];       /* by HID usage code */
+static uint32_t g_key_at[256];      /* ms when it went down */
+static uint32_t g_key_release[256]; /* ms at which a deferred release applies, 0 = none */
+#define KEY_MIN_HOLD_MS 50           /* a tap shorter than the game's poll interval must still be seen */
+static uint8_t g_mods;
+
+static uint64_t now_us(void) {
+    LARGE_INTEGER t;
+    QueryPerformanceCounter(&t);
+    return (uint64_t)((t.QuadPart - g_qp0.QuadPart) * 1000000 / g_qpf.QuadPart);
+}
+
+/* Virtual key (plus the extended-key flag) to USB HID usage code, which is
+ * what a Dreamcast keyboard reports. */
+static int vk_to_hid(WPARAM vk, LPARAM lp) {
+    int ext = (lp >> 24) & 1;
+    if (vk >= 'A' && vk <= 'Z') return 0x04 + (int)(vk - 'A');
+    if (vk >= '1' && vk <= '9') return 0x1E + (int)(vk - '1');
+    if (vk == '0') return 0x27;
+    if (vk >= VK_F1 && vk <= VK_F12) return 0x3A + (int)(vk - VK_F1);
+    if (vk >= VK_NUMPAD1 && vk <= VK_NUMPAD9) return 0x59 + (int)(vk - VK_NUMPAD1);
+    switch (vk) {
+    case VK_RETURN: return ext ? 0x58 : 0x28;
+    case VK_ESCAPE: return 0x29;
+    case VK_BACK: return 0x2A;
+    case VK_TAB: return 0x2B;
+    case VK_SPACE: return 0x2C;
+    case VK_OEM_MINUS: return 0x2D;
+    case VK_OEM_PLUS: return 0x2E;
+    case VK_OEM_4: return 0x2F;
+    case VK_OEM_6: return 0x30;
+    case VK_OEM_5: return 0x31;
+    case VK_OEM_1: return 0x33;
+    case VK_OEM_7: return 0x34;
+    case VK_OEM_3: return 0x35;
+    case VK_OEM_COMMA: return 0x36;
+    case VK_OEM_PERIOD: return 0x37;
+    case VK_OEM_2: return 0x38;
+    case VK_CAPITAL: return 0x39;
+    case VK_SNAPSHOT: return 0x46;
+    case VK_SCROLL: return 0x47;
+    case VK_PAUSE: return 0x48;
+    case VK_INSERT: return 0x49;
+    case VK_HOME: return 0x4A;
+    case VK_PRIOR: return 0x4B;
+    case VK_DELETE: return 0x4C;
+    case VK_END: return 0x4D;
+    case VK_NEXT: return 0x4E;
+    case VK_RIGHT: return 0x4F;
+    case VK_LEFT: return 0x50;
+    case VK_DOWN: return 0x51;
+    case VK_UP: return 0x52;
+    case VK_NUMLOCK: return 0x53;
+    case VK_DIVIDE: return 0x54;
+    case VK_MULTIPLY: return 0x55;
+    case VK_SUBTRACT: return 0x56;
+    case VK_ADD: return 0x57;
+    case VK_NUMPAD0: return 0x62;
+    case VK_DECIMAL: return 0x63;
+    }
+    return 0;
+}
+
+static void toggle_fullscreen(void) {
+    DWORD style = (DWORD)GetWindowLongPtr(g_hwnd, GWL_STYLE);
+    if (!g_fullscreen) {
+        MONITORINFO mi = { sizeof mi };
+        if (GetWindowPlacement(g_hwnd, &g_prev_place) &&
+            GetMonitorInfo(MonitorFromWindow(g_hwnd, MONITOR_DEFAULTTOPRIMARY), &mi)) {
+            SetWindowLongPtr(g_hwnd, GWL_STYLE, style & ~WS_OVERLAPPEDWINDOW);
+            SetWindowPos(g_hwnd, HWND_TOP, mi.rcMonitor.left, mi.rcMonitor.top,
+                         mi.rcMonitor.right - mi.rcMonitor.left,
+                         mi.rcMonitor.bottom - mi.rcMonitor.top,
+                         SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+            g_fullscreen = true;
+        }
+    } else {
+        SetWindowLongPtr(g_hwnd, GWL_STYLE, style | WS_OVERLAPPEDWINDOW);
+        SetWindowPlacement(g_hwnd, &g_prev_place);
+        SetWindowPos(g_hwnd, NULL, 0, 0, 0, 0,
+                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+        g_fullscreen = false;
+    }
+}
+
+static void update_mods(void) {
+    g_mods = 0;
+    if (GetKeyState(VK_LCONTROL) & 0x8000) g_mods |= 0x01;
+    if (GetKeyState(VK_LSHIFT) & 0x8000) g_mods |= 0x02;
+    if (GetKeyState(VK_LMENU) & 0x8000) g_mods |= 0x04;
+    if (GetKeyState(VK_RCONTROL) & 0x8000) g_mods |= 0x10;
+    if (GetKeyState(VK_RSHIFT) & 0x8000) g_mods |= 0x20;
+    if (GetKeyState(VK_RMENU) & 0x8000) g_mods |= 0x40;
+}
+
+static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
+    switch (msg) {
+    case WM_CLOSE:
+        g_quit = true;
+        return 0;
+    case WM_SIZE:
+        if (wp != SIZE_MINIMIZED) {
+            g_win_w = LOWORD(lp) ? LOWORD(lp) : 1;
+            g_win_h = HIWORD(lp) ? HIWORD(lp) : 1;
+        }
+        return 0;
+    case WM_KILLFOCUS:
+        memset(g_keydown, 0, sizeof g_keydown);
+        memset(g_key_release, 0, sizeof g_key_release);
+        g_mods = 0;
+        return 0;
+    case WM_SYSKEYDOWN:
+        if (wp == VK_RETURN && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
+        if (wp == VK_F4) { g_quit = true; return 0; }
+        /* fall through */
+    case WM_KEYDOWN: {
+        if (wp == VK_F11 && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
+        int hid = vk_to_hid(wp, lp);
+        if (hid) { if (!g_keydown[hid]) g_key_at[hid] = (uint32_t)(now_us() / 1000); g_keydown[hid] = 1; g_key_release[hid] = 0; }
+        update_mods();
+        return 0;
+    }
+    case WM_SYSKEYUP:
+    case WM_KEYUP: {
+        int hid = vk_to_hid(wp, lp);
+        if (hid) { uint32_t t = (uint32_t)(now_us() / 1000);
+            if (g_keydown[hid] && t - g_key_at[hid] < KEY_MIN_HOLD_MS) g_key_release[hid] = g_key_at[hid] + KEY_MIN_HOLD_MS;
+            else g_keydown[hid] = 0; }
+        update_mods();
+        return 0;
+    }
+    case WM_SYSCHAR:
+        return 0;   /* no beep on Alt+key */
+    }
+    return DefWindowProc(h, msg, wp, lp);
+}
+
+int platform_init(int width, int height, const char *title) {
+    (void)width; (void)height;
+    QueryPerformanceFrequency(&g_qpf);
+    QueryPerformanceCounter(&g_qp0);
+    g_hidden = getenv("TOTD_HIDDEN") != NULL;
+    SetProcessDPIAware();
+
+    WNDCLASSA wc = { 0 };
+    wc.style = CS_OWNDC;
+    wc.lpfnWndProc = wndproc;
+    wc.hInstance = GetModuleHandle(NULL);
+    wc.hCursor = LoadCursor(NULL, IDC_ARROW);
+    wc.lpszClassName = "TotdWindow";
+    RegisterClassA(&wc);
+
+    /* Largest 4:3 window that fits comfortably on the primary monitor. */
+    int sw = GetSystemMetrics(SM_CXSCREEN), sh = GetSystemMetrics(SM_CYSCREEN);
+    int scale = 1;
+    while (640 * (scale + 1) <= sw - 80 && 480 * (scale + 1) <= sh - 120) scale++;
+    g_win_w = 640 * scale; g_win_h = 480 * scale;
+    RECT r = { 0, 0, g_win_w, g_win_h };
+    AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
+    g_hwnd = CreateWindowA("TotdWindow", title, WS_OVERLAPPEDWINDOW,
+                           CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top,
+                           NULL, NULL, wc.hInstance, NULL);
+    if (!g_hwnd) return -1;
+    g_hdc = GetDC(g_hwnd);
+
+    PIXELFORMATDESCRIPTOR pfd = { 0 };
+    pfd.nSize = sizeof pfd;
+    pfd.nVersion = 1;
+    pfd.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER;
+    pfd.iPixelType = PFD_TYPE_RGBA;
+    pfd.cColorBits = 32;
+    pfd.cDepthBits = 24;
+    int pf = ChoosePixelFormat(g_hdc, &pfd);
+    if (!pf || !SetPixelFormat(g_hdc, pf, &pfd)) return -1;
+    g_glrc = wglCreateContext(g_hdc);
+    if (!g_glrc || !wglMakeCurrent(g_hdc, g_glrc)) return -1;
+    printf("[GFX] OpenGL %s on %s\n", (const char *)glGetString(GL_VERSION),
+           (const char *)glGetString(GL_RENDERER));
+    if (!load_gl()) return -1;
+    if (wglSwapIntervalEXT_) wglSwapIntervalEXT_(0);
+    if (!g_hidden) { ShowWindow(g_hwnd, SW_SHOW); SetForegroundWindow(g_hwnd); }
+    return 0;
+}
+
+void platform_shutdown(void) {
+    if (g_glrc) { wglMakeCurrent(NULL, NULL); wglDeleteContext(g_glrc); g_glrc = NULL; }
+    if (g_hwnd) { ReleaseDC(g_hwnd, g_hdc); DestroyWindow(g_hwnd); g_hwnd = NULL; }
+}
+
+/* TOTD_KEYS="ms:hid[:holdms],..." presses keys on a schedule (for testing). */
+static struct { uint32_t at, until; int hid; } g_script[64];
+static int g_script_n = -1;
+static void script_load(void) {
+    g_script_n = 0;
+    const char *e = getenv("TOTD_KEYS");
+    while (e && *e && g_script_n < 64) {
+        char *end;
+        uint32_t at = (uint32_t)strtoul(e, &end, 10);
+        int hid = 0; uint32_t hold = 120;
+        if (*end == ':') hid = (int)strtol(end + 1, &end, 16);
+        if (*end == ':') hold = (uint32_t)strtoul(end + 1, &end, 10);
+        g_script[g_script_n].at = at; g_script[g_script_n].until = at + hold;
+        g_script[g_script_n].hid = hid & 0xFF; g_script_n++;
+        e = (*end == ',') ? end + 1 : end;
+        if (end == e && *e != 0 && *e != ',') break;
+    }
+}
+
+/* ---- Auto-typist (TOTD_AUTOPLAY): reads the words the game is asking for out of
+ * its task list and types them, so unattended runs can play through chapters. ---- */
+extern uint8_t *sh4_get_ram_ptr(void);
+static int g_auto = -1, g_auto_log;
+static uint32_t ap_r32(const uint8_t *ram, uint32_t a) { uint32_t v; memcpy(&v, ram + (a & 0xFFFFFF), 4); return v; }
+static int ap_isram(uint32_t a) { return (a & 0x1F000000) == 0x0C000000 && (a & 0xFFFFFF) < 0xFFFF00; }
+static int ap_key(int c, int *shift) {
+    *shift = 0;
+    if (c >= 'A' && c <= 'Z') return 0x04 + c - 'A';
+    if (c >= 'a' && c <= 'z') return 0x04 + c - 'a';
+    if (c >= '1' && c <= '9') return 0x1E + c - '1';
+    switch (c) {
+    case '0': return 0x27; case ' ': return 0x2C; case '-': return 0x2D; case '=': return 0x2E;
+    case ';': return 0x33; case '\'': return 0x34; case ',': return 0x36; case '.': return 0x37; case '/': return 0x38;
+    case '!': *shift = 1; return 0x1E; case '@': *shift = 1; return 0x1F; case '#': *shift = 1; return 0x20;
+    case '$': *shift = 1; return 0x21; case '%': *shift = 1; return 0x22; case '&': *shift = 1; return 0x24;
+    case '*': *shift = 1; return 0x25; case '(': *shift = 1; return 0x26; case ')': *shift = 1; return 0x27;
+    case '_': *shift = 1; return 0x2D; case '+': *shift = 1; return 0x2E; case ':': *shift = 1; return 0x33;
+    case '"': *shift = 1; return 0x34; case '<': *shift = 1; return 0x36; case '>': *shift = 1; return 0x37;
+    case '?': *shift = 1; return 0x38;
+    }
+    return 0;
+}
+/* Returns the HID code to hold this poll (0 = none); *shift set when Shift is needed. */
+static int autoplay(int *shift) {
+    static uint32_t cur_task, last_word_ms, last_enter_ms;
+    static char cur_text[68];
+    static int idx, phase, key, key_shift;
+    const uint8_t *ram = sh4_get_ram_ptr();
+    uint32_t ms = (uint32_t)(now_us() / 1000);
+    *shift = 0;
+    static uint32_t key_at;
+    if (phase) {                          /* hold the key 70 ms, then 50 ms with nothing held */
+        if (ms - key_at < 70) { *shift = key_shift; return key; }
+        if (ms - key_at < 120) return 0;
+        phase = 0;
+    }
+    /* Walk the scheduler's task ring for word boxes: pointer to the word at +0x4C,
+     * pointer to what follows it at +0x50, upper-cased copy to type at +0x54. */
+    uint32_t found = 0, first = 0; char text[68] = {0}, ftext[68] = {0};
+    uint32_t t = 0x0C5DBA48;
+    for (int n = 0; n < 512; n++) {
+        t = ap_r32(ram, t + 0x18);
+        if (!ap_isram(t) || t == 0x0C5DBA48) break;
+        uint32_t wp = ap_r32(ram, t + 0x4C), wp2 = ap_r32(ram, t + 0x50);
+        if (!ap_isram(wp) || !ap_isram(wp2) || wp2 <= wp || wp2 - wp > 0x44) continue;
+        const uint8_t *src = ram + (wp & 0xFFFFFF), *up = ram + ((t + 0x54) & 0xFFFFFF);
+        int len = 0, ok = 1;
+        for (; len < 64 && up[len]; len++) {
+            int a = src[len], b = up[len];
+            if (a >= 'a' && a <= 'z') a -= 32;
+            if (a != b || b < 0x20 || b > 0x7E) { ok = 0; break; }
+        }
+        if (!ok || len == 0 || src[len] != 0) continue;
+        if (ap_r32(ram, t + 0x9C) == 9) continue;          /* already shot */
+        int typed = ram[(t + 0x95) & 0xFFFFFF];
+        if (typed >= len) continue;
+        memcpy(text, up, (size_t)len); text[len] = 0;
+        if (typed > 0) { found = t; first = t; strcpy(ftext, text); break; }   /* the game is locked on this one */
+        if (!first) { first = t; strcpy(ftext, text); }
+        if (t == cur_task && !strcmp(text, cur_text)) found = t;
+    }
+    if (found && (found != cur_task || strcmp(ftext, cur_text)) && first == found) found = 0;
+    if (!found && first) {                /* previous word is gone: start the next one */
+        found = first; cur_task = first; strcpy(cur_text, ftext); idx = 0;
+        if (g_auto_log) printf("[AUTO] %u ms: word \"%s\" (task %08X)\n", ms, cur_text, cur_task);
+    }
+    if (found) {
+        last_word_ms = ms;
+        idx = ram[(cur_task + 0x95) & 0xFFFFFF];           /* letters the game has accepted */
+        if (idx >= (int)strlen(cur_text)) return 0;
+        key = ap_key(cur_text[idx], &key_shift);
+        if (g_auto_log > 1) {
+            printf("[AUTO] key '%c' idx %d:", cur_text[idx], idx);
+            for (int i = 0x94; i < 0xD0; i += 4) printf(" %08X", ap_r32(ram, cur_task + i));
+            printf("\n");
+        }
+        if (!key) return 0;
+        phase = 1; key_at = ms;
+        *shift = key_shift;
+        return key;
+    }
+    cur_task = 0;
+    /* Nothing to type: tap Enter now and then to get through menus and cutscenes. */
+    if (ms - last_word_ms > 2500 && ms - last_enter_ms > 1500) {
+        static unsigned taps;             /* a letter and Left now and then: name entry and its yes/no box */
+        last_enter_ms = ms; { static const uint8_t cyc[6] = { 0x28, 0x28, 0x04, 0x28, 0x52, 0x28 };  /* Enter Enter A Enter Up Enter */
+          key = cyc[taps++ % 6];
+          if (key == 0x52 && getenv("TOTD_AUTOPLAY_LEFT")) key = 0x50; }   /* Left: later chapter in chapter select */ key_shift = 0; phase = 1; key_at = ms;
+        return key;
+    }
+    return 0;
+}
+
+bool platform_poll_events(DCHardware *hw) {
+    MSG msg;
+    while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+        if (msg.message == WM_QUIT) g_quit = true;
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
+    if (g_quit) { fflush(stdout); ExitProcess(0); }
+
+    if (g_script_n < 0) script_load();
+    uint32_t ms = (uint32_t)(now_us() / 1000);
+    for (int i = 0; i < 256; i++)
+        if (g_key_release[i] && ms >= g_key_release[i]) { g_key_release[i] = 0; g_keydown[i] = 0; }
+    uint8_t held[256];
+    memcpy(held, g_keydown, sizeof held);
+    for (int i = 0; i < g_script_n; i++)
+        if (ms >= g_script[i].at && ms < g_script[i].until) held[g_script[i].hid] = 1;
+
+    uint8_t auto_mods = 0;
+    if (g_auto < 0) { const char *e = getenv("TOTD_AUTOPLAY"); g_auto = e ? 1 : 0; g_auto_log = e ? atoi(e) : 0; }
+    if (g_auto) { int sh; int k = autoplay(&sh); if (k) held[k] = 1; if (sh) auto_mods = 0x02; }
+
+    MapleKeyboard *kb = dc_maple_get_keyboard(hw, 0);
+    if (kb) {
+        int n = 0;
+        memset(kb->keys, 0, sizeof kb->keys);
+        for (int i = 4; i < 256 && n < 6; i++)
+            if (held[i]) kb->keys[n++] = (uint8_t)i;
+        kb->modifiers = g_mods | auto_mods;
+    }
+    return true;
+}
+
+void platform_set_title(const char *title) { if (g_hwnd) SetWindowTextA(g_hwnd, title); }
+uint64_t platform_get_ticks_ms(void) { return now_us() / 1000; }
+uint64_t platform_get_ticks_us(void) { return now_us(); }
+void platform_sleep_ms(uint32_t ms) { Sleep(ms); }
+
+/* ------------------------------------------------------------------ */
+/* Tile accelerator stream -> triangles                                */
+/* ------------------------------------------------------------------ */
+typedef struct {
+    float x, y, z, u, v;
+    uint8_t base[4];    /* r g b a */
+    uint8_t offs[4];
+} Vtx;
+
+typedef struct {
+    uint32_t pcw, isp, tsp, tcw;
+    int first, count;   /* vertex range (triangle list) */
+    float zmax;
+} Poly;
+
+#define MAX_VTX 600000
+#define MAX_POLY 60000
+static Vtx *g_vtx;
+static int g_nvtx;
+static Poly *g_polys[PVR2_NUM_LISTS];
+static int g_npoly[PVR2_NUM_LISTS];
+
+static unsigned g_frame_no;
+static struct {
+    int list;               /* list being filled, -1 between lists */
+    int mode;               /* 0 none, 1 polygon, 2 sprite, 3 modifier volume */
+    uint32_t pcw, isp, tsp, tcw;
+    float face[4], face_offs[4];        /* a r g b */
+    uint32_t sprite_base, sprite_offs;
+    int need;               /* 1: second half of a header, 2: second half of a vertex */
+    uint32_t pend[16];
+    Vtx strip[2];
+    int strip_n;
+    Poly *cur;
+} ta;
+
+static float f32(uint32_t w) { float f; memcpy(&f, &w, 4); return f; }
+static uint8_t f2b(float f) { return (uint8_t)(f <= 0 ? 0 : f >= 1 ? 255 : (int)(f * 255.0f + 0.5f)); }
+static void unpack_argb(uint32_t c, uint8_t *o) {
+    o[0] = (uint8_t)(c >> 16); o[1] = (uint8_t)(c >> 8); o[2] = (uint8_t)c; o[3] = (uint8_t)(c >> 24);
+}
+static void float_argb(const uint32_t *w, uint8_t *o) {
+    o[3] = f2b(f32(w[0])); o[0] = f2b(f32(w[1])); o[1] = f2b(f32(w[2])); o[2] = f2b(f32(w[3]));
+}
+static void intensity(const float *face, float i, uint8_t *o) {
+    o[0] = f2b(face[1] * i); o[1] = f2b(face[2] * i); o[2] = f2b(face[3] * i); o[3] = f2b(face[0]);
+}
+static float uv16(uint32_t half) { return f32(half << 16); }
+
+static Poly *begin_poly(void) {
+    int l = ta.list;
+    if (l < 0 || l >= PVR2_NUM_LISTS || g_npoly[l] >= MAX_POLY) return NULL;
+    Poly *p = &g_polys[l][g_npoly[l]++];
+    p->pcw = ta.pcw; p->isp = ta.isp; p->tsp = ta.tsp; p->tcw = ta.tcw;
+    p->first = g_nvtx; p->count = 0; p->zmax = 0;
+    return p;
+}
+
+static void emit_tri(const Vtx *a, const Vtx *b, const Vtx *c) {
+    if (!ta.cur || g_nvtx + 3 > MAX_VTX) return;
+    Vtx *o = &g_vtx[g_nvtx];
+    o[0] = *a; o[1] = *b; o[2] = *c;
+    if (!(ta.pcw & 2)) {            /* flat shading: the last vertex colours the triangle */
+        memcpy(o[0].base, c->base, 8);
+        memcpy(o[1].base, c->base, 8);
+    }
+    g_nvtx += 3;
+    ta.cur->count += 3;
+    for (int i = 0; i < 3; i++) if (o[i].z > ta.cur->zmax) ta.cur->zmax = o[i].z;
+}
+
+static void strip_vertex(const Vtx *v, int end) {
+    if (ta.strip_n >= 2) {
+        if (ta.strip_n & 1) emit_tri(&ta.strip[1], &ta.strip[0], v);
+        else emit_tri(&ta.strip[0], &ta.strip[1], v);
+    }
+    ta.strip[0] = ta.strip[1];
+    ta.strip[1] = *v;
+    ta.strip_n++;
+    if (end) ta.strip_n = 0;
+}
+
+static int poly_header_words(uint32_t pcw) {
+    int col = (pcw >> 4) & 3, vol = (pcw >> 6) & 1, tex = (pcw >> 3) & 1, off = (pcw >> 2) & 1;
+    if (!vol) return (col == 2 && tex && off) ? 16 : 8;
+    return (col == 2) ? 16 : 8;
+}
+
+static int vertex_words(void) {
+    if (ta.mode == 2 || ta.mode == 3) return 16;
+    uint32_t pcw = ta.pcw;
+    int col = (pcw >> 4) & 3, vol = (pcw >> 6) & 1, tex = (pcw >> 3) & 1;
+    if (tex && (col == 1 || vol)) return 16;
+    return 8;
+}
+
+static void header(const uint32_t *w, int words) {
+    ta.pcw = w[0]; ta.isp = w[1]; ta.tsp = w[2]; ta.tcw = w[3];
+    ta.strip_n = 0;
+    int col = (ta.pcw >> 4) & 3;
+    if (ta.mode == 2) {
+        ta.sprite_base = w[4]; ta.sprite_offs = w[5];
+    } else if (ta.mode == 1 && col == 2) {
+        if (words == 16) {
+            for (int i = 0; i < 4; i++) { ta.face[i] = f32(w[8 + i]); ta.face_offs[i] = f32(w[12 + i]); }
+        } else if (!((ta.pcw >> 6) & 1)) {
+            for (int i = 0; i < 4; i++) ta.face[i] = f32(w[4 + i]);
+        }
+    }
+    ta.cur = (ta.mode == 3) ? NULL : begin_poly();
+}
+
+static void vertex(const uint32_t *w) {
+    if (ta.mode == 3 || ta.mode == 0) return;
+    Vtx v;
+    memset(&v, 0, sizeof v);
+    if (ta.mode == 2) {
+        /* Sprite: A, B, C with positions, D with x/y only; uv for A, B, C. */
+        Vtx q[4];
+        memset(q, 0, sizeof q);
+        for (int i = 0; i < 3; i++) {
+            q[i].x = f32(w[1 + i * 3]); q[i].y = f32(w[2 + i * 3]); q[i].z = f32(w[3 + i * 3]);
+            q[i].u = uv16(w[13 + i] >> 16); q[i].v = uv16(w[13 + i] & 0xFFFF);
+        }
+        q[3].x = f32(w[10]); q[3].y = f32(w[11]);
+        q[3].z = q[0].z + q[2].z - q[1].z;
+        q[3].u = q[0].u + q[2].u - q[1].u;
+        q[3].v = q[0].v + q[2].v - q[1].v;
+        for (int i = 0; i < 4; i++) { unpack_argb(ta.sprite_base, q[i].base); unpack_argb(ta.sprite_offs, q[i].offs); }
+        uint32_t keep = ta.pcw; ta.pcw |= 2;
+        emit_tri(&q[0], &q[1], &q[2]);
+        emit_tri(&q[0], &q[2], &q[3]);
+        ta.pcw = keep;
+        return;
+    }
+    uint32_t pcw = ta.pcw;
+    int col = (pcw >> 4) & 3, tex = (pcw >> 3) & 1, u16 = pcw & 1;
+    v.x = f32(w[1]); v.y = f32(w[2]); v.z = f32(w[3]);
+    v.base[0] = v.base[1] = v.base[2] = v.base[3] = 255;
+    if (!tex) {
+        if (col == 0) unpack_argb(w[6], v.base);
+        else if (col == 1) float_argb(&w[4], v.base);
+        else intensity(ta.face, f32(w[6]), v.base);
+    } else {
+        if (u16) { v.u = uv16(w[4] >> 16); v.v = uv16(w[4] & 0xFFFF); }
+        else { v.u = f32(w[4]); v.v = f32(w[5]); }
+        if (col == 0) { unpack_argb(w[6], v.base); unpack_argb(w[7], v.offs); }
+        else if (col == 1) { float_argb(&w[8], v.base); float_argb(&w[12], v.offs); }
+        else { intensity(ta.face, f32(w[6]), v.base); intensity(ta.face_offs, f32(w[7]), v.offs); }
+    }
+    strip_vertex(&v, (w[0] >> 28) & 1);
+}
+
+void sh4_dump_native_stack(const char *tag);
+static void ta_packet(const uint32_t *data) {
+    { static int once = -1; static uint32_t want_w0; const char *e;
+      if (once < 0) { e = getenv("TOTD_TASTACK"); once = e ? 0 : 1; if (e) want_w0 = (uint32_t)strtoul(e, NULL, 16); }
+      if (!once && data[0] == want_w0) { once = 1; extern uint32_t dcrecomp_ta_src_addr; printf("[TASRC] %08X\n", dcrecomp_ta_src_addr); sh4_dump_native_stack("ta"); } }
+    { static int want = -2, n;
+      if (want == -2) { const char *e = getenv("TOTD_TADUMP"); want = e ? atoi(e) : -1; }
+      if ((int)g_frame_no == want && n < 6000) { n++;
+          printf("[TA] %08X %08X %08X %08X %08X %08X %08X %08X (list %d mode %d need %d)\n", data[0], data[1], data[2],
+                 data[3], data[4], data[5], data[6], data[7], ta.list, ta.mode, ta.need); } }
+    if (ta.need) {
+        memcpy(ta.pend + 8, data, 32);
+        int what = ta.need;
+        ta.need = 0;
+        if (what == 1) header(ta.pend, 16); else vertex(ta.pend);
+        return;
+    }
+    int para = (data[0] >> 29) & 7;
+    switch (para) {
+    case TA_PARAM_END_OF_LIST:
+        ta.list = -1; ta.mode = 0; ta.cur = NULL; ta.strip_n = 0;
+        break;
+    case TA_PARAM_POLYGON:
+    case TA_PARAM_SPRITE: {
+        if (ta.list < 0) ta.list = (data[0] >> 24) & 7;
+        if (ta.list == PVR2_LIST_OPAQUE_MOD || ta.list == PVR2_LIST_TRANS_MOD) ta.mode = 3;
+        else ta.mode = (para == TA_PARAM_SPRITE) ? 2 : 1;
+        int words = (ta.mode == 1) ? poly_header_words(data[0]) : 8;
+        if (words == 16) { memcpy(ta.pend, data, 32); ta.need = 1; }
+        else header(data, 8);
+        break;
+    }
+    case TA_PARAM_VERTEX:
+        if (vertex_words() == 16) { memcpy(ta.pend, data, 32); ta.need = 2; }
+        else vertex(data);
+        break;
+    default:
+        break;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Textures                                                            */
+/* ------------------------------------------------------------------ */
+#define VRAM_MASK 0x7FFFFF
+static const uint32_t *g_regs;      /* Holly register file */
+static DCHardware *g_hw;
+#define REG(addr) (g_regs[((addr) - 0x005F6800) / 4])
+
+typedef struct {
+    uint64_t key;
+    uint64_t hash;
+    GLuint tex;
+    int w, h;
+    unsigned checked_frame;
+    int used;
+} TexEntry;
+#define TEX_SLOTS 4096
+static TexEntry g_tex[TEX_SLOTS];
+static unsigned g_frame;
+static uint32_t *g_texbuf;          /* 1024x1024 RGBA scratch */
+static uint32_t g_twid[1024];
+static int g_aniso;
+
+static uint32_t px1555(uint16_t p) {
+    uint32_t a = (p & 0x8000) ? 255u : 0u, r = (p >> 10) & 31, g = (p >> 5) & 31, b = p & 31;
+    return (a << 24) | ((b << 3 | b >> 2) << 16) | ((g << 3 | g >> 2) << 8) | (r << 3 | r >> 2);
+}
+static uint32_t px565(uint16_t p) {
+    uint32_t r = (p >> 11) & 31, g = (p >> 5) & 63, b = p & 31;
+    return 0xFF000000u | ((b << 3 | b >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (r << 3 | r >> 2);
+}
+static uint32_t px4444(uint16_t p) {
+    uint32_t a = (p >> 12) & 15, r = (p >> 8) & 15, g = (p >> 4) & 15, b = p & 15;
+    return ((a * 17) << 24) | ((b * 17) << 16) | ((g * 17) << 8) | (r * 17);
+}
+static uint32_t px16(int fmt, uint16_t p) {
+    return fmt == 0 ? px1555(p) : fmt == 1 ? px565(p) : fmt == 2 ? px4444(p) : px565(p);
+}
+static uint32_t pal_color(uint32_t idx) {
+    uint32_t e = REG(0x005F9000 + 4 * (idx & 1023));
+    switch (REG(0x005F8108) & 3) {
+    case 0: return px1555((uint16_t)e);
+    case 1: return px565((uint16_t)e);
+    case 2: return px4444((uint16_t)e);
+    default: return (e & 0xFF00FF00u) | ((e & 0xFF) << 16) | ((e >> 16) & 0xFF);
+    }
+}
+static int clampi(int v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
+static uint32_t yuv(int y, int u, int v) {
+    int r = clampi(y + (11 * v) / 8), g = clampi(y - (11 * u + 22 * v) / 32), b = clampi(y + (110 * u) / 64);
+    return 0xFF000000u | (b << 16) | (g << 8) | r;
+}
+
+static uint64_t hash_bytes(const uint8_t *p, size_t n, uint64_t h) {
+    size_t i = 0;
+    for (; i + 8 <= n; i += 8) { uint64_t w; memcpy(&w, p + i, 8); h = (h ^ w) * 0x9E3779B97F4A7C15ull; h ^= h >> 29; }
+    for (; i < n; i++) h = (h ^ p[i]) * 0x100000001B3ull;
+    return h;
+}
+
+/* Where a texture's pixels live and how many bytes they take. */
+static void tex_span(uint32_t tsp, uint32_t tcw, uint32_t *addr, uint32_t *bytes, int *w, int *h) {
+    int tw = 8 << ((tsp >> 3) & 7), th = 8 << (tsp & 7);
+    int fmt = (tcw >> 27) & 7, vq = (tcw >> 30) & 1, mip = (tcw >> 31) & 1;
+    int pal = (fmt == 5 || fmt == 6);
+    int raster = !pal && ((tcw >> 26) & 1);
+    uint32_t a = (tcw & 0x1FFFFF) << 3;
+    if (raster) mip = 0;
+    if (mip) th = tw;
+    int n = 0; while ((8 << n) < tw) n++;
+    n += 3;                                             /* log2(width) */
+    uint32_t size;
+    if (vq) {
+        uint32_t off = mip ? 1 + ((1u << (2 * (n - 1))) - 1) / 3 : 0;
+        a += 2048 + off;
+        size = (uint32_t)(tw / 2) * (th / 2);
+        a -= 2048; size += 2048 + 0;                    /* hash the codebook too */
+        *addr = a; *bytes = size + off; *w = tw; *h = th;
+        return;
+    }
+    int bpp = fmt == 5 ? 4 : fmt == 6 ? 8 : 16;
+    uint32_t off = mip ? (3 + ((1u << (2 * n)) - 1) / 3) * bpp / 8 : 0;
+    if (raster && ((tcw >> 25) & 1)) { int sw = (REG(0x005F80E4) & 31) * 32; if (sw) tw = sw; }
+    size = (uint32_t)tw * th * bpp / 8;
+    *addr = a + off; *bytes = size; *w = tw; *h = th;
+}
+
+static void decode_texture(uint32_t tsp, uint32_t tcw, int *ow, int *oh) {
+    const uint8_t *vram = sh4_get_vram_ptr();
+    int tw = 8 << ((tsp >> 3) & 7), th = 8 << (tsp & 7);
+    int fmt = (tcw >> 27) & 7, vq = (tcw >> 30) & 1, mip = (tcw >> 31) & 1;
+    int pal = (fmt == 5 || fmt == 6);
+    int raster = !pal && ((tcw >> 26) & 1);
+    uint32_t base = (tcw & 0x1FFFFF) << 3;
+    if (raster) mip = 0;
+    if (mip) th = tw;
+    int n = 0; while ((1 << n) < tw) n++;
+    int mn = tw < th ? tw : th;
+    uint32_t *out = g_texbuf;
+#define RD16(o) (*(const uint16_t *)(vram + (((o)) & VRAM_MASK & ~1u)))
+#define TWID(x, y) ((g_twid[(y) & (mn - 1)] | (g_twid[(x) & (mn - 1)] << 1)) + (uint32_t)((x) / mn + (y) / mn) * mn * mn)
+
+    if (vq) {
+        uint32_t cb = base;
+        uint32_t idx = base + 2048 + (mip ? 1 + ((1u << (2 * (n - 1))) - 1) / 3 : 0);
+        int hw_ = tw / 2, hh = th / 2;
+        int mn2 = hw_ < hh ? hw_ : hh;
+        if (mn2 < 1) mn2 = 1;
+        for (int y = 0; y < hh; y++)
+            for (int x = 0; x < hw_; x++) {
+                uint32_t t = (g_twid[y & (mn2 - 1)] | (g_twid[x & (mn2 - 1)] << 1)) +
+                             (uint32_t)(x / mn2 + y / mn2) * mn2 * mn2;
+                uint32_t code = vram[(idx + t) & VRAM_MASK];
+                uint32_t e = cb + code * 8;
+                out[(y * 2) * tw + x * 2] = px16(fmt, RD16(e));
+                out[(y * 2 + 1) * tw + x * 2] = px16(fmt, RD16(e + 2));
+                out[(y * 2) * tw + x * 2 + 1] = px16(fmt, RD16(e + 4));
+                out[(y * 2 + 1) * tw + x * 2 + 1] = px16(fmt, RD16(e + 6));
+            }
+    } else if (fmt == 5 || fmt == 6) {
+        int bpp = fmt == 5 ? 4 : 8;
+        uint32_t a = base + (mip ? (3 + ((1u << (2 * n)) - 1) / 3) * bpp / 8 : 0);
+        uint32_t pbase = fmt == 5 ? ((tcw >> 21) & 0x3F) << 4 : ((tcw >> 25) & 3) << 8;
+        for (int y = 0; y < th; y++)
+            for (int x = 0; x < tw; x++) {
+                uint32_t t = TWID(x, y), i;
+                if (fmt == 5) { uint8_t b = vram[(a + t / 2) & VRAM_MASK]; i = (t & 1) ? b >> 4 : b & 15; }
+                else i = vram[(a + t) & VRAM_MASK];
+                out[y * tw + x] = pal_color(pbase + i);
+            }
+    } else if (fmt == 3) {
+        uint32_t a = base + (mip ? (3 + ((1u << (2 * n)) - 1) / 3) * 2 : 0);
+        if (raster) {
+            for (int y = 0; y < th; y++)
+                for (int x = 0; x < tw; x += 2) {
+                    uint32_t o = a + (uint32_t)(y * tw + x) * 2;
+                    int u = vram[o & VRAM_MASK] - 128, y0 = vram[(o + 1) & VRAM_MASK];
+                    int v = vram[(o + 2) & VRAM_MASK] - 128, y1 = vram[(o + 3) & VRAM_MASK];
+                    out[y * tw + x] = yuv(y0, u, v);
+                    out[y * tw + x + 1] = yuv(y1, u, v);
+                }
+        } else {
+            for (int y = 0; y < th; y += 2)
+                for (int x = 0; x < tw; x += 2) {
+                    uint16_t p0 = RD16(a + TWID(x, y) * 2), p1 = RD16(a + TWID(x, y + 1) * 2);
+                    uint16_t p2 = RD16(a + TWID(x + 1, y) * 2), p3 = RD16(a + TWID(x + 1, y + 1) * 2);
+                    int u = (p0 & 0xFF) - 128, v = (p2 & 0xFF) - 128;
+                    out[y * tw + x] = yuv(p0 >> 8, u, v);
+                    out[(y + 1) * tw + x] = yuv(p1 >> 8, u, v);
+                    out[y * tw + x + 1] = yuv(p2 >> 8, u, v);
+                    out[(y + 1) * tw + x + 1] = yuv(p3 >> 8, u, v);
+                }
+        }
+    } else {
+        uint32_t a = base + (mip ? (3 + ((1u << (2 * n)) - 1) / 3) * 2 : 0);
+        if (raster) {
+            int sw = tw;
+            if ((tcw >> 25) & 1) { int s = (REG(0x005F80E4) & 31) * 32; if (s) sw = s; }
+            for (int y = 0; y < th; y++)
+                for (int x = 0; x < tw; x++)
+                    out[y * tw + x] = px16(fmt, RD16(a + (uint32_t)(y * sw + x) * 2));
+        } else {
+            for (int y = 0; y < th; y++)
+                for (int x = 0; x < tw; x++)
+                    out[y * tw + x] = px16(fmt, RD16(a + TWID(x, y) * 2));
+        }
+    }
+    *ow = tw; *oh = th;
+#undef RD16
+#undef TWID
+}
+
+static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
+    const uint8_t *vram = sh4_get_vram_ptr();
+    int fmt = (tcw >> 27) & 7;
+    uint64_t key = ((uint64_t)tcw << 8) | (tsp & 0x3F);
+    unsigned slot = (unsigned)((key * 0x9E3779B97F4A7C15ull) >> 52);
+    TexEntry *e = NULL;
+    for (int probe = 0; probe < TEX_SLOTS; probe++) {
+        TexEntry *c = &g_tex[(slot + probe) & (TEX_SLOTS - 1)];
+        if (!c->used) { e = c; break; }
+        if (c->key == key) { e = c; break; }
+    }
+    if (!e) return 0;
+    if (e->used && e->checked_frame == g_frame) return e->tex;
+
+    uint32_t addr, bytes; int w, h;
+    tex_span(tsp, tcw, &addr, &bytes, &w, &h);
+    addr &= VRAM_MASK;
+    if (addr + bytes > VRAM_MASK + 1) bytes = VRAM_MASK + 1 - addr;
+    uint64_t hsh = hash_bytes(vram + addr, bytes, 0xCBF29CE484222325ull);
+    if (fmt == 5 || fmt == 6) {
+        uint32_t pb = fmt == 5 ? ((tcw >> 21) & 0x3F) << 4 : ((tcw >> 25) & 3) << 8;
+        hsh = hash_bytes((const uint8_t *)&REG(0x005F9000 + 4 * pb), fmt == 5 ? 64 : 1024, hsh);
+        hsh ^= REG(0x005F8108) & 3;
+    }
+    e->checked_frame = g_frame;
+    if (e->used && e->hash == hsh) return e->tex;
+
+    if (!e->used) { glGenTextures(1, &e->tex); e->used = 1; e->key = key; }
+    e->hash = hsh;
+    decode_texture(tsp, tcw, &e->w, &e->h);
+    glBindTexture(GL_TEXTURE_2D, e->tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, e->w, e->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, g_texbuf);
+    glGenerateMipmap(GL_TEXTURE_2D);
+    return e->tex;
+}
+
+/* ------------------------------------------------------------------ */
+/* Renderer                                                            */
+/* ------------------------------------------------------------------ */
+static GLuint g_prog, g_vbo, g_fbo, g_fbo_tex, g_fbo_depth;
+static GLint u_mode, u_alpha_ref, u_tex;
+static int g_fbo_w, g_fbo_h;
+static bool g_have_frame;
+
+static const char *VS =
+    "#version 130\n"
+    "in vec3 aPos; in vec2 aUV; in vec4 aBase; in vec4 aOffs;\n"
+    "out vec4 vBase; out vec4 vOffs; out vec2 vUV; noperspective out float vZ;\n"
+    "void main(){\n"
+    "  float z = clamp(aPos.z, 1e-9, 1e9);\n"
+    "  if (!(aPos.z > 0.0)) z = 1e-9;\n"
+    "  float w = 1.0 / z;\n"
+    "  gl_Position = vec4((aPos.x / 320.0 - 1.0) * w, (1.0 - aPos.y / 240.0) * w, 0.0, w);\n"
+    "  vBase = aBase; vOffs = aOffs; vUV = aUV; vZ = z;\n"
+    "}\n";
+static const char *FS =
+    "#version 130\n"
+    "uniform sampler2D uTex; uniform int uMode; uniform float uAlphaRef;\n"
+    "in vec4 vBase; in vec4 vOffs; in vec2 vUV; noperspective in float vZ;\n"
+    "out vec4 frag;\n"
+    "void main(){\n"
+    "  vec4 c = vBase;\n"
+    "  if ((uMode & 8) == 0) c.a = 1.0;\n"
+    "  if ((uMode & 4) != 0) {\n"
+    "    vec4 t = texture(uTex, vUV);\n"
+    "    if ((uMode & 16) != 0) t.a = 1.0;\n"
+    "    int m = uMode & 3;\n"
+    "    if (m == 0) { c.rgb = t.rgb; c.a = t.a; }\n"
+    "    else if (m == 1) { c.rgb *= t.rgb; c.a = t.a; }\n"
+    "    else if (m == 2) { c.rgb = mix(c.rgb, t.rgb, t.a); }\n"
+    "    else { c *= t; }\n"
+    "    if ((uMode & 32) != 0) c.rgb += vOffs.rgb;\n"
+    "  }\n"
+    "  if (c.a < uAlphaRef) discard;\n"
+    "  frag = clamp(c, 0.0, 1.0);\n"
+    "  gl_FragDepth = log2(1.0 + vZ * 65536.0) / 48.0;\n"
+    "}\n";
+
+static GLuint compile(GLenum type, const char *src) {
+    GLuint s = glCreateShader(type);
+    glShaderSource(s, 1, &src, NULL);
+    glCompileShader(s);
+    GLint ok = 0;
+    glGetShaderiv(s, GL_COMPILE_STATUS, &ok);
+    if (!ok) { char log[1024]; glGetShaderInfoLog(s, sizeof log, NULL, log); printf("[GFX] shader: %s\n", log); }
+    return s;
+}
+
+static void fbo_ensure(void) {
+    /* Largest 4:3 area inside the window. */
+    int w = g_win_w, h = g_win_h;
+    if (w * 3 > h * 4) w = h * 4 / 3; else h = w * 3 / 4;
+    if (w < 320) { w = 320; h = 240; }
+    if (g_hidden) { w = 1280; h = 960; }
+    if (w == g_fbo_w && h == g_fbo_h) return;
+    if (!g_fbo) { glGenFramebuffers(1, &g_fbo); glGenTextures(1, &g_fbo_tex); glGenRenderbuffers(1, &g_fbo_depth); }
+    g_fbo_w = w; g_fbo_h = h;
+    glBindTexture(GL_TEXTURE_2D, g_fbo_tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glBindRenderbuffer(GL_RENDERBUFFER, g_fbo_depth);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT32F, w, h);
+    glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, g_fbo_tex, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, g_fbo_depth);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+}
+
+static int g_perf_on = -1; static double g_perf[4]; static int g_perf_frames;
+static double perf_now(void) { LARGE_INTEGER t, f; QueryPerformanceCounter(&t); QueryPerformanceFrequency(&f); return (double)t.QuadPart * 1000.0 / (double)f.QuadPart; }
+static void ta_hook(const uint32_t *data) {
+    if (g_perf_on < 0) g_perf_on = getenv("TOTD_PERF") ? 1 : 0;
+    if (g_perf_on) { double t = perf_now(); ta_packet(data); g_perf[0] += perf_now() - t; }
+    else ta_packet(data);
+}
+
+int pvr2_render_init(int width, int height) {
+    (void)width; (void)height;
+    g_vtx = malloc(sizeof(Vtx) * MAX_VTX);
+    for (int i = 0; i < PVR2_NUM_LISTS; i++) g_polys[i] = malloc(sizeof(Poly) * MAX_POLY);
+    g_texbuf = malloc(1024 * 1024 * 4);
+    for (uint32_t i = 0; i < 1024; i++) {
+        uint32_t t = 0;
+        for (int b = 0; b < 10; b++) t |= ((i >> b) & 1) << (2 * b);
+        g_twid[i] = t;
+    }
+    ta.list = -1;
+    g_hw = sh4_get_hardware();
+    g_regs = dc_hw_regs(g_hw);
+
+    GLuint vs = compile(GL_VERTEX_SHADER, VS), fs = compile(GL_FRAGMENT_SHADER, FS);
+    g_prog = glCreateProgram();
+    glAttachShader(g_prog, vs); glAttachShader(g_prog, fs);
+    glBindAttribLocation(g_prog, 0, "aPos");
+    glBindAttribLocation(g_prog, 1, "aUV");
+    glBindAttribLocation(g_prog, 2, "aBase");
+    glBindAttribLocation(g_prog, 3, "aOffs");
+    glLinkProgram(g_prog);
+    GLint ok = 0;
+    glGetProgramiv(g_prog, GL_LINK_STATUS, &ok);
+    if (!ok) { printf("[GFX] shader link failed\n"); return -1; }
+    u_mode = glGetUniformLocation(g_prog, "uMode");
+    u_alpha_ref = glGetUniformLocation(g_prog, "uAlphaRef");
+    u_tex = glGetUniformLocation(g_prog, "uTex");
+    glGenBuffers(1, &g_vbo);
+    const char *ext = (const char *)glGetString(GL_EXTENSIONS);
+    g_aniso = ext && strstr(ext, "GL_EXT_texture_filter_anisotropic") != NULL;
+    dcrecomp_ta_hook = ta_hook;
+    return 0;
+}
+
+void pvr2_render_destroy(void) { }
+void pvr2_render_resize(int width, int height) { (void)width; (void)height; }
+
+static const GLenum SRC_BLEND[8] = { GL_ZERO, GL_ONE, GL_DST_COLOR, GL_ONE_MINUS_DST_COLOR,
+                                     GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA };
+static const GLenum DST_BLEND[8] = { GL_ZERO, GL_ONE, GL_SRC_COLOR, GL_ONE_MINUS_SRC_COLOR,
+                                     GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA };
+static const GLenum DEPTH_FUNC[8] = { GL_NEVER, GL_LESS, GL_EQUAL, GL_LEQUAL,
+                                      GL_GREATER, GL_NOTEQUAL, GL_GEQUAL, GL_ALWAYS };
+
+static void set_state(const Poly *p, int list) {
+    int tex = (p->pcw >> 3) & 1, offs = (p->pcw >> 2) & 1;
+    uint32_t tsp = p->tsp;
+    int mode = (int)((tsp >> 6) & 3);
+    if (tex) mode |= 4;
+    if ((tsp >> 20) & 1) mode |= 8;
+    if ((tsp >> 19) & 1) mode |= 16;
+    if (tex && offs) mode |= 32;
+    if (list == PVR2_LIST_OPAQUE) mode &= ~8, mode |= 16;
+    glUniform1i(u_mode, mode);
+    { static int dbg = -1; if (dbg < 0) dbg = getenv("TOTD_FLAT") ? atoi(getenv("TOTD_FLAT")) : 0;
+      if (dbg) { glUniform1i(u_mode, dbg == 2 ? (mode | 16) & ~8 : 0); glDisable(GL_BLEND);
+                 if (dbg == 2 && tex) glBindTexture(GL_TEXTURE_2D, get_texture(tsp, p->tcw));
+                 glDepthFunc(DEPTH_FUNC[(p->isp >> 29) & 7]); glDepthMask(GL_TRUE); return; } }
+
+    if (tex) {
+        GLuint t = get_texture(tsp, p->tcw);
+        glBindTexture(GL_TEXTURE_2D, t);
+        int clamp_u = (tsp >> 16) & 1, clamp_v = (tsp >> 15) & 1;
+        int flip_u = (tsp >> 18) & 1, flip_v = (tsp >> 17) & 1;
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, clamp_u ? GL_CLAMP_TO_EDGE : flip_u ? GL_MIRRORED_REPEAT : GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, clamp_v ? GL_CLAMP_TO_EDGE : flip_v ? GL_MIRRORED_REPEAT : GL_REPEAT);
+        int filter = (tsp >> 13) & 3;
+        if (filter == 0) {
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        } else {
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            if (g_aniso) glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
+        }
+    }
+
+    if (list == PVR2_LIST_TRANS) {
+        glEnable(GL_BLEND);
+        glBlendFunc(SRC_BLEND[(tsp >> 29) & 7], DST_BLEND[(tsp >> 26) & 7]);
+    } else {
+        glDisable(GL_BLEND);
+    }
+    glDepthFunc(DEPTH_FUNC[(p->isp >> 29) & 7]);
+    glDepthMask(((p->isp >> 26) & 1) ? GL_FALSE : GL_TRUE);
+}
+
+static int same_state(const Poly *a, const Poly *b) {
+    return a->tsp == b->tsp && a->tcw == b->tcw &&
+           ((a->pcw ^ b->pcw) & 0x0C) == 0 && ((a->isp ^ b->isp) & 0xFC000000u) == 0;
+}
+
+static void draw_list(int list) {
+    Poly *ps = g_polys[list];
+    int n = g_npoly[list];
+    int i = 0;
+    while (i < n) {
+        if (ps[i].count == 0) { i++; continue; }
+        int first = ps[i].first, count = ps[i].count, j = i + 1;
+        while (j < n && same_state(&ps[i], &ps[j]) && ps[j].first == first + count) { count += ps[j].count; j++; }
+        set_state(&ps[i], list);
+        glDrawArrays(GL_TRIANGLES, first, count);
+        i = j;
+    }
+}
+
+/* Translucent list. The PowerVR2 sorts translucent pixels by depth itself, so games
+ * submit them in any order; drawn in submission order with depth writes, a
+ * transparent quad hides whatever is submitted after it (missing letters). Draw the
+ * triangles far to near instead, tested against the opaque depth but not writing it. */
+typedef struct { float z; int poly, first; } TransTri;
+static TransTri *g_tt, *g_tt_tmp; static int g_tt_cap;
+static void draw_trans_sorted(void) {
+    Poly *ps = g_polys[PVR2_LIST_TRANS];
+    int np = g_npoly[PVR2_LIST_TRANS], n = 0;
+    for (int i = 0; i < np; i++) n += ps[i].count / 3;
+    if (!n) return;
+    if (n > g_tt_cap) {
+        g_tt_cap = n + 1024;
+        g_tt = realloc(g_tt, sizeof(TransTri) * (size_t)g_tt_cap);
+        g_tt_tmp = realloc(g_tt_tmp, sizeof(TransTri) * (size_t)g_tt_cap);
+    }
+    n = 0;
+    for (int i = 0; i < np; i++)
+        for (int k = 0; k + 2 < ps[i].count; k += 3) {
+            const Vtx *v = &g_vtx[ps[i].first + k];
+            g_tt[n].z = (v[0].z + v[1].z + v[2].z) * (1.0f / 3.0f);
+            g_tt[n].poly = i; g_tt[n].first = ps[i].first + k; n++;
+        }
+    /* Stable bottom-up merge sort, smallest 1/w (farthest) first. */
+    TransTri *src = g_tt, *dst = g_tt_tmp;
+    for (int w = 1; w < n; w *= 2) {
+        for (int lo = 0; lo < n; lo += 2 * w) {
+            int mid = lo + w < n ? lo + w : n, hi = lo + 2 * w < n ? lo + 2 * w : n;
+            int a = lo, b = mid, o = lo;
+            while (a < mid && b < hi) dst[o++] = (src[b].z < src[a].z) ? src[b++] : src[a++];
+            while (a < mid) dst[o++] = src[a++];
+            while (b < hi) dst[o++] = src[b++];
+        }
+        TransTri *t = src; src = dst; dst = t;
+    }
+    int i = 0;
+    while (i < n) {
+        int j = i + 1;
+        while (j < n && src[j].first == src[j - 1].first + 3 &&
+               (src[j].poly == src[i].poly || same_state(&ps[src[i].poly], &ps[src[j].poly]))) j++;
+        set_state(&ps[src[i].poly], PVR2_LIST_TRANS);
+        glDepthMask(GL_FALSE);
+        glDrawArrays(GL_TRIANGLES, src[i].first, (j - i) * 3);
+        i = j;
+    }
+}
+
+static void background_color(float *rgb) {
+    const uint8_t *vram = sh4_get_vram_ptr();
+    uint32_t bgt = REG(0x005F808C);
+    uint32_t base = (REG(0x005F8020) + ((bgt >> 3) & 0x1FFFFF) * 4) & VRAM_MASK & ~3u;
+    uint32_t isp; memcpy(&isp, vram + base, 4);
+    uint32_t off = base + 12 + 12 + (((isp >> 25) & 1) ? 8 : 0);
+    uint32_t c; memcpy(&c, vram + (off & VRAM_MASK), 4);
+    rgb[0] = ((c >> 16) & 255) / 255.0f; rgb[1] = ((c >> 8) & 255) / 255.0f; rgb[2] = (c & 255) / 255.0f;
+}
+
+/* TOTD_SHOT_MS="5000,9000": save build/shots/sNNNNNN.ppm at those times. */
+static void dump_floats(void) {
+    const char *e = getenv("TOTD_DUMPF");
+    while (e && *e) {
+        uint32_t a = (uint32_t)strtoul(e, (char **)&e, 16);
+        const uint8_t *ram = sh4_get_ram_ptr();
+        printf("[DUMPF] %08X:", a);
+        for (int i = 0; i < 16; i++) { uint32_t w; memcpy(&w, ram + ((a + i * 4) & 0x00FFFFFF), 4); printf(" %08X(%g)", w, f32(w)); }
+        printf("\n");
+        if (*e == ',') e++;
+    }
+}
+static void maybe_screenshot(void) {
+    static uint32_t times[64]; static int n = -1, next = 0;
+    if (n < 0) {
+        n = 0;
+        const char *e = getenv("TOTD_SHOT_MS");
+        while (e && *e && n < 64) { char *end; times[n++] = (uint32_t)strtoul(e, &end, 10); e = (*end == ',') ? end + 1 : ""; }
+    }
+    uint32_t ms = (uint32_t)(now_us() / 1000);
+    if (next < n && ms >= times[next]) {
+        char path[128];
+        snprintf(path, sizeof path, "build/shots/s%06u.ppm", times[next]);
+        next++;
+        pvr2_screenshot(path);
+        dump_floats();
+        if (getenv("TOTD_RAMDUMP")) {
+            extern uint8_t *sh4_get_ram_ptr(void);
+            snprintf(path, sizeof path, "build/shots/r%06u.bin", times[next - 1]);
+            FILE *rf = fopen(path, "wb");
+            if (rf) { fwrite(sh4_get_ram_ptr(), 1, 16 * 1024 * 1024, rf); fclose(rf); }
+        }
+        { extern unsigned totd_typ[8]; printf("[TYP] r8>0:%u ==0:%u -1:%u -2:%u -3:%u other:%u\n", totd_typ[0], totd_typ[1], totd_typ[2], totd_typ[3], totd_typ[4], totd_typ[5]); }
+        { extern unsigned totd_cnt[8]; printf("[CNT] frame %u: skipped=%u drawn=%u frustum-tested=%u groups=%u objects=%u\n", g_frame_no, totd_cnt[0], totd_cnt[1], totd_cnt[2], totd_cnt[3], totd_cnt[4]); }
+    }
+}
+
+static void pvr2_render_frame_(void);
+void pvr2_render_frame(void) {
+    static double last;
+    double t = perf_now();
+    pvr2_render_frame_();
+    if (g_perf_on > 0) {
+        glFinish();
+        g_perf[1] += perf_now() - t;
+        if (++g_perf_frames >= 120) {
+            double now = perf_now();
+            printf("[PERF] per frame: wall %.2f ms, ta-parse %.2f ms, render %.2f ms, verts %d\n", (now - last) / 120.0, g_perf[0] / 120.0, g_perf[1] / 120.0, g_nvtx);
+            g_perf[0] = g_perf[1] = 0; g_perf_frames = 0; last = now;
+        }
+    }
+}
+static void pvr2_render_frame_(void) {
+    g_frame++; g_frame_no = g_frame;
+    fbo_ensure();
+    glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
+    glViewport(0, 0, g_fbo_w, g_fbo_h);
+    float bg[3] = { 0, 0, 0 };
+    background_color(bg);
+    if (getenv("TOTD_BG")) { bg[0] = 1.0f; bg[1] = 0.0f; bg[2] = 1.0f; }
+    glDepthMask(GL_TRUE);
+    glClearColor(bg[0], bg[1], bg[2], 1);
+    glClearDepth(0.0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glUseProgram(g_prog);
+    glUniform1i(u_tex, 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindBuffer(GL_ARRAY_BUFFER, g_vbo);
+    glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)(sizeof(Vtx) * g_nvtx), g_vtx, GL_STREAM_DRAW);
+    glEnableVertexAttribArray(0); glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vtx), (void *)0);
+    glEnableVertexAttribArray(1); glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(Vtx), (void *)12);
+    glEnableVertexAttribArray(2); glVertexAttribPointer(2, 4, GL_UNSIGNED_BYTE, GL_TRUE, sizeof(Vtx), (void *)20);
+    glEnableVertexAttribArray(3); glVertexAttribPointer(3, 4, GL_UNSIGNED_BYTE, GL_TRUE, sizeof(Vtx), (void *)24);
+    glEnable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+
+    glUniform1f(u_alpha_ref, -1.0f);
+    draw_list(PVR2_LIST_OPAQUE);
+    glUniform1f(u_alpha_ref, (REG(0x005F811C) & 0xFF) / 255.0f);
+    draw_list(PVR2_LIST_PUNCHTHRU);
+    glUniform1f(u_alpha_ref, -1.0f);
+    { static int presort = -1; if (presort < 0) presort = getenv("TOTD_NOSORT") ? 1 : 0;
+      if (presort) draw_list(PVR2_LIST_TRANS); else draw_trans_sorted(); }
+
+    glDepthMask(GL_TRUE);
+    glDisable(GL_BLEND);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    g_have_frame = true;
+
+    if (getenv("TOTD_GFXLOG") && (g_frame % 120) == 0) {
+        float zmin = 1e30f, zmax = -1e30f, xmin = 1e30f, xmax = -1e30f;
+        for (int i = 0; i < g_nvtx; i++) {
+            if (g_vtx[i].z < zmin) zmin = g_vtx[i].z; if (g_vtx[i].z > zmax) zmax = g_vtx[i].z;
+            if (g_vtx[i].x < xmin) xmin = g_vtx[i].x; if (g_vtx[i].x > xmax) xmax = g_vtx[i].x;
+        }
+        printf("[GFX] f%u verts=%d op=%d pt=%d tr=%d z=[%g,%g] x=[%g,%g] hdr:", g_frame, g_nvtx,
+               g_npoly[0], g_npoly[4], g_npoly[2], zmin, zmax, xmin, xmax);
+        for (int l = 0; l < 5; l += 2) for (int i = 0; i < g_npoly[l] && i < 3; i++)
+            printf(" L%d[pcw=%08X isp=%08X tsp=%08X tcw=%08X n=%d]", l, g_polys[l][i].pcw, g_polys[l][i].isp,
+                   g_polys[l][i].tsp, g_polys[l][i].tcw, g_polys[l][i].count);
+        printf("\n");
+    }
+    { static int log_n = 0;
+      if (log_n < 8 && g_nvtx) { log_n++;
+          printf("[GFX] frame %u: %d verts, polys op=%d pt=%d tr=%d\n", g_frame, g_nvtx,
+                 g_npoly[0], g_npoly[4], g_npoly[2]); } }
+    { static int lv = -1; static int pv, po, pp, pt; static unsigned same;
+      if (lv < 0) lv = getenv("TOTD_GFXLOG") ? atoi(getenv("TOTD_GFXLOG")) : 0;
+      if (lv >= 2) {
+          if (g_nvtx != pv || g_npoly[0] != po || g_npoly[4] != pp || g_npoly[2] != pt) {
+              printf("[FRM] %u (%u ms) verts %d op %d pt %d tr %d (previous held %u frames)\n", g_frame, (unsigned)(now_us() / 1000), g_nvtx, g_npoly[0], g_npoly[4], g_npoly[2], same);
+              pv = g_nvtx; po = g_npoly[0]; pp = g_npoly[4]; pt = g_npoly[2]; same = 0;
+          } else same++;
+      } }
+    maybe_screenshot();
+
+    g_nvtx = 0;
+    for (int i = 0; i < PVR2_NUM_LISTS; i++) g_npoly[i] = 0;
+    ta.cur = NULL; ta.strip_n = 0;
+}
+
+void platform_swap_buffers(void) {
+    if (!g_hdc) return;
+    if (g_have_frame && g_fbo) {
+        int w = g_win_w, h = g_win_h, vw = w, vh = h;
+        if (vw * 3 > vh * 4) vw = vh * 4 / 3; else vh = vw * 3 / 4;
+        int x0 = (w - vw) / 2, y0 = (h - vh) / 2;
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glViewport(0, 0, w, h);
+        glClearColor(0, 0, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, g_fbo);
+        glBlitFramebuffer(0, 0, g_fbo_w, g_fbo_h, x0, y0, x0 + vw, y0 + vh, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+    }
+    SwapBuffers(g_hdc);
+}
+
+int pvr2_screenshot(const char *path) {
+    if (!g_fbo) return -1;
+    int w = g_fbo_w, h = g_fbo_h;
+    uint8_t *px = malloc((size_t)w * h * 3);
+    if (!px) return -1;
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, g_fbo);
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    glReadPixels(0, 0, w, h, GL_RGB, GL_UNSIGNED_BYTE, px);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+    FILE *f = fopen(path, "wb");
+    if (!f) { free(px); return -1; }
+    fprintf(f, "P6\n%d %d\n255\n", w, h);
+    for (int y = h - 1; y >= 0; y--) fwrite(px + (size_t)y * w * 3, 1, (size_t)w * 3, f);
+    fclose(f);
+    free(px);
+    printf("[GFX] screenshot %s\n", path);
+    return 0;
+}
+
+/* Scan out a framebuffer the game drew into directly (no tile accelerator). */
+int pvr2_present_framebuffer(uint32_t fb_addr, uint32_t fb_ctrl, int width, int height) {
+    const uint8_t *vram = sh4_get_vram_ptr();
+    if (!vram || !g_texbuf || width > 1024 || height > 1024) return 0;
+    if (!(fb_ctrl & 1)) return 0;
+    int fmt = (fb_ctrl >> 2) & 3, nonblack = 0;
+    uint32_t a = fb_addr & VRAM_MASK;
+    for (int y = 0; y < height; y++)
+        for (int x = 0; x < width; x++) {
+            uint32_t c;
+            if (fmt == 0) c = px1555(*(const uint16_t *)(vram + ((a + (uint32_t)(y * width + x) * 2) & VRAM_MASK & ~1u))) | 0xFF000000u;
+            else if (fmt == 1) c = px565(*(const uint16_t *)(vram + ((a + (uint32_t)(y * width + x) * 2) & VRAM_MASK & ~1u)));
+            else {
+                int bpp = fmt == 2 ? 3 : 4;
+                const uint8_t *p = vram + ((a + (uint32_t)(y * width + x) * bpp) & VRAM_MASK);
+                c = 0xFF000000u | (p[0] << 16) | (p[1] << 8) | p[2];
+            }
+            if (c & 0x00FFFFFF) nonblack++;
+            g_texbuf[y * width + x] = c;
+        }
+    if (!nonblack) return 0;
+    fbo_ensure();
+    static GLuint tex, fbo;
+    if (!tex) { glGenTextures(1, &tex); glGenFramebuffers(1, &fbo); }
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, g_texbuf);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, g_fbo);
+    glBlitFramebuffer(0, height, width, 0, 0, 0, g_fbo_w, g_fbo_h, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    g_have_frame = true;
+    return nonblack;
+}

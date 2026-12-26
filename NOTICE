@@ -1,0 +1,17 @@
+The Typing of the Dead - Dreamcast to PC static recompilation
+Licensed under the GNU General Public License, version 2 (see LICENSE).
+
+This repository contains no game code, data or assets. "The Typing of the Dead"
+and "The House of the Dead" are trademarks of SEGA. This project is not
+affiliated with or endorsed by SEGA. You need your own copy of the game.
+
+Third-party code:
+
+  dcrecomp/      dcrecomp by sp00nz (https://github.com/sp00nznet/dcrecomp),
+                 GPL-2.0, at upstream commit 3c60e6f (2026-10-20), with the
+                 changes listed in docs/dcrecomp-changes.md. Its own NOTICE
+                 (dcrecomp/NOTICE) credits Flycast, from which parts derive.
+
+  src/main.c, tools/generate_stubs.py
+                 started from the game-project scaffolding that accompanies
+                 dcrecomp and were rewritten for this game.
