@@ -150,7 +150,7 @@ void totd_trace(SH4CPU *cpu, uint32_t addr) {
     if (g_profile) { g_prof_cpu = cpu; profile_hit(addr); return; }
     if (g_ring_fad && (addr < 0x8C063700u || addr >= 0x8C489680u)) {   /* game-level code only: skip libraries and IRQ noise */
         unsigned k = g_ring_n++ & 4095;
-        g_ring[k].addr = addr; g_ring[k].r4 = cpu->r[4]; g_ring[k].r5 = cpu->r[5]; g_ring[k].pr = cpu->pr;
+        g_ring[k].addr = addr; g_ring[k].r4 = cpu->r[4]; g_ring[k].r5 = cpu->r[15]; g_ring[k].pr = cpu->pr;
         if (g_trace_from == 0xFFFFFFFFu) return;
     }
     { static int armed = -1; static uint32_t after;
@@ -178,28 +178,42 @@ void totd_abi_check(SH4CPU *cpu, const uint32_t *saved, uint32_t addr) {
 }
 #endif
 
-/* setjmp/longjmp. The game's scheduler setjmps once and its tasks longjmp back
- * out; recompiled code cannot unwind a native stack by restoring guest
- * registers, so each guest jmp_buf is paired with a host one (see
- * SH4_SETJMP_CALL in game_functions.h). */
-static struct { uint32_t guest; jmp_buf host; } g_jmp[8];
+/* setjmp/longjmp. The game's scheduler setjmps and its tasks longjmp back out;
+ * recompiled code cannot unwind a native stack by restoring guest registers,
+ * so each guest setjmp is paired with a host one (see SH4_SETJMP_CALL in
+ * game_functions.h).
+ *
+ * The scheduler is re-entrant: a task can run it again, and the inner run
+ * saves the one guest jmp_buf (0x0C52D648) on its stack and puts it back when
+ * it leaves. The host buffers therefore cannot be keyed by the guest buffer's
+ * address - the outer run's host frame would be replaced by the inner one's,
+ * and a later longjmp would land in a frame that has returned. They are keyed
+ * by the guest stack pointer at the setjmp, which the guest longjmp restores. */
+static struct { uint32_t sp; jmp_buf host; } g_jmp[8];
 jmp_buf *totd_setjmp_slot(SH4CPU *cpu) {
-    uint32_t key = cpu->r[4] & 0x1FFFFFFFu;
-    int free_slot = -1;
+    uint32_t sp = cpu->r[15];
+    int slot = -1;
     for (int i = 0; i < 8; i++) {
-        if (g_jmp[i].guest == key) return &g_jmp[i].host;
-        if (!g_jmp[i].guest && free_slot < 0) free_slot = i;
+        if (g_jmp[i].sp && g_jmp[i].sp < sp) g_jmp[i].sp = 0;   /* deeper frames have returned */
+        if (g_jmp[i].sp == sp) slot = i;
     }
-    if (free_slot < 0) free_slot = 0;
-    g_jmp[free_slot].guest = key;
-    return &g_jmp[free_slot].host;
+    for (int i = 0; slot < 0 && i < 8; i++) if (!g_jmp[i].sp) slot = i;
+    if (slot < 0) { printf("[SETJMP] more than 8 nested schedulers\n"); slot = 0; }
+    g_jmp[slot].sp = sp;
+    { static int deepest = 1; int live = 0;
+      for (int i = 0; i < 8; i++) live += g_jmp[i].sp != 0;
+      if (live > deepest) { deepest = live; printf("[SETJMP] scheduler nested %d deep\n", live); } }
+    return &g_jmp[slot].host;
 }
+uint32_t totd_lj_ring[16][4]; unsigned totd_lj_n;
 void func_8C06A636(SH4CPU *cpu) {
-    uint32_t key = cpu->r[4] & 0x1FFFFFFFu;
+    { uint32_t *e = totd_lj_ring[totd_lj_n++ & 15];       /* code, pending task, current task, caller */
+      e[0] = cpu->r[5]; e[1] = sh4_read32(cpu, 0x0C52D6E4u); e[2] = sh4_read32(cpu, 0x0C52D6E0u); e[3] = cpu->pr; }
     func_8C06A636_orig(cpu);            /* restores guest registers, sets r0 */
+    uint32_t sp = cpu->r[15];
     for (int i = 0; i < 8; i++)
-        if (g_jmp[i].guest == key) { void totd_verify_reset(void); totd_verify_reset(); longjmp(g_jmp[i].host, 1); }
-    printf("[LONGJMP] no host frame for guest buf %08X\n", key);
+        if (g_jmp[i].sp == sp) { void totd_verify_reset(void); totd_verify_reset(); longjmp(g_jmp[i].host, 1); }
+    printf("[LONGJMP] no host frame for guest sp %08X\n", sp);
 }
 
 /* Debug aid: on a call to an address with no code, show registers and the
@@ -208,6 +222,10 @@ void totd_null_call(SH4CPU *cpu) {
     if (cpu->pr == 0x8C05F2E6u) { static int once; if (!once) { once = 1;
         printf("[SCHED] last tasks before the null (oldest first):");
         for (unsigned i = 0; i < 32; i++) { unsigned k = (totd_sched_n + i) & 31; printf(" %08X(fn %08X next-now %08X)", totd_sched_ring[k], totd_sched_ring[32 + k], sh4_read32(cpu, totd_sched_ring[k] + 24)); }
+        if (g_ring_fad) { printf("\n[SCHED] last function entries (addr sp pr r4):\n");
+            for (unsigned i = 4096 - 160; i < 4096; i++) { unsigned k = (g_ring_n + i) & 4095; printf("  %08X sp=%08X pr=%08X r4=%08X\n", g_ring[k].addr, g_ring[k].r5, g_ring[k].pr, g_ring[k].r4); } }
+        printf("\n[SCHED] last longjmps (code, pending, current, caller):");
+        for (unsigned i = 0; i < 16; i++) { uint32_t *e = totd_lj_ring[(totd_lj_n + i) & 15]; printf(" %u,%08X,%08X,%08X", e[0], e[1], e[2], e[3]); }
         printf("\n"); } }
     { static uint32_t seen[256][2]; static int ns; int k;
       for (k = 0; k < ns; k++) if (seen[k][0] == cpu->pc && seen[k][1] == cpu->pr) break;

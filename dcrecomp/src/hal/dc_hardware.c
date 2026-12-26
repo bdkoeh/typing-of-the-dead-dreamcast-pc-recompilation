@@ -983,7 +983,10 @@ void dc_maple_poll(DCHardware *hw) {
     (void)hw;
 }
 
-/* Process Maple DMA command table */
+/* Process Maple DMA command table */
+/* Called just before a keyboard condition read is answered, so a front end can
+ * present key events one read at a time. */
+void (*dcrecomp_maple_kb_hook)(MapleKeyboard *kb, int port);
 void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
     uint8_t *ram = sh4_get_ram_ptr();
     if (!ram) return;
@@ -1058,6 +1061,7 @@ void dc_maple_dma(DCHardware *hw, uint32_t mdstar) {
                 case 0x09:
                     if (p_data[1] == 0x40000000) {
                         resp[0] = 0x08 | (src_addr << 8) | (dst_addr << 16) | (0x03 << 24);
+                        if (dcrecomp_maple_kb_hook) dcrecomp_maple_kb_hook(kb, port);
                         { static int on = -1; static uint8_t last; if (on < 0) on = getenv("DCRECOMP_KBLAT") ? 1 : 0;
                           if (on && kb->keys[0] != last) { last = kb->keys[0]; printf("[KBDMA] %llu us key %02X\n", (unsigned long long)platform_get_ticks_us(), last); } }
                         resp[1] = 0x40000000;

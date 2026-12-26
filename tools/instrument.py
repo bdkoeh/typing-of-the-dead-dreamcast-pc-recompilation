@@ -16,6 +16,9 @@ for f in glob.glob('src/game/game_code_*.c'):
         return m.group(1) + m.group(2).replace('sh4_call_indirect(cpu);', 'SH4_SETJMP_CALL(cpu);', 1)
     s=re.sub(r'(cpu->r\[(\d+)\] = 0x0C06A5D0u;[^\n]*\n)((?:.*\n){0,12}?.*/\* jsr @r\2 \*/\n.*\n    sh4_call_indirect\(cpu\);)', lambda m: m.group(1)+m.group(3).replace('sh4_call_indirect(cpu);','SH4_SETJMP_CALL(cpu);'), s)
     s=s.replace('void func_8C06A636(SH4CPU *cpu) {\n','void func_8C06A636_orig(SH4CPU *cpu) {\n')
+    # scheduler loop: remember the last tasks run (printed if it ever calls a null task)
+    sl='    cpu->pr = 0x8C05F2E6u; cpu->pc = cpu->r[3]; /* jsr @r3 */\n'
+    s=s.replace(sl,'    { extern uint32_t totd_sched_ring[]; extern unsigned totd_sched_n; totd_sched_ring[totd_sched_n & 31] = cpu->r[14]; totd_sched_ring[32 + (totd_sched_n & 31)] = cpu->r[3]; totd_sched_n++; }\n'+sl)
     s2,k=pat.subn(lambda m:m.group(1)+'    TRACE_FN(0x%su);\n'%m.group(2),s)
     n+=k
     open(f,'w').write(s2)

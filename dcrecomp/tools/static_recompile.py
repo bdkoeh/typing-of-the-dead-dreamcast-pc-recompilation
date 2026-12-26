@@ -80,7 +80,22 @@ class SH4Recompiler:
                 t = (v & 0x1FFFFFFF) - lo
                 if 0 <= t < size:
                     entries.add(t)
-        self.pointer_targets = entries
+        self.pointer_targets = set(entries)
+        # Function prologues: a callee-saved register push (mov.l r8..r14,@-r15)
+        # with another push or sts.l pr,@-r15 close behind. A function reached
+        # only by `bra` (a tail call) has no bsr or pointer to mark it, and when
+        # stray references fall on its first instructions right after the
+        # previous function's pool, the whole run would be taken for literals.
+        prologues = set()
+        def is_push(op):
+            return (op & 0xFF0F) == 0x2F06 and 8 <= ((op >> 4) & 15) <= 14
+        for offset in range(0, size - 17, 2):
+            if is_push(word(offset)):
+                for k in range(2, 16, 2):
+                    nxt = word(offset + k)
+                    if nxt == 0x4F22 or is_push(nxt):
+                        entries.add(offset); prologues.add(offset)
+                        break
 
         def sweep(skip):
             # Every word some PC-relative load points at. Most are real; some
@@ -139,7 +154,7 @@ class SH4Recompiler:
             data = set()
             run = []
             for t in sorted(cand):
-                if run and t != run[-1] + 2:
+                if run and (t != run[-1] + 2 or t in prologues):   # a run never spans a function start
                     if len(run) >= 6:
                         data.update(x for x in run if x not in entries)
                     run = []

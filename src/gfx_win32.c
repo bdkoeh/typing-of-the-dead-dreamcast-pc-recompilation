@@ -107,10 +107,50 @@ static WINDOWPLACEMENT g_prev_place = { sizeof(WINDOWPLACEMENT) };
 static LARGE_INTEGER g_qpf, g_qp0;
 static uint8_t g_keydown[256];       /* by HID usage code */
 static void lat_key(void);
-static uint32_t g_key_at[256];      /* ms when it went down */
-static uint32_t g_key_release[256]; /* ms at which a deferred release applies, 0 = none */
-#define KEY_MIN_HOLD_MS 50           /* a tap shorter than the game's poll interval must still be seen */
 static uint8_t g_mods;
+
+/* Real key presses reach the game through a queue, one new key per keyboard
+ * read. The game reads the keyboard once a frame and takes the keys in a
+ * report in the order they are listed, so two keys pressed inside the same
+ * frame used to arrive together and in key-code order: a fast roll such as
+ * "th" came out as "ht" and counted as a miss. Queued, each press is seen in
+ * its own read, in the order typed, and a key tapped faster than a frame is
+ * still seen down once and up once. */
+static struct { uint8_t hid, down, mods; } g_kq[256];
+static unsigned g_kq_head, g_kq_tail;
+static uint8_t g_pres[6], g_pres_mods; static int g_npres;
+static uint8_t g_extra[6], g_extra_mods; static int g_extra_n;
+static void kq_push(int hid, int down) {
+    if (g_kq_tail - g_kq_head >= 256) return;
+    unsigned k = g_kq_tail++ & 255;
+    g_kq[k].hid = (uint8_t)hid; g_kq[k].down = (uint8_t)down; g_kq[k].mods = g_mods;
+}
+static void kq_reset(void) { g_kq_head = g_kq_tail = 0; g_npres = 0; }
+static void kb_read(MapleKeyboard *kb, int port) {
+    if (port != 0) return;
+    uint8_t added[256] = {0}, removed[256] = {0};
+    int downs = 0;
+    while (g_kq_head != g_kq_tail) {
+        unsigned k = g_kq_head & 255;
+        int hid = g_kq[k].hid, at = -1;
+        for (int i = 0; i < g_npres; i++) if (g_pres[i] == hid) at = i;
+        if (g_kq[k].down) {
+            if (downs || removed[hid]) break;        /* next read */
+            if (at < 0 && g_npres < 6) { g_pres[g_npres++] = (uint8_t)hid; added[hid] = 1; downs++; }
+        } else {
+            if (added[hid]) break;                   /* must be seen down first */
+            if (at >= 0) { memmove(g_pres + at, g_pres + at + 1, (size_t)(g_npres - at - 1)); g_npres--; removed[hid] = 1; }
+        }
+        g_pres_mods = g_kq[k].mods;
+        g_kq_head++;
+    }
+    if (g_kq_head == g_kq_tail) g_pres_mods = g_mods;
+    int n = 0;
+    memset(kb->keys, 0, sizeof kb->keys);
+    for (int i = 0; i < g_npres && n < 6; i++) kb->keys[n++] = g_pres[i];
+    for (int i = 0; i < g_extra_n && n < 6; i++) kb->keys[n++] = g_extra[i];
+    kb->modifiers = g_pres_mods | g_extra_mods;
+}
 
 static uint64_t now_us(void) {
     LARGE_INTEGER t;
@@ -214,8 +254,8 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_KILLFOCUS:
         memset(g_keydown, 0, sizeof g_keydown);
-        memset(g_key_release, 0, sizeof g_key_release);
         g_mods = 0;
+        kq_reset();
         return 0;
     case WM_SYSKEYDOWN:
         if (wp == VK_RETURN && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
@@ -224,17 +264,15 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_KEYDOWN: {
         if (wp == VK_F11 && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
         int hid = vk_to_hid(wp, lp);
-        if (hid) { if (!g_keydown[hid]) { g_key_at[hid] = (uint32_t)(now_us() / 1000); lat_key(); } g_keydown[hid] = 1; g_key_release[hid] = 0; }
         update_mods();
+        if (hid && !g_keydown[hid]) { g_keydown[hid] = 1; lat_key(); kq_push(hid, 1); }
         return 0;
     }
     case WM_SYSKEYUP:
     case WM_KEYUP: {
         int hid = vk_to_hid(wp, lp);
-        if (hid) { uint32_t t = (uint32_t)(now_us() / 1000);
-            if (g_keydown[hid] && t - g_key_at[hid] < KEY_MIN_HOLD_MS) g_key_release[hid] = g_key_at[hid] + KEY_MIN_HOLD_MS;
-            else g_keydown[hid] = 0; }
         update_mods();
+        if (hid && g_keydown[hid]) { g_keydown[hid] = 0; kq_push(hid, 0); }
         return 0;
     }
     case WM_SYSCHAR:
@@ -317,7 +355,7 @@ static void script_load(void) {
 /* ---- Auto-typist (TOTD_AUTOPLAY): reads the words the game is asking for out of
  * its task list and types them, so unattended runs can play through chapters. ---- */
 extern uint8_t *sh4_get_ram_ptr(void);
-static int g_auto = -1, g_auto_log;
+static int g_auto = -1, g_auto_log, g_auto_burst;
 static uint32_t ap_r32(const uint8_t *ram, uint32_t a) { uint32_t v; memcpy(&v, ram + (a & 0xFFFFFF), 4); return v; }
 static int ap_isram(uint32_t a) { return (a & 0x1F000000) == 0x0C000000 && (a & 0xFFFFFF) < 0xFFFF00; }
 static int ap_key(int c, int *shift) {
@@ -406,6 +444,18 @@ static int autoplay(int *shift) {
     if (!found && first) {                /* previous word is gone: start the next one */
         found = first; cur_task = first; strcpy(cur_text, ftext); idx = 0;
         if (g_auto_log) printf("[AUTO] %u ms: word \"%s\" (task %08X)\n", ms, cur_text, cur_task);
+        /* TOTD_AUTOPLAY_BURST: type the whole word at once through the real-key
+         * queue, keys overlapping, as a very fast typist would (tests the queue). */
+        { static int burst = -1; if (burst < 0) burst = getenv("TOTD_AUTOPLAY_BURST") ? 1 : 0;
+          g_auto_burst = burst;
+          if (burst) { int prev = 0, sh = 0; uint8_t keep = g_mods;
+              for (const char *c = cur_text; *c; c++) { int k = ap_key(*c, &sh); if (!k) continue;
+                  g_mods = sh ? 0x02 : 0;
+                  if (k == prev) { kq_push(prev, 0); kq_push(k, 1); }
+                  else { kq_push(k, 1); if (prev) kq_push(prev, 0); }
+                  prev = k; }
+              if (prev) kq_push(prev, 0);
+              g_mods = keep; } }
     }
     if (found) {
         last_word_ms = ms;
@@ -417,6 +467,7 @@ static int autoplay(int *shift) {
             if (g_auto_log) printf("[AUTO] %u ms: no progress on \"%s\", setting it aside\n", ms, cur_text);
             return 0; }
         if (idx >= (int)strlen(cur_text)) return 0;
+        if (g_auto_burst) return 0;                        /* already queued */
         key = ap_key(cur_text[idx], &key_shift);
         if (g_auto_log > 1) {
             printf("[AUTO] key '%c' idx %d:", cur_text[idx], idx);
@@ -459,10 +510,8 @@ bool platform_poll_events(DCHardware *hw) {
 
     if (g_script_n < 0) script_load();
     uint32_t ms = (uint32_t)(now_us() / 1000);
-    for (int i = 0; i < 256; i++)
-        if (g_key_release[i] && ms >= g_key_release[i]) { g_key_release[i] = 0; g_keydown[i] = 0; }
-    uint8_t held[256];
-    memcpy(held, g_keydown, sizeof held);
+    uint8_t held[256];                    /* scripted and auto-typed keys; real ones go through the queue */
+    memset(held, 0, sizeof held);
     for (int i = 0; i < g_script_n; i++)
         if (ms >= g_script[i].at && ms < g_script[i].until) held[g_script[i].hid] = 1;
 
@@ -471,14 +520,12 @@ bool platform_poll_events(DCHardware *hw) {
     if (g_auto) { int sh; int k = autoplay(&sh); if (k) held[k] = 1; if (sh) auto_mods = 0x02; }
 
     lat_poll();
-    MapleKeyboard *kb = dc_maple_get_keyboard(hw, 0);
-    if (kb) {
-        int n = 0;
-        memset(kb->keys, 0, sizeof kb->keys);
-        for (int i = 4; i < 256 && n < 6; i++)
-            if (held[i]) kb->keys[n++] = (uint8_t)i;
-        kb->modifiers = g_mods | auto_mods;
-    }
+    g_extra_n = 0;
+    for (int i = 4; i < 256 && g_extra_n < 6; i++)
+        if (held[i]) g_extra[g_extra_n++] = (uint8_t)i;
+    g_extra_mods = auto_mods;
+    dcrecomp_maple_kb_hook = kb_read;
+    (void)hw;
     return true;
 }
 

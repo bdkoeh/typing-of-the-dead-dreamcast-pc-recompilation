@@ -13,6 +13,11 @@ They are general fixes and could go upstream. Eight files differ from upstream
   of a chunk set `pc`/`pr` and then fell through without making the call (312
   cases in this game; one of them left the opaque display list switched off).
 - Delay-slot instructions that are also branch targets get their own entry.
+- A function prologue (callee-saved register pushes) is always code. Stray
+  references from float data could mark the first instructions of a function
+  that follows a literal pool as literals, dropping them (a missing register
+  push in one enemy routine froze the game's scheduler a few minutes into
+  chapter 2).
 - Literal-pool detection, including literals that sit in an `rts` delay slot
   position, so data is not decoded as code.
 - `braf` jump tables are emitted as an inline `switch`.
@@ -29,6 +34,8 @@ They are general fixes and could go upstream. Eight files differ from upstream
 
 ## Hardware layer (`src/hal/`)
 
+- `dcrecomp_maple_kb_hook`, called before each keyboard read is answered, so the
+  front end can present key presses in typed order, one per read.
 - Maple keyboard device (`DCRECOMP_KBLAT` logs when a key first reaches the game's bus read).
 - GD-ROM: raw track files mounted by frame address; read hook.
 - AICA: register read/write hooks so an external mixer can follow channel state.

@@ -21,7 +21,7 @@ Work in progress, playable.
 | --- | --- |
 | Boot, title, menus, chapter select | Working |
 | Chapter 1 including the boss | Played through start to finish |
-| Chapters 2–6 | Start and play; not yet played through |
+| Chapters 2–6 | Start and play; unattended runs get well into chapter 2 and load the later chapters, none played through yet |
 | Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency. Missing: fog, shadow volumes |
 | Keyboard | Working (PC keyboard is presented as the Dreamcast keyboard). Measured 48–65 ms from key down to the letter on screen, of which 48 ms (3 frames) is inside the game's own code |
 | Sound | Music, voices and effects through a software AICA mixer. Missing: DSP effects (reverb). Still being checked |
@@ -97,6 +97,7 @@ Set as environment variables before starting `bin\totd.exe disc`:
 | `TOTD_AUTOPLAY=1` | Auto-typist: reads the words the game asks for and types them (for unattended testing) |
 | `TOTD_HIDDEN=1` | No window; render off-screen |
 | `TOTD_AUTOPLAY_IDLE=28,04,52` | Keys (HID codes, hex) the auto-typist cycles through when there is nothing to type |
+| `TOTD_AUTOPLAY_BURST=1` | Auto-typist sends each word at once through the real key queue (tests fast typing) |
 | `TOTD_LATENCY=1` | Print, for each key, the time from key down to the game accepting the letter and to the frame being presented |
 | `TOTD_SHOT_MS=30000,60000` | Save screenshots (PPM) to `build\shots` at these times; `tools\shots.py` converts them to PNG |
 | `TOTD_KEYS=9000:28,12000:0B` | Scripted key presses: `time_ms:HID code in hex` |

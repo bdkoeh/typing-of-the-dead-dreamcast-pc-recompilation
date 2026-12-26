@@ -116,6 +116,7 @@ typedef struct {
     uint8_t leds;
     uint8_t keys[6];
 } MapleKeyboard;
+extern void (*dcrecomp_maple_kb_hook)(MapleKeyboard *kb, int port);
 
 #define MAPLE_DEV_NONE       0
 #define MAPLE_DEV_CONTROLLER 1
