@@ -1,0 +1,4773 @@
+# Typing of the Dead - French word pack: the dictionaries.
+# Original French words and phrases, sorted into the game's dictionaries by
+# difficulty when the game starts. Accents are typed (and, for now, shown) as
+# the plain letter. Add your own lines anywhere below.
+@words
+Oui
+Non
+Chat
+Zut
+Thé
+Nez
+Roi
+Ail
+Gui
+Kiwi
+Os
+Eau
+Feu
+Air
+Mer
+Lac
+Roc
+Sel
+Riz
+Blé
+Pain
+Lait
+Miel
+Œuf
+Noix
+Pois
+Chou
+Thon
+Porc
+Veau
+Bœuf
+Rat
+Ver
+Loup
+Ours
+Cerf
+Lion
+Coq
+Oie
+Âne
+Paon
+Pie
+Bouc
+Daim
+Lynx
+Puce
+Pou
+Taon
+Main
+Pied
+Bras
+Dos
+Cou
+Œil
+Joue
+Peau
+Dent
+Cil
+Poil
+Nuit
+Jour
+Soir
+Mois
+An
+Été
+Vie
+Mort
+Peur
+Cri
+Sang
+Clou
+Vis
+Scie
+Pic
+Sac
+Pot
+Bol
+Lit
+Mur
+Toit
+Sol
+Clé
+Fil
+Arc
+Port
+Pont
+Quai
+Rue
+Cour
+Parc
+Pré
+Bois
+Pin
+If
+Houx
+Lis
+Rose
+Foin
+Vent
+Gel
+Ciel
+Lune
+Nord
+Sud
+Est
+Bleu
+Vert
+Gris
+Noir
+Roux
+Brun
+Gros
+Fin
+Mou
+Dur
+Sec
+Vif
+Bon
+Beau
+Laid
+Fou
+Sage
+Doux
+Fort
+Haut
+Bas
+Long
+Lent
+Vite
+Tôt
+Tard
+Loin
+Près
+Ici
+Là
+Oh
+Ah
+Eh
+Hé
+Aïe
+Ouf
+Hop
+Chut
+Bof
+Bah
+Hein
+Bis
+Top
+Paf
+Pan
+Boum
+Clac
+Toc
+Tic
+Miam
+Hum
+Euh
+Ouïe
+Gare
+Stop
+Un
+Deux
+Six
+Sept
+Huit
+Neuf
+Dix
+Onze
+Cent
+Zéro
+Tout
+Rien
+Peu
+Trop
+Plus
+Très
+Bien
+Mal
+Mais
+Donc
+Car
+Puis
+Avec
+Sans
+Sous
+Sur
+Vers
+Chez
+Dans
+Par
+Pour
+Qui
+Quoi
+Où
+Nous
+Vous
+Moi
+Toi
+Lui
+Eux
+Ami
+Papa
+Mère
+Père
+Fils
+Bébé
+Dame
+Gars
+Môme
+Duc
+Fée
+Ogre
+Nain
+Mage
+Elfe
+Âme
+Cave
+Trou
+Bave
+Boue
+Pus
+Rot
+Croc
+Dard
+Rage
+Râle
+Épée
+Lame
+Arme
+Tir
+Coup
+Choc
+Fuir
+Lire
+Dire
+Voir
+Rire
+Agir
+Oser
+Nier
+Lier
+Être
+User
+Ôter
+Unir
+Haïr
+Ouïr
+Muer
+Suer
+Ruer
+Puer
+Huer
+Tofu
+Soja
+Jus
+Cake
+Flan
+Brie
+Lard
+Pâte
+Rôti
+Gras
+Cru
+Cuit
+Menu
+Plat
+Faim
+Soif
+Goût
+Kaki
+Mûre
+Anis
+Thym
+Raie
+Sole
+Vase
+Bain
+Robe
+Jupe
+Gant
+Pull
+Col
+Jeu
+Dé
+Pion
+Tour
+Luge
+Ski
+Vélo
+Moto
+Auto
+Bus
+Taxi
+Tram
+Quad
+Cap
+Mât
+Rame
+Île
+Dune
+Baie
+Mont
+Val
+Gué
+Rive
+Flot
+Onde
+Zoo
+Nid
+Aile
+Bec
+Cuir
+Soie
+Lin
+Or
+Fer
+Zinc
+Gaz
+Son
+Note
+Ton
+Rock
+Jazz
+Solo
+Duo
+Trio
+Gag
+Mime
+Film
+Art
+Mot
+Nom
+Page
+Bloc
+Loto
+Yoyo
+Judo
+Yoga
+Golf
+Polo
+But
+Saut
+Pas
+Zen
+Chic
+Chef
+Juge
+Idée
+Rêve
+Élan
+Joie
+Paix
+Ruse
+Zèle
+Soin
+Aide
+Don
+Vœu
+Sort
+Loi
+Foi
+Cas
+Fait
+Truc
+Rôle
+Coin
+Bord
+Bout
+Fond
+Tas
+Lot
+Kilo
+Sou
+Prix
+Coût
+Taxe
+Gain
+Rang
+File
+Nœud
+Lien
+Zone
+Axe
+Cube
+Rond
+Yack
+Gnou
+Émeu
+Ara
+Geai
+Buse
+Puma
+Mule
+Zébu
+Lama
+Ibis
+Mite
+Abri
+Seau
+Drap
+Roue
+Pneu
+Pays
+Mari
+Bal
+Noce
+Foie
+Rein
+Nerf
+Côte
+Dodu
+Ridé
+Poli
+Fier
+Futé
+Bête
+Vide
+Aube
+Lave
+Clan
+Camp
+Raid
+Plan
+Vol
+Cape
+Sabot
+Cire
+Suie
+Toux
+Rhume
+Pire
+Nul
+Sot
+Las
+Gai
+Nu
+Sain
+Pur
+Faux
+Vrai
+Cher
+Joli
+Rare
+Seul
+Tous
+Cinq
+Vingt
+Mars
+Mai
+Juin
+Août
+Midi
+Hier
+Âge
+Ère
+Pape
+Mie
+Miette
+Noyau
+Pépin
+Zeste
+Cane
+Veuve
+Banc
+Bar
+Bac
+Bât
+Cor
+Luth
+Gong
+Glas
+Tocsin
+Deuil
+Urne
+Fosse
+Crâne
+Tibia
+Moelle
+Bile
+Cal
+Gale
+Croûte
+Pli
+Joug
+Épi
+Orge
+Soue
+Gîte
+Antre
+Taie
+Coi
+Coite
+Ému
+Osé
+Usé
+Aigu
+Flou
+Net
+Rude
+Vil
+Maison
+Jardin
+Fleur
+Arbre
+Feuille
+Herbe
+Plante
+Racine
+Branche
+Écorce
+Chêne
+Sapin
+Tulipe
+Lilas
+Muguet
+Pivoine
+Pomme
+Poire
+Pêche
+Prune
+Cerise
+Fraise
+Banane
+Citron
+Orange
+Melon
+Raisin
+Mangue
+Ananas
+Abricot
+Tomate
+Carotte
+Navet
+Radis
+Poireau
+Oignon
+Salade
+Épinard
+Haricot
+Courge
+Poivron
+Piment
+Persil
+Basilic
+Menthe
+Vanille
+Sucre
+Farine
+Beurre
+Crème
+Fromage
+Yaourt
+Jambon
+Poulet
+Dinde
+Canard
+Lapin
+Agneau
+Saumon
+Truite
+Sardine
+Moule
+Huître
+Homard
+Gâteau
+Tarte
+Crêpe
+Gaufre
+Biscuit
+Bonbon
+Glace
+Sorbet
+Brioche
+Croûton
+Quiche
+Potage
+Ragoût
+Gratin
+Purée
+Frite
+Nouille
+Semoule
+Sirop
+Tisane
+Café
+Cacao
+Chien
+Chaton
+Cheval
+Vache
+Mouton
+Chèvre
+Cochon
+Poule
+Poussin
+Souris
+Renard
+Lièvre
+Belette
+Castor
+Loutre
+Taupe
+Singe
+Tigre
+Zèbre
+Girafe
+Chameau
+Gazelle
+Hyène
+Panda
+Koala
+Phoque
+Morse
+Baleine
+Dauphin
+Requin
+Pieuvre
+Méduse
+Tortue
+Lézard
+Serpent
+Vipère
+Crapaud
+Aigle
+Faucon
+Hibou
+Corbeau
+Pigeon
+Moineau
+Mésange
+Merle
+Cygne
+Mouette
+Pélican
+Abeille
+Guêpe
+Frelon
+Mouche
+Fourmi
+Limace
+Criquet
+Cafard
+Sangsue
+Vautour
+Chacal
+Furet
+Hamster
+Poney
+Mulot
+Tête
+Visage
+Front
+Bouche
+Lèvre
+Langue
+Gorge
+Menton
+Oreille
+Cheveu
+Barbe
+Épaule
+Coude
+Poignet
+Doigt
+Pouce
+Ongle
+Ventre
+Hanche
+Cuisse
+Genou
+Jambe
+Mollet
+Talon
+Orteil
+Cœur
+Poumon
+Cerveau
+Veine
+Muscle
+Tendon
+Nombril
+Narine
+Sourcil
+Fémur
+Rotule
+Grand
+Petit
+Rouge
+Jaune
+Blanc
+Violet
+Mauve
+Beige
+Chaud
+Froid
+Tiède
+Humide
+Mouillé
+Propre
+Sale
+Vieux
+Jeune
+Riche
+Pauvre
+Triste
+Joyeux
+Content
+Fâché
+Calme
+Timide
+Brave
+Lâche
+Gentil
+Méchant
+Drôle
+Bizarre
+Étrange
+Louche
+Sombre
+Clair
+Pâle
+Livide
+Blême
+Moisi
+Pourri
+Rance
+Fétide
+Gluant
+Baveux
+Boiteux
+Bancal
+Tordu
+Cassé
+Rouillé
+Hagard
+Féroce
+Affamé
+Vorace
+Rapide
+Agile
+Souple
+Raide
+Solide
+Fragile
+Lourd
+Léger
+Épais
+Mince
+Maigre
+Poilu
+Chauve
+Barbu
+Bossu
+Géant
+Énorme
+Immense
+Étroit
+Large
+Creux
+Plein
+Simple
+Facile
+Malin
+Idiot
+Nigaud
+Farfelu
+Cocasse
+Rigolo
+Absurde
+Sérieux
+Sévère
+Honnête
+Fidèle
+Aimable
+Tendre
+Cruel
+Lugubre
+Macabre
+Funèbre
+Morbide
+Maudit
+Hanté
+Damné
+Infect
+Putride
+Blafard
+Glauque
+Terne
+Vivant
+Manger
+Boire
+Dormir
+Courir
+Marcher
+Sauter
+Danser
+Chanter
+Parler
+Écrire
+Compter
+Penser
+Rêver
+Aimer
+Donner
+Prendre
+Tenir
+Lâcher
+Jeter
+Lancer
+Tirer
+Pousser
+Frapper
+Cogner
+Mordre
+Mâcher
+Avaler
+Croquer
+Griffer
+Gratter
+Ramper
+Grogner
+Gémir
+Hurler
+Râler
+Baver
+Tituber
+Boiter
+Traîner
+Errer
+Rôder
+Surgir
+Bondir
+Saisir
+Cacher
+Trouver
+Ouvrir
+Fermer
+Monter
+Tomber
+Glisser
+Rouler
+Nager
+Plonger
+Voler
+Grimper
+Creuser
+Pourrir
+Moisir
+Flétrir
+Frémir
+Pleurer
+Sourire
+Rigoler
+Blaguer
+Laver
+Frotter
+Ranger
+Cuire
+Griller
+Rôtir
+Mijoter
+Goûter
+Sentir
+Toucher
+Écouter
+Savoir
+Vouloir
+Pouvoir
+Devoir
+Mettre
+Vendre
+Acheter
+Payer
+Offrir
+Gagner
+Perdre
+Viser
+Rater
+Bâiller
+Ronfler
+Tousser
+Siffler
+Crier
+Prier
+Scier
+Jouer
+Aller
+Avoir
+Finir
+Bâtir
+Nuire
+Zombie
+Cadavre
+Tombe
+Caveau
+Crypte
+Linceul
+Momie
+Spectre
+Fantôme
+Goule
+Vampire
+Sorcier
+Démon
+Diable
+Monstre
+Horde
+Meute
+Essaim
+Fléau
+Peste
+Virus
+Microbe
+Venin
+Poison
+Potion
+Balai
+Bougie
+Torche
+Brume
+Orage
+Éclair
+Ombre
+Minuit
+Lambeau
+Haillon
+Asticot
+Vermine
+Morsure
+Plaie
+Bosse
+Frisson
+Terreur
+Effroi
+Panique
+Horreur
+Frayeur
+Stupeur
+Sursaut
+Carnage
+Survie
+Refuge
+Bunker
+Barrage
+Piège
+Pelle
+Pioche
+Fourche
+Râteau
+Marteau
+Batte
+Gourdin
+Massue
+Bâton
+Casque
+Armure
+Fusil
+Canon
+Flèche
+Sabre
+Dague
+Hache
+Table
+Chaise
+Canapé
+Armoire
+Tiroir
+Étagère
+Placard
+Lampe
+Tapis
+Rideau
+Miroir
+Fenêtre
+Porte
+Serrure
+Poignée
+Grenier
+Couloir
+Cuisine
+Salon
+Chambre
+Garage
+Balcon
+Plafond
+Verre
+Tasse
+Couteau
+Poêle
+Marmite
+Carafe
+Bouchon
+Nappe
+Torchon
+Éponge
+Savon
+Brosse
+Peigne
+Douche
+Lavabo
+Robinet
+Couette
+Matelas
+Réveil
+Horloge
+Montre
+Pendule
+Agenda
+Cahier
+Crayon
+Gomme
+Règle
+Ciseaux
+Colle
+Trousse
+Tableau
+École
+Classe
+Leçon
+Dictée
+Calcul
+Livre
+Roman
+Conte
+Poème
+Journal
+Lettre
+Timbre
+Colis
+Cadeau
+Ruban
+Ballon
+Poupée
+Peluche
+Toupie
+Puzzle
+Manège
+Cirque
+Théâtre
+Cinéma
+Musée
+Marché
+Magasin
+Hôpital
+Mairie
+Église
+Château
+Village
+Ville
+Avenue
+Chemin
+Sentier
+Route
+Tunnel
+Voiture
+Camion
+Train
+Wagon
+Avion
+Fusée
+Bateau
+Barque
+Navire
+Radeau
+Canoë
+Volant
+Moteur
+Frein
+Phare
+Klaxon
+Essence
+Valise
+Billet
+Voyage
+Plage
+Sable
+Galet
+Falaise
+Rocher
+Colline
+Vallée
+Rivière
+Cascade
+Étang
+Marais
+Forêt
+Désert
+Volcan
+Glacier
+Neige
+Givre
+Grêle
+Nuage
+Soleil
+Étoile
+Planète
+Comète
+Univers
+Monde
+Terre
+Peuple
+Famille
+Parent
+Enfant
+Frère
+Sœur
+Oncle
+Tante
+Cousin
+Neveu
+Nièce
+Voisin
+Copain
+Copine
+Femme
+Homme
+Fille
+Garçon
+Madame
+Docteur
+Facteur
+Pompier
+Boucher
+Fermier
+Pêcheur
+Marin
+Pilote
+Soldat
+Pirate
+Bandit
+Voleur
+Espion
+Savant
+Artiste
+Peintre
+Poète
+Acteur
+Danseur
+Guitare
+Piano
+Violon
+Flûte
+Tambour
+Cloche
+Sifflet
+Chanson
+Musique
+Danse
+Fête
+Mariage
+Travail
+Bureau
+Métier
+Usine
+Outil
+Machine
+Robot
+Écran
+Clavier
+Touche
+Chiffre
+Nombre
+Texte
+Phrase
+Virgule
+Accent
+Syllabe
+Voyelle
+Pluie
+Ouest
+Plouf
+Beurk
+Figue
+Datte
+Sauce
+Soupe
+Coing
+Cumin
+Crabe
+Bague
+Balle
+Bille
+Voile
+Golfe
+Vague
+Queue
+Patte
+Laine
+Bruit
+Clown
+Stylo
+Encre
+Kayak
+Moine
+Envie
+Trait
+Angle
+Orque
+Truie
+Faon
+Mulet
+Tique
+Tempête
+Ouragan
+Tornade
+Aurore
+Bonheur
+Malheur
+Chance
+Hasard
+Destin
+Courage
+Sagesse
+Espoir
+Chagrin
+Colère
+Amitié
+Liberté
+Justice
+Vérité
+Secret
+Silence
+Vacarme
+Grabuge
+Réponse
+Dévorer
+Détaler
+Galoper
+Bégayer
+Exhumer
+Hanter
+Dragon
+Licorne
+Chimère
+Griffon
+Lutin
+Gnome
+Troll
+Ogresse
+Sirène
+Cyclope
+Gorille
+Flamant
+Lombric
+Piranha
+Manchot
+Compote
+Caramel
+Nougat
+Praline
+Macaron
+Beignet
+Brocoli
+Potiron
+Amande
+Boudin
+Tripes
+Rognon
+Abats
+Gésier
+Viande
+Bifteck
+Tartine
+Chemise
+Manteau
+Écharpe
+Cravate
+Pyjama
+Bonnet
+Moufle
+Sacoche
+Collier
+Diadème
+Trophée
+Défaite
+Légende
+Mystère
+Énigme
+Charade
+Blague
+Farce
+Grimace
+Câlin
+Bisou
+Bêtise
+Sottise
+Balourd
+Étourdi
+Glouton
+Goinfre
+Bavard
+Grognon
+Ronchon
+Boudeur
+Farceur
+Coquin
+Fripon
+Vaurien
+Crapule
+Gredin
+Brigand
+Filou
+Pantin
+Guignol
+Calèche
+Bravo
+Pardon
+Bonjour
+Bonsoir
+Vaccin
+Évasion
+Peureux
+Pétoche
+Torpeur
+Relent
+Odeur
+Puanteur
+Fumée
+Cendre
+Braise
+Flamme
+Brasier
+Ruine
+Épave
+Débris
+Gravats
+Caillou
+Pierre
+Brique
+Tuile
+Poutre
+Planche
+Clôture
+Grille
+Portail
+Verrou
+Cadenas
+Chaîne
+Corde
+Ficelle
+Crochet
+Hameçon
+Filet
+Panier
+Cageot
+Bidon
+Tonneau
+Baril
+Caisse
+Coffre
+Trésor
+Butin
+Rançon
+Alerte
+Signal
+Alarme
+Renfort
+Secours
+Sauver
+Guérir
+Soigner
+Panser
+Piqûre
+Pilule
+Remède
+Fièvre
+Nausée
+Vertige
+Malaise
+Crampe
+Hoquet
+Rictus
+Squelette
+Cimetière
+Sépulture
+Épouvante
+Épouvantail
+Revenant
+Mort-vivant
+Putréfié
+Décomposé
+Moribond
+Cadavérique
+Horrifiant
+Terrifiant
+Effrayant
+Monstrueux
+Abominable
+Répugnant
+Dégoûtant
+Nauséabond
+Pestilence
+Pourriture
+Moisissure
+Contagion
+Infection
+Épidémie
+Quarantaine
+Antidote
+Survivant
+Barricade
+Cachette
+Embuscade
+Poursuite
+Sauvetage
+Courageux
+Intrépide
+Téméraire
+Froussard
+Coup bas
+Pas mal
+Tant pis
+Mon œil
+Tant mieux
+Bien sûr
+À table
+Au secours
+Bon appétit
+Bonne nuit
+Au revoir
+À bientôt
+Merci bien
+De rien
+Ça va
+Ça alors
+Quel culot
+Quelle idée
+Oh là là
+Eh bien
+Tout doux
+En avant
+À l'aide
+Au feu
+Gare à toi
+Sans blague
+Quelle peur
+Ça mord
+Pas touche
+Sang-froid
+Cœur gros
+Pied de nez
+Bouche bée
+Œil de lynx
+Nuit noire
+Peur bleue
+Rire jaune
+Idée fixe
+Coup dur
+Coup d'œil
+Clin d'œil
+Trou noir
+Feu follet
+Feu de camp
+Poil au nez
+Bras cassé
+Pied bot
+Dent creuse
+Œil vitreux
+Teint blême
+Peau verte
+Main froide
+Pas lourd
+Pas de loup
+Vieux os
+Sac d'os
+Tas d'os
+Sans pitié
+Sans tête
+Sans cœur
+Mal de tête
+Mal au cœur
+Bon voyage
+Bon courage
+Bien joué
+Chapeau bas
+Trop tard
+Trop tôt
+Tout droit
+À demain
+À plus tard
+À la soupe
+Au dodo
+Au galop
+Au trot
+En garde
+En route
+En retard
+En vrac
+En douce
+En vie
+À moitié
+À peine
+Par ici
+Par là
+Vite fait
+Bien fait
+Pas un chat
+Quel bazar
+Quel cirque
+Petit creux
+Grosse faim
+Belle peur
+Sale temps
+Beau temps
+Gros dodo
+Petit pois
+Petit four
+Pain perdu
+Pain rassis
+Chou-fleur
+Lait caillé
+Œuf dur
+Œuf mollet
+Riz au lait
+Thé glacé
+Tarte tatin
+Vieux pain
+Croque-mort
+Casse-tête
+Casse-pieds
+Casse-noix
+Porte-clés
+Ouvre-boîte
+Gratte-ciel
+Arc-en-ciel
+Rouge-gorge
+Pique-nique
+Passe-temps
+Garde-fou
+Cache-cache
+Cache-nez
+Pêle-mêle
+Va-et-vient
+Va-nu-pieds
+Tête-bêche
+Tohu-bohu
+Coupe-faim
+Sèche-linge
+Lave-linge
+Essuie-tout
+Pense-bête
+Rabat-joie
+Perce-neige
+Pare-brise
+Brise-glace
+Sous-sol
+Grand-mère
+Grand-père
+Beau-frère
+Belle-sœur
+Demi-frère
+Petit-fils
+Après-midi
+Avant-hier
+Peut-être
+Là-bas
+Là-haut
+Ci-gît
+Au-delà
+Outre-tombe
+Pis-aller
+Hors-jeu
+Nu-pieds
+Nez à nez
+Ordinateur
+Téléphone
+Télévision
+Aspirateur
+Parapluie
+Parachute
+Trampoline
+Toboggan
+Balançoire
+Bicyclette
+Autoroute
+Ambulance
+Hélicoptère
+Sous-marin
+Locomotive
+Brouette
+Tracteur
+Charrette
+Corbillard
+Diligence
+Pantoufle
+Chaussette
+Chaussure
+Pantalon
+Casquette
+Lunettes
+Ceinture
+Bretelle
+Salopette
+Mouchoir
+Bracelet
+Couronne
+Médaille
+Champion
+Victoire
+Aventure
+Histoire
+Devinette
+Chatouille
+Fou rire
+Rigolade
+Maladroit
+Distrait
+Paresseux
+Gourmand
+Chenapan
+Garnement
+Polisson
+Canaille
+Hurluberlu
+Olibrius
+Énergumène
+Acrobate
+Jongleur
+Magicien
+Funambule
+Dompteur
+Marionnette
+Confiture
+Marmelade
+Guimauve
+Réglisse
+Meringue
+Madeleine
+Croissant
+Chausson
+Cornichon
+Moutarde
+Vinaigre
+Mayonnaise
+Champignon
+Aubergine
+Courgette
+Artichaut
+Betterave
+Citrouille
+Pastèque
+Framboise
+Myrtille
+Groseille
+Mandarine
+Clémentine
+Noisette
+Cacahuète
+Châtaigne
+Pistache
+Saucisson
+Rillettes
+Cervelle
+Escalope
+Côtelette
+Brochette
+Ratatouille
+Choucroute
+Cassoulet
+Blanquette
+Bouillon
+Sandwich
+Vinaigrette
+Hippopotame
+Rhinocéros
+Crocodile
+Kangourou
+Chimpanzé
+Autruche
+Hirondelle
+Coccinelle
+Libellule
+Sauterelle
+Moustique
+Escargot
+Scorpion
+Tarentule
+Salamandre
+Caméléon
+Dromadaire
+Antilope
+Marmotte
+Porc-épic
+Pingouin
+Cachalot
+Hippocampe
+Écrevisse
+Langouste
+Anguille
+Barracuda
+Mammouth
+Dinosaure
+Loup-garou
+Farfadet
+Korrigan
+Centaure
+Gargouille
+Avalanche
+Inondation
+Sécheresse
+Canicule
+Crépuscule
+Pleine lune
+Lune rousse
+Ciel gris
+Vent glacé
+Patience
+Prudence
+Méfiance
+Confiance
+Désespoir
+Jalousie
+Tendresse
+Mensonge
+Tintamarre
+Brouhaha
+Charivari
+Pagaille
+Désordre
+Fouillis
+Bric-à-brac
+Catastrophe
+Désastre
+Accident
+Problème
+Solution
+Question
+Surprise
+Mystérieux
+Incroyable
+Formidable
+Magnifique
+Splendide
+Délicieux
+Savoureux
+Moelleux
+Onctueux
+Dégoulinant
+Grouillant
+Chancelant
+Titubant
+Grognement
+Gémissement
+Hurlement
+Ricanement
+Grincement
+Craquement
+Claquement
+Chuchoter
+Murmurer
+Marmonner
+Bafouiller
+Grelotter
+Frissonner
+Sursauter
+Trébucher
+Dégringoler
+Grignoter
+Engloutir
+Déchiqueter
+Mastiquer
+Barricader
+Déguerpir
+Décamper
+Zigzaguer
+Clopiner
+Boitiller
+Chatouiller
+Éclabousser
+Ressusciter
+Déterrer
+Ensorceler
+Envoûter
+Maléfice
+Sortilège
+Malédiction
+Envoûtement
+Abracadabra
+Apocalypse
+Dernier cri
+Dernier mot
+Orchidée
+Concombre
+Cannelle
+Saucisse
+Crevette
+Chocolat
+Baguette
+Omelette
+Lentille
+Sanglier
+Blaireau
+Hérisson
+Écureuil
+Éléphant
+Grenouille
+Chouette
+Perroquet
+Araignée
+Chenille
+Papillon
+Scarabée
+Cheville
+Paupière
+Mâchoire
+Visqueux
+Poisseux
+Crasseux
+Minuscule
+Loufoque
+Ridicule
+Sinistre
+Chercher
+Enterrer
+Rouiller
+Trembler
+Taquiner
+Bouillir
+Regarder
+Éternuer
+Renifler
+Soupirer
+Souffler
+Cercueil
+Sorcière
+Créature
+Chaudron
+Grimoire
+Lanterne
+Brouillard
+Tonnerre
+Ténèbres
+Pénombre
+Guenille
+Charogne
+Ossement
+Ossuaire
+Griffure
+Angoisse
+Cauchemar
+Massacre
+Barrière
+Tenaille
+Bouclier
+Poignard
+Fauteuil
+Escalier
+Terrasse
+Plancher
+Cheminée
+Assiette
+Cuillère
+Fourchette
+Casserole
+Bouilloire
+Bouteille
+Serviette
+Poubelle
+Dentifrice
+Baignoire
+Oreiller
+Cartable
+Boutique
+Épicerie
+Boucherie
+Boulanger
+Pharmacie
+Quartier
+Carrefour
+Trottoir
+Trottinette
+Vacances
+Montagne
+Ruisseau
+Clairière
+Monsieur
+Dentiste
+Policier
+Chasseur
+Chanteur
+Musicien
+Trompette
+Carnaval
+Consonne
+Majuscule
+Minuscules
+Alphabet
+Grammaire
+Écriture
+Signature
+Enveloppe
+Calendrier
+Bougeoir
+Chandelier
+Citronnade
+Limonade
+Grenadine
+Orangeade
+Pissenlit
+Coquelicot
+Marguerite
+Tournesol
+Jonquille
+Violette
+Lavande
+Chardon
+Regard vide
+Chair molle
+Ongle noir
+Cri rauque
+Râle sourd
+Odeur rance
+Lune pâle
+Cave humide
+Volet clos
+Vieux fusil
+Corde usée
+Sac à dos
+Bocal vide
+Eau croupie
+Soupe tiède
+Pain moisi
+Festin
+Banquet
+Ripaille
+Gueuleton
+Appétit
+Fringale
+Estomac
+Digestion
+Indigeste
+Immangeable
+Comestible
+Périssable
+Grumeau
+Gélatine
+Bouillie
+Mixture
+Tambouille
+Élixir
+Philtre
+Breuvage
+Décoction
+Infusion
+Cataplasme
+Pansement
+Bandage
+Béquille
+Brancard
+Civière
+Infirmier
+Chirurgien
+Autopsie
+Laboratoire
+Éprouvette
+Microscope
+Expérience
+Découverte
+Invention
+Cobaye
+Mutation
+Mutant
+Infecté
+Contaminé
+Immunisé
+Rescapé
+Fugitif
+Vagabond
+Rôdeur
+Traînard
+Somnambule
+Noctambule
+Insomnie
+Sieste
+Roupillon
+Ronflement
+Bâillement
+Éternuement
+Gargouillis
+Borborygme
+Grondement
+Sifflement
+Vrombir
+Crépiter
+Clapoter
+Cliqueter
+Grésiller
+Pétarade
+Détonation
+Explosion
+Étincelle
+Incendie
+Fumigène
+Arbalète
+Catapulte
+Gourde
+Boussole
+Jumelles
+Allumette
+Briquet
+Couverture
+Campement
+Bivouac
+Sentinelle
+Éclaireur
+Patrouille
+Escouade
+Équipe
+Compagnon
+Camarade
+Complice
+Allié
+Ennemi
+Adversaire
+Rival
+Traître
+Héros
+Héroïne
+Capitaine
+Sergent
+Général
+Colonel
+Shérif
+Gardien
+Veilleur
+Fossoyeur
+Embaumeur
+Épouvanter
+Terrifier
+Effrayer
+Horrifier
+Pétrifier
+Paralyser
+Hypnotiser
+Assommer
+Étourdir
+Esquiver
+Riposter
+Repousser
+Résister
+Survivre
+Respirer
+Haleter
+Suffoquer
+Transpirer
+Pâlir
+Blêmir
+Verdir
+Rougir
+Noircir
+Jaunir
+Grossir
+Maigrir
+Vieillir
+Rajeunir
+Grandir
+Rétrécir
+Ramollir
+Durcir
+Refroidir
+Réchauffer
+Dégeler
+Congeler
+Décongeler
+Poser un lapin
+Avoir le cafard
+Coup de foudre
+Avoir la chair de poule
+Donner sa langue au chat
+Casser les pieds
+Coûter les yeux de la tête
+Avoir le cœur sur la main
+Faire la grasse matinée
+Raconter des salades
+La tête dans les nuages
+Avoir une faim de loup
+Être dans la lune
+Mettre la main à la pâte
+Tourner autour du pot
+Avoir un poil dans la main
+Se serrer la ceinture
+Jeter l'éponge
+Vendre la mèche
+Noyer le poisson
+Du pain sur la planche
+Mener en bateau
+Tomber à pic
+Être au bout du rouleau
+Voir la vie en rose
+Broyer du noir
+Être fleur bleue
+Avoir la main verte
+Passer une nuit blanche
+Faire chou blanc
+Mettre son grain de sel
+Avoir un coup de pompe
+Prendre la mouche
+Avoir la pêche
+Avoir la banane
+Avoir la patate
+Tomber des nues
+Tenir le haut du pavé
+Couper la poire en deux
+Garder la pêche
+Ramener sa fraise
+Sucrer les fraises
+Haut comme trois pommes
+Compter pour du beurre
+Avoir un cœur d'artichaut
+Appuyer sur le champignon
+Rouge comme une tomate
+Les carottes sont cuites
+C'est la fin des haricots
+Occupe-toi de tes oignons
+Tomber dans le panneau
+Mordre à l'hameçon
+Une mémoire d'éléphant
+Avoir une fièvre de cheval
+À cheval sur les règles
+Têtu comme une mule
+Malin comme un singe
+Doux comme un agneau
+Muet comme une carpe
+Myope comme une taupe
+Fort comme un bœuf
+Lent comme une tortue
+Sale comme un peigne
+Blanc comme un linge
+Pâle comme la mort
+Léger comme une plume
+Bête comme ses pieds
+Beau comme un camion
+Simple comme bonjour
+Bon comme le pain
+Serrés comme des sardines
+Il fait un froid de canard
+Un temps de chien
+Avoir un mal de chien
+Dormir comme un loir
+Dormir comme une marmotte
+Dormir à poings fermés
+Manger sur le pouce
+Courir comme un dératé
+Filer à l'anglaise
+Lever l'ancre
+Prendre le large
+Chercher la petite bête
+Tiré par les cheveux
+Un cheveu sur la langue
+Tenir sa langue
+La langue bien pendue
+Avoir le dernier mot
+En un mot comme en cent
+Casser sa pipe
+Passer l'arme à gauche
+Rendre l'âme
+Six pieds sous terre
+Se retourner dans sa tombe
+Avoir une peur bleue
+Avoir les jetons
+Avoir la frousse
+Avoir froid dans le dos
+Avoir des sueurs froides
+Trembler comme une feuille
+Claquer des dents
+Garder son sang-froid
+Se faire du mauvais sang
+Avoir le sang chaud
+Bon sang de bonsoir
+La tête sur les épaules
+Perdre la tête
+Perdre la boule
+Perdre le nord
+Perdre son latin
+Faire la tête
+Se creuser la tête
+Se creuser les méninges
+Une idée derrière la tête
+Sans queue ni tête
+Coûter un bras
+Baisser les bras
+À bras ouverts
+Bras dessus, bras dessous
+Donner un coup de main
+Prendre en main
+En mettre sa main au feu
+Avoir deux mains gauches
+Se tourner les pouces
+Mettre le doigt dessus
+Obéir au doigt et à l'œil
+Mon petit doigt me l'a dit
+Croiser les doigts
+Jeter un coup d'œil
+Tourner de l'œil
+Faire les gros yeux
+Fermer les yeux
+Sauter aux yeux
+Avoir le nez creux
+Mener par le bout du nez
+Mettre son nez partout
+Au nez et à la barbe
+Casser les oreilles
+Faire la sourde oreille
+Avoir la puce à l'oreille
+Dresser l'oreille
+Les murs ont des oreilles
+L'estomac dans les talons
+Avoir les dents longues
+Avoir une dent contre lui
+Serrer les dents
+Avoir les jambes en coton
+Lever le pied
+De pied ferme
+Avoir bon pied bon œil
+Se lever du pied gauche
+Va te faire cuire un œuf
+Avoir le cœur gros
+De bon cœur
+À contrecœur
+Avoir un cœur de pierre
+Avoir mal au cœur
+Avoir l'esprit ailleurs
+Avoir l'esprit d'escalier
+Reprendre ses esprits
+Rouler sur l'or
+Franc comme l'or
+Payer rubis sur l'ongle
+Payer en monnaie de singe
+C'est monnaie courante
+Ça coûte bonbon
+Ça ne mange pas de pain
+Ça me fait une belle jambe
+Ça tombe sous le sens
+Ça va barder
+Ça roule, ma poule
+À l'aise, Blaise
+Cool, Raoul
+À la tienne, Étienne
+Un peu, mon neveu
+C'est parti, mon kiki
+Comme si de rien n'était
+Comme par hasard
+Comme sur des roulettes
+Ni vu ni connu
+Ni chaud ni froid
+Ni une ni deux
+Ni fait ni à faire
+Tôt ou tard
+Bon gré mal gré
+Vaille que vaille
+Coûte que coûte
+Tant pis pour moi
+Tant mieux pour toi
+Peu importe
+Quoi qu'il en soit
+Quoi qu'il arrive
+Sait-on jamais
+On ne sait jamais
+Mieux vaut tard que jamais
+Jamais deux sans trois
+Qui vivra verra
+Qui dort dîne
+Qui ne dit mot consent
+Qui s'y frotte s'y pique
+Quand le chat n'est pas là
+Les souris dansent
+Chacun son tour
+Chacun ses goûts
+À chacun son métier
+Chaque chose en son temps
+Tout nouveau, tout beau
+Tout feu tout flamme
+Tout compte fait
+Tout bien réfléchi
+Tout à fait d'accord
+Rien ne va plus
+Rien à signaler
+Il faut partir à point
+L'union fait la force
+L'heure, c'est l'heure
+La nuit porte conseil
+Vouloir, c'est pouvoir
+Pas de fumée sans feu
+Il y a anguille sous roche
+Il n'y a pas le feu au lac
+Il n'y a pas de quoi
+Il était une fois
+Il ne manquait plus que ça
+C'est du gâteau
+La cerise sur le gâteau
+C'est du pipeau
+C'est la goutte d'eau
+C'est le bouquet
+C'est la poisse
+C'est la tuile
+C'est pas la mer à boire
+C'est dans la poche
+C'est kif-kif
+C'est le monde à l'envers
+C'est reparti pour un tour
+C'est plus fort que moi
+C'est toujours ça de pris
+C'est mieux que rien
+C'est le moment ou jamais
+C'est bien ma veine
+C'est là que le bât blesse
+Revenons à nos moutons
+Compter les moutons
+Tomber à l'eau
+Se jeter à l'eau
+Mettre l'eau à la bouche
+Suer sang et eau
+Comme deux gouttes d'eau
+Une tempête dans un verre
+Parler de la pluie
+Ennuyeux comme la pluie
+Né de la dernière pluie
+Décrocher la lune
+Demander la lune
+Tomber de la lune
+Lune de miel
+Être dans le brouillard
+Avoir la tête ailleurs
+Être dans de beaux draps
+Être sur les rotules
+Être sur son trente et un
+Être aux anges
+Être au septième ciel
+Tomber du ciel
+À ciel ouvert
+Garder les pieds sur terre
+Redescendre sur terre
+Ventre à terre
+Avoir les nerfs en pelote
+Taper sur les nerfs
+Avoir la boule au ventre
+Avoir des fourmis partout
+Avoir le vent en poupe
+Quel bon vent vous amène?
+Autant en emporte le vent
+Avoir du plomb dans l'aile
+Voler de ses propres ailes
+Battre de l'aile
+À vol d'oiseau
+Un drôle d'oiseau
+Oiseau de mauvais augure
+Avoir un appétit d'oiseau
+Bayer aux corneilles
+Fier comme un paon
+Le chant du cygne
+Être le dindon de la farce
+Poule mouillée
+Se coucher avec les poules
+Se lever au chant du coq
+Appeler un chat un chat
+Nom d'un chien!
+Avoir une faim de lion
+La part du lion
+Se tailler la part du lion
+Fort comme un lion
+Avoir une taille de guêpe
+Une langue de vipère
+Avaler des couleuvres
+La politique de l'autruche
+Un ours mal léché
+Vendre la peau de l'ours
+Crier au loup
+Hurler avec les loups
+Connu comme le loup blanc
+Quand on parle du loup
+Un vieux loup de mer
+À pas de loup
+Faire le singe
+Minute, papillon
+Une araignée au plafond
+Mettre la puce à l'oreille
+Chercher des poux
+Laid comme un pou
+Pas piqué des hannetons
+Quelle mouche te pique?
+Tomber comme des mouches
+Faire mouche
+Tirer les vers du nez
+Nu comme un ver
+Une tête de linotte
+Une cervelle de moineau
+Chercher une aiguille
+De fil en aiguille
+Ne tenir qu'à un fil
+Perdre le fil
+Donner du fil à retordre
+Passer un coup de fil
+Au fil de l'eau
+Tirer son épingle du jeu
+Monter en épingle
+Tiré à quatre épingles
+Brouiller les cartes
+Abattre ses cartes
+Mener la vie de château
+Prendre la porte
+Frapper à la bonne porte
+Balayer devant sa porte
+Entrer par la petite porte
+Faire le mur
+Raser les murs
+Parler à un mur
+Aller droit dans le mur
+Le dos au mur
+Faire tapisserie
+Tomber sur un os
+Trempé jusqu'aux os
+Ne pas faire de vieux os
+Il y a un os
+Sauver sa peau
+Se mettre dans la peau
+Être bien dans sa peau
+Changer de peau
+Faire peau neuve
+Avoir bon dos
+Tourner le dos
+Se mettre à dos
+Avoir les reins solides
+Avoir le ventre creux
+Avoir du cœur au ventre
+Se mettre à table
+Faire table rase
+Sous la table
+Mettre les petits plats
+En faire tout un plat
+En faire tout un fromage
+Cracher dans la soupe
+Gagner son pain
+Pour une bouchée de pain
+Tourner au vinaigre
+Faire vinaigre
+Mi-figue, mi-raisin
+Pour des prunes
+Travailler pour des prunes
+Bête comme chou
+C'est bête comme chou
+Mon petit chou
+Aller planter ses choux
+Raconter des craques
+Raconter sa vie
+Raconter n'importe quoi
+En rester baba
+Passer à la casserole
+Traîner des casseroles
+Remettre le couvert
+Manger son blé en herbe
+Faire un tabac
+Partir en fumée
+Faire long feu
+Mettre le feu aux poudres
+Tirer les marrons du feu
+Avoir le feu sacré
+Être tout feu tout flamme
+Brûler la chandelle
+Brûler les étapes
+Devoir une fière chandelle
+Voir trente-six chandelles
+Tenir la chandelle
+Cervelle bien fraîche
+Mort mais ponctuel
+Mort de rire, pour de vrai
+Encore un lundi sans pouls
+Mon bras est resté là-bas
+J'ai encore perdu un doigt
+Rendez-moi ma mâchoire
+Qui a vu mon oreille?
+Zombie cherche colocataire
+Cerveau à emporter
+Cervelle du jour
+Tartine de cervelle
+Soupe de cervelle maison
+Cervelle sauce moutarde
+Deux cerveaux, sans glace
+Sans gluten, avec cervelle
+Je mords, mais poliment
+Mordre n'est pas jouer
+Grogner n'est pas répondre
+Je grogne, donc je suis
+Je traîne, donc je suis
+Je pourris en silence
+Pourrir avec élégance
+Décomposé mais digne
+Livide mais souriant
+Pâle mais motivé
+Raide mais optimiste
+Froid mais chaleureux
+Mort mais pas pressé
+Mort, mais de bonne humeur
+Mort depuis mardi
+Mort depuis trois semaines
+Décédé, merci de rappeler
+Absent pour cause de décès
+Ouvert même aux zombies
+Zombies bienvenus
+Zombie en télétravail
+Zombie à mi-temps
+Zombie stagiaire
+Zombie du mois
+Zombie de père en fils
+Syndicat des morts-vivants
+Grève des morts-vivants
+Réunion des morts-vivants
+Amicale des morts-vivants
+Chorale du cimetière
+Bal du cimetière
+Pique-nique au cimetière
+Cimetière complet
+Cimetière avec vue
+Tombe à louer, bon état
+Tombe deux pièces, calme
+Cercueil avec rangements
+Cercueil tout confort
+Cercueil d'occasion
+Linceul presque neuf
+Pierre tombale en promo
+Sortie de tombe à minuit
+Retour à la tombe à l'aube
+La nuit des morts fatigués
+L'aube des morts polis
+Les morts font la queue
+Les morts votent aussi
+Les morts ne paient pas
+Les morts dansent mal
+Attention, zombie lent
+Ralentir, zombies
+Zombie droit devant
+Zombie à gauche!
+Derrière toi!
+Ne te retourne pas
+Trop tard, il t'a vu
+Cours, mais cours donc!
+Ne courez pas, marchez
+Fuyez sans vous retourner
+Fermez la porte à clé
+N'ouvrez à personne
+Qui frappe à cette heure?
+Ça gratte à la porte
+Ça grogne dans la cave
+Ça remue au grenier
+Ça sent le moisi
+Ça sent le sapin
+Ça sent le roussi
+Ça sent la cervelle chaude
+Odeur de caveau
+Haleine de caveau
+Haleine de mort-vivant
+Teint de cadavre
+Avoir une mine de déterré
+Une tête d'enterrement
+Froid comme la mort
+Un silence de mort
+Ennui mortel
+Je m'ennuie à mourir
+Mourir d'ennui
+Mourir de faim
+Mourir de rire
+Mourir d'envie
+Plutôt mourir, ah non
+À la vie, à la mort
+Mort de fatigue
+Mort de trouille
+Morte saison
+Nature morte
+Feuilles mortes
+Rire aux éclats
+Rire à gorge déployée
+Larmes de crocodile
+Un zombie élu maire
+Le maire nie être mort
+Un mort gagne à la loterie
+Zombie perdu en forêt
+Un fantôme porte plainte
+Vampire allergique à l'ail
+Momie coincée au guichet
+Momie en grève illimitée
+Squelette recherche emploi
+Squelette sans histoire
+Sorcière perd son balai
+Vampire cherche dentiste
+Zombie cherche cerveau
+Citrouille élue reine
+La lune encore pleine
+Pleine lune ce soir
+Pénurie de cercueils
+Pénurie de cervelle
+Hausse du prix du cerveau
+Le cerveau en solde
+Soldes au cimetière
+Brocante chez les morts
+Météo, brouillard et râles
+Le croque-mort démissionne
+Le fossoyeur est débordé
+Le fossoyeur part en congé
+Un corbeau donne son avis
+Le corbeau avait raison
+Chauve-souris en colère
+Chat noir, mauvais signe
+Minuit sonne, tout grince
+Le plancher grince encore
+La bougie s'éteint
+Plus de piles, bien sûr
+La lampe faiblit
+Le téléphone ne capte pas
+Séparons-nous, bonne idée
+Allons voir à la cave
+J'y vais seul, restez ici
+Je reviens vite, promis
+Il y a quelqu'un?
+C'est sûrement le vent
+Ce n'est que le chat
+Tu as entendu ce bruit?
+Qui a éteint la lumière?
+Ce manoir a l'air charmant
+Passons par le cimetière
+Prenons le raccourci
+La voiture ne démarre pas
+Le brouillard se lève
+La brume avale tout
+Une main sort de terre
+Une main sur ton épaule
+Des pas dans le couloir
+Des yeux dans le noir
+Deux yeux rouges, là-bas
+Un râle derrière la porte
+Un cri dans la nuit
+Un rire sous le lit
+Un souffle dans ton cou
+Une ombre à la fenêtre
+Une silhouette au loin
+Quelqu'un marche là-haut
+Personne n'habite ici
+Le voisin est bizarre
+Le voisin a faim
+Le voisin ne respire plus
+Mon voisin est un zombie
+Ma voisine est un fantôme
+Mon patron est un vampire
+Mon chat est possédé
+Ma plante verte me mord
+Mon grenier est hanté
+Ma cave grogne la nuit
+Maison hantée à vendre
+Fantôme propre et discret
+Fantôme en fin de drap
+Drap blanc, deux trous
+Bouh, dit le fantôme
+Le fantôme a le trac
+Le fantôme rate son effet
+Le vampire a mal aux dents
+Vampire au régime
+Vampire en plein jour
+Le vampire dort debout
+Un cercueil pour deux
+La momie se déroule
+Momie mal emballée
+Papier toilette ou momie?
+Sorcière en panne de balai
+Balai en double file
+Chaudron qui déborde
+Bave de crapaud
+Bave de crapaud bio
+Œil de triton frais
+Aile de chauve-souris
+Queue de lézard séchée
+Potion du jour
+Potion tiède et grumeleuse
+Sortilège raté
+Malédiction du lundi
+Malédiction en cours
+Maudit jusqu'à jeudi
+Ensorcelé par erreur
+Possédé à temps partiel
+Hanté depuis toujours
+Hanté mais bien chauffé
+Hurler à la lune
+Le squelette a froid
+Squelette en pleine forme
+Rien que des os
+Un sac d'os
+Maigre comme un clou
+Os à moelle
+Jusqu'à la moelle
+Glacé jusqu'à la moelle
+Claquer des os
+Squelette bien rangé
+Crâne poli, sourire figé
+Crâne d'œuf
+Bourrage de crâne
+Crâne vide, cœur léger
+Rien dans le crâne
+Tête vide, ventre creux
+J'ai un trou de mémoire
+J'ai un trou dans la tête
+J'ai la tête ailleurs
+J'ai perdu la tête hier
+Garde la tête froide
+Garde ton cerveau pour toi
+Cerveau lent
+Cerveau en vacances
+Cerveau en veille
+Cerveau en compote
+Cerveau disponible
+Mon cerveau fait grève
+Un cerveau pour deux
+Le cerveau de la bande
+Lavage de cerveau
+Remue-méninges
+Matière grise demandée
+Matière grise à volonté
+Buffet de matière grise
+Cervelle à volonté
+Cervelle tiède, encore
+Trop cuite, la cervelle
+Cervelle saignante
+Cervelle et petits légumes
+Tartare de neurones
+Neurones grillés
+Un seul neurone, fatigué
+Mes neurones se touchent
+Appétit d'outre-tombe
+Voix d'outre-tombe
+Humour d'outre-tombe
+Souvenirs d'outre-tombe
+Nouvelles d'outre-tombe
+Bons baisers du caveau
+Carte postale du cimetière
+Le calme du cimetière
+Calme comme une tombe
+Creuser sa propre tombe
+Danser sur les tombes
+Fleurir sa tombe soi-même
+Chrysanthèmes en promo
+Couronne de fleurs fanées
+Ci-gît mon réveil
+Ci-gît ma motivation
+Ici repose mon régime
+Ici repose ma patience
+Repose en paix, ou pas
+Paix à mon âme
+Vendre son âme
+Âme en peine
+Pas âme qui vive
+Âme sensible, s'abstenir
+Corps et âme
+Rendre le dernier soupir
+Pousser son dernier soupir
+Râler, c'est vivre
+Râler même mort
+Je râle, donc je suis
+Grognement du matin
+Grognon avant le café
+Pas avant mon café
+Zombie avant le café
+Zombie après le café aussi
+Café serré, teint blême
+Teint blême, moral d'acier
+Teint verdâtre de saison
+Un peu vert ce matin
+Vert de peur
+Blême comme un linge
+Blanc comme un cachet
+Blanc comme un fantôme
+Gris comme un lundi
+Cernes jusqu'aux genoux
+Des cernes de champion
+Des yeux de merlan frit
+Un œil qui pend
+Garder un œil sur toi
+J'ai l'œil, il est tombé
+Coûter un œil
+Tu veux mon œil?
+Prête-moi ton oreille
+Je suis tout ouïe
+Dormir d'une seule oreille
+L'oreille qui traîne
+Je traîne la patte
+Traîner des pieds
+Traîner la jambe
+Une jambe après l'autre
+Partir sans ses jambes
+À toutes jambes
+Les bras ballants
+Une bande de bras cassés
+Il me manque un bras
+Garde ton bras, merci
+Donne-moi la main
+Je te rends ta main
+Demander sa main
+Un coup de main, pas plus
+La main dans le sac
+Pris la main dans le sac
+Mains froides, cœur absent
+Mains froides, cœur chaud
+Le cœur n'y est plus
+Mon cœur ne bat plus
+Mon cœur bat la chamade
+Haut-le-cœur
+Cœur de pierre tombale
+Sans cœur, vraiment
+Pas de pouls, pas de souci
+Pouls absent, moral bon
+Tension basse, très basse
+À bout de souffle
+Retenir son souffle
+Reprendre son souffle
+Plus de souffle du tout
+Avoir le souffle coupé
+Couper le souffle
+Couper l'appétit
+Bon appétit quand même
+Appétit féroce
+Faim de loup-garou
+Une faim de zombie
+J'ai un petit creux
+J'ai l'estomac qui grogne
+Grignoter entre les repas
+Juste une bouchée
+Une bouchée, pas plus
+Mordre à pleines dents
+Mordre la poussière
+Mordre dans la vie
+Croquer la vie
+Avoir la dent dure
+Avoir les crocs
+Montrer les crocs
+Sourire jusqu'aux oreilles
+Sourire sans dents
+Rire jaune, teint vert
+Se décrocher la mâchoire
+Bâiller à s'en décrocher
+Mâchoire en vadrouille
+Langue pendante
+Tirer la langue
+Ma langue a fourché
+Perdre sa langue
+Le chat a pris ta langue?
+Avaler sa langue
+Avaler de travers
+Avaler la pilule
+Dur à avaler
+Dur à cuire
+Dur comme la pierre
+Dur d'oreille
+Dur de la feuille
+Coriace, le vieux
+Pas frais, le monsieur
+Plus très frais
+Frais comme un gardon
+Frais comme une rose fanée
+Fané mais fier
+Moisi mais joyeux
+Poussiéreux mais présent
+Rouillé mais volontaire
+Vermoulu mais debout
+En lambeaux mais poli
+En morceaux mais à l'heure
+En pièces détachées
+En chair et en os
+Surtout en os
+Plus d'os que de chair
+La chair est faible
+Bien en chair
+Ni chair ni poisson
+Chair fraîche demandée
+Odeur de chair fraîche
+Ça sent le vivant
+Ça sent bon le vivant
+Un vivant, là-bas!
+Vivant repéré
+Vivant à point
+Vivant bien cuit
+Encore un vivant pressé
+Les vivants courent trop
+Les vivants sont bruyants
+Bon vivant, mauvais mort
+Mort ou vif
+Plus mort que vif
+Mort de chez mort
+Tomber raide mort
+Mort de peur
+Mort de honte
+Mort d'inquiétude
+Faire le mort
+Faire le mort, facile
+Réveiller les morts
+Jour des morts
+Le royaume des morts
+Revenir d'entre les morts
+Revenir de loin
+Je reviens de loin
+Le retour du revenant
+Revenant sans bagages
+Un revenant bien élevé
+Spectre de mauvaise humeur
+Spectre sans abonnement
+Apparition surprise
+Apparition ratée
+Esprit, es-tu là?
+Esprit frappeur fatigué
+L'esprit est occupé
+Rappelez plus tard
+Les verres bougent
+Frissons garantis
+Frisson dans le dos
+J'en ai des frissons
+Chair de poule garantie
+Peur de son ombre
+Avoir peur de son ombre
+Plus de peur que de mal
+Même pas peur
+Même pas mal
+Même pas mort
+Presque mort, presque prêt
+À moitié mort
+À demi mort de froid
+Aux trois quarts décomposé
+Légèrement décédé
+Officiellement décédé
+Décédé mais disponible
+Défunt mais courtois
+Feu mon réveil
+Feu mon enthousiasme
+Enterré vivant
+Enterrer le sujet
+Déterrer de vieux dossiers
+Déterré de frais
+Sous terre, il fait bon
+Sous la dalle, la plage
+Caveau familial complet
+Caveau avec jardin
+Crypte tout équipée
+Crypte humide mais calme
+Catacombes par ici
+Visite des catacombes
+Mausolée avec balcon
+La grille est ouverte
+La grille grince
+Le portail claque
+Les volets claquent
+Le vent hurle
+L'orage approche
+Un éclair, puis plus rien
+Coupure de courant
+Panne de lumière à minuit
+Nuit noire, lune rousse
+Nuit de pleine lune
+Nuit sans sommeil
+Nuit d'épouvante
+Soirée d'épouvante
+Film d'horreur du dimanche
+Musée des horreurs
+Train fantôme
+Ville fantôme
+Vaisseau fantôme
+Membre fantôme
+Conducteur fantôme
+Cabinet fantôme
+Château hanté
+Forêt maudite
+Marais brumeux
+Lande déserte
+Chemin creux
+Sentier interdit
+Pont branlant
+Puits sans fond
+Grenier poussiéreux
+Cave voûtée
+Couloir sans fin
+Escalier dérobé
+Porte dérobée
+Passage secret
+Pièce condamnée
+Chambre froide
+Garde-manger vide
+Placard à balais
+Placard à squelettes
+Malle au grenier
+Vieille poupée qui cligne
+Poupée de porcelaine
+Boîte à musique fêlée
+Pendule arrêtée à minuit
+Miroir brisé
+Sept ans de malheur
+Passer sous une échelle
+Toucher du bois
+Trèfle à quatre feuilles
+Patte de lapin
+Fer à cheval
+Porter la poisse
+Oiseau de malheur
+Jour de malchance
+Jamais le vendredi
+Sel renversé
+Parapluie ouvert dedans
+Araignée du matin, chagrin
+Araignée du soir, espoir
+Toile d'araignée
+Nid de frelons
+Nuée de corbeaux
+Vol de chauves-souris
+Hibou sur la branche
+Chouette, une chouette
+Crapaud sur le perron
+Rats dans les murs
+Vers dans la pomme
+Le ver est dans le fruit
+Asticots à volonté
+Mouches en supplément
+Croque-mort souriant
+Pompes funèbres en fête
+Corbillard en double file
+Corbillard d'occasion
+Fossoyeur de père en fils
+Pelle, pioche et patience
+Creuser, toujours creuser
+Creuser le sujet
+Six planches et un coussin
+Entre quatre planches
+Bonjour tout le monde
+Bonne journée quand même
+À tout à l'heure
+À la prochaine fois
+À demain, si tout va bien
+Ça va, et toi?
+On fait aller
+Comme un lundi
+Vivement vendredi
+Vivement les vacances
+Vivement la retraite
+Encore cinq minutes
+J'arrive dans deux minutes
+Je reviens tout de suite
+Je n'ai pas le temps
+J'ai oublié mes clés
+Où sont mes lunettes?
+Qui a pris mon stylo?
+Il n'y a plus de café
+Il n'y a plus de pain
+Plus de papier toilette
+Qui a fini le fromage?
+Passe-moi le sel
+Passe-moi la moutarde
+Un café, s'il vous plaît
+Deux croissants au beurre
+Un pain au chocolat
+Sans sucre, merci
+Avec plaisir
+De rien, vraiment
+Je vous en prie
+Pardon, excusez-moi
+Désolé pour le retard
+Désolé, j'étais mort
+Excusez mon teint
+Veuillez patienter
+Merci de votre patience
+Ne quittez pas
+Votre appel est important
+Tapez un, puis dièse
+Le train aura du retard
+Grève surprise demain
+Attention à la marche
+Chien méchant, chat pire
+Défense d'entrer
+Prière de ne pas mordre
+Ne pas nourrir les zombies
+Zombie tenu en laisse
+Interdit de grogner ici
+Sortie de secours
+Issue de secours bloquée
+Ascenseur en panne
+Prenez l'escalier
+Fermé le lundi
+Ouvert le dimanche
+Retour dans cinq minutes
+Parti déjeuner
+Service compris
+Pourboire apprécié
+Satisfait ou enterré
+Garanti sans fantômes
+Fait maison, promis
+Il fait beau aujourd'hui
+Il va pleuvoir, je le sens
+Il pleut encore
+Quel temps de chien
+Quelle chaleur!
+Quelle drôle d'idée
+Quelle bonne surprise
+Quelle histoire!
+Quel culot!
+Quel dommage
+Quelle horreur!
+Quelle belle journée
+Tu as bonne mine
+Tu as mauvaise mine
+Tu as l'air fatigué
+Tu as maigri, non?
+Tu as perdu un bras
+Tu as quelque chose là
+Tu as vu l'heure?
+Tu plaisantes, j'espère
+Tu m'étonnes
+Tu exagères un peu
+Tu vas attraper froid
+Mets ton écharpe
+Mange ta soupe
+Finis ton assiette
+Range ta chambre
+Lave-toi les mains
+Brosse-toi les dents
+Dis bonjour à la dame
+Pas la bouche pleine
+Tiens-toi droit
+Ferme la fenêtre
+Éteins la lumière
+Baisse le son
+Parle plus fort
+Parle moins vite
+Répète après moi
+Je n'ai rien compris
+Je ne sais pas trop
+Je n'en sais rien
+Je m'en doutais
+Je te l'avais dit
+Je le savais bien
+Je n'y suis pour rien
+Je n'ai rien vu
+Ce n'est pas ma faute
+Ce n'est pas grave
+Ce n'est pas si mal
+Ce n'est que le début
+Ce n'est pas sorcier
+Ce n'est pas la joie
+Ce n'est pas mon jour
+Pas aujourd'hui, merci
+Pas de panique
+Pas de chance
+Pas de souci
+Pas mal du tout
+Pas si vite!
+Pas question!
+Pas un mot de plus
+Pas un chat dans la rue
+J'ai faim, encore
+J'ai soif, bizarrement
+J'ai froid aux pieds
+J'ai mal partout
+J'ai mal aux cheveux
+J'ai un mot d'excuse
+J'ai raté mon bus
+J'ai oublié mon parapluie
+J'ai oublié ton prénom
+J'ai oublié de respirer
+J'ai changé d'avis
+J'ai tout mon temps
+J'ai déjà donné
+J'ai vu pire
+J'ai connu mieux
+J'ai une petite forme
+Le moral à zéro
+Le moral au beau fixe
+On verra bien demain
+On verra ça plus tard
+On en reparlera
+On n'est pas rendus
+On n'est pas aux pièces
+On n'a pas toute la nuit
+On se calme
+On se dépêche!
+On se tient au courant
+On se rappelle
+On fait comme on a dit
+On ne change rien
+On y va doucement
+On y va ou pas?
+On mange quoi ce soir?
+On mange qui ce soir?
+Qu'est-ce qu'on mange?
+Qui veut du dessert?
+Qui vient dîner?
+Tu restes dîner?
+Reste dîner, j'insiste
+Il reste de la tarte
+Il reste du gratin
+Il reste un doigt de crème
+Le gratin est froid
+La soupe est servie
+La soupe est froide
+À table, les enfants!
+À table, les morts!
+Le dîner est servi
+Le dîner court encore
+Mon repas s'est enfui
+Mon dîner a des jambes
+Le plat du jour s'échappe
+Menu enfant disponible
+Formule midi à volonté
+Entrée, plat, cerveau
+Fromage ou dessert?
+Fromage et dessert
+Du rab, s'il vous plaît
+Encore un peu de sauce
+Trop salé, ce randonneur
+Un peu fade, ce touriste
+Ça manque de sel
+Sans ail, par pitié
+C'est tiède, renvoyez
+C'est un peu ferme
+C'est mou, mais bon
+C'est bon mais ça court
+Ça se mange sans faim
+Ça cale bien
+Ça croustille
+Ça colle aux dents
+Ça passe ou ça casse
+Ça ne me dit rien
+Ça me dit quelque chose
+Ça me rappelle quelqu'un
+Ça me revient
+Ça me dépasse
+Ça me fatigue
+Ça m'est égal
+Ça m'arrange
+Ça m'étonnerait
+Ça dépend des jours
+Ça dépend du vent
+Ça ira mieux demain
+Ça va mieux en le disant
+Ça va sans dire
+Ça va de soi
+Ça va chauffer
+Ça va mal finir
+Ça finit toujours mal
+Ça commence bien
+Ça commence à bien faire
+Ça suffit comme ça
+Ça fait un bail
+Ça fait une paye
+Ça fait longtemps
+Ça fait froid dans le dos
+Ça fait désordre
+Ça fait mauvais genre
+Ça ne se fait pas
+Ça se discute
+Ça se tient
+Ça se voit tant que ça?
+Ça saute aux yeux
+Ça crève les yeux
+Ça tombe bien
+Ça tombe mal
+Ça tombe en morceaux
+Ça part en miettes
+Ça ne tient plus
+Ça tient par habitude
+Ça gratte un peu
+Ça chatouille
+Ça pique les yeux
+Ça repoussera
+Ça ne repoussera pas
+Ça se recolle, non?
+Un point de colle et hop
+Un bout de ficelle suffira
+Un peu de patience
+Un peu de tenue
+Un peu de silence, enfin
+Un instant, je vous prie
+Une minute de silence
+Une seconde, j'arrive
+Deux secondes!
+Trois fois rien
+Quatre à quatre
+Cinq sur cinq
+Six pieds de long
+Sept fois sur dix
+Huit heures de sommeil
+Neuf vies comme les chats
+Onze heures sonnent
+Minuit moins une
+Minuit passé
+Il est tard
+Il est trop tôt
+Il est l'heure d'y aller
+Il se fait tard
+Il fait nuit noire
+Il fait frisquet
+Il fait lourd
+Il fait bon vivre ici
+Il fait bon mourir ici
+Il y a du monde
+Il y a foule au cimetière
+Il y a du brouillard
+Il y a un courant d'air
+Il y a comme un froid
+Il y a comme un défaut
+Quelque chose cloche
+Quelque chose me chiffonne
+Quelque chose bouge
+Quelqu'un a sonné
+Quelqu'un a toussé
+Quelqu'un a mordu Michel
+Personne n'a rien vu
+Personne ne bouge
+Personne n'est parfait
+Nul n'est parfait
+Tout le monde descend
+Tout le monde dehors
+Tout le monde a faim
+Tout le monde se tait
+Tout va bien se passer
+Tout va très bien
+Tout est sous contrôle
+Tout est calme, trop calme
+Tout se passe comme prévu
+Rien de grave
+Rien de cassé?
+Rien dans les mains
+Rien dans les poches
+Rien à déclarer
+Rien à voir, circulez
+Rien que ça!
+Rien n'y fait
+Rien ne presse
+Rien ne m'étonne plus
+Plus rien ne m'étonne
+Plus jamais ça
+Plus vite que ça!
+Plus on est de fous
+Plus dure sera la chute
+Moins vite, je boite
+Moins fort, je dors
+Moins de bruit, merci
+Doucement le matin
+Doucement, je suis fragile
+Doucement, ça se détache
+Attention, ça glisse
+Attention aux doigts
+Attention à la tête
+Attention, chute de bras
+Attention, sol glissant
+Attention, mort distrait
+Prudence, brouillard épais
+Méfiance, il sourit
+Gare aux morsures
+Sauve qui peut
+Chacun pour soi
+Après moi le déluge
+À la bonne heure
+À la bonne franquette
+À la queue leu leu
+À la une, à la deux
+À la va-vite
+À la belle étoile
+Dormir à la belle étoile
+À la tombée de la nuit
+À la nuit tombée
+À la lueur d'une bougie
+À la lumière de la lune
+À la vôtre!
+À vos souhaits
+À tes souhaits, vieux
+À votre service
+À votre bon cœur
+À qui le tour?
+À qui est ce bras?
+À qui est cette jambe?
+À toi de jouer
+À moi la cervelle
+À nous deux
+À un de ces jours
+À tout jamais
+À perte de vue
+À tombeau ouvert
+Rouler à tombeau ouvert
+À tort et à travers
+À tort ou à raison
+Chanter à tue-tête
+À cor et à cri
+À pas de tortue
+À pas comptés
+À petits pas
+À pas lents, très lents
+À fond de train
+À fond les ballons
+À toute vitesse
+À tâtons dans le noir
+À l'aveuglette
+À la dérive
+À l'abandon
+À l'improviste
+À la sauvette
+À l'ancienne
+À l'eau de rose
+À la bonne adresse
+À côté de la plaque
+À côté de ses pompes
+À deux doigts
+À deux doigts de mordre
+À deux pas d'ici
+À dormir debout
+À couper le souffle
+À couper au couteau
+À s'y méprendre
+À prendre ou à laisser
+À manger et à boire
+À boire et à manger
+À moitié prix
+À moitié vide
+À moitié plein
+À moitié convaincu
+À vrai dire
+À mon humble avis
+À ce qu'il paraît
+À ce train-là
+À malin, malin et demi
+À bon chat, bon rat
+À bon entendeur, salut
+À cœur vaillant
+À contre-courant
+À contre-jour
+À charge de revanche
+Je te revaudrai ça
+Je ne suis pas d'ici
+Je ne fais que passer
+Je passais par là
+Je cherche la sortie
+Je cherche mes mots
+Je cherche mon pied
+Je cherche un médecin
+Je vous dérange?
+Je ne vous dérange pas?
+Je peux vous aider?
+Je peux goûter?
+Je peux avoir un bout?
+Je prends la même chose
+Je prends celui de gauche
+Je vais y réfléchir
+Je vais me coucher
+Je vais me recoucher
+Je dors debout
+Je tombe de sommeil
+Je tombe en ruine
+Je tombe en morceaux
+Je me sens tout chose
+Je me sens patraque
+Je me sens vidé
+Je me sens observé
+Je ne suis pas du matin
+Je ne suis pas du soir
+Je ne suis pas contagieux
+Je suis presque inoffensif
+Je suis en retard
+Je suis déjà en retard
+Je suis à la bourre
+Je suis débordé
+Je suis à plat
+Je suis au bout du rouleau
+Je suis sur les rotules
+Je suis lessivé
+Je suis mort de fatigue
+Je suis mort, tout court
+Je suis mort, mais ça va
+Je suis là pour le buffet
+Je suis venu en paix
+Je viens pour l'annonce
+Je viens de loin
+Je viens du cimetière
+Je sors de terre
+Je sors prendre l'air
+Je sors, ne m'attendez pas
+Ne m'attends pas
+Ne bougez plus
+Ne bouge pas, j'arrive
+Ne dis rien
+Ne dites rien à ma mère
+Ne faites pas attention
+Ne faites pas cette tête
+Ne fais pas l'innocent
+Ne fais pas le malin
+Ne le prends pas mal
+Ne le prenez pas mal
+Ne t'en fais pas
+Ne vous en faites pas
+Ne vous gênez pas
+Ne vous dérangez pas
+Ne te gêne surtout pas
+Ne me regarde pas comme ça
+Ne me tente pas
+Ne me mords pas
+Ne mords pas la main
+Ne mords pas tes camarades
+N'aie pas peur
+N'ayez crainte
+N'en parlons plus
+N'en jetez plus
+N'importe quoi
+Nous voilà bien
+Nous voilà beaux
+Nous y voilà
+Nous sommes cernés
+Nous sommes faits
+Nous sommes complets
+Nous sommes fermés
+Nous fermons à minuit
+Vous êtes ici
+Vous êtes le suivant
+Vous êtes en retard
+Vous êtes bien pâle
+Vous êtes sûr de vous?
+Vous avez l'heure?
+Vous avez du feu?
+Vous avez un cerveau?
+Vous avez réservé?
+Vous avez de la monnaie?
+Vous avez une belle tête
+Vous sentez bon
+Vous permettez?
+Voulez-vous danser?
+Voyons voir
+Voyons ça de plus près
+Voilà autre chose
+Voilà qui est fait
+Voilà le travail
+Voilà, voilà
+Et voilà le travail
+Et puis quoi encore?
+Et patati et patata
+Et ainsi de suite
+Et tout le tralala
+Et tout le tintouin
+Et avec ceci?
+Et que ça saute!
+Et plus vite que ça
+Et moi, alors?
+Et un cerveau, un!
+Mon chat me juge
+Le chat complote
+Le pigeon me regarde
+Les pigeons savent tout
+La plante verte me déteste
+Mon frigo fait un bruit
+Le lundi n'existe pas
+La baguette est une arme
+Je pense, donc je grogne
+Où vont les chaussettes?
+La lune me suit
+Mon ombre est en retard
+Mon reflet me fait la tête
+J'ai rêvé d'un escalier
+J'ai parlé à une chaise
+La chaise n'a rien répondu
+Le grille-pain me comprend
+L'escargot a doublé le bus
+Un escargot très pressé
+Une tortue en retard
+Une vache sur le toit
+Un canard en costume
+Un pigeon en cravate
+Un hérisson philosophe
+Une grenouille diplômée
+Un poisson rouge inquiet
+Un lapin très ponctuel
+Un hibou insomniaque
+Le mouton à cinq pattes
+Monter sur les planches
+Mouton noir
+Marée noire
+Idées noires
+Fleur bleue
+Cordon bleu
+Heure bleue
+Vert de rage
+Tapis rouge
+Alerte rouge
+Liste rouge
+Page blanche
+Voix blanche
+Bonnet blanc
+Matière grise
+Triste mine
+Mine de rien
+Pâle figure
+Tête de mule
+Tête de lard
+Tête de mort
+Tête brûlée
+Coude à coude
+Petit à petit
+Pied à terre
+Main de fer
+Feu de paille
+Feu de joie
+Pot de colle
+Pot aux roses
+Pot de terre
+Découvrir le pot aux roses
+Peau de vache
+Faim de loup
+Vie de chien
+Mal de chien
+Mal de crâne
+Mal du pays
+Mal de dents
+Mal au ventre
+Mal en point
+Œil de bœuf
+Nid de poule
+Fine mouche
+Puce savante
+Saut de puce
+Saut de carpe
+Au saut du lit
+Chat perché
+Chat échaudé
+Coq en pâte
+Oie blanche
+Bête de scène
+Bête de somme
+Bête de foire
+Histoire à dormir debout
+Sans histoire
+Sans rancune
+Sans un bruit
+En cachette
+En catimini
+En lambeaux
+En morceaux
+En fin de vie
+En tout bien tout honneur
+En route, mauvaise troupe
+Dernier étage
+Dernier avis
+Premier rôle
+Premier cri
+Premier pas
+Bon débarras
+Bon à savoir
+Bonne chance
+Bonne route
+Bonne soirée
+Bonne humeur
+Bonne année
+Bonne poire
+Mauvaise foi
+Mauvais œil
+Mauvais sang
+Mauvais rêve
+Mauvais signe
+Mauvais goût
+Mauvais poil
+Mauvais pas
+Beau parleur
+Beau joueur
+Belle lurette
+Belle plante
+Belle affaire
+Belle prise
+Mourir de sa belle mort
+Grand froid
+Au grand jour
+Grand ménage
+Grand écart
+Grand frisson
+Petit malin
+Petit joueur
+Petit doigt
+Petite nature
+Petite mine
+Petite faim
+Petite forme
+Petite santé
+Gros chagrin
+Grosse légume
+Vieux garçon
+Vieux grigou
+Vieux débris
+Vieux manoir
+Faux départ
+Faux espoir
+Fausse piste
+Fausse alerte
+Fausse route
+Fausse barbe
+Fausses dents
+Vrai de vrai
+Vrai ou faux
+Haut les mains
+Haut la main
+Bas les pattes
+Bas de laine
+Tour de main
+Tour de force
+Tour de magie
+Tour de piste
+Tour de table
+Tour de cou
+Tour de garde
+Mauvais tour
+Jouer un tour
+Quart de tour
+Bout de chou
+Bout du monde
+Bout du nez
+Fin de série
+Fin de partie
+Fin de mois
+Fin du monde
+Fin gourmet
+Mot de la fin
+Mot de passe
+Mot pour mot
+Grands mots
+Jeu de main
+Jeu de dupes
+Jeu de piste
+Jeu de cartes
+Jeu de dames
+Hors service
+Hors de prix
+Hors du commun
+Hors de question
+Hors de danger
+Hors de portée
+Élections au cimetière
+Le défunt conteste sa mort
+Un zombie rate son train
+Un zombie passe son permis
+Zombie recalé au permis
+Le fantôme paie son loyer
+Un spectre hante la mairie
+Vampire refoulé à la plage
+Le vampire boude l'ail
+Une momie perd le fil
+Sorcière verbalisée en vol
+Citrouille géante en fuite
+Épouvantail licencié
+L'épouvantail fait peur
+Éclipse reportée à lundi
+Minuit avancé d'une heure
+Le cimetière ouvre un bar
+Cantine, cervelle au menu
+La cantine manque de bras
+Le boulanger a disparu
+Le facteur ne passe plus
+Le facteur a été mordu
+Le docteur est en retard
+Le docteur est au menu
+Le dentiste a peur
+La concierge a tout vu
+La voisine a tout entendu
+Le curé a pris la fuite
+Héritage, un manoir hanté
+Le jardinier creuse encore
+Le jardinier en sait trop
+Le majordome est suspect
+L'enquête piétine
+Aucun témoin vivant
+Le témoin a perdu la tête
+Mystère au vieux lavoir
+Cris dans le clocher
+Treize à table
+La treizième chaise
+La chambre treize
+Rendez-vous à minuit
+Rendez-vous manqué
+Rendez-vous au caveau
+Dîner aux chandelles
+Dîner aux chandelles, seul
+Soirée pyjama au manoir
+Thé dansant des revenants
+Tango des squelettes
+Valse lente, très lente
+Danse macabre
+Slow macabre
+Concert de râles
+Solo de grognements
+Chœur des trépassés
+Karaoké d'outre-tombe
+Belote au cimetière
+Pétanque avec des crânes
+Tu tires ou tu pointes?
+Cache-cache dans le noir
+Un, deux, trois, soleil
+Chat, c'est toi le mort
+Trois petits chats
+Pomme de reinette
+Une souris verte
+Loup, y es-tu?
+Je mets mes chaussettes
+Tire la chevillette
+La bobinette cherra
+Ils vécurent morts
+Fin de l'histoire
+Suite au prochain épisode
+La suite demain
+À suivre, lentement
+Vous êtes le 1000e mordu, bravo!
+Votre congé maladie est définitif
+Ce canard a un regard de tueur
+Je t'ai dans la peau, avec trois autres
+Les murs ont aussi des oreilles
+Le pont craque sous nos pas
+Capricorne: la cave vous appelle
+La tortue a enfin semé le zombie
+Le pendu donne l'heure exacte
+Le corbeau me doit de l'argent
+Ne t'inquiète pas, ça ne mord presque pas
+Le paradis affiche complet, voyez en bas
+Chambre 13, étage 4, aucun retour
+Vous venez souvent dans ce caveau?
+Pruneau cru, pruneau cuit, pruneau cru
+Ne sortez jamais sans votre mâchoire
+Sortie 2 km, zombies 200 m, courage!
+Le chien hurle à la mort, au mort
+La concierge sait tout, absolument tout
+Votre bras est tombé, monsieur
+Les asticots font la grasse matinée
+Nul n'est prophète en son cimetière
+La veuve compte les cuillères
+Un mort ne fait pas le printemps
+Ce cidre a un goût de cimetière
+Le fossoyeur prend sa pause café
+Sont-elles sèches, archi-sèches?
+Le chef a brûlé la soupe aux yeux
+En avril, ne perds pas ton fil
+Le plateau de fromages mord les clients
+Un fantôme éternue dans le mur
+Un œil roule sous le buffet
+Votre parfum sent la peur, j'adore
+Mordre ou ne pas mordre, quelle question
+Mesure: 2 m de long, 6 pieds sous terre
+Noël au balcon, Pâques au tombeau
+Niveau 9: tout le monde est mort?
+La météo annonce une pluie de cendres
+Évitez les miroirs le lundi
+Encore un pas, et je crie très poliment
+Le petit dernier a mordu la maîtresse
+Comme on fait sa tombe, on se couche
+Le ridicule ne tue pas, moi si
+Le téléphone ne capte plus, évidemment
+Un cri lointain, puis un grand silence
+On se fait la bise ou on se mord?
+Offre: 3 nuits au manoir, 0 lendemain
+Le bouc me regarde trop fixement
+Le verglas rend la poursuite ridicule
+Le cousin Léon vit dans un bocal
+Dis, papi: c'est quand qu'on te déterre?
+Cet escalier compte une marche de trop
+Mon médecin me trouve en pleine mort
+Il est mort de peur, puis de faim
+La soupe aux orties est tiède
+Mes dents claquent en cadence
+Dites non au miroir qui vous parle
+Faute de grives, on mange des merles
+Les moutons comptent les insomniaques
+Ne répondez pas au téléphone hanté
+Tonton ronge son frein et un os
+Chassez le naturel, il revient au galop
+Les nouilles rampent hors du bol
+Le peintre repeint tout en rouge
+Une main froide se pose sur ton épaule
+Besoin de 8h de sommeil, eu 800 ans
+Au clair de la lune, mon ami le zombie
+Rien à déclarer, sauf trois crânes
+Balance: pesez bien vos derniers mots
+Cimetière complet, revenez demain
+On se connaît? Vous sentez familier
+Votre barricade est jolie mais inutile
+Le lundi matin sent le formol
+La baignoire se remplit toute seule
+Le manoir hanté cherche un locataire
+Le service comptable hurle dans le noir
+Ce fromage est plus vivant que moi
+Dimanche: repos éternel, comme toujours
+Non, non, non: pas la cave, pas encore!
+Fragile: contient un grand-père
+Ma retraite, je la prends au caveau
+Mon bras droit a démissionné
+La pendule du salon recule chaque nuit
+Le facteur sonne toujours trois fois
+Rendez-moi ma main, je vous prie
+Pierre qui roule n'amasse pas mousse
+Mon ombre est partie sans moi
+La crêpe est retombée sur le fantôme
+Ma sœur parle seule, quelqu'un répond
+On a frappé, mais personne ne vit ici
+Note à moi-même: racheter des doigts
+Mieux vaut prévenir que guérir
+Qui sème le vent récolte la tempête
+La bonne a vu passer le spectre
+Asseyez-vous, je vous garde une côte
+Appartement 3 pièces, 7 fantômes, calme
+N'ouvrez jamais ce placard
+Ravi de vous rencontrer avant le dîner
+C'était sûrement le chat, dit le suivant
+Bébé a dit son premier mot: cerveau
+Araignée du soir, encore à boire
+Ne signez rien avec votre propre sang
+Il pleut des grenouilles sur la Normandie
+La porte grince, c'est son métier
+Elle a épousé un courant d'air
+Offrez des fleurs, pas des chrysanthèmes
+Bébé a fait ses dents sur mon tibia
+Est-ce que ça mord? Oui, mais gentiment!
+Recette: 2 œufs, 1 œil, 300 g de sel
+Rendez les crânes empruntés
+Envoyez le rapport avant de mourir
+Creusez bien droit, pas en biais
+Quelqu'un gratte sous le plancher
+Recousez vos plaies avec du fil solide
+Pas de bras, pas de chocolat
+Ne vous séparez surtout pas, dit le naïf
+Trouvé: une main, réclamer à l'accueil
+Le patron veut des résultats avant minuit
+Ne léchez pas les survivants
+Cancer: restez sous la couette
+La citrouille ne deviendra pas carrosse
+Mon miroir refuse de me montrer
+Mort un jour, mort toujours
+Ne perdez pas la tête en route
+Le cercueil grince, moi aussi
+Prudence: chute de membres
+Le crapaud attend toujours sa princesse
+Le tonnerre gronde, mon ventre aussi
+Mon âme est en solde, moins la garantie
+Mon parapluie s'est retourné contre moi
+Les murs suintent une confiture étrange
+Le prince charmant sent le crapaud
+Le métro est bondé de revenants
+Le vent du nord apporte une odeur de cave
+Mon cousin vit dans le congélateur
+Mort qui rit, vivant qui fuit
+Trop grogner nuit à la santé
+Ne mordez jamais plus gros que vous
+Ma cousine sort avec un épouvantail
+Fruits frais, fruits frits, fruits cuits
+Les tombes sont vides, les rues pleines
+Votre chapeau est mangé aux mites
+La brioche a moisi en chantant
+Rendez-vous à 23h59, pas avant!
+La serrure me regarde passer
+Elle hurle, il grogne, tout va bien
+Le ver vert va vers le verre vert
+Les absents ont toujours tort
+Les escargots se sont enfuis en courant
+Ouvert la nuit, fermé à l'aube
+La purée du jour est très grumeleuse
+L'école du village enseigne le grognement
+Elle a souri, puis sa mâchoire est tombée
+La mousse au chocolat a bougé toute seule
+Mieux vaut tard que jamais mort
+Ce cadavre a vraiment bonne mine
+Compte à rebours: 3, 2, 1, grrr!
+Le bébé rampe encore au plafond
+Les archives respirent encore
+Un cri dans la nuit, puis un rot
+Lion: quelqu'un convoite votre crinière
+Esprit, es-tu là? Non, je suis en pause!
+Un mort bien élevé dit merci
+Un corbeau vole mon sandwich
+Scorpion: piquez avant d'être mordu
+Loin des yeux, loin du cœur
+Le dossier a mordu la juriste
+La faucheuse prend le métro bondé
+Vous êtes sûr? Certain? Alors, à table!
+Est-ce un oiseau? Un avion? Non: un bras!
+Pas pressés, nous sommes déjà morts
+Je travaille comme un mort-vivant
+Chacun son crâne, chacun son ver
+Jour 3: plus de café, 100% de panique
+Les araignées tissent mon nouveau pull
+C'est en mordant qu'on devient zombie
+Le notaire sent la naphtaline
+La confiture de mûres a mûri
+La pleine lune me donne des démangeaisons
+Le cimetière ferme pour travaux
+Page 13: ne lisez pas la page 14!
+Le marais rote de grosses bulles
+Le mort du fond réclame du sel
+Pic et pic et colégram, le zombie a faim
+Le fleuriste vend des couronnes
+Garçon, mon steak vient de gémir
+Attention: 220 volts, 0 survivant!
+La maîtresse a fui par la fenêtre
+Offre spéciale: deux cercueils, un clou
+Le rat des champs fuit la ville
+Votre cerveau sent vraiment bon
+Pas de tête, pas de migraine
+À vendre: manoir, fantôme inclus
+Je mords, donc je suis, voilà tout
+Sur le pont d'Avignon, on y mord tous
+La momie déroule lentement ses souvenirs
+Ma voisine promène son squelette
+Le croque-mort mesure tous ses invités
+La clé ouvre une porte inexistante
+La chauve-souris dort la tête en bas
+Buvez de l'eau, même décédé
+Total: 13 morts, 12 retours, 1 flemme
+Mamie cache une hache sous le lit
+Le monstre du placard paie un loyer
+Le fisc fixe exprès chaque taxe fixe
+La lampe de chevet a peur du noir
+Abondance de cerveaux ne nuit pas
+Les morts vont toujours par deux
+Loto: 6 numéros, 6 pieds sous terre
+Sans vouloir vous commander, courez
+Faites revenir l'oignon, pas le mort
+La horde fait la queue au pain
+Mon vélo grince comme un cercueil
+Faim de zombie, fin du village
+Mangez un seul vivant à la fois
+Ma jambe est restée dans le métro
+Gardez vos membres dans un endroit frais
+Bilan: 1 bras cassé, 2 perdus, ça va!
+L'hiver sera long, froid et affamé
+Je cherche mon œil gauche depuis hier
+Le vampire a peur de son dentiste
+Mon lit a mangé une chaussette
+Personne ne vient à mes funérailles
+La gare est hantée par un contrôleur
+Ils reviennent chaque nuit sans prévenir
+Cinq chiens chassent six chats
+La lune rit derrière un nuage
+La nuit porte conseil, paraît-il
+Prenez un mort pour la route
+Le camembert a quitté le plateau
+Le riz colle, le mort aussi
+Mon âne refuse d'avancer, moi aussi
+Le vent hurle des prénoms démodés
+Le chat noir passe sous une échelle
+À chaque jour suffit sa peine
+Il y a quelqu'un dans le puits, encore
+Garçon, il y a un survivant dans ma soupe
+Le comptable compte ses côtes
+Le linceul a rétréci au lavage
+Mon chat a ramené un pied humain
+Tension: 0 sur 0, pouls: absent, parfait!
+Ce rôti porte un vieux tatouage
+Tarif: 12 cerveaux, remise de 50%!
+Quel beau temps pour sortir de terre
+Finissez d'abord votre voisin
+La fête foraine ne ferme plus jamais
+Le cimetière ferme à minuit pile
+Le boucher garde ses secrets au frais
+La poupée a changé de place
+Traversez dans les clous, même décédé
+Ma grand-mère court plus vite que toi
+Les portraits te suivent du regard
+Un clou chasse l'autre, un mort aussi
+Le bureau ferme pour toujours
+Cette taxe fixe excessive exaspère
+Arrivée: 1er, le zombie. 2e: personne
+Un pêcheur pêchait sous un pêcher
+Ma voiture démarre toute seule
+La brume monte du marais sans se presser
+Colis de 12 kg: ne pas ouvrir, ça bouge!
+Santé! Enfin, façon de parler, bien sûr!
+Le bouillon de crâne refroidit
+Quand le chat dort, les souris dansent
+On se retrouve tous dans la bibliothèque
+Le hamster complote dans sa roue
+Un cerveau bien rangé se retrouve vite
+Ma chandelle est morte, moi aussi, tiens!
+Je me décompose avec élégance
+Un éclair fend le vieux chêne
+Le maire inaugure une fosse commune
+Mauvaise nouvelle: le grenier, non
+Enchanté, je m'appelle Grrr
+La pause déjeuner dure une éternité
+Petit à petit, l'oiseau fait son nid
+Ne lisez pas le latin à voix haute
+Promenons-nous dans les bois, sans loup
+Du boudin noir, comme mon âme
+Mordez toujours avec modération
+L'argent ne fait pas le bonheur
+La photocopieuse a mordu le stagiaire
+Le miroir retient son souffle
+Ils ont mangé le guide touristique
+Le stagiaire a disparu, tant pis
+Classe de 30 élèves, 29 zombies, 1 prof
+Ma tante collectionne les dentiers
+Qui a éteint? Pas moi, dit le mort
+N'acceptez jamais les bonbons d'un clown
+Le dentiste arrache des aveux
+Réunion à neuf heures dans la crypte
+Chaque crâne a son couvercle
+Les jumeaux se partagent un seul cerveau
+Je suis mort, mais ponctuel
+Un hurlement réveille la poule
+Je hante cette maison à mi-temps
+Pas de nouvelles, bonnes nouvelles
+Nous sommes légion, et nous avons faim
+Une tartine de vase au beurre
+Merci de ne pas hanter la salle de pause
+Le civet de lapin a rendu l'âme
+Ce tunnel n'a pas de sortie
+Le lapin blanc est très en retard
+Le piano joue seul un air très triste
+Attention: sol glissant, sang frais
+Fais-moi confiance, j'ai vu les films
+La chenille rêve d'un linceul
+Mon furet a creusé jusqu'au caveau
+Ma résurrection tombe un jour férié
+Je vous dérange en pleine fuite?
+Une vache normande rumine sa vengeance
+Je vais voir à la cave, dit la victime
+Qui grogne tôt mord bien frais
+Poids: 42 kg, dont 3 kg de vers
+Quoi? Déjà minuit? Zut, je me décompose!
+La vipère siffle une valse lente
+La voisine tricote un linceul
+Tombe 666, allée 13, sonnez 2 fois
+La boulangère a les mains froides
+Ne chatouillez pas la momie
+Je reviens tout de suite, dit-il, à tort
+La poste a égaré mon faire-part de décès
+Qui vivra verra, dit le mort
+Le héros trébuche toujours au pire moment
+La porte du fond respire fort
+Ma valise contient un inconnu
+La gargouille bâille pendant la messe
+La roue sur la rue roule, la rue reste
+L'horloger remonte le temps perdu
+Ma quiche lorraine a repris connaissance
+Trois tortues trottaient sur un trottoir
+Mon voisin grogne en dormant
+Les cordonniers sont mal chaussés
+Il fait un froid de tombeau ici
+Le vampire déteste les lundis
+Ticket 404: cerveau introuvable
+Ils reviennent pour le dessert
+Tu cours vite pour un repas
+Les cornichons flottent, l'air louche
+La marée monte avec quelques noyés
+Halte-là! Qui va là? Un mort? Ah, passez!
+La goule a fini tous les restes
+La cantine sert du stagiaire le vendredi
+Code 0000: la crypte s'ouvre, zut!
+Mon dentiste refuse de me soigner
+La sonnette retentit, il n'y a personne
+Après la pluie, le beau temps
+Le dernier bus est parti avec les vivants
+Aucune raison de paniquer, sauf celle-ci
+Ma sœur a épousé un épouvantail
+Un vent froid lit mes pensées
+La tante Agathe flotte au salon
+Le soleil a pris un long congé
+Gagnez 1 cercueil, 2 clous, 3 fleurs!
+Ma belle-mère fait peur même aux zombies
+Je perds mes cheveux et un œil
+Le lundi, même les morts soupirent
+Oh! Un bras. Ah! Le mien. Tant pis!
+Le service des décès est fermé
+Avez-vous l'heure? Oui: c'est la vôtre!
+Tu dors? Non. Tu es mort? Un peu, oui!
+Ils vécurent morts et eurent faim
+Le cierge fond plus vite que moi
+Elle tricote avec des tibias
+La boulangerie vend du pain de minuit
+Entrée libre, sortie incertaine
+Le pompier arrose les zombies
+Une mouche a pondu sur le roi
+Les grenouilles tombent du ciel clair
+Mon banquier me saigne à blanc
+Le temps passe, les zombies restent
+Le tableau du salon saigne du nez
+Ce bouillon a un goût de déjà-vu
+Note: 2 sur 20, a mordu le jury
+Elle a vu un fantôme, il a rougi
+Rien ne sert de courir, il faut mordre
+Le frigo ronronne une berceuse sinistre
+Écoutez toujours la vieille du village
+Rappelle-toi: vise la tête, pas le pied!
+Je ne voudrais pas vous retenir, mais si
+Ce pigeon apporte de mauvaises nouvelles
+La raison du plus mort est la meilleure
+Nous dansons la valse des squelettes
+Vendu: 1 âme, bon état, peu servie
+Le dernier survivant éteindra la lumière
+La momie cherche du sparadrap
+Tant va la cruche à l'eau qu'elle casse
+Ce musée expose mes anciens voisins
+J'ai la peau sur les os, littéralement
+L'imprimante a encore avalé un collègue
+Comptez vos doigts chaque matin
+La boîte aux lettres crache des dents
+Solde: -13 euros et 1 malédiction
+Le plombier est reparti sans sa clé
+Le client est roi, puis il est mangé
+Perdu: mâchoire, forte récompense
+Mon gâteau s'est enfui par la fenêtre
+Sortie de secours condamnée
+Zut, flûte, crotte: j'ai perdu ma tête!
+Je veux et j'exige d'exquises excuses
+Pardon, vous marchez sur mon intestin
+Trois sorcières jouent à la belote
+Ce contrat est signé à l'encre rouge
+La perruche répète les cris des victimes
+Ma tombe a une vue imprenable
+Le médecin m'a prescrit du repos éternel
+Mon crâne sonne creux ce matin
+Le sang tache moins que le vin
+Le cinéma projette mes pires souvenirs
+Les morts ne paient pas d'impôts
+L'appétit vient en mangeant
+Mon intestin fait des nœuds
+Un rideau retient quelqu'un
+Jour 40: le chat me regarde, il sait
+Il n'est pire sourd qu'un mort
+Vieux zombie fait bonne soupe
+Les rideaux bougent tout seuls
+Tirez la chevillette, la bobinette cherra
+Un escargot pressé traverse la route
+Vos 3 souhaits: vivre, vivre, vivre? Non!
+Lavez-vous les mains avant de mordre
+Sang: 80% du menu, 20% de la nappe
+La tronçonneuse refuse encore de démarrer
+Avec ou sans glaçons, votre bol de sang?
+Ne lisez jamais ce vieux grimoire
+Le corbeau ricane sur le toit
+Avis: 5 étoiles, personne n'est revenu
+Un ver habite dans mon oreille
+Fosse 7: complet. Fosse 8: bientôt!
+Il n'y a pas de fumée sans feu
+Promo: 1 morsure achetée, 1 offerte!
+Mamie, que vous avez de grandes dents
+Un dragon gradé dégrade un gradé dragon
+Entrée: 5 euros. Sortie: 1 bras, merci!
+Le flan tremble de peur au frigo
+Mon grand-oncle hante le garage
+Chose promise, chose due, chose mordue
+Une chèvre broute les fleurs du cimetière
+Je ne mords jamais avant le café
+Mon yaourt a fêté ses dix ans
+La crypte sent le chou bouilli
+Une éclipse totale, enfin un peu de calme
+Qui se ressemble s'assemble et grogne
+J'ai encore perdu mon bras gauche
+Rayon 6: haches, pelles, ail, courage
+Ne jouez jamais avec la mort
+Ma poupée d'enfance me tutoie encore
+Tombe ouverte, mort en balade
+Il ne faut jamais dire jamais
+Il faut manger cinq cerveaux par jour
+Il reste 3 balles, 40 zombies, 1 idée
+Je grogne, tu cries, il court
+Ventre affamé n'a point d'oreilles
+Mon chat dépose des souris sur ma tombe
+Midi: soupe. 20h: soupe. Minuit: toi!
+On m'a promu fantôme de l'étage
+Elle garde ses yeux dans sa poche
+Mon chat me juge en silence
+Pardon, je crois que j'ai votre nez
+Tous les chemins mènent au cimetière
+Deux zombies au resto: on prend qui?
+Le tapis du salon cache une trappe
+Un livre se lit tout seul au grenier
+Crypte 4 étoiles, 0 fenêtre, 1 rat
+Vous habitez toujours chez vos parents?
+Appelez le 13 puis le 6, puis priez!
+Tirage: le 4, le 13, le 66 et la mort!
+Un chasseur sachant chasser sans chien
+Arrosez les plantes carnivores
+Les os craquent sous la lune
+Le loup-garou hurle faux sous la douche
+Ce taxi sent le renfermé et la peur
+Une limace m'a doublé ce matin
+Mamie a mordu son kiné préféré
+Papi raconte encore sa propre mort
+Le zombie du bureau vole mon yaourt
+Le vampire tousse à cause de l'ail
+Saluez la dame avant de mordre
+La chouette porte des lunettes
+L'automne arrive, je perds mes feuilles
+Le télétravail depuis la tombe est permis
+Un zombie entre dans un bar, en morceaux
+Rappel: ne pas manger le chat, il griffe!
+Changez vos bandages tous les mille ans
+Le chef a signé avec son sang
+Courez toujours, on finira par vous avoir
+La pluie, toujours la pluie
+Être mort, c'est lundi tous les jours
+La radio grésille un message d'adieu
+Soldes: -70% sur les cercueils!
+Les bons comptes font les bons amis
+Il paraît qu'il va neiger des cendres
+Vous reprendrez bien un peu de pied?
+La mairie délivre des permis de hanter
+Le vampire commande un steak saignant
+Le pot-au-feu de mamie a ressuscité papi
+Je cherche un coiffeur pour crâne nu
+Ton ombre a trois bras ce soir
+Mon poisson rouge me regarde avec mépris
+Tata, ta tarte tatin tenta Tonton
+Qui va à la chasse perd sa place
+Je mets ma culotte, répond le loup-garou
+Le hibou ne ferme jamais l'œil
+Fermez la porte, les morts entrent
+Am, stram, gram: c'est toi que je mange!
+Le perroquet répète mes derniers mots
+Le mort saisit le vif, puis le goûte
+Araignée du matin, gros festin
+Ton chien a mangé mon oreille
+Ne jugez jamais un mort à sa couverture
+Étape 1: creuser. Étape 2: ne pas tomber
+Merci de remplir ce formulaire en sang
+Le cyclope cherche une paire de lunettes
+Le petit chaperon rouge court toujours
+Le poireau pousse sur ma tombe
+Mon aspirateur avale les fantômes
+Le grenier chuchote ton prénom
+Le tonnerre a toussé deux fois
+Un fantôme poli frappe avant de traverser
+Taureau: un inconnu vous grignotera
+Le cafard survivra à nous tous
+Le loup a soufflé, la maison a ri
+Désolé pour le retard, j'étais enterré
+Ce vin rouge a un petit goût de fer
+La taupe creuse chez les morts
+Ma baguette est plus dure que mon crâne
+Mon cerveau a pris sa retraite
+Mon parrain m'a légué une malédiction
+Un vieux crâne sert de bougeoir
+Un kilomètre à pied, ça use les os
+Je suis au régime sans survivants
+La chouette hulule le prénom du prochain
+Ma cage thoracique sonne faux
+La chèvre a mangé le testament
+Votre cri manque un peu de conviction
+Une souris verte courait dans l'herbe
+Rangez votre tête avant de dormir
+Sonnez les matines: ding, dingue, mort!
+Nous errons, vous fuyez, ils tombent
+Zombie à 90%, humain à 10%, hélas!
+La mort me va bien au teint, paraît-il
+Le chef recommande la cervelle à la crème
+Le 31 octobre, à 0h00, on sort tous!
+La marée ramène une chaussure
+Il a perdu la tête au sens propre
+Notre directeur est mort, personne n'a vu
+Le zombie a marché sur un clou
+Les vivants sont tellement bruyants
+Évitez le soleil, la pluie et les pelles
+Le pêcheur a remonté une botte
+Votre candidature repose dans un tiroir
+Sagittaire: visez la tête, toujours
+Stock: 0 cerveau, 14 pieds, 1 nez
+J'ai lu ma nécrologie, elle est flatteuse
+Triez vos membres par taille
+Tout a une fin, sauf la saucisse et moi
+Paquet de 24 doigts, dont 4 offerts
+Le cercueil premier prix grince beaucoup
+Mon portrait vieillit à ma place
+Demain est un autre jour, hélas
+Le loup-garou va chez le toiletteur
+Je grogne mieux après la sieste
+La brume colle aux chaussures
+Le dégel libère de vieilles connaissances
+Le spectre repeint le couloir
+La réunion de ce matin était mortelle
+Sans cerveau, la fête est fade
+La pelle est rangée sous le lit
+La pointeuse a mordu trois personnes
+Regarde, il fait coucou avec ton bras
+Le fantôme repasse ses draps
+Les chaussettes de l'archiduchesse
+Mon coiffeur coupe plus que les cheveux
+Les morts jouent aux dominos
+Il a ri, puis sa tête est tombée
+La pie niche haut, l'oie niche bas
+Bonne tombe vaut mieux que bal
+La citrouille sourit trop fort
+Allô? Oui, c'est le mort. Non, l'autre!
+Il vaut mieux en rire qu'en mourir
+Mes héritiers se partagent une chaussette
+La réunion a tué le stagiaire
+Un crapaud coasse mon prénom
+Le gardien dort avec les tombes
+Rien ne se perd, tout se déterre
+Je repose en paix, sauf le dimanche
+L'âne du voisin connaît tous mes secrets
+Charmante soirée, dommage pour les cris
+Aide-toi, le ciel t'aidera peut-être
+Gardez toujours une pelle sous la main
+Le loup compte les moutons
+C'est en forgeant qu'on devient forgeron
+Ma blanquette de veau a perdu son veau
+Qui ne dit mot consent, hélas
+Le grenier contient une malle qui respire
+Mon épitaphe manque cruellement d'humour
+Mon chien rapporte des tibias
+Tu ris jaune, moi je ris vert
+Comment va votre petite tumeur?
+Décès: 1847, retour: mardi, 8h30
+Vérifiez que le mort est bien mort
+Les escaliers changent de sens le mardi
+Qui veut aller vérifier le disjoncteur?
+Le chien du voisin enterre mes os
+Ma pierre tombale contient une faute
+Ma chaise de bureau est hantée
+Ordonnance: 3 siestes, 1 pelle, 0 bruit
+Le vieux puits rend les seaux
+Un troll garde le pont et la monnaie
+Âmes en stock: 0. Réassort: jamais!
+Prière de ne pas réveiller le mort
+Menu du jour: 1 bras, 2 pieds, 3 yeux
+L'éternité, c'est long, vers la fin
+En été, le zombie sent encore plus fort
+Le lampadaire clignote en morse
+Une pincée de sel, deux de cendres
+Ma vache regarde les trains passer
+Combien font 2 morts et 2 morts? Trop!
+Ce gratin de cervelle est divin
+Avis: 1 étoile, le fantôme ronfle trop
+Lit 12, salle 3: patient très décédé
+Désolé, je ne serre plus les mains
+L'enfer est pavé de bonnes intentions
+Loin des pelles, loin du repos
+Tout vient à point à qui sait attendre
+Rira bien qui rira le dernier
+Belle journée pour errer sans but
+Dents: 3. Yeux: 1. Charme: 100%!
+Le bossu sonne les cloches trop tôt
+Aérez votre crypte une fois par an
+Le cygne noir glisse en silence
+Chère maman, tout va bien, sauf moi
+Cercueil 2 places, 1 seule occupée
+Horaires: 0h-6h, fermé le jour
+La maison respire fort la nuit
+Nous creusons vers la sortie
+Il est 3h07 et quelqu'un gratte
+Ma mâchoire pend un peu trop
+Batterie à 1%, zombies à 100%, génial!
+Quel beau temps pour une apocalypse
+Le silence est d'or, le râle est d'argent
+Souriez, il vous reste trois dents
+Vitesse: 2 km à l'heure, mais 24h sur 24
+Ce ver de terre me tutoie déjà
+Les fourmis emportent mon sandwich et moi
+Comment allez-vous? Mal, je suis décédé
+Bonne nouvelle: la cave est silencieuse
+Zombie recherche emploi stable
+Restez calme, reculez sans vous retourner
+Une main lave l'autre, si elle tient
+Mon frère dort au grenier depuis dix ans
+En l'an 1348, ça grognait déjà, non?
+Le shérif ne croit jamais aux zombies
+On enterre bien les gens ici
+Le brouillard a mangé le village
+La faux coupe aussi le fromage
+Le courrier arrive du caveau
+Qui dort dîne, qui mord aussi
+Un doigt traîne dans le beurre
+Jour 1: tout va bien. Jour 2: non!
+La famille se réunit autour du caveau
+Verseau: ne buvez pas ce liquide vert
+Il était une fois, puis plus du tout
+Gémeaux: votre double vous observe
+Les limaces font la course sur ma tombe
+Morts: 9. Blessés: 0. Bizarre, non?
+Encore un petit doigt, pour la route?
+Un café, un croissant, un mollet
+Essuyez vos os avant d'entrer
+Ma citrouille a pourri avant la fête
+Les vivants courent, c'est très impoli
+Mon entretien annuel a lieu à la morgue
+La fée a perdu sa baguette de pain
+Plan B: courir. Plan C: crier fort!
+Mon horoscope prévoit une morsure
+La poule a pondu un œil au plat
+Le cochon tire-bouchonne sa petite queue
+Le voisin tond sa pelouse à minuit
+Les chiens aboient, la caravane passe
+Vouloir, c'est pouvoir, mordre aussi
+Un, deux, trois: soleil! Quatre: zombie!
+Un orage éclate dès que je dis mon nom
+Qui casse les os les recolle
+Vierge: rangez enfin ce cadavre
+Mon patron est mort, il vient quand même
+Mon clavier manque de doigts
+La machine à café réclame un sacrifice
+Bélier: évitez les cimetières ce soir
+Prix: 3 âmes, ou 2 âmes et 1 chat
+Aïe! Ouille! Hé! C'est ma jambe, ça!
+Réveil à 6h, mort à 7h, retour à 8h
+Cherche: colocataire encore tiède
+La canicule fait fondre les fantômes
+Le diable a perdu ses lunettes de soleil
+Les pleureuses demandent une augmentation
+Mamie tricote un pull à trois manches
+Il y a un squelette dans chaque placard
+À cœur vaillant, rien d'impossible
+Le plancher craque, le plafond aussi
+Le paillasson me souhaite bon courage
+Les corbeaux tiennent une assemblée
+La poupée a cligné des yeux
+Objectif: 10 000 pas, 100 morsures
+Le phare éclaire un bateau fantôme
+Le zombie a très peur des oies
+Chat échaudé craint l'eau froide
+La bête du lac déteste les touristes
+Ne courez jamais avec des ciseaux
+Vous sentez bon la panique
+La faucheuse a oublié sa faux chez moi
+On ira tous ensemble au caveau
+Un thé au sang avec deux sucres
+Mon armoire normande cache un passage
+Éteignez les bougies en partant
+Où est passé mon œil? Ah, dans la soupe!
+Papa a enterré la hache au jardin
+Mon oncle parle aux radiateurs
+Il neige sur les chrysanthèmes
+Un zombie tricote une écharpe
+Ce brouillard cache un zombie timide
+La lune est pleine, moi aussi
+Il a rendu l'âme, mais pas les clés
+Mon arrière-grand-oncle refuse de partir
+Maman range les os par ordre de taille
+Un sanglier poli attend au passage piéton
+La nounou est partie par la cheminée
+Mon haleine ferait fuir un putois
+Garde ton sang-froid, moi j'ai le mien
+Ton café du matin sent le formol
+La tombe voisine fait la fête
+Dîner à 20h: 6 invités, 5 couverts
+Ce jambon me fait un clin d'œil
+Le coq chante faux depuis sa mort
+Ma tombe prend l'eau à l'automne
+Évitez les caves après minuit
+La horde avance lentement mais sûrement
+Le rat a signé le bail du caveau
+Ce ragoût me regarde de travers
+Écartons ton carton car il nous gêne
+Un tiens vaut mieux que deux tu l'auras
+Bus 13: terminus, tout le monde meurt!
+Le corbeau croasse des insultes en latin
+Ce loup-garou perd ses poils
+Une momie fait la queue à la pharmacie
+Le jardinier enterre ses soucis
+La pharmacie de garde soigne les morsures
+Un zombie averti en vaut deux
+La sorcière a raté son permis balai
+Seize chaises sèchent au soleil
+Alerte niveau 5: mamie est sortie!
+Un mouton noir broute la nuit
+Les zombies ne font jamais la queue
+Ne suivez pas la dame en blanc
+Le traiteur ne traite plus personne
+Il y a un doigt dans mon potage
+Kiki était cocotte, Koko concasseur
+En mai, mords ce qu'il te plaît
+Cette fondue contient trop de monde
+Belle cravate, elle serre bien le cou?
+Série de 5 éternuements, 1 nez perdu
+Mon neveu collectionne les ongles de pied
+Le croque-mort a un bon appétit
+Il fait frais ce soir, gardez votre peau
+Quel âge avez-vous? Je ne vieillis plus
+Laissez un doigt en pourboire
+Excusez-moi, je crois que vous fuyez
+La patience est la vertu des enterrés
+Il prend racine au cimetière
+La stagiaire hante le couloir
+Trois gros rats gris dans un gros trou
+Le clown sourit sous la pluie
+Oui? Non? Peut-être? Grrr, dit le zombie
+Les 7 nains: 6 mordus, 1 très grincheux
+Taux de survie: 0,5%, arrondi à 0
+La télévision s'allume sur un vieux puits
+Qui a mangé le dernier voisin? Pas moi!
+Bonjour, vous avez l'air appétissant
+Vous avez un ver dans l'oreille
+Le grille-pain complote avec le frigo
+Température: -4 dehors, -6 dedans
+L'horloge sonne treize coups à minuit
+Deux squelettes se disputent un os
+Mon voisin du dessous est sous terre
+Mâchez lentement, le cerveau est riche
+Ce cercueil est déjà occupé
+Tonton a encore déterré le chien
+Mon cheval a peur de son ombre
+La parole est d'argent, mordre est d'or
+Score final: morts 28, vivants 0
+Le repas de famille finit toujours mal
+L'habit ne fait pas le moine
+Le guichet des âmes n'ouvre jamais
+Mot de 5 lettres: mordu. Ou mordre? Non!
+Prenez un ticket et attendez la fin
+Ils dorment la bouche ouverte
+On ne change pas une horde qui gagne
+La cave sent bizarre depuis mardi
+Je pense, donc je grogne un peu
+Votre dossier est enterré quelque part
+Il ne reste plus qu'une seule cartouche
+Bon, d'accord: je mords, mais c'est tout!
+Ce squelette n'a que la peau sur les os
+Méfiez-vous des gens trop bien conservés
+Prête-moi ta plume, pour écrire un cri
+L'épicier vend des bocaux étranges
+La vie est courte, la mort beaucoup moins
+La carte des desserts est écrite en latin
+Et sinon, le travail, ça mord?
+Le boucher sourit un peu trop
+L'homme invisible ne se voit pas vieillir
+Quoi de neuf? Rien, toujours aussi mort
+Un tiroir s'ouvre et soupire
+Qui mord un œuf mord un bœuf
+Merci de ne pas mordre le facteur
+Le chat a neuf vies, moi zéro
+Bonsoir, auriez-vous un peu de cervelle?
+Tu as maigri, non? J'ai perdu un bras
+Ce pigeon me suit depuis la gare
+Ma cervelle fuit par l'oreille
+Ça va? Non, je suis mort depuis mardi
+Le lustre se balance sans vent
+Le pépé grogne devant le journal
+Du pain, du vin, du crâne farci
+Le notaire a ri de mes dernières volontés
+Le soleil se couche et ne revient pas
+Le zombie salue poliment la crémière
+Dose: 2 gouttes, pas 20, malheureux!
+L'union fait la force, la horde aussi
+Les zombies ne ferment jamais la porte
+Le hérisson traverse sans regarder
+Tel père, tel fils, tel zombie
+Le zombie moyen marche trois kilomètres
+Ce chaton cache bien son jeu
+La lampe torche rend l'âme au bon moment
+Un mort sonne à votre porte
+Le bus de nuit ne s'arrête jamais
+Les revenants touchent double salaire
+Toc, toc! Qui est là? Grr! Grr qui? Aïe!
+Rassurez-vous, la plupart sont déjà morts
+Loyer: 666 euros, charges et cris compris
+Tu sens le vivant, c'est gênant
+Garçon! Un autre client, s'il vous plaît!
+Le fossoyeur chante en creusant
+Douze douches douces pour douze zombies
+Gros gras grand grain d'orge
+Taille 36, pointure 41, tête en option
+Sucre? Lait? Sang? Je vous sers quoi?
+Mon grand-père ronfle dans son cercueil
+Le boulanger pétrit en pleurant
+Il reste du cerveau au frigo
+Poisson sans boisson est poison
+Ma lettre de démission est une épitaphe
+Hantez de préférence la nuit
+Respirez à fond, tant que vous le pouvez
+Elle chante faux dans la crypte
+Garantie: 100 ans, pièces et os
+J'ai rendez-vous chez le fossoyeur à midi
+Y a-t-il un médecin? Trop tard, merci!
+Sept nains, un seul cercueil de verre
+Vous grognez avec un accent
+Un pied de porc, ou d'un autre
+Grognez moins fort, on dort ici
+Le zoo a relâché quelque chose par erreur
+L'enfer, c'est les autres survivants
+Un pas dans l'escalier, puis deux
+J'ai oublié ma tête à la maison
+Liste: pain, lait, pelle, 2 cierges
+Bien mal acquis ne profite jamais
+Fermez bien le cercueil derrière vous
+Les ancêtres critiquent la décoration
+Méfiez-vous des poupées anciennes
+Miroir, mon beau miroir, qui a faim?
+Le caveau familial est complet
+Un jour sans cerveau, un jour perdu
+L'hôtel du bout de la route a une chambre
+Mon lit grince des dents dans le noir
+On a encore déplacé ma pierre tombale
+Culture: le bal des vampires est complet
+Règle 1: ne pas mourir. Règle 2: idem
+Le train a deux siècles de retard
+Le syndicat des fantômes est en grève
+Le caveau manque de chauffage
+L'ogre a mangé toute la morale
+La neige recouvre poliment les cadavres
+Je me retourne dans ma tombe par confort
+Le GPS m'envoie au cimetière
+Le jardin public héberge un mort bavard
+Mon frigo fait un bruit inquiétant
+Les heures sup sont payées en os
+Le gendarme siffle les morts
+Sur place, ou à emporter, ce survivant?
+Tout ce qui brille n'est pas or
+Marchez lentement, c'est chic
+Le poisson rouge sait quelque chose
+Cette route mène droit dans le mur
+Un rat traverse la cuisine en sifflotant
+Mes congés payés sont enterrés vivants
+Mon omelette brille dans le noir
+Mon canari chante une marche funèbre
+On m'a enterré avec mes dettes
+Le pharmacien vend du venin frais
+Ce pâté de campagne a une drôle de mine
+On a gravé mon nom avec une faute
+Au secours! À l'aide! Ou alors, tant pis!
+La grêle tape sur mon crâne à nu
+Poissons: nagez plus vite que la horde
+Lot 9: une hache, 2 pelles, 1 remords
+Si six scies scient six cyprès
+La bibliothèque prête des livres maudits
+Je cherche Serge, sachez-le
+La cave est pleine de voisins
+Un gnome de jardin a déplacé la clôture
+Un squelette a volé mon vélo
+La cave descend plus bas que prévu
+La vengeance se mange froide, moi aussi
+Cours de grognement: lundi, 18h-20h
+Je me lève du mauvais pied gauche
+Il est gentil, il veut seulement jouer
+Mon zombie préféré joue du banjo
+Il faut tourner sept fois sa langue
+Hé, toi! Oui, toi: tu as un joli cerveau!
+Ce melon ressemble à mon oncle
+Le doute m'habite, le ver aussi
+Il a éternué, son nez est parti
+Le phare du cap guide les bateaux perdus
+Ce banc public est réservé aux morts
+Un épouvantail prend sa retraite au champ
+Passez me voir, j'habite sous la dalle
+Réfléchissez avant de perdre la tête
+L'ascenseur descend plus bas que prévu
+Excusez-moi, c'est votre œil?
+La clé tourne de l'intérieur
+La curiosité est un vilain défaut mortel
+Panier, piano, panier, piano
+Le beurre est rance, comme mon oncle
+Didon dîna du dos d'un dodu dindon
+On mange quoi ce soir? Les voisins
+Zombies: 47, survivants: 3, café: 0
+Tout va bien, c'est juste la fin du monde
+Natacha n'attacha pas son chat
+Eh bien, dansez, dit le squelette
+Jour 99: j'ai mangé la plante verte
+Chapitre 7: le héros meurt, déjà?
+Cette salade manque de doigts
+Mon cœur ne bat plus, quel calme
+La piscine municipale est pleine de noyés
+La pointeuse grogne le matin
+Papier, panier, piano, pas de panique
+Laissez les fantômes finir leurs phrases
+On ne meurt qu'une fois, sauf exception
+Ton reflet te fait la grimace
+Mon collègue dort debout depuis jeudi
+Sachez, mon cher Sacha, chasser le chat
+Ne prêtez jamais votre crâne à un ami
+Un doigt de porto et deux doigts de pied
+Ce manoir manque de fenêtres
+Trop de cuisiniers gâtent la sauce
+La tarte aux orteils sort du four
+Mon ombre a déménagé sans préavis
+La sorcière gare son balai de travers
+Suis-je bien chez ce cher Serge?
+C'est sûrement le vent, ou alors la chose
+Les bougies s'éteignent une par une
+Je suis mort de rire, puis mort
+Le fantôme a raté son examen de frayeur
+Le lundi mord, le mardi aussi
+Tas de riz tentant, tas de rats tentés
+Ton thé t'a-t-il ôté ta toux?
+Dernier train: 23h47, quai des disparus
+Vous avez bonne mine pour un vivant
+Ne faites pas confiance aux clowns
+Interdit de mourir sur la pelouse

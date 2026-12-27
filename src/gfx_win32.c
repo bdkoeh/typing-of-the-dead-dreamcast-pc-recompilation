@@ -164,6 +164,7 @@ static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, heigh
 static bool g_paused, g_auto_paused, g_want_shot;
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
 static const char *const SETTINGS_PATH = "save/settings.ini";
+static char g_set_language[64] = "en";   /* read by src/wordpack.c at startup; kept here so saving does not lose it */
 
 static void settings_load(void) {
     FILE *f = fopen(SETTINGS_PATH, "r");
@@ -171,6 +172,7 @@ static void settings_load(void) {
     if (!f) return;
     while (fgets(line, sizeof line, f)) {
         char key[64]; int v;
+        if (sscanf(line, " language = %63[A-Za-z0-9_-]", key) == 1) { snprintf(g_set_language, sizeof g_set_language, "%s", key); continue; }
         if (sscanf(line, " %63[a-z_] = %d", key, &v) != 2) continue;
         if (!strcmp(key, "fullscreen")) g_set.fullscreen = v != 0;
         else if (!strcmp(key, "volume")) g_set.volume = v < 0 ? 0 : v > 100 ? 100 : v;
@@ -194,8 +196,9 @@ static void settings_save(void) {
                "muted = %d                 # F10 toggles\n"
                "pause_on_focus_loss = %d   # 1 = pause when another window is in front\n"
                "window_width = %d\n"
-               "window_height = %d\n",
-            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height);
+               "window_height = %d\n"
+               "language = %s             # words to type: en = the disc's own, or the name of a folder in lang\\ (fr)\n",
+            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language);
     fclose(f);
 }
 

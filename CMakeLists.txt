@@ -75,7 +75,7 @@ else()
 endif()
 
 # ========== Main executable ==========
-add_executable(totd src/main.c src/gfx_win32.c src/audio_win32.c src/sh4_verify.c)
+add_executable(totd src/main.c src/gfx_win32.c src/audio_win32.c src/sh4_verify.c src/wordpack.c)
 target_include_directories(totd PRIVATE
     ${CMAKE_SOURCE_DIR}/include
     ${DCRECOMP_INCLUDE_DIR}

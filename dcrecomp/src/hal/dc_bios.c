@@ -207,6 +207,22 @@ void sh4_bios_set_gdrom_track(const char *path, uint32_t start_lba) {
     g_track_count++;
 }
 
+/* A front end can supply the contents of a sector itself (return NULL to
+ * read the disc), e.g. to replace one file of the disc with its own. */
+const uint8_t *(*dcrecomp_gd_sector_hook)(uint32_t lba);
+/* Read one 2048-byte sector of the disc image as it is, no hook. 0 = ok. */
+int dcrecomp_gd_read_raw(uint32_t lba, uint8_t *out) {
+    uint8_t raw[GDC_RAW_SECTOR];
+    for (int t = 0; t < g_track_count; t++) {
+        if (lba < g_tracks[t].start_lba || lba >= g_tracks[t].start_lba + g_tracks[t].sectors) continue;
+        if (fseek(g_tracks[t].f, (long)(lba - g_tracks[t].start_lba) * GDC_RAW_SECTOR, SEEK_SET)) return -1;
+        if (fread(raw, 1, GDC_RAW_SECTOR, g_tracks[t].f) != GDC_RAW_SECTOR) return -1;
+        memcpy(out, raw + GDC_DATA_OFFSET, GDC_SECTOR_SIZE);
+        return 0;
+    }
+    return -1;
+}
+
 /* Copy `count` 2048-byte sectors starting at absolute `lba` into guest memory. */
 static int gdc_read_sectors(SH4CPU *cpu, uint32_t lba, uint32_t count, uint32_t dest) {
     static uint8_t sector[GDC_RAW_SECTOR];
@@ -224,6 +240,7 @@ static int gdc_read_sectors(SH4CPU *cpu, uint32_t lba, uint32_t count, uint32_t 
             break;
         }
         const uint8_t *user = sector + GDC_DATA_OFFSET;
+        if (dcrecomp_gd_sector_hook) { const uint8_t *h = dcrecomp_gd_sector_hook(want); if (h) user = h; }
         uint32_t at = dest + i * GDC_SECTOR_SIZE;
 
         /* Straight into RAM when the destination is RAM, which it always is for

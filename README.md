@@ -86,6 +86,26 @@ uses another file and `TOTD_MEMCARD=none` plays without a card.
 pause when the window loses focus. The game writes it; edit it while the game is
 closed.
 
+## Other languages (word packs)
+
+The words you type can be swapped for another language without touching the
+disc image. A word pack is a folder under `lang\`; choose one in
+`save\settings.ini`:
+
+    language = fr
+
+`lang\fr\words.txt` is a French pack: about 4,700 original French words and
+phrases. Each line is one entry; the game sorts them into its dictionaries by
+difficulty when it starts, so you can add your own lines freely. Set
+`language = en` (or delete the line) to go back to the disc's words.
+
+Limits, for now: accented letters are typed and shown as the plain letter
+(`École` appears as `Ecole`), because the game's font has no accented glyphs
+and it derives the keys from the letters it shows. Menus, the tutorial, voices
+and the very first few two-letter warm-up words stay in English. The format,
+including how to replace the quiz and boss lines (`@number` sections, optional
+`script.txt`), is described at the top of `src/wordpack.c`.
+
 ## How it works
 
 - **[dcrecomp](https://github.com/sp00nznet/dcrecomp)** (in `dcrecomp/`, patched —

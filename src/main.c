@@ -557,6 +557,7 @@ int main(int argc, char *argv[]) {
         printf("\nNo .gdi with data tracks under '%s/gdi'. Run tools/setup.py again.\n", datadir);
         goto cleanup;
     }
+    { extern void totd_wordpack_init(void); totd_wordpack_init(); }   /* src/wordpack.c: words of another language */
 
     /* The sound driver runs on the AICA's ARM7, which dcrecomp executes, so the
      * driver is the real one off the disc; src/audio_win32.c mixes the channels
