@@ -106,6 +106,7 @@ static bool g_quit, g_hidden, g_fullscreen;
 static WINDOWPLACEMENT g_prev_place = { sizeof(WINDOWPLACEMENT) };
 static LARGE_INTEGER g_qpf, g_qp0;
 static void lat_key(void);
+static void lat_read(int port);
 
 /* Real key presses reach the game through a queue, one new key per keyboard
  * read. The game reads the keyboard once a frame and takes the keys in a
@@ -151,6 +152,7 @@ static uint8_t g_extra2[6], g_extra2_mods; static int g_extra2_n;
 static void kb_read(MapleKeyboard *kb, int port) {
     if (port != 0 && port != 1) return;
     KbState *s = &g_kbs[port];
+    lat_read(port);
     uint8_t added[256] = {0}, removed[256] = {0};
     int downs = 0;
     while (s->head != s->tail) {
@@ -558,10 +560,34 @@ static int ap_key(int c, int *shift) {
  * (a word box's accepted-count byte rising) and to the frame after that being
  * presented. Printed as [LAT] lines; works for real and auto-typed keys. */
 static int g_lat = -1, g_lat_state, g_lat_sum;
-static uint64_t g_lat_t0, g_lat_acc;
+static uint64_t g_lat_t0, g_lat_acc, g_lat_rd;
+static volatile LONGLONG g_lat_post;     /* when the test's key was posted to the window (TOTD_AUTOPLAY_POST) */
 static void lat_key(void) {
     if (g_lat < 0) g_lat = getenv("TOTD_LATENCY") ? 1 : 0;
-    if (g_lat && g_lat_state <= 1) { g_lat_t0 = now_us(); g_lat_state = 1; }
+    if (g_lat && g_lat_state <= 1) { LONGLONG p = InterlockedExchange64(&g_lat_post, 0);
+        g_lat_t0 = p ? (uint64_t)p : now_us(); g_lat_state = 1; g_lat_rd = 0; }
+}
+static void lat_read(int port) {         /* the first keyboard read after the key went down */
+    if (g_lat > 0 && port == 0 && g_lat_state == 1 && !g_lat_rd) g_lat_rd = now_us();
+}
+/* TOTD_AUTOPLAY_POST (testing): the auto-typist's letters arrive as real key
+ * messages, posted from another thread at a random moment within the frame,
+ * the way a person's key presses fall. */
+static volatile LONG g_post_vk;
+static DWORD WINAPI post_thread(LPVOID arg) {
+    (void)arg; unsigned r = 12345;
+    for (;;) {
+        LONG vk = InterlockedExchange(&g_post_vk, 0);
+        if (!vk) { Sleep(1); continue; }
+        r = r * 1103515245u + 12345u;
+        LARGE_INTEGER a, b; QueryPerformanceCounter(&a);
+        LONGLONG wait = (LONGLONG)((r >> 16) % 17000) * g_qpf.QuadPart / 1000000;
+        do { QueryPerformanceCounter(&b); } while (b.QuadPart - a.QuadPart < wait);
+        InterlockedExchange64(&g_lat_post, (LONGLONG)now_us());
+        PostMessage(g_hwnd, WM_KEYDOWN, (WPARAM)vk, 0);
+        Sleep(60);
+        PostMessage(g_hwnd, WM_KEYUP, (WPARAM)vk, 0);
+    }
 }
 static void lat_poll(void) {
     if (g_lat <= 0) return;
@@ -654,6 +680,12 @@ static int autoplay(int *shift) {
             printf("\n");
         }
         if (!key) return 0;
+        { static int post = -1;
+          if (post < 0) { post = getenv("TOTD_AUTOPLAY_POST") ? 1 : 0; if (post) CreateThread(NULL, 0, post_thread, NULL, 0, NULL); }
+          int c = cur_text[idx];
+          if (post && !key_shift && ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == ' ')) {
+              InterlockedExchange(&g_post_vk, c);          /* VK codes of letters, digits and space are their ASCII */
+              phase = 1; key_at = ms; return 0; } }
         phase = 1; key_at = ms; lat_key();
         *shift = key_shift;
         return key;
@@ -1633,7 +1665,8 @@ void platform_swap_buffers(void) {
     if (g_lat_state == 2) {
         glFinish();
         uint64_t now = now_us();
-        printf("[LAT] accepted %.1f ms, frame presented %.1f ms after key down (down at %llu us)\n",
+        printf("[LAT] read %.1f ms, accepted %.1f ms, frame presented %.1f ms after key down (down at %llu us)\n",
+               g_lat_rd ? (g_lat_rd - g_lat_t0) / 1000.0 : -1.0,
                (g_lat_acc - g_lat_t0) / 1000.0, (now - g_lat_t0) / 1000.0, (unsigned long long)g_lat_t0);
         g_lat_state = 0;
     }
