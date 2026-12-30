@@ -508,7 +508,10 @@ int main(int argc, char *argv[]) {
     dc_maple_init(g_hw);
     /* Port A: keyboard (player 1). Port B: a pad for anything that wants one. */
     dc_maple_set_device(g_hw, 0, MAPLE_DEV_KEYBOARD);
-    dc_maple_set_device(g_hw, 1, MAPLE_DEV_CONTROLLER);
+    /* With two_keyboards = 1 (or TOTD_KB2 for testing): a second keyboard there
+     * instead, for player 2. */
+    extern int totd_two_keyboards(void);
+    dc_maple_set_device(g_hw, 1, (getenv("TOTD_KB2") || totd_two_keyboards()) ? MAPLE_DEV_KEYBOARD : MAPLE_DEV_CONTROLLER);
     /* Port C: the pad the game wants its memory card in ("Controller with memory
      * card -> Port C or D"). */
     dc_maple_set_device(g_hw, 2, MAPLE_DEV_CONTROLLER);

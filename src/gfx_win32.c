@@ -105,9 +105,7 @@ static int g_win_w = 1280, g_win_h = 960;
 static bool g_quit, g_hidden, g_fullscreen;
 static WINDOWPLACEMENT g_prev_place = { sizeof(WINDOWPLACEMENT) };
 static LARGE_INTEGER g_qpf, g_qp0;
-static uint8_t g_keydown[256];       /* by HID usage code */
 static void lat_key(void);
-static uint8_t g_mods;
 
 /* Real key presses reach the game through a queue, one new key per keyboard
  * read. The game reads the keyboard once a frame and takes the keys in a
@@ -115,41 +113,97 @@ static uint8_t g_mods;
  * frame used to arrive together and in key-code order: a fast roll such as
  * "th" came out as "ht" and counted as a miss. Queued, each press is seen in
  * its own read, in the order typed, and a key tapped faster than a frame is
- * still seen down once and up once. */
-static struct { uint8_t hid, down, mods; } g_kq[256];
-static unsigned g_kq_head, g_kq_tail;
-static uint8_t g_pres[6], g_pres_mods; static int g_npres;
+ * still seen down once and up once.
+ * There is one of these per player: [0] feeds the keyboard on port A, [1] the
+ * one on port B when two keyboards are in use. */
+typedef struct {
+    uint8_t keydown[256];            /* by HID usage code */
+    uint8_t mods;
+    struct { uint8_t hid, down, mods; } q[256];
+    unsigned head, tail;
+    uint8_t pres[6], pres_mods; int npres;
+} KbState;
+static KbState g_kbs[2];
+#define g_mods (g_kbs[0].mods)
 static uint8_t g_extra[6], g_extra_mods; static int g_extra_n;
-static void kq_push(int hid, int down) {
-    if (g_kq_tail - g_kq_head >= 256) return;
-    unsigned k = g_kq_tail++ & 255;
-    g_kq[k].hid = (uint8_t)hid; g_kq[k].down = (uint8_t)down; g_kq[k].mods = g_mods;
+static void kq_push(KbState *s, int hid, int down) {
+    if (s->tail - s->head >= 256) return;
+    unsigned k = s->tail++ & 255;
+    s->q[k].hid = (uint8_t)hid; s->q[k].down = (uint8_t)down; s->q[k].mods = s->mods;
 }
-static void kq_reset(void) { g_kq_head = g_kq_tail = 0; g_npres = 0; }
+static void kq_reset(void) {
+    for (int i = 0; i < 2; i++) { g_kbs[i].head = g_kbs[i].tail = 0; g_kbs[i].npres = 0;
+        g_kbs[i].mods = 0; memset(g_kbs[i].keydown, 0, sizeof g_kbs[i].keydown); }
+}
+/* A key going down or up on one player's keyboard. */
+static void key_edge(KbState *s, int hid, int down) {
+    if (!hid) return;
+    if (down && !s->keydown[hid]) { s->keydown[hid] = 1; lat_key(); kq_push(s, hid, 1); }
+    else if (!down && s->keydown[hid]) { s->keydown[hid] = 0; kq_push(s, hid, 0); }
+}
+/* TOTD_KB2 (testing): a second, virtual keyboard on port B for player 2. It has
+ * no real keys behind it: TOTD_KEYS2 presses keys on it on a schedule, and
+ * TOTD_KB2=mirror gives it every scripted and auto-typed key of keyboard 1,
+ * TOTD_KB2=only sends the auto-typist's keys to it instead of keyboard 1,
+ * TOTD_KB2=raw sends the auto-typist's words by turns through two made-up
+ * physical keyboards, the way two real ones arrive. */
+static uint8_t g_extra2[6], g_extra2_mods; static int g_extra2_n;
 static void kb_read(MapleKeyboard *kb, int port) {
-    if (port != 0) return;
+    if (port != 0 && port != 1) return;
+    KbState *s = &g_kbs[port];
     uint8_t added[256] = {0}, removed[256] = {0};
     int downs = 0;
-    while (g_kq_head != g_kq_tail) {
-        unsigned k = g_kq_head & 255;
-        int hid = g_kq[k].hid, at = -1;
-        for (int i = 0; i < g_npres; i++) if (g_pres[i] == hid) at = i;
-        if (g_kq[k].down) {
+    while (s->head != s->tail) {
+        unsigned k = s->head & 255;
+        int hid = s->q[k].hid, at = -1;
+        for (int i = 0; i < s->npres; i++) if (s->pres[i] == hid) at = i;
+        if (s->q[k].down) {
             if (downs || removed[hid]) break;        /* next read */
-            if (at < 0 && g_npres < 6) { g_pres[g_npres++] = (uint8_t)hid; added[hid] = 1; downs++; }
+            if (at < 0 && s->npres < 6) { s->pres[s->npres++] = (uint8_t)hid; added[hid] = 1; downs++; }
         } else {
             if (added[hid]) break;                   /* must be seen down first */
-            if (at >= 0) { memmove(g_pres + at, g_pres + at + 1, (size_t)(g_npres - at - 1)); g_npres--; removed[hid] = 1; }
+            if (at >= 0) { memmove(s->pres + at, s->pres + at + 1, (size_t)(s->npres - at - 1)); s->npres--; removed[hid] = 1; }
         }
-        g_pres_mods = g_kq[k].mods;
-        g_kq_head++;
+        s->pres_mods = s->q[k].mods;
+        s->head++;
     }
-    if (g_kq_head == g_kq_tail) g_pres_mods = g_mods;
+    if (s->head == s->tail) s->pres_mods = s->mods;
+    const uint8_t *ex = port ? g_extra2 : g_extra; int exn = port ? g_extra2_n : g_extra_n;
     int n = 0;
     memset(kb->keys, 0, sizeof kb->keys);
-    for (int i = 0; i < g_npres && n < 6; i++) kb->keys[n++] = g_pres[i];
-    for (int i = 0; i < g_extra_n && n < 6; i++) kb->keys[n++] = g_extra[i];
-    kb->modifiers = g_pres_mods | g_extra_mods;
+    for (int i = 0; i < s->npres && n < 6; i++) kb->keys[n++] = s->pres[i];
+    for (int i = 0; i < exn && n < 6; i++) kb->keys[n++] = ex[i];
+    kb->modifiers = s->pres_mods | (port ? g_extra2_mods : g_extra_mods);
+}
+
+/* ---- Two keyboards (two_keyboards = 1 in save\settings.ini): the first keyboard
+ * a key is pressed on is player 1's, the second one is player 2's (port B). Any
+ * further keyboard, and keys that come from no device (on-screen keyboards,
+ * remote desktop), count as player 1's. ---- */
+static int g_two_kb = -1;
+int totd_two_keyboards(void) {
+    if (g_two_kb < 0) {
+        g_two_kb = 0;
+        if (getenv("TOTD_TWO_KB")) g_two_kb = atoi(getenv("TOTD_TWO_KB")) != 0;
+        else { FILE *f = fopen("save/settings.ini", "r"); char line[128]; int v;
+            while (f && fgets(line, sizeof line, f)) if (sscanf(line, " two_keyboards = %d", &v) == 1) g_two_kb = v != 0;
+            if (f) fclose(f); }
+    }
+    return g_two_kb;
+}
+static HANDLE g_kb_dev[2];
+static KbState *dev_state(HANDLE dev, int claim) {
+    if (!dev) return &g_kbs[0];
+    for (int i = 0; i < 2; i++) if (g_kb_dev[i] == dev) return &g_kbs[i];
+    if (!claim) return NULL;
+    for (int i = 0; i < 2; i++) if (!g_kb_dev[i]) {
+        char name[256] = "?"; UINT n = sizeof name;
+        g_kb_dev[i] = dev;
+        if ((UINT_PTR)dev > 0xFFFF) GetRawInputDeviceInfoA(dev, RIDI_DEVICENAME, name, &n);
+        printf("[KB] player %d keyboard: %s\n", i + 1, name);
+        return &g_kbs[i];
+    }
+    return &g_kbs[0];
 }
 
 static uint64_t now_us(void) {
@@ -160,7 +214,7 @@ static uint64_t now_us(void) {
 
 /* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
 extern volatile LONG totd_audio_volume, totd_audio_paused;   /* audio_win32.c */
-static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height; } g_set = { 0, 100, 0, 1, 0, 0 };
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards; } g_set = { 0, 100, 0, 1, 0, 0, 0 };
 static bool g_paused, g_auto_paused, g_want_shot;
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
 static const char *const SETTINGS_PATH = "save/settings.ini";
@@ -180,6 +234,7 @@ static void settings_load(void) {
         else if (!strcmp(key, "pause_on_focus_loss")) g_set.pause_on_focus_loss = v != 0;
         else if (!strcmp(key, "window_width")) g_set.width = v;
         else if (!strcmp(key, "window_height")) g_set.height = v;
+        else if (!strcmp(key, "two_keyboards")) g_set.two_keyboards = v != 0;
     }
     fclose(f);
 }
@@ -197,8 +252,9 @@ static void settings_save(void) {
                "pause_on_focus_loss = %d   # 1 = pause when another window is in front\n"
                "window_width = %d\n"
                "window_height = %d\n"
-               "language = %s             # words to type: en = the disc's own, or the name of a folder in lang\\ (fr)\n",
-            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language);
+               "language = %s             # words to type: en = the disc's own, or the name of a folder in lang\\ (fr)\n"
+               "two_keyboards = %d         # 1 = two players: the first keyboard a key is pressed on is player 1's, the second is player 2's\n",
+            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards);
     fclose(f);
 }
 
@@ -322,8 +378,6 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         }
         return 0;
     case WM_KILLFOCUS:
-        memset(g_keydown, 0, sizeof g_keydown);
-        g_mods = 0;
         kq_reset();
         if (g_set.pause_on_focus_loss) set_paused(true, true);
         return 0;
@@ -351,15 +405,38 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         if (g_paused) return 0;
         int hid = vk_to_hid(wp, lp);
         update_mods();
-        if (hid && !g_keydown[hid]) { g_keydown[hid] = 1; lat_key(); kq_push(hid, 1); }
+        if (g_two_kb > 0) return 0;          /* typing arrives per keyboard, in WM_INPUT */
+        key_edge(&g_kbs[0], hid, 1);
         return 0;
     }
     case WM_SYSKEYUP:
     case WM_KEYUP: {
         int hid = vk_to_hid(wp, lp);
         update_mods();
-        if (hid && g_keydown[hid]) { g_keydown[hid] = 0; kq_push(hid, 0); }
+        if (g_two_kb > 0) return 0;
+        key_edge(&g_kbs[0], hid, 0);
         return 0;
+    }
+    case WM_INPUT: {
+        RAWINPUT ri; UINT sz = sizeof ri;
+        if (g_two_kb <= 0) break;
+        if (GetRawInputData((HRAWINPUT)lp, RID_INPUT, &ri, &sz, sizeof(RAWINPUTHEADER)) == (UINT)-1) break;
+        if (ri.header.dwType != RIM_TYPEKEYBOARD) break;
+        const RAWKEYBOARD *k = &ri.data.keyboard;
+        int vk = k->VKey, down = !(k->Flags & RI_KEY_BREAK), e0 = (k->Flags & RI_KEY_E0) != 0;
+        if (vk == 0xFF) break;
+        KbState *s = dev_state(ri.header.hDevice, down && !g_paused);
+        if (!s) break;
+        int bit = vk == VK_SHIFT ? (k->MakeCode == 0x36 ? 0x20 : 0x02)
+                : vk == VK_CONTROL ? (e0 ? 0x10 : 0x01) : vk == VK_MENU ? (e0 ? 0x40 : 0x04) : 0;
+        if (bit) { if (down) s->mods |= (uint8_t)bit; else s->mods &= (uint8_t)~bit; break; }
+        /* Keys the player's side keeps for itself (see WM_KEYDOWN). */
+        if (vk >= VK_F9 && vk <= VK_F12) break;
+        if (down && (vk == VK_UP || vk == VK_DOWN) && (s->mods & 0x11)) break;
+        if (down && (vk == VK_RETURN || vk == VK_F4) && (s->mods & 0x44)) break;
+        if (down && g_paused) break;
+        key_edge(s, vk_to_hid((WPARAM)vk, e0 ? (LPARAM)1 << 24 : 0), down);
+        break;
     }
     case WM_SYSCHAR:
         return 0;   /* no beep on Alt+key */
@@ -400,6 +477,11 @@ int platform_init(int width, int height, const char *title) {
                            NULL, NULL, wc.hInstance, NULL);
     if (!g_hwnd) return -1;
     g_hdc = GetDC(g_hwnd);
+    if (totd_two_keyboards()) {
+        RAWINPUTDEVICE rid = { 1, 6, 0, g_hwnd };       /* generic desktop, keyboard */
+        if (!RegisterRawInputDevices(&rid, 1, sizeof rid)) { printf("[KB] two keyboards: raw input unavailable, using one\n"); g_two_kb = 0; }
+    }
+    g_set.two_keyboards = g_two_kb > 0;
 
     PIXELFORMATDESCRIPTOR pfd = { 0 };
     pfd.nSize = sizeof pfd;
@@ -430,7 +512,8 @@ void platform_shutdown(void) {
 }
 
 /* TOTD_KEYS="ms:hid[:holdms],..." presses keys on a schedule (for testing). */
-static struct { uint32_t at, until; int hid; } g_script[64];
+static struct { uint32_t at, until; int hid; } g_script[64], g_script2[64];
+static int g_script2_n;
 static int g_script_n = -1;
 static void script_load(void) {
     g_script_n = 0;
@@ -451,7 +534,7 @@ static void script_load(void) {
 /* ---- Auto-typist (TOTD_AUTOPLAY): reads the words the game is asking for out of
  * its task list and types them, so unattended runs can play through chapters. ---- */
 extern uint8_t *sh4_get_ram_ptr(void);
-static int g_auto = -1, g_auto_log, g_auto_burst;
+static int g_auto = -1, g_auto_log, g_auto_burst, g_auto_words;
 static uint32_t ap_r32(const uint8_t *ram, uint32_t a) { uint32_t v; memcpy(&v, ram + (a & 0xFFFFFF), 4); return v; }
 static int ap_isram(uint32_t a) { return (a & 0x1F000000) == 0x0C000000 && (a & 0xFFFFFF) < 0xFFFF00; }
 static int ap_key(int c, int *shift) {
@@ -538,7 +621,7 @@ static int autoplay(int *shift) {
     }
     if (found && (found != cur_task || strcmp(ftext, cur_text)) && first == found) found = 0;
     if (!found && first) {                /* previous word is gone: start the next one */
-        found = first; cur_task = first; strcpy(cur_text, ftext); idx = 0;
+        found = first; cur_task = first; strcpy(cur_text, ftext); idx = 0; g_auto_words++;
         if (g_auto_log) printf("[AUTO] %u ms: word \"%s\" (task %08X)\n", ms, cur_text, cur_task);
         /* TOTD_AUTOPLAY_BURST: type the whole word at once through the real-key
          * queue, keys overlapping, as a very fast typist would (tests the queue). */
@@ -547,10 +630,10 @@ static int autoplay(int *shift) {
           if (burst) { int prev = 0, sh = 0; uint8_t keep = g_mods;
               for (const char *c = cur_text; *c; c++) { int k = ap_key(*c, &sh); if (!k) continue;
                   g_mods = sh ? 0x02 : 0;
-                  if (k == prev) { kq_push(prev, 0); kq_push(k, 1); }
-                  else { kq_push(k, 1); if (prev) kq_push(prev, 0); }
+                  if (k == prev) { kq_push(&g_kbs[0], prev, 0); kq_push(&g_kbs[0], k, 1); }
+                  else { kq_push(&g_kbs[0], k, 1); if (prev) kq_push(&g_kbs[0], prev, 0); }
                   prev = k; }
-              if (prev) kq_push(prev, 0);
+              if (prev) kq_push(&g_kbs[0], prev, 0);
               g_mods = keep; } }
     }
     if (found) {
@@ -627,9 +710,41 @@ bool platform_poll_events(DCHardware *hw) {
     for (int i = 0; i < g_script_n; i++)
         if (ms >= g_script[i].at && ms < g_script[i].until) held[g_script[i].hid] = 1;
 
-    uint8_t auto_mods = 0;
+    uint8_t auto_mods = 0, held2[256], mods2 = 0;
+    static int kb2 = -1;                  /* 0 none, 1 present, 2 mirror, 3 only */
+    if (kb2 < 0) { const char *e = getenv("TOTD_KB2");
+        kb2 = !e ? 0 : !strcmp(e, "mirror") ? 2 : !strcmp(e, "only") ? 3 : !strcmp(e, "raw") ? 4 : 1;
+        e = getenv("TOTD_KEYS2");
+        while (e && *e && g_script2_n < 64) { char *end;
+            uint32_t at = (uint32_t)strtoul(e, &end, 10); int hid = 0; uint32_t hold = 120;
+            if (end == e) break;
+            if (*end == ':') hid = (int)strtol(end + 1, &end, 16);
+            if (*end == ':') hold = (uint32_t)strtoul(end + 1, &end, 10);
+            g_script2[g_script2_n].at = at; g_script2[g_script2_n].until = at + hold;
+            g_script2[g_script2_n].hid = hid & 0xFF; g_script2_n++;
+            if (*end != ',') break; e = end + 1; } }
+    memset(held2, 0, sizeof held2);
+    for (int i = 0; i < g_script2_n; i++)
+        if (ms >= g_script2[i].at && ms < g_script2[i].until) held2[g_script2[i].hid] = 1;
+    if (kb2 == 2) for (int i = 4; i < 256; i++) if (held[i]) held2[i] = 1;
     if (g_auto < 0) { const char *e = getenv("TOTD_AUTOPLAY"); g_auto = e ? 1 : 0; g_auto_log = e ? atoi(e) : 0; }
-    if (g_auto) { int sh; int k = autoplay(&sh); if (k) held[k] = 1; if (sh) auto_mods = 0x02; }
+    if (g_auto) { int sh; int k = autoplay(&sh);
+        if (kb2 == 4) {                   /* by turns, word by word, through two made-up devices */
+            static int last; static KbState *ls;
+            if (k != last) {
+                if (last && ls) key_edge(ls, last, 0);
+                ls = k ? dev_state((HANDLE)(UINT_PTR)(1 + (g_auto_words & 1)), 1) : NULL;
+                if (ls) { ls->mods = sh ? 0x02 : 0; key_edge(ls, k, 1); }
+                last = k;
+            }
+        }
+        else if (kb2 == 3) { if (k) held2[k] = 1; if (sh) mods2 = 0x02; }
+        else { if (k) held[k] = 1; if (sh) auto_mods = 0x02;
+               if (kb2 == 2) { if (k) held2[k] = 1; if (sh) mods2 = 0x02; } } }
+    g_extra2_n = 0;
+    for (int i = 4; i < 256 && g_extra2_n < 6; i++)
+        if (held2[i]) g_extra2[g_extra2_n++] = (uint8_t)i;
+    g_extra2_mods = mods2;
 
     lat_poll();
     g_extra_n = 0;
