@@ -1125,10 +1125,7 @@ class SH4Recompiler:
 
         # FSCA FPUL, DRn - sine and cosine of an angle, 65536 to the turn
         if (opcode & 0xF1FF) == 0xF0FD:
-            base = n & 0xE
-            return (f"{{ float a = (float)(cpu->fpul & 0xFFFF) "
-                    f"* (2.0f * 3.14159265358979323846f / 65536.0f);\n"
-                    f"    cpu->fr[{base}] = sinf(a); cpu->fr[{base + 1}] = cosf(a); }} /* fsca */"), False, None, False
+            return f"sh4_fsca(cpu, {n & 0xE});", False, None, False
 
         # FTRV XMTRX, FVn
         if (opcode & 0xF3FF) == 0xF1FD:
@@ -1154,9 +1151,9 @@ class SH4Recompiler:
                     f"cpu->fr[{vm_base+2}]*cpu->fr[{vn_base+2}] + "
                     f"cpu->fr[{vm_base+3}]*cpu->fr[{vn_base+3}]; /* fipr */"), False, None, False
 
-        # FMAC FR0, FRm, FRn
+        # FMAC FR0, FRm, FRn - rounded once; a product of floats is exact in double
         if (opcode & 0xF00F) == 0xF00E:
-            return f"cpu->fr[{n}] += cpu->fr[0] * cpu->fr[{m}];", False, None, False
+            return f"cpu->fr[{n}] = (float)((double)cpu->fr[0] * cpu->fr[{m}] + cpu->fr[{n}]);", False, None, False
 
         # ---- Division ----
         # The SH-4 divides by stepping: DIV0S or DIV0U to set up, then one DIV1

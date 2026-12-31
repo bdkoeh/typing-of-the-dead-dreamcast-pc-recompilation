@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
 
 /* Native backtrace of the recompiled call chain.
  *
@@ -642,6 +643,20 @@ void sh4_frchg(SH4CPU *cpu) {
         cpu->xf[i] = t;
     }
     cpu->fpscr ^= FPSCR_FR;
+}
+
+/* FSCA FPUL,DRn: 65536 to the turn. Reduced to an eighth of a turn, so that the
+ * axes come out as exactly 0 and 1 like the hardware's table. */
+void sh4_fsca(SH4CPU *cpu, int n) {
+    uint32_t a = (cpu->fpul + 0x2000) & 0xFFFF;
+    double r = ((int)(a & 0x3FFF) - 0x2000) * (3.14159265358979323846 / 32768.0);
+    float s = (float)sin(r), c = (float)cos(r);
+    switch (a >> 14) {
+    case 0: cpu->fr[n] = s;  cpu->fr[n + 1] = c;  break;
+    case 1: cpu->fr[n] = c;  cpu->fr[n + 1] = -s; break;
+    case 2: cpu->fr[n] = -s; cpu->fr[n + 1] = -c; break;
+    case 3: cpu->fr[n] = -c; cpu->fr[n + 1] = s;  break;
+    }
 }
 
 void sh4_aica_arm_released(void) {

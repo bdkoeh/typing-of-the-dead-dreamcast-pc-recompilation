@@ -221,6 +221,9 @@ static inline uint32_t sh4_ftrc(float f) {
  * instruction - DIV0S or DIV0U sets up, then thirty-two of these. */
 void sh4_div1(SH4CPU *cpu, int n, int m);
 
+/* FSCA FPUL,DRn: sine and cosine. */
+void sh4_fsca(SH4CPU *cpu, int n);
+
 /* Account for time a device took that we did not. A GD-ROM needs about a
  * second for a megabyte and a half; the game gets sixty frames in that time,
  * and its per-frame housekeeping runs in them. Whole frames of the credit are
