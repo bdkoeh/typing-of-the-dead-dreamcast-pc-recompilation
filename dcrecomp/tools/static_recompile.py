@@ -989,18 +989,17 @@ class SH4Recompiler:
             return f"sh4_set_fpscr(cpu, sh4_read32(cpu, cpu->r[{n}])); cpu->r[{n}] += 4;", False, None, False
 
         # ---- STC/LDC (control registers) ----
-        if (opcode & 0xF0FF) == 0x0002:  # STC SR, Rn
-            return f"cpu->r[{n}] = cpu->sr;", False, None, False
-        if (opcode & 0xF0FF) == 0x0012:  # STC GBR, Rn
-            return f"cpu->r[{n}] = cpu->gbr;", False, None, False
-        if (opcode & 0xF0FF) == 0x0022:  # STC VBR, Rn
-            return f"cpu->r[{n}] = cpu->vbr;", False, None, False
-        if (opcode & 0xF0FF) == 0x400E:  # LDC Rm, SR
-            return f"cpu->sr = cpu->r[{n}];", False, None, False
-        if (opcode & 0xF0FF) == 0x401E:  # LDC Rm, GBR
-            return f"cpu->gbr = cpu->r[{n}];", False, None, False
-        if (opcode & 0xF0FF) == 0x402E:  # LDC Rm, VBR
-            return f"cpu->vbr = cpu->r[{n}];", False, None, False
+        ctrl = (f"r_bank[{m & 7}]" if m >= 8
+                else ("sr", "gbr", "vbr", "ssr", "spc")[m] if m < 5 else None)
+        if ctrl:
+            if (opcode & 0xF00F) == 0x0002:  # STC ctrl, Rn
+                return f"cpu->r[{n}] = cpu->{ctrl};", False, None, False
+            if (opcode & 0xF00F) == 0x400E:  # LDC Rm, ctrl
+                return f"cpu->{ctrl} = cpu->r[{n}];", False, None, False
+            if (opcode & 0xF00F) == 0x4003:  # STC.L ctrl, @-Rn
+                return f"cpu->r[{n}] -= 4; sh4_write32(cpu, cpu->r[{n}], cpu->{ctrl});", False, None, False
+            if (opcode & 0xF00F) == 0x4007:  # LDC.L @Rm+, ctrl
+                return f"cpu->{ctrl} = sh4_read32(cpu, cpu->r[{n}]); cpu->r[{n}] += 4;", False, None, False
 
         # ---- DT Rn (decrement and test) ----
         if (opcode & 0xF0FF) == 0x4010:
