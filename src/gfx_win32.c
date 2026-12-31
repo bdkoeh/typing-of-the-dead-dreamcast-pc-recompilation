@@ -12,6 +12,7 @@
 #include <windows.h>
 #include <GL/gl.h>
 #include <stdio.h>
+#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -219,11 +220,31 @@ static uint64_t now_us(void) {
 
 /* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
 extern volatile LONG totd_audio_volume, totd_audio_paused;   /* audio_win32.c */
-static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1 };
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100 };
 static bool g_paused, g_auto_paused, g_want_shot;
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
 static const char *const SETTINGS_PATH = "save/settings.ini";
 static char g_set_language[64] = "en";   /* read by src/wordpack.c at startup; kept here so saving does not lose it */
+
+/* profile = name in settings.ini gives that player their own memory card and
+ * typing log: save\memcard-name.bin and so on. No profile: the plain names. */
+const char *totd_profile(void) {
+    static char prof[32]; static int done;
+    if (!done) { FILE *f = fopen("save/settings.ini", "r"); char line[128];
+        done = 1;
+        if (getenv("TOTD_PROFILE")) snprintf(prof, sizeof prof, "%s", getenv("TOTD_PROFILE"));
+        else { while (f && fgets(line, sizeof line, f)) { char v[32]; if (sscanf(line, " profile = %31[A-Za-z0-9_-]", v) == 1) strcpy(prof, v); } }
+        if (f) fclose(f);
+        for (char *c = prof; *c; c++) if (!isalnum((unsigned char)*c) && *c != '_' && *c != '-') *c = '_'; }
+    return prof;
+}
+const char *totd_save_path(const char *stem, const char *ext) {
+    static char buf[4][128]; static int n;
+    char *b = buf[n++ & 3];
+    if (*totd_profile()) snprintf(b, 128, "save/%s-%s.%s", stem, totd_profile(), ext);
+    else snprintf(b, 128, "save/%s.%s", stem, ext);
+    return b;
+}
 
 static void settings_load(void) {
     FILE *f = fopen(SETTINGS_PATH, "r");
@@ -241,6 +262,8 @@ static void settings_load(void) {
         else if (!strcmp(key, "window_height")) g_set.height = v;
         else if (!strcmp(key, "two_keyboards")) g_set.two_keyboards = v != 0;
         else if (!strcmp(key, "typing_log")) g_set.typing_log = v != 0;
+        else if (!strcmp(key, "antialiasing")) g_set.antialiasing = v < 1 ? 1 : v > 2 ? 2 : v;
+        else if (!strcmp(key, "game_speed")) g_set.game_speed = v < 50 ? 50 : v > 150 ? 150 : v;
     }
     fclose(f);
 }
@@ -260,8 +283,12 @@ static void settings_save(void) {
                "window_height = %d\n"
                "language = %s             # words to type: en = the disc's own, or the name of a folder in lang\\ (fr)\n"
                "two_keyboards = %d         # 1 = two players: the first keyboard a key is pressed on is player 1's, the second is player 2's\n"
-               "typing_log = %d            # 1 = keep save\\typing-log.csv (every word) and save\\typing-sessions.csv (speed and accuracy per session)\n",
-            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards, g_set.typing_log);
+               "typing_log = %d            # 1 = keep save\\typing-log.csv (every word) and save\\typing-sessions.csv (speed and accuracy per session)\n"
+               "antialiasing = %d          # 2 = draw at twice the window's size and scale down (smooth edges), 1 = off\n"
+               "game_speed = %d          # percent, 50-150: below 100 slows the game down for practice (music keeps its own pace)\n"
+               "profile = %s               # a name here gives that player their own save and typing log (save\\memcard-name.bin)\n",
+            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards, g_set.typing_log,
+            g_set.antialiasing, g_set.game_speed, totd_profile());
     fclose(f);
 }
 
@@ -458,6 +485,9 @@ int platform_init(int width, int height, const char *title) {
     g_hidden = getenv("TOTD_HIDDEN") != NULL;
     g_ui = !g_hidden || getenv("TOTD_TEST_UI") != NULL;
     if (g_ui) settings_load();
+    if (getenv("TOTD_SPEED")) g_set.game_speed = atoi(getenv("TOTD_SPEED"));
+    if (g_set.game_speed < 25 || g_set.game_speed > 400) g_set.game_speed = 100;
+    { extern unsigned dcrecomp_vblank_us; dcrecomp_vblank_us = 16000u * 100u / (unsigned)g_set.game_speed; }
     apply_volume();
     SetProcessDPIAware();
 
@@ -737,7 +767,7 @@ static void stats_done(StatWord *e, uint32_t ms) {
     if (ms - e->t_seen > g_st.slow_ms) { g_st.slow_ms = ms - e->t_seen; strcpy(g_st.slow, e->text); }
     if (!g_st.f) {
         CreateDirectoryA("save", NULL);
-        g_st.f = fopen("save/typing-log.csv", "a");
+        g_st.f = fopen(totd_save_path("typing-log", "csv"), "a");
         if (g_st.f && ftell(g_st.f) == 0 && (fseek(g_st.f, 0, SEEK_END), ftell(g_st.f) == 0))
             fprintf(g_st.f, "date,time,word,letters,reaction_ms,typing_ms,wpm\n");
     }
@@ -840,7 +870,7 @@ static void stats_close(void) {
     double acc = keys ? 100.0 * g_st.chars / keys : 0, wpm = min > 0 ? g_st.chars / 5.0 / min : 0;
     printf("[STATS] %u words, %u letters, %u keys, accuracy %.1f%%, %.1f wpm over %.1f min of typing, %u words left unfinished\n",
            g_st.words, g_st.chars, keys, acc, wpm, min, g_st.unfinished);
-    FILE *f = fopen("save/typing-sessions.csv", "a");
+    FILE *f = fopen(totd_save_path("typing-sessions", "csv"), "a");
     if (!f) return;
     if (ftell(f) == 0 && (fseek(f, 0, SEEK_END), ftell(f) == 0))
         fprintf(f, "date,time,typing_minutes,words,letters,keys,accuracy_pct,wpm,unfinished_words,slowest_word,slowest_ms\n");
@@ -1437,6 +1467,14 @@ static void fbo_ensure(void) {
     if (w * 3 > h * 4) w = h * 4 / 3; else h = w * 3 / 4;
     if (w < 320) { w = 320; h = 240; }
     if (g_hidden) { w = 1280; h = 960; }
+    /* Anti-aliasing by drawing larger: at twice the size, the scale-down to the
+     * window averages four samples a pixel, which smooths polygon edges and
+     * the edges inside cut-out textures alike. */
+    { static int ss = 0, maxsz;
+      if (!ss) { ss = g_hidden ? (getenv("TOTD_AA") ? atoi(getenv("TOTD_AA")) : 1) : g_set.antialiasing;
+                 if (ss < 1) ss = 1; if (ss > 2) ss = 2;
+                 glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxsz); }
+      if (ss == 2 && w * 2 <= maxsz && h * 2 <= maxsz) { w *= 2; h *= 2; } }
     if (w == g_fbo_w && h == g_fbo_h) return;
     if (!g_fbo) { glGenFramebuffers(1, &g_fbo); glGenTextures(1, &g_fbo_tex); glGenRenderbuffers(1, &g_fbo_depth); }
     g_fbo_w = w; g_fbo_h = h;
@@ -1491,6 +1529,7 @@ int pvr2_render_init(int width, int height) {
     glGenBuffers(1, &g_vbo);
     const char *ext = (const char *)glGetString(GL_EXTENSIONS);
     g_aniso = ext && strstr(ext, "GL_EXT_texture_filter_anisotropic") != NULL;
+    if (g_aniso) { glGetIntegerv(0x84FF /* GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT */, &g_aniso); if (g_aniso > 16) g_aniso = 16; if (g_aniso < 1) g_aniso = 0; }
     dcrecomp_ta_hook = ta_hook;
     return 0;
 }
@@ -1534,7 +1573,7 @@ static void set_state(const Poly *p, int list) {
         } else {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-            if (g_aniso) glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
+            if (g_aniso) glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, g_aniso);
         }
     }
 

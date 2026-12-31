@@ -518,7 +518,7 @@ int main(int argc, char *argv[]) {
     /* A memory card in that pad, kept in save\memcard.bin (TOTD_MEMCARD=path
      * to use another file, TOTD_MEMCARD=none for no card). */
     { const char *mc = getenv("TOTD_MEMCARD");
-      if (!mc) { CreateDirectoryA("save", NULL); mc = "save/memcard.bin"; }
+      if (!mc) { CreateDirectoryA("save", NULL); { extern const char *totd_save_path(const char *, const char *); mc = totd_save_path("memcard", "bin"); } }
       if (strcmp(mc, "none")) dc_maple_attach_vmu(g_hw, 2, mc); }
     dc_aica_init(g_hw);
     dc_gdrom_init(g_hw);

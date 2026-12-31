@@ -86,6 +86,21 @@ uses another file and `TOTD_MEMCARD=none` plays without a card.
 pause when the window loses focus. The game writes it; edit it while the game is
 closed.
 
+## Picture, speed and profiles
+
+Three more lines in `save\settings.ini`:
+
+- `antialiasing = 2` (the default) draws the game at twice the window's size
+  and scales it down, which smooths the jagged edges of models and text.
+  `antialiasing = 1` turns it off, for a slow graphics card.
+- `game_speed = 100` is the game's own pace. Lower it (down to 50) to slow the
+  zombies for practice; up to 150 makes it harder. The game is slowed by
+  showing fewer frames a second, so low values look less smooth, and music and
+  voices keep their own pace.
+- `profile = name` gives a player their own save and typing log
+  (`save\memcard-name.bin`, `save\typing-log-name.csv`). Leave it empty for the
+  plain files.
+
 ## Typing log
 
 The game keeps a record of your typing in two files you can open in a

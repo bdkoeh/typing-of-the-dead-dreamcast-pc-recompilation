@@ -185,6 +185,7 @@ typedef struct {
 
 static void (*g_irq_handler)(SH4CPU *cpu) = NULL;
 static uint64_t g_last_vblank_ms = 0;
+unsigned dcrecomp_vblank_us = 16000;   /* time between vertical blanks */
 static bool g_in_irq = false;
 static uint64_t g_irq_delivered = 0;
 static uint64_t g_irq_reentrant = 0;   /* skipped because a handler was running */
@@ -341,7 +342,10 @@ void sh4_poll_irq(SH4CPU *cpu) {
               static unsigned since;
               if (++since >= (unsigned)vpolls) { since = 0; dc_pvr_wait_vblank(g_hardware); }
           } else {
-          uint64_t now = platform_get_ticks_ms();
+          /* In sixteenths of the vertical blank period, which is 16 ms unless a
+           * front end has changed dcrecomp_vblank_us to run the game slower or
+           * faster. */
+          uint64_t now = platform_get_ticks_us() * 16 / dcrecomp_vblank_us;
           if (g_last_vblank_ms == 0) g_last_vblank_ms = now;
           if (now - g_last_vblank_ms >= 16) {  /* ~60Hz */
               g_last_vblank_ms = now;
