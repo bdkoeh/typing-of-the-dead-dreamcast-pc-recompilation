@@ -86,6 +86,23 @@ uses another file and `TOTD_MEMCARD=none` plays without a card.
 pause when the window loses focus. The game writes it; edit it while the game is
 closed.
 
+## Typing log
+
+The game keeps a record of your typing in two files you can open in a
+spreadsheet:
+
+- `save\typing-log.csv`: one line per finished word, with the time it took you
+  to start it (`reaction_ms`), the time from its first letter to its last
+  (`typing_ms`) and the speed in words per minute.
+- `save\typing-sessions.csv`: one line per session, written when you close the
+  game: minutes spent typing, words, letters, keys pressed, accuracy, overall
+  words per minute, and the word that took longest.
+
+Speed counts five letters as a word, over the time there was something on
+screen to type. Accuracy is letters the game accepted out of keys pressed in
+that time. Only player 1 is recorded. Set `typing_log = 0` in
+`save\settings.ini` to turn it off.
+
 ## Other languages (word packs)
 
 The words you type can be swapped for another language without touching the

@@ -125,6 +125,8 @@ typedef struct {
     uint8_t pres[6], pres_mods; int npres;
 } KbState;
 static KbState g_kbs[2];
+static unsigned g_type_keys;           /* typing keys pressed on keyboard 1 (for the typing log) */
+static uint8_t g_type_hist[8];         /* the last eight of them */
 #define g_mods (g_kbs[0].mods)
 static uint8_t g_extra[6], g_extra_mods; static int g_extra_n;
 static void kq_push(KbState *s, int hid, int down) {
@@ -139,7 +141,8 @@ static void kq_reset(void) {
 /* A key going down or up on one player's keyboard. */
 static void key_edge(KbState *s, int hid, int down) {
     if (!hid) return;
-    if (down && !s->keydown[hid]) { s->keydown[hid] = 1; lat_key(); kq_push(s, hid, 1); }
+    if (down && !s->keydown[hid]) { s->keydown[hid] = 1; lat_key(); kq_push(s, hid, 1);
+        if (s == &g_kbs[0] && hid >= 0x04 && hid <= 0x38 && (hid < 0x28 || hid > 0x2B)) g_type_hist[g_type_keys++ & 7] = (uint8_t)hid; }
     else if (!down && s->keydown[hid]) { s->keydown[hid] = 0; kq_push(s, hid, 0); }
 }
 /* TOTD_KB2 (testing): a second, virtual keyboard on port B for player 2. It has
@@ -216,7 +219,7 @@ static uint64_t now_us(void) {
 
 /* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
 extern volatile LONG totd_audio_volume, totd_audio_paused;   /* audio_win32.c */
-static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards; } g_set = { 0, 100, 0, 1, 0, 0, 0 };
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1 };
 static bool g_paused, g_auto_paused, g_want_shot;
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
 static const char *const SETTINGS_PATH = "save/settings.ini";
@@ -237,6 +240,7 @@ static void settings_load(void) {
         else if (!strcmp(key, "window_width")) g_set.width = v;
         else if (!strcmp(key, "window_height")) g_set.height = v;
         else if (!strcmp(key, "two_keyboards")) g_set.two_keyboards = v != 0;
+        else if (!strcmp(key, "typing_log")) g_set.typing_log = v != 0;
     }
     fclose(f);
 }
@@ -255,8 +259,9 @@ static void settings_save(void) {
                "window_width = %d\n"
                "window_height = %d\n"
                "language = %s             # words to type: en = the disc's own, or the name of a folder in lang\\ (fr)\n"
-               "two_keyboards = %d         # 1 = two players: the first keyboard a key is pressed on is player 1's, the second is player 2's\n",
-            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards);
+               "two_keyboards = %d         # 1 = two players: the first keyboard a key is pressed on is player 1's, the second is player 2's\n"
+               "typing_log = %d            # 1 = keep save\\typing-log.csv (every word) and save\\typing-sessions.csv (speed and accuracy per session)\n",
+            g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards, g_set.typing_log);
     fclose(f);
 }
 
@@ -667,6 +672,10 @@ static int autoplay(int *shift) {
         idx = ram[(cur_task + 0x95) & 0xFFFFFF];           /* letters the game has accepted */
         /* A box that takes no letters for 1.5 s is not the live one (the game leaves
          * finished boxes in the ring now and then): set it aside for a while. */
+        /* A count that falls from one short of the end to zero is a finished
+         * word whose box is still fading: leave it be. */
+        if (prog_task == cur_task && idx == 0 && strlen(cur_text) > 1 && prog_idx == (int)strlen(cur_text) - 1) {
+            skip_task = cur_task; skip_at = ms; prog_task = 0; cur_task = 0; return 0; }
         if (prog_task != cur_task || prog_idx != idx) { prog_task = cur_task; prog_idx = idx; prog_at = ms; }
         else if (ms - prog_at > 1500) { skip_task = cur_task; skip_at = ms; prog_task = 0; cur_task = 0;
             if (g_auto_log) printf("[AUTO] %u ms: no progress on \"%s\", setting it aside\n", ms, cur_text);
@@ -710,6 +719,140 @@ static int autoplay(int *shift) {
     return 0;
 }
 
+/* ---- Typing log (typing_log = 1): what the player typed and how fast, read off
+ * the game's word boxes. save\typing-log.csv gets a line per finished word,
+ * save\typing-sessions.csv a line per session when the game is closed.
+ * Player 1 only. ---- */
+typedef struct { uint32_t task, t_seen, t_first; char text[68]; int len, typed, done; unsigned poll, keys_at; } StatWord;
+static StatWord g_sw[24];
+static struct { int on; FILE *f; unsigned poll, words, chars, keys, unfinished, last_keys; uint64_t active_us, last_us;
+                uint32_t slow_ms; char slow[68]; SYSTEMTIME start; } g_st = { -1 };
+static void stats_csv_word(FILE *f, const char *w) {      /* quoted, quotes doubled */
+    fputc('"', f); for (; *w; w++) { if (*w == '"') fputc('"', f); fputc(*w, f); } fputc('"', f);
+}
+static void stats_done(StatWord *e, uint32_t ms) {
+    int len = e->len;
+    uint32_t react = e->t_first - e->t_seen, took = ms - e->t_first;
+    e->done = 1; g_st.words++;
+    if (ms - e->t_seen > g_st.slow_ms) { g_st.slow_ms = ms - e->t_seen; strcpy(g_st.slow, e->text); }
+    if (!g_st.f) {
+        CreateDirectoryA("save", NULL);
+        g_st.f = fopen("save/typing-log.csv", "a");
+        if (g_st.f && ftell(g_st.f) == 0 && (fseek(g_st.f, 0, SEEK_END), ftell(g_st.f) == 0))
+            fprintf(g_st.f, "date,time,word,letters,reaction_ms,typing_ms,wpm\n");
+    }
+    if (g_st.f) {
+        SYSTEMTIME st; GetLocalTime(&st);
+        fprintf(g_st.f, "%04d-%02d-%02d,%02d:%02d:%02d,", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+        stats_csv_word(g_st.f, e->text);
+        fprintf(g_st.f, ",%d,%u,%u,", len, react, took);
+        if (len > 1 && took > 0) fprintf(g_st.f, "%.0f", (len - 1) / 5.0 * 60000.0 / took);
+        fputc('\n', g_st.f); fflush(g_st.f);
+    }
+}
+static void stats_poll(void) {
+    if (g_st.on < 0) { g_st.on = g_set.typing_log && !getenv("TOTD_NO_TYPING_LOG"); GetLocalTime(&g_st.start); }
+    if (!g_st.on) return;
+    const uint8_t *ram = sh4_get_ram_ptr();
+    uint64_t us = now_us(); uint32_t ms = (uint32_t)(us / 1000);
+    int open = 0;
+    g_st.poll++;
+    uint32_t t = 0x0C5DBA48;
+    for (int n = 0; n < 512; n++) {
+        t = ap_r32(ram, t + 0x18);
+        if (!ap_isram(t) || t == 0x0C5DBA48) break;
+        uint32_t wp = ap_r32(ram, t + 0x4C), wp2 = ap_r32(ram, t + 0x50);
+        if (!ap_isram(wp) || !ap_isram(wp2) || wp2 <= wp || wp2 - wp > 0x44) continue;
+        const uint8_t *src = ram + (wp & 0xFFFFFF), *up = ram + ((t + 0x54) & 0xFFFFFF);
+        int len = 0, ok = 1;
+        for (; len < 64 && up[len]; len++) {
+            int a = src[len], b = up[len];
+            if (a >= 'a' && a <= 'z') a -= 32;
+            if (a != b || b < 0x20 || b > 0x7E) { ok = 0; break; }
+        }
+        if (!ok || len == 0 || src[len] != 0) continue;
+        int typed = ram[(t + 0x95) & 0xFFFFFF];
+        if (typed > len) typed = len;
+        StatWord *e = NULL, *spare = NULL;
+        for (int i = 0; i < 24; i++) {
+            if (g_sw[i].task == t && g_sw[i].len == len && !memcmp(g_sw[i].text, src, (size_t)len)) { e = &g_sw[i]; break; }
+            if (!g_sw[i].task && !spare) spare = &g_sw[i];
+        }
+        if (!e) {
+            if (!spare) continue;
+            e = spare; memset(e, 0, sizeof *e);
+            e->task = t; e->len = len; memcpy(e->text, src, (size_t)len); e->t_seen = ms;
+            e->typed = typed; if (typed) e->t_first = ms;
+            e->keys_at = g_type_keys;
+        }
+        e->poll = g_st.poll;
+        if (e->done) continue;
+        /* The game never shows a word's count at its full length: on the last
+         * letter the count goes back to zero and the box lingers a second or so
+         * before it is taken away. So a count that falls from one short of the
+         * end to zero is a finished word. A one-letter word has no count to
+         * watch; it is finished when its key is pressed. */
+        if (len > 1 && e->typed == len - 1 && typed == 0) { g_st.chars++; e->typed = len; stats_done(e, ms); continue; }
+        if (len == 1) {
+            int sh, want = ap_key(e->text[0], &sh);
+            unsigned nk = g_type_keys - e->keys_at; if (nk > 8) nk = 8;
+            for (unsigned k = 1; k <= nk && !e->done; k++)
+                if (want && g_type_hist[(g_type_keys - k) & 7] == want) { e->t_first = ms; g_st.chars++; e->typed = 1; stats_done(e, ms); }
+            if (e->done) continue;
+        }
+        if (typed > e->typed) {
+            if (!e->typed) e->t_first = ms;
+            g_st.chars += (unsigned)(typed - e->typed);
+            e->typed = typed; e->keys_at = g_type_keys;
+        }
+        if (!e->done && e->typed >= len) stats_done(e, ms);
+        if (!e->done) open = 1;
+    }
+    for (int i = 0; i < 24; i++) if (g_sw[i].task && g_sw[i].poll != g_st.poll) {
+        /* The game takes a word's box away on its last letter, so the count never
+         * gets there: a box that goes with one letter left, after a press of that
+         * letter's key, was finished. */
+        StatWord *e = &g_sw[i];
+        if (!e->done && e->typed == e->len - 1) {
+            int sh, want = ap_key(e->text[e->len - 1], &sh);
+            unsigned n = g_type_keys - e->keys_at; if (n > 8) n = 8;
+            for (unsigned k = 1; k <= n && !e->done; k++)
+                if (want && g_type_hist[(g_type_keys - k) & 7] == want) {
+                    if (!e->typed) e->t_first = ms;
+                    e->typed = e->len; g_st.chars++; stats_done(e, ms);
+                }
+        }
+        if (!e->done && e->typed > 0) g_st.unfinished++;
+        g_sw[i].task = 0;
+    }
+    /* Time and key presses count while there is something to type. */
+    if (open && g_st.last_us) {
+        uint64_t dt = us - g_st.last_us;
+        g_st.active_us += dt > 100000 ? 100000 : dt;
+        g_st.keys += g_type_keys - g_st.last_keys;
+    }
+    g_st.last_us = open ? us : 0; g_st.last_keys = g_type_keys;
+}
+static void stats_close(void) {
+    if (g_st.on <= 0 || !g_st.words) return;
+    double min = (double)g_st.active_us / 60e6;
+    unsigned keys = g_st.keys < g_st.chars ? g_st.chars : g_st.keys;
+    double acc = keys ? 100.0 * g_st.chars / keys : 0, wpm = min > 0 ? g_st.chars / 5.0 / min : 0;
+    printf("[STATS] %u words, %u letters, %u keys, accuracy %.1f%%, %.1f wpm over %.1f min of typing, %u words left unfinished\n",
+           g_st.words, g_st.chars, keys, acc, wpm, min, g_st.unfinished);
+    FILE *f = fopen("save/typing-sessions.csv", "a");
+    if (!f) return;
+    if (ftell(f) == 0 && (fseek(f, 0, SEEK_END), ftell(f) == 0))
+        fprintf(f, "date,time,typing_minutes,words,letters,keys,accuracy_pct,wpm,unfinished_words,slowest_word,slowest_ms\n");
+    fprintf(f, "%04d-%02d-%02d,%02d:%02d:%02d,%.2f,%u,%u,%u,%.1f,%.1f,%u,", g_st.start.wYear, g_st.start.wMonth, g_st.start.wDay,
+            g_st.start.wHour, g_st.start.wMinute, g_st.start.wSecond, min, g_st.words, g_st.chars, keys, acc, wpm, g_st.unfinished);
+    stats_csv_word(f, g_st.slow);
+    fprintf(f, ",%u\n", g_st.slow_ms);
+    fclose(f);
+    if (g_st.f) fclose(g_st.f);
+    g_st.words = 0;
+}
+
 bool platform_poll_events(DCHardware *hw) {
     MSG msg;
     while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
@@ -733,7 +876,9 @@ bool platform_poll_events(DCHardware *hw) {
         QueryPerformanceCounter(&p1);
         g_qp0.QuadPart += p1.QuadPart - p0.QuadPart;
     }
-    if (g_quit) { fflush(stdout); ExitProcess(0); }
+    { static long quit_ms = -1; if (quit_ms < 0) quit_ms = getenv("TOTD_QUIT_MS") ? atol(getenv("TOTD_QUIT_MS")) : 0;   /* testing: close after this long */
+      if (quit_ms && now_us() / 1000 >= (uint64_t)quit_ms) g_quit = true; }
+    if (g_quit) { stats_close(); fflush(stdout); ExitProcess(0); }
 
     if (g_script_n < 0) script_load();
     uint32_t ms = (uint32_t)(now_us() / 1000);
@@ -779,6 +924,7 @@ bool platform_poll_events(DCHardware *hw) {
     g_extra2_mods = mods2;
 
     lat_poll();
+    stats_poll();
     g_extra_n = 0;
     for (int i = 4; i < 256 && g_extra_n < 6; i++)
         if (held[i]) g_extra[g_extra_n++] = (uint8_t)i;
