@@ -63,6 +63,8 @@ typedef ptrdiff_t GLsizeiptr;
     X(GLint, glGetUniformLocation, (GLuint, const GLchar *)) \
     X(void, glUniform1i, (GLint, GLint)) \
     X(void, glUniform1f, (GLint, GLfloat)) \
+    X(void, glUniform2fv, (GLint, GLsizei, const GLfloat *)) \
+    X(void, glUniform3fv, (GLint, GLsizei, const GLfloat *)) \
     X(void, glUniform2f, (GLint, GLfloat, GLfloat)) \
     X(void, glGenBuffers, (GLsizei, GLuint *)) \
     X(void, glBindBuffer, (GLenum, GLuint)) \
@@ -624,6 +626,32 @@ static DWORD WINAPI post_thread(LPVOID arg) {
         PostMessage(g_hwnd, WM_KEYUP, (WPARAM)vk, 0);
     }
 }
+/* TOTD_POKE="ms:addr:value[:size[:until_ms]],..." (addr and value in hex): from
+ * that time on, write the value into game memory every frame. Test tool. */
+static void poke_poll(void) {
+    static struct { uint32_t from, to, addr, val; int size; } pk[16]; static int n = -1;
+    if (n < 0) {
+        n = 0;
+        const char *e = getenv("TOTD_POKE");
+        while (e && *e && n < 16) {
+            char *end;
+            pk[n].from = (uint32_t)strtoul(e, &end, 10); if (*end != ':') break;
+            pk[n].addr = (uint32_t)strtoul(end + 1, &end, 16); if (*end != ':') break;
+            pk[n].val = (uint32_t)strtoul(end + 1, &end, 16);
+            pk[n].size = 1; pk[n].to = 0;
+            if (*end == ':') pk[n].size = (int)strtoul(end + 1, &end, 10);
+            if (*end == ':') pk[n].to = (uint32_t)strtoul(end + 1, &end, 10);
+            n++; e = (*end == ',') ? end + 1 : "";
+        }
+    }
+    if (!n) return;
+    uint32_t ms = (uint32_t)(now_us() / 1000);
+    uint8_t *ram = sh4_get_ram_ptr();
+    for (int i = 0; i < n; i++)
+        if (ms >= pk[i].from && (!pk[i].to || ms < pk[i].to))
+            memcpy(ram + (pk[i].addr & 0x00FFFFFF), &pk[i].val, (size_t)(pk[i].size == 4 ? 4 : pk[i].size == 2 ? 2 : 1));
+}
+
 static void lat_poll(void) {
     if (g_lat <= 0) return;
     const uint8_t *ram = sh4_get_ram_ptr();
@@ -737,7 +765,7 @@ static int autoplay(int *shift) {
         static unsigned taps; static uint8_t cyc[32]; static int ncyc;
         if (!ncyc) {
             const char *e = getenv("TOTD_AUTOPLAY_IDLE");
-            if (!e) e = getenv("TOTD_AUTOPLAY_LEFT") ? "28,28,04,28,50,28" : "28,28,04,28,52,28";
+            if (!e) e = getenv("TOTD_AUTOPLAY_LEFT") ? "50,28" : "52,28";   /* Up then Enter: from any point this gets past name entry's yes/no box */
             while (*e && ncyc < 32) { char *end; unsigned long v = strtoul(e, &end, 16);
                 if (end == e) break; cyc[ncyc++] = (uint8_t)v; e = (*end == ',') ? end + 1 : end; }
             if (!ncyc) cyc[ncyc++] = 0x28;
@@ -954,6 +982,7 @@ bool platform_poll_events(DCHardware *hw) {
     g_extra2_mods = mods2;
 
     lat_poll();
+    poke_poll();
     stats_poll();
     g_extra_n = 0;
     for (int i = 4; i < 256 && g_extra_n < 6; i++)
@@ -991,7 +1020,7 @@ static int g_nvtx;
 static Poly *g_polys[PVR2_NUM_LISTS];
 static int g_npoly[PVR2_NUM_LISTS];
 
-static unsigned g_frame_no;
+static unsigned g_frame_no, g_modvol_hdrs;
 static struct {
     int list;               /* list being filled, -1 between lists */
     int mode;               /* 0 none, 1 polygon, 2 sprite, 3 modifier volume */
@@ -1090,6 +1119,7 @@ static void header(const uint32_t *w, int words) {
             for (int i = 0; i < 4; i++) ta.face[i] = f32(w[4 + i]);
         }
     }
+    if (ta.mode == 3) g_modvol_hdrs++;
     ta.cur = (ta.mode == 3) ? NULL : begin_poly();
 }
 
@@ -1413,7 +1443,8 @@ static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
 /* Renderer                                                            */
 /* ------------------------------------------------------------------ */
 static GLuint g_prog, g_vbo, g_fbo, g_fbo_tex, g_fbo_depth;
-static GLint u_mode, u_alpha_ref, u_tex;
+static GLint u_mode, u_alpha_ref, u_tex, u_fog, u_fog_ram, u_fog_vert, u_fog_dens;
+static int g_fog_on = -1, g_newdepth = -1;
 static int g_fbo_w, g_fbo_h;
 static bool g_have_frame;
 
@@ -1432,6 +1463,14 @@ static const char *FS =
     "#version 130\n"
     "uniform sampler2D uTex; uniform int uMode; uniform float uAlphaRef;\n"
     "in vec4 vBase; in vec4 vOffs; in vec2 vUV; noperspective in float vZ;\n"
+    "uniform vec2 uFog[128]; uniform vec3 uFogRam; uniform vec3 uFogVert; uniform float uFogDens;\n"
+    "float fogCoef(){\n"
+    "  float z = clamp(vZ * uFogDens, 1.0, 255.9999);\n"
+    "  float e = floor(log2(z));\n"
+    "  float m = z * 16.0 / exp2(e) - 16.0;\n"
+    "  int i = int(clamp(floor(m) + e * 16.0, 0.0, 127.0));\n"
+    "  return mix(uFog[i].x, uFog[i].y, fract(m));\n"
+    "}\n"
     "out vec4 frag;\n"
     "void main(){\n"
     "  vec4 c = vBase;\n"
@@ -1447,6 +1486,11 @@ static const char *FS =
     "    if ((uMode & 32) != 0) c.rgb += vOffs.rgb;\n"
     "  }\n"
     "  if (c.a < uAlphaRef) discard;\n"
+    "  c = clamp(c, 0.0, 1.0);\n"
+    "  int fm = (uMode >> 6) & 3;\n"
+    "  if (fm == 0) c.rgb = mix(c.rgb, uFogRam, fogCoef());\n"
+    "  else if (fm == 1) c.rgb = mix(c.rgb, uFogVert, vOffs.a);\n"
+    "  else if (fm == 3) c = vec4(uFogRam, fogCoef());\n"
     "  frag = clamp(c, 0.0, 1.0);\n"
     "  gl_FragDepth = log2(1.0 + vZ * 65536.0) / 48.0;\n"
     "}\n";
@@ -1526,6 +1570,10 @@ int pvr2_render_init(int width, int height) {
     u_mode = glGetUniformLocation(g_prog, "uMode");
     u_alpha_ref = glGetUniformLocation(g_prog, "uAlphaRef");
     u_tex = glGetUniformLocation(g_prog, "uTex");
+    u_fog = glGetUniformLocation(g_prog, "uFog");
+    u_fog_ram = glGetUniformLocation(g_prog, "uFogRam");
+    u_fog_vert = glGetUniformLocation(g_prog, "uFogVert");
+    u_fog_dens = glGetUniformLocation(g_prog, "uFogDens");
     glGenBuffers(1, &g_vbo);
     const char *ext = (const char *)glGetString(GL_EXTENSIONS);
     g_aniso = ext && strstr(ext, "GL_EXT_texture_filter_anisotropic") != NULL;
@@ -1553,6 +1601,9 @@ static void set_state(const Poly *p, int list) {
     if ((tsp >> 19) & 1) mode |= 16;
     if (tex && offs) mode |= 32;
     if (list == PVR2_LIST_OPAQUE) mode &= ~8, mode |= 16;
+    /* Fog (TSP bits 23-22): 0 by depth through the fog table, 1 by the vertex
+     * offset alpha, 2 none, 3 the fog colour itself with the table as alpha. */
+    mode |= (g_fog_on ? (int)((tsp >> 22) & 3) : 2) << 6;
     glUniform1i(u_mode, mode);
     { static int dbg = -1; if (dbg < 0) dbg = getenv("TOTD_FLAT") ? atoi(getenv("TOTD_FLAT")) : 0;
       if (dbg) { glUniform1i(u_mode, dbg == 2 ? (mode | 16) & ~8 : 0); glDisable(GL_BLEND);
@@ -1583,6 +1634,9 @@ static void set_state(const Poly *p, int list) {
     } else {
         glDisable(GL_BLEND);
     }
+    /* Punch-through polygons always test "greater or equal" and always write
+     * depth, whatever their own bits say. */
+    if (list == PVR2_LIST_PUNCHTHRU && g_newdepth) { glDepthFunc(GL_GEQUAL); glDepthMask(GL_TRUE); return; }
     glDepthFunc(DEPTH_FUNC[(p->isp >> 29) & 7]);
     glDepthMask(((p->isp >> 26) & 1) ? GL_FALSE : GL_TRUE);
 }
@@ -1648,6 +1702,9 @@ static void draw_trans_sorted(void) {
                (src[j].poly == src[i].poly || same_state(&ps[src[i].poly], &ps[src[j].poly]))) j++;
         set_state(&ps[src[i].poly], PVR2_LIST_TRANS);
         glDepthMask(GL_FALSE);
+        /* Translucent polygons the chip sorts itself always test "greater or
+         * equal": one lying exactly on an opaque surface must still show. */
+        if (g_newdepth) glDepthFunc(GL_GEQUAL);
         glDrawArrays(GL_TRIANGLES, src[i].first, (j - i) * 3);
         i = j;
     }
@@ -1743,6 +1800,21 @@ static void pvr2_render_frame_(void) {
     glEnable(GL_DEPTH_TEST);
     glDisable(GL_CULL_FACE);
 
+    if (g_fog_on < 0) { g_fog_on = getenv("TOTD_NOFOG") ? 0 : 1; g_newdepth = getenv("TOTD_OLDDEPTH") ? 0 : 1; }
+    {   /* Fog table: 128 entries, each the value at its start and at its end;
+         * the density register is a mantissa/128 and a power of two. */
+        float tab[256], col[3];
+        for (int i = 0; i < 128; i++) { uint32_t e = REG(0x005F8200 + i * 4); tab[i * 2] = ((e >> 8) & 255) / 255.0f; tab[i * 2 + 1] = (e & 255) / 255.0f; }
+        glUniform2fv(u_fog, 128, tab);
+        uint32_t c = REG(0x005F80B0);
+        col[0] = ((c >> 16) & 255) / 255.0f; col[1] = ((c >> 8) & 255) / 255.0f; col[2] = (c & 255) / 255.0f;
+        glUniform3fv(u_fog_ram, 1, col);
+        c = REG(0x005F80B4);
+        col[0] = ((c >> 16) & 255) / 255.0f; col[1] = ((c >> 8) & 255) / 255.0f; col[2] = (c & 255) / 255.0f;
+        glUniform3fv(u_fog_vert, 1, col);
+        uint32_t d = REG(0x005F80B8);
+        glUniform1f(u_fog_dens, (float)ldexp(((d >> 8) & 255) / 128.0, (int)(int8_t)(d & 255)));
+    }
     glUniform1f(u_alpha_ref, -1.0f);
     draw_list(PVR2_LIST_OPAQUE);
     glUniform1f(u_alpha_ref, (REG(0x005F811C) & 0xFF) / 255.0f);
@@ -1781,9 +1853,33 @@ static void pvr2_render_frame_(void) {
               pv = g_nvtx; po = g_npoly[0]; pp = g_npoly[4]; pt = g_npoly[2]; same = 0;
           } else same++;
       } }
+    { static int on = -1; static unsigned df[5][8], zwd[5], fog[5][4], shad[5], np[5], frames;
+      if (on < 0) on = getenv("TOTD_RULES") ? 1 : 0;
+      if (on) {
+          for (int l = 0; l < 5; l += 2) for (int i = 0; i < g_npoly[l]; i++) {
+              const Poly *p = &g_polys[l][i]; if (!p->count) continue;
+              np[l]++; df[l][(p->isp >> 29) & 7]++; zwd[l] += (p->isp >> 26) & 1;
+              fog[l][(p->tsp >> 22) & 3]++; shad[l] += (p->pcw >> 7) & 1;
+          }
+          if (++frames % 1800 == 0) {
+              printf("[RULES] %u ms modvol=%u feed=%08X fpu=%08X fogram=%08X fogvert=%08X dens=%08X clamp=%08X/%08X shad=%08X\n",
+                     (unsigned)(now_us() / 1000), g_modvol_hdrs, REG(0x005F8098), REG(0x005F807C), REG(0x005F80B0), REG(0x005F80B4),
+                     REG(0x005F80B8), REG(0x005F80BC), REG(0x005F80C0), REG(0x005F8074));
+              for (int l = 0; l < 5; l += 2) {
+                  printf("[RULES]  list %d polys %u depth", l, np[l]);
+                  for (int k = 0; k < 8; k++) printf(" %u", df[l][k]);
+                  printf(" zwrite-off %u fog %u/%u/%u/%u shadow %u\n", zwd[l], fog[l][0], fog[l][1], fog[l][2], fog[l][3], shad[l]);
+              }
+              memset(df, 0, sizeof df); memset(zwd, 0, sizeof zwd); memset(fog, 0, sizeof fog); memset(shad, 0, sizeof shad); memset(np, 0, sizeof np);
+              g_modvol_hdrs = 0;
+              printf("[RULES]  fog table:"); for (int k = 0; k < 128; k += 4) printf(" %02X", (REG(0x005F8200 + k * 4) >> 8) & 255); printf("\n");
+              { float zs[5] = {0}; int n = 0; for (int k = 0; k < g_nvtx; k += 97) { float z = g_vtx[k].z; n++; if (z < 0.001f) zs[0]++; else if (z < 0.003f) zs[1]++; else if (z < 0.01f) zs[2]++; else if (z < 0.1f) zs[3]++; else zs[4]++; }
+                printf("[RULES]  vertex 1/w share: <.001 %d  <.003 %d  <.01 %d  <.1 %d  more %d of %d\n", (int)zs[0], (int)zs[1], (int)zs[2], (int)zs[3], (int)zs[4], n); }
+          }
+      } }
     maybe_screenshot();
 
-    if (g_nvtx > 2000) {              /* a gameplay frame: remember how bright its vertices were */
+    if (g_nvtx > 2000) {             /* a gameplay frame: remember how bright its vertices were */
         unsigned long long sb = 0, so = 0;
         for (int i = 0; i < g_nvtx; i += 7) { sb += g_vtx[i].base[0] + g_vtx[i].base[1] + g_vtx[i].base[2]; so += g_vtx[i].offs[0] + g_vtx[i].offs[1] + g_vtx[i].offs[2]; }
         int cnt = (g_nvtx + 6) / 7;
