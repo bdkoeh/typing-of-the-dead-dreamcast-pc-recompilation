@@ -15,14 +15,13 @@ your machine.
 
 ## Status
 
-Work in progress, playable.
+Version 1.0. The whole game plays, from the title screen to the staff credits.
 
 | | |
 | --- | --- |
 | Boot, title, menus, chapter select | Working |
-| Chapter 1 including the boss | Played through start to finish |
-| Chapters 2–6 | Start and play; unattended runs get well into chapter 2 and load the later chapters, none played through yet |
-| Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency, back-face culling. Missing: fog, shadow volumes |
+| Chapters 1–6, all bosses, the ending and the credits | Played through by an automatic typist in unattended runs: chapters 1 to 5 in one sitting at full speed, chapter 6 and the ending at half game speed (the automatic typist is too slow for the last chapter at full speed) |
+| Graphics | 60 fps at window resolution, fullscreen, depth-sorted translucency, back-face culling, distance fog. The game sends no shadow volumes, so none are drawn |
 | Keyboard | Working (PC keyboard is presented as the Dreamcast keyboard). Measured 48–65 ms from key down to the letter on screen, of which 48 ms (3 frames) is inside the game's own code |
 | Sound | Music, voices and effects through a software AICA mixer. Missing: DSP effects (reverb). Still being checked |
 | Saving | Working. The game saves to a virtual memory card (a VMU in the controller in port C, where the game asks for it), kept in `save\memcard.bin` |
@@ -208,6 +207,12 @@ Set as environment variables before starting `bin\totd.exe disc`:
 | `TOTD_MEMCARD=file` | Memory card image to use (`none` for no card); `DCRECOMP_VMULOG=1` logs every card command |
 | `TOTD_CULL=0` | Draw back faces too (culling off) |
 | `TOTD_NOSORT=1` | Draw translucent polygons in submission order |
+| `TOTD_NOFOG=1`, `TOTD_OLDDEPTH=1` | Fog off; depth test as each polygon asks instead of the chip's fixed rule for sorted polygons |
+| `TOTD_RULES=1` | Every 30 seconds, count the depth tests, fog modes and shadow settings the game used |
+| `TOTD_AUTOPLAY_PRE=4F,4F,28` | Keys the auto-typist cycles through before the first word (to pick a chapter) |
+| `TOTD_SPEED_AFTER=40000:50` | Change the game speed (percent) at this time in ms |
+| `TOTD_POKE=5000:8C2C08E0:5:4:40000` | Write a value into game memory every frame: `from_ms:address:value[:bytes[:until_ms]]`, hex |
+| `TOTD_RAMDUMP=1` | Save the 16 MB of game memory with every screenshot |
 
 ## Legal
 

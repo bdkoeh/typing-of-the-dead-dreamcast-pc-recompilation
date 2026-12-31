@@ -644,6 +644,10 @@ static void poke_poll(void) {
             n++; e = (*end == ',') ? end + 1 : "";
         }
     }
+    { /* TOTD_SPEED_AFTER="ms:percent": change the game speed at that time (test tool). */
+      static int at = -1, pct; extern unsigned dcrecomp_vblank_us;
+      if (at == -1) { const char *e = getenv("TOTD_SPEED_AFTER"); at = -2; if (e && sscanf(e, "%d:%d", &at, &pct) != 2) at = -2; }
+      if (at >= 0 && now_us() / 1000 >= (uint64_t)at && pct >= 10) { dcrecomp_vblank_us = 16000u * 100u / (unsigned)pct; at = -2; } }
     if (!n) return;
     uint32_t ms = (uint32_t)(now_us() / 1000);
     uint8_t *ram = sh4_get_ram_ptr();
@@ -771,6 +775,17 @@ static int autoplay(int *shift) {
             if (!ncyc) cyc[ncyc++] = 0x28;
         }
         last_enter_ms = ms; key = cyc[taps++ % ncyc];
+        /* Before the first word, and long after the last one, this is the title
+         * menu, where anything but Enter wanders off into other screens. */
+        if (!last_word_ms || ms - last_word_ms > 120000) {
+            /* TOTD_AUTOPLAY_PRE=4F,4F,28: keys cycled there instead, to pick a chapter. */
+            static uint8_t pre[32]; static int npre = -1; static unsigned pt;
+            if (npre < 0) { npre = 0; const char *e = getenv("TOTD_AUTOPLAY_PRE");
+                while (e && *e && npre < 32) { char *end; unsigned long v = strtoul(e, &end, 16);
+                    if (end == e) break; pre[npre++] = (uint8_t)v; e = (*end == ',') ? end + 1 : end; } }
+            key = (npre && !last_word_ms) ? pre[pt++ % npre] : 0x28;
+            if (key != 0x28) last_enter_ms = ms - 1100;      /* arrows follow each other quickly */
+        }
         key_shift = 0; phase = 1; key_at = ms;
         return key;
     }
