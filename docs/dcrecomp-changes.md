@@ -20,6 +20,11 @@ They are general fixes and could go upstream. Eight files differ from upstream
   chapter 2).
 - Literal-pool detection, including literals that sit in an `rts` delay slot
   position, so data is not decoded as code.
+- Instructions that control flow reaches from a function prologue are never
+  literals. A float that decodes as `mov.l @(disp,PC)` could point at the code
+  right behind a real pool and drop it (in the headless knight fights, the test
+  for whether the knight was just hit: he attacked although the sentence was
+  typed).
 - `braf` jump tables are emitted as an inline `switch`.
 
 ## Runtime (`src/recompiler/sh4_cpu.c`, `include/recompiler/sh4_cpu.h`)
