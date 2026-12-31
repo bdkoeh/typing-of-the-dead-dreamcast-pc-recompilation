@@ -1,0 +1,5215 @@
+# Typing of the Dead - paquete de palabras en espanol: los diccionarios.
+# Palabras y frases originales en espanol; el juego las reparte entre sus
+# diccionarios segun la dificultad al arrancar. Las letras con tilde y la ene
+# con virgulilla se escriben (por ahora) como la letra simple. Anade tus
+# propias lineas donde quieras, debajo.
+@words
+Sí
+No
+Ya
+Yo
+Tu
+El
+Fe
+Te
+Ir
+Ay
+Oh
+Eh
+Uf
+Ja
+Mi
+Su
+Un
+Da
+Ve
+Va
+Ni
+Re
+Fa
+La
+Do
+Pi
+Mu
+Sol
+Mar
+Río
+Pan
+Sal
+Luz
+Paz
+Voz
+Vez
+Pie
+Ojo
+Oso
+Ajo
+Ala
+Ave
+Uva
+Rey
+Ley
+Hoy
+Mes
+Día
+Fin
+Sur
+Red
+Res
+Pez
+Tos
+Tez
+Gas
+Bar
+Bus
+Col
+Don
+Dos
+Eco
+Eje
+Era
+Faz
+Gol
+Ion
+Ira
+Oro
+Uno
+Mal
+Ser
+Ver
+Dar
+Oír
+Reír
+Ríe
+Tía
+Tío
+Hijo
+Hija
+Ama
+Amo
+Oca
+Asa
+Ata
+Ato
+Api
+Bis
+Cal
+Can
+Cid
+Clan
+Club
+Coz
+Cruz
+Dado
+Dama
+Dato
+Dedo
+Duda
+Duna
+Edad
+Faro
+Fila
+Flan
+Flor
+Foca
+Foso
+Foto
+Gafa
+Gala
+Gato
+Giro
+Gota
+Gris
+Hada
+Hilo
+Hoja
+Hora
+Hoyo
+Humo
+Idea
+Isla
+Jefe
+Juez
+Kilo
+Kiwi
+Lago
+Lana
+Lazo
+Lema
+León
+Lima
+Lino
+Lira
+Lobo
+Loma
+Lona
+Loro
+Lujo
+Luna
+Lupa
+Mago
+Malo
+Mano
+Mapa
+Masa
+Mayo
+Mesa
+Meta
+Miel
+Mina
+Misa
+Mito
+Moda
+Mono
+Mora
+Mula
+Muro
+Musa
+Nabo
+Nada
+Nata
+Nave
+Nido
+Nota
+Nube
+Nudo
+Nuez
+Obra
+Ocho
+Odio
+Olla
+Ola
+Onda
+Once
+Ópera
+Orca
+Otro
+Pala
+Palo
+Papa
+Paso
+Pata
+Pato
+Pavo
+Pelo
+Pena
+Pera
+Peso
+Pico
+Piel
+Pila
+Pino
+Pipa
+Piso
+Plan
+Poco
+Polo
+Pozo
+Puma
+Puro
+Raíz
+Rama
+Rana
+Rata
+Rato
+Raya
+Rayo
+Reja
+Reno
+Reto
+Rezo
+Rico
+Risa
+Rizo
+Roca
+Rojo
+Ropa
+Rosa
+Ruta
+Saco
+Sala
+Sapo
+Seda
+Sede
+Seis
+Seta
+Sien
+Soga
+Sopa
+Suma
+Tabla
+Taco
+Tapa
+Taza
+Tela
+Tema
+Tiza
+Toro
+Tren
+Tres
+Trío
+Tubo
+Tuna
+Vaca
+Vago
+Vaso
+Vela
+Vena
+Vida
+Vino
+Yate
+Yema
+Yeso
+Yoga
+Zeta
+Zona
+Zumo
+Zar
+Agua
+Aire
+Alba
+Alma
+Alto
+Amor
+Ancla
+Arco
+Área
+Arma
+Arpa
+Arte
+Asno
+Atún
+Aula
+Auto
+Azul
+Baba
+Bala
+Baño
+Base
+Bata
+Baúl
+Bebe
+Beso
+Bici
+Boca
+Boda
+Bola
+Bota
+Bote
+Buey
+Búho
+Cabo
+Cada
+Café
+Caja
+Cama
+Capa
+Cara
+Casa
+Caso
+Cava
+Caza
+Cebo
+Cena
+Cera
+Cero
+Chal
+Chef
+Cien
+Cima
+Cine
+Cita
+Clon
+Coco
+Codo
+Cola
+Coma
+Copa
+Coro
+Cosa
+Cuba
+Cubo
+Cuna
+Cura
+Daga
+Daño
+Dios
+Dote
+Duelo
+Duro
+Echo
+Ella
+Ello
+Eso
+Esto
+Faja
+Fama
+Fase
+Feo
+Feria
+Fiel
+Foco
+Fuga
+Gana
+Gasa
+Gema
+Gen
+Goma
+Gong
+Grúa
+Guía
+Hielo
+Hiena
+Higo
+Hongo
+Hotel
+Hucha
+Huevo
+Imán
+Jabón
+Jamón
+Jarra
+Joya
+Judo
+Jugo
+Lata
+Lava
+Lecho
+Lejos
+Lente
+Libro
+Lila
+Lirio
+Llama
+Lodo
+Lote
+Lucha
+Mambo
+Mango
+Marea
+Metro
+Miedo
+Mimo
+Moho
+Mosca
+Moto
+Muela
+Mundo
+Museo
+Naipe
+Nieve
+Noche
+Norte
+Novia
+Oído
+Ojal
+Oliva
+Oveja
+Padre
+Paja
+Panal
+Papel
+Parque
+Patio
+Pausa
+Pecho
+Pedal
+Peine
+Perla
+Pinza
+Pista
+Plato
+Playa
+Plaza
+Pluma
+Polvo
+Potro
+Prado
+Presa
+Primo
+Pudin
+Pulga
+Punto
+Queso
+Radio
+Rampa
+Rango
+Razón
+Reloj
+Remo
+Resto
+Reina
+Rival
+Roble
+Ronda
+Rubio
+Ruido
+Rumba
+Sable
+Salsa
+Salto
+Salud
+Sauce
+Savia
+Selva
+Serie
+Sitio
+Sofá
+Suelo
+Sueño
+Susto
+Tango
+Tarro
+Techo
+Tecla
+Tenis
+Titán
+Toldo
+Tomo
+Tonel
+Torre
+Torta
+Trapo
+Trigo
+Trono
+Trozo
+Trufa
+Túnel
+Turno
+Vapor
+Varón
+Veloz
+Venda
+Viaje
+Vídeo
+Vigía
+Villa
+Viola
+Viuda
+Vocal
+Vuelo
+Yegua
+Zanja
+Zarza
+Zombi
+Zurdo
+Abeja
+Abeto
+Abono
+Abuelo
+Acero
+Acorde
+Actriz
+Adobe
+Aduana
+Afiche
+Agenda
+Águila
+Aguja
+Alambre
+Albahaca
+Alcalde
+Alcoba
+Alegre
+Algodón
+Almendra
+Almohada
+Altar
+Amable
+Amargo
+Amigo
+Amiga
+Anciano
+Andamio
+Anguila
+Anillo
+Antorcha
+Apetito
+Apio
+Aplauso
+Arcilla
+Ardilla
+Arena
+Armadura
+Aroma
+Arroyo
+Asado
+Astro
+Asunto
+Ataúd
+Atajo
+Átomo
+Avena
+Avispa
+Ayuda
+Azote
+Azúcar
+Azufre
+Babosa
+Bahía
+Baile
+Balanza
+Balde
+Balsa
+Bandeja
+Banquete
+Barniz
+Barranco
+Barrera
+Barril
+Barrio
+Bastidor
+Batería
+Batido
+Batuta
+Bebida
+Berenjena
+Besugo
+Biblia
+Bigote
+Bisagra
+Bisonte
+Bizcocho
+Bocina
+Bodega
+Bolígrafo
+Bolsa
+Bolsillo
+Bombilla
+Bombón
+Bondad
+Bonito
+Bosque
+Botica
+Botín
+Botón
+Bozal
+Brazo
+Brillo
+Brinco
+Brisa
+Brocha
+Bronce
+Brote
+Brújula
+Bruma
+Buitre
+Bufón
+Burbuja
+Burro
+Butaca
+Buzón
+Caballo
+Cabaña
+Cacao
+Cactus
+Cadena
+Cadera
+Caimán
+Calabaza
+Calavera
+Calcetín
+Caldero
+Caldo
+Calor
+Camino
+Camisa
+Campana
+Canario
+Canción
+Candado
+Candela
+Canela
+Cangrejo
+Canguro
+Canoa
+Cántaro
+Cantina
+Capilla
+Capitán
+Capote
+Capucha
+Caramelo
+Cárcel
+Cardo
+Carga
+Carne
+Carrera
+Carreta
+Carro
+Carroza
+Cartel
+Cartero
+Cartón
+Cascada
+Casco
+Castillo
+Castor
+Catarro
+Caudal
+Causa
+Cecina
+Cedro
+Celda
+Centavo
+Centro
+Cereal
+Cereza
+Cerrojo
+Cerveza
+Césped
+Cesta
+Chacal
+Champán
+Chaleco
+Chancla
+Chaqueta
+Charco
+Chicle
+Chillido
+Chimenea
+Chiste
+Choque
+Chorro
+Choza
+Churro
+Cielo
+Cifra
+Cigarra
+Circo
+Círculo
+Ciruela
+Cisne
+Ciudad
+Clavel
+Clavo
+Clima
+Cocina
+Cofre
+Cohete
+Cojín
+Colcha
+Colegio
+Colgante
+Collar
+Colmena
+Colmillo
+Color
+Columna
+Comedor
+Cometa
+Comida
+Conde
+Corazón
+Corbata
+Cordel
+Corona
+Corral
+Correa
+Correo
+Corsario
+Corteza
+Costilla
+Costra
+Cráneo
+Cráter
+Crema
+Cresta
+Criada
+Criatura
+Crimen
+Cripta
+Croqueta
+Cuaderno
+Cuartel
+Cuarzo
+Cuchara
+Cuchillo
+Cuello
+Cuento
+Cuerda
+Cuerpo
+Cuervo
+Cuesta
+Culebra
+Culpa
+Cumbre
+Cuneta
+Cúpula
+Curva
+Danza
+Dardo
+Decano
+Delfín
+Delito
+Demonio
+Dentista
+Deporte
+Desayuno
+Descanso
+Desfile
+Deseo
+Desierto
+Despacho
+Destino
+Desván
+Detalle
+Deuda
+Diablo
+Diadema
+Diamante
+Diario
+Dieta
+Diluvio
+Dinero
+Diploma
+Disfraz
+Dolor
+Domingo
+Dominio
+Donante
+Dragón
+Drama
+Duende
+Duque
+Ébano
+Eclipse
+Edificio
+Elefante
+Empate
+Enano
+Encina
+Energía
+Ensalada
+Ensayo
+Entierro
+Equipo
+Error
+Escala
+Escama
+Escollo
+Escote
+Escritor
+Escudo
+Escuela
+Esfera
+Espada
+Espalda
+Espejo
+Espina
+Espiral
+Espía
+Esposa
+Esqueleto
+Esquina
+Establo
+Estaca
+Estanque
+Estatua
+Estera
+Estilo
+Estrella
+Estufa
+Eterno
+Examen
+Éxito
+Extremo
+Fábrica
+Fábula
+Fachada
+Faena
+Falda
+Fallo
+Familia
+Fantasma
+Farsa
+Fastidio
+Fatiga
+Favor
+Figura
+Filete
+Flauta
+Flecha
+Fleco
+Florero
+Fogata
+Fondo
+Forro
+Fortuna
+Fósil
+Fracaso
+Frente
+Fresno
+Fricción
+Frijol
+Fuego
+Fuerza
+Furia
+Futuro
+Gafas
+Galgo
+Galleta
+Gallina
+Gamba
+Garbanzo
+Gárgola
+Gaviota
+Genio
+Gente
+Girasol
+Glaciar
+Globo
+Gloria
+Golpe
+Gorila
+Gorra
+Gorrión
+Gotera
+Grada
+Grano
+Grasa
+Grillo
+Gripe
+Grulla
+Grupo
+Gruta
+Guante
+Guerra
+Guinda
+Guion
+Guiso
+Guitarra
+Gusano
+Hacha
+Hamaca
+Hambre
+Harina
+Hazaña
+Hechizo
+Helado
+Helecho
+Hélice
+Hembra
+Heno
+Herida
+Hermano
+Héroe
+Herradura
+Hiedra
+Hierba
+Hierro
+Hilera
+Hoguera
+Hombre
+Hombro
+Honda
+Honor
+Horno
+Huella
+Huerta
+Huésped
+Humano
+Humor
+Huracán
+Iglesia
+Iguana
+Imperio
+Incendio
+Infierno
+Ingenio
+Insecto
+Insomnio
+Instinto
+Invierno
+Jarabe
+Jardín
+Jarrón
+Jerga
+Jilguero
+Jirafa
+Jornada
+Joroba
+Joven
+Júbilo
+Juego
+Juguete
+Juicio
+Junco
+Jungla
+Jurado
+Justicia
+Labio
+Ladera
+Ladrido
+Ladrillo
+Lagarto
+Laguna
+Lamento
+Lancha
+Langosta
+Lanza
+Lápiz
+Latido
+Laurel
+Lavabo
+Lector
+Legumbre
+Lengua
+Leopardo
+Leyenda
+Libélula
+Liebre
+Lienzo
+Límite
+Limón
+Linaje
+Linterna
+Litera
+Llave
+Lluvia
+Locura
+Loncha
+Losa
+Luchador
+Luciérnaga
+Lunar
+Luto
+Maceta
+Madeja
+Madera
+Madrina
+Maestro
+Magia
+Maleta
+Manga
+Manivela
+Manojo
+Mansión
+Manteca
+Mantel
+Máquina
+Maraca
+Marca
+Marco
+Marfil
+Marido
+Marinero
+Mariposa
+Marmota
+Martillo
+Mástil
+Mazapán
+Mazmorra
+Mecha
+Medalla
+Médico
+Mejilla
+Melena
+Melodía
+Memoria
+Mendigo
+Mensaje
+Menta
+Mentira
+Mercado
+Merienda
+Merluza
+Miembro
+Milagro
+Mirada
+Miseria
+Misterio
+Molde
+Molino
+Momia
+Moneda
+Monstruo
+Montaña
+Morcilla
+Mordisco
+Mosquito
+Mostaza
+Motor
+Muelle
+Muerte
+Muestra
+Mugre
+Murmullo
+Músculo
+Naranja
+Nariz
+Natillas
+Náufrago
+Navaja
+Néctar
+Niebla
+Níspero
+Nivel
+Noble
+Nogal
+Nombre
+Noticia
+Novela
+Nuca
+Nudillo
+Número
+Nutria
+Obispo
+Océano
+Oficio
+Ofrenda
+Ogro
+Oleaje
+Olvido
+Ombligo
+Oración
+Orador
+Orgullo
+Origen
+Orilla
+Orquesta
+Oruga
+Otoño
+Ovillo
+Óxido
+Paciencia
+Pacto
+Página
+Pájaro
+Palabra
+Palacio
+Paladar
+Paleta
+Palillo
+Paloma
+Pandilla
+Pantano
+Pantera
+Paquete
+Parada
+Pareja
+Parrilla
+Pasaje
+Pasillo
+Pastel
+Pastor
+Patín
+Peldaño
+Pelea
+Pelícano
+Película
+Peligro
+Pellizco
+Peluca
+Peluche
+Percha
+Perdiz
+Perfume
+Perejil
+Permiso
+Persiana
+Persona
+Pesadilla
+Pestaña
+Piedra
+Pierna
+Pijama
+Pimienta
+Pirata
+Piropo
+Piscina
+Pistola
+Placer
+Planta
+Plata
+Plomo
+Poción
+Poder
+Poeta
+Policía
+Portal
+Pradera
+Precio
+Premio
+Prisa
+Prisión
+Puente
+Puerto
+Pulmón
+Pulsera
+Puñal
+Pupitre
+Quebrada
+Queja
+Quimera
+Quinta
+Quirófano
+Rábano
+Raíces
+Ramo
+Ranura
+Rapaz
+Raqueta
+Rastro
+Rebaño
+Recado
+Receta
+Recreo
+Recuerdo
+Refrán
+Refugio
+Remedio
+Remolino
+Rencor
+Rendija
+Reposo
+Rescate
+Retrato
+Revista
+Riesgo
+Rincón
+Rodilla
+Romero
+Ronquido
+Rosal
+Rótulo
+Rugido
+Rumor
+Sábana
+Sabor
+Sacacorchos
+Salero
+Salmón
+Sandalia
+Sardina
+Secreto
+Semilla
+Sepulcro
+Sereno
+Serpiente
+Serrucho
+Sesos
+Silencio
+Silueta
+Sirena
+Socio
+Soldado
+Sombrero
+Sonrisa
+Soplo
+Sorpresa
+Sospecha
+Suegra
+Sudor
+Suerte
+Surco
+Tabaco
+Taberna
+Tablero
+Tacón
+Taladro
+Talón
+Tambor
+Tapiz
+Tarde
+Tarea
+Tatuaje
+Teatro
+Tejado
+Tejido
+Telar
+Temblor
+Temor
+Templo
+Terreno
+Terror
+Tesoro
+Testigo
+Tiburón
+Tierra
+Timbre
+Tiniebla
+Toalla
+Tornillo
+Trabajo
+Trampa
+Trapecio
+Trasto
+Tregua
+Trenza
+Tribu
+Trineo
+Tripa
+Tristeza
+Trompeta
+Tronco
+Tropiezo
+Trucha
+Turrón
+Unicornio
+Universo
+Urraca
+Vagón
+Vainilla
+Valija
+Valle
+Vampiro
+Veleta
+Ventana
+Verdugo
+Verdura
+Vereda
+Verruga
+Vestido
+Viajero
+Víbora
+Víctima
+Vidrio
+Viento
+Vinagre
+Víspera
+Vitrina
+Vivero
+Volcán
+Voluntad
+Yacimiento
+Yelmo
+Yogur
+Zaguán
+Zalamero
+Zambomba
+Zanahoria
+Zarpa
+Zócalo
+Zoquete
+Zozobra
+Zumbido
+Zurcido
+Abrir
+Aceptar
+Acudir
+Adorar
+Ahorrar
+Alzar
+Amar
+Animar
+Apagar
+Aplastar
+Aprender
+Apuntar
+Arañar
+Armar
+Asar
+Asomar
+Asustar
+Atar
+Aullar
+Bailar
+Bajar
+Barrer
+Batir
+Beber
+Besar
+Bostezar
+Buscar
+Caber
+Caer
+Caminar
+Cantar
+Cargar
+Cavar
+Cazar
+Cenar
+Cerrar
+Charlar
+Chocar
+Cocer
+Cocinar
+Coger
+Colgar
+Comer
+Contar
+Cortar
+Coser
+Crear
+Crecer
+Creer
+Criar
+Crujir
+Cubrir
+Cuidar
+Curar
+Decir
+Derribar
+Dormir
+Durar
+Engullir
+Entrar
+Escribir
+Escuchar
+Esperar
+Estirar
+Evitar
+Existir
+Fallar
+Fingir
+Flotar
+Fregar
+Frotar
+Fumar
+Ganar
+Gastar
+Gemir
+Girar
+Golpear
+Gritar
+Gruñir
+Guiar
+Gustar
+Hablar
+Hacer
+Helar
+Herir
+Huir
+Hundir
+Intentar
+Jugar
+Juntar
+Jurar
+Ladrar
+Lamer
+Lavar
+Leer
+Levantar
+Limpiar
+Llamar
+Llegar
+Llenar
+Llevar
+Llorar
+Luchar
+Madrugar
+Masticar
+Mentir
+Mojar
+Morder
+Morir
+Mostrar
+Mover
+Nacer
+Narrar
+Negar
+Nevar
+Notar
+Odiar
+Oler
+Olvidar
+Ordenar
+Pagar
+Parar
+Parecer
+Partir
+Pasar
+Pasear
+Patear
+Pedir
+Pegar
+Pelear
+Pensar
+Perder
+Picar
+Planchar
+Poner
+Posar
+Probar
+Pulir
+Quitar
+Remar
+Reptar
+Robar
+Rodar
+Roer
+Romper
+Saber
+Sacar
+Sacudir
+Salir
+Saltar
+Secar
+Sentar
+Sentir
+Silbar
+Sobrar
+Sonar
+Soplar
+Subir
+Sudar
+Surgir
+Tapar
+Tardar
+Teclear
+Temblar
+Temer
+Tocar
+Tomar
+Torcer
+Toser
+Tostar
+Trepar
+Tropezar
+Usar
+Vigilar
+Vivir
+Volver
+Votar
+Zumbar
+Ágil
+Agrio
+Amplio
+Árido
+Áspero
+Bajo
+Barato
+Blando
+Blanco
+Bobo
+Bravo
+Breve
+Bruto
+Bueno
+Caro
+Ciego
+Claro
+Cobarde
+Cojo
+Común
+Crudo
+Cruel
+Débil
+Delgado
+Denso
+Digno
+Doble
+Dorado
+Eficaz
+Entero
+Espeso
+Estrecho
+Exacto
+Falso
+Feroz
+Fino
+Firme
+Flojo
+Fresco
+Frío
+Fugaz
+Gordo
+Grande
+Grato
+Grave
+Guapo
+Hábil
+Hondo
+Hueco
+Humilde
+Ideal
+Justo
+Leal
+Lento
+Leve
+Libre
+Ligero
+Limpio
+Lindo
+Listo
+Llano
+Lleno
+Loco
+Mayor
+Mejor
+Menor
+Mismo
+Mojado
+Moreno
+Mudo
+Negro
+Pálido
+Pesado
+Pobre
+Podrido
+Pronto
+Propio
+Rápido
+Raro
+Recto
+Rígido
+Roto
+Rudo
+Sano
+Seco
+Seguro
+Sencillo
+Serio
+Tieso
+Tímido
+Torpe
+Tosco
+Triste
+Último
+Único
+Útil
+Vacilón
+Valiente
+Vano
+Verde
+Vivo
+Zafio
+Abandonado
+Abominable
+Aburrido
+Acelerador
+Acertijo
+Acorazado
+Acuarela
+Afortunado
+Agradecido
+Aguacate
+Aguacero
+Aguafiestas
+Aguardiente
+Ahumado
+Albaricoque
+Albóndiga
+Alcachofa
+Alcantarilla
+Alfabeto
+Alfombra
+Alimento
+Almacén
+Alpinista
+Alquimista
+Altavoz
+Amanecer
+Ambulancia
+Amenaza
+Anochecer
+Antepasado
+Apellido
+Aperitivo
+Apocalipsis
+Aprendiz
+Aquelarre
+Arándano
+Armonía
+Arquitecto
+Arrecife
+Artesano
+Ascensor
+Asombro
+Aspiradora
+Asteroide
+Astronauta
+Atardecer
+Aterrador
+Autopista
+Avalancha
+Avellana
+Aventura
+Avestruz
+Ayuntamiento
+Azotea
+Bacalao
+Bailarina
+Balbuceo
+Baloncesto
+Bandolero
+Banquillo
+Barbacoa
+Barbero
+Barbilla
+Basilisco
+Bastante
+Batidora
+Bendición
+Biblioteca
+Bicicleta
+Bienvenida
+Bocadillo
+Bofetada
+Boquete
+Borrasca
+Botiquín
+Bricolaje
+Brochazo
+Buhardilla
+Bullicio
+Burladero
+Cabalgata
+Caballero
+Cabecera
+Cacahuete
+Cacerola
+Cachivache
+Cadáver
+Calabozo
+Calamidad
+Calendario
+Calzador
+Camaleón
+Camarero
+Camarote
+Camiseta
+Campanario
+Campesino
+Candelabro
+Cansancio
+Cantimplora
+Caparazón
+Caravana
+Carcajada
+Carnaval
+Carnicero
+Carpintero
+Carretera
+Carretilla
+Cartulina
+Cascabel
+Cascanueces
+Castigo
+Catacumba
+Catapulta
+Catedral
+Cautiverio
+Cementerio
+Centella
+Centinela
+Cerradura
+Chapuzón
+Chimpancé
+Chubasco
+Chuchería
+Cicatriz
+Ciempiés
+Cilindro
+Cinturón
+Cirujano
+Clarinete
+Cobertizo
+Cocodrilo
+Coliflor
+Columpio
+Comadreja
+Comediante
+Concierto
+Condimento
+Constipado
+Contrabando
+Coraza
+Corpulento
+Cosquillas
+Costumbre
+Crepúsculo
+Cronómetro
+Crucigrama
+Cuaresma
+Cucaracha
+Cucurucho
+Curandero
+Decadencia
+Dentadura
+Desastre
+Descalzo
+Desenlace
+Desmayo
+Despensa
+Despiste
+Destornillador
+Detective
+Dinosaurio
+Disparate
+Dormitorio
+Dromedario
+Edredón
+Electricista
+Embajador
+Embrujado
+Embrollo
+Embutido
+Empanada
+Encrucijada
+Enfermera
+Enredadera
+Ensaimada
+Entrecejo
+Epidemia
+Equilibrio
+Equipaje
+Escabeche
+Escalera
+Escalofrío
+Escarabajo
+Escarcha
+Escondite
+Escopeta
+Escorpión
+Escritorio
+Escultura
+Espantajo
+Especia
+Espectro
+Espinaca
+Estantería
+Estornudo
+Estrafalario
+Estribillo
+Excursión
+Exorcista
+Extranjero
+Fanfarrón
+Fantástico
+Farmacia
+Ferrocarril
+Flequillo
+Forastero
+Formidable
+Fortaleza
+Frambuesa
+Funámbulo
+Funerario
+Furgoneta
+Galimatías
+Gallinero
+Garabato
+Garganta
+Garrapata
+Gazpacho
+Gelatina
+Golosina
+Granizo
+Grasiento
+Guardabosques
+Guardián
+Guisante
+Habichuela
+Habitación
+Hamburguesa
+Harapiento
+Hechicero
+Herbolario
+Herramienta
+Hojalata
+Hojarasca
+Holgazán
+Hormiguero
+Hortaliza
+Hospital
+Huérfano
+Impermeable
+Imprenta
+Incienso
+Increíble
+Inquilino
+Inspector
+Intestino
+Invisible
+Jardinero
+Jeroglífico
+Juramento
+Laberinto
+Lagartija
+Lamparilla
+Lapicero
+Lavadora
+Legionario
+Levadura
+Libertad
+Limonada
+Llamarada
+Llovizna
+Longaniza
+Madrugada
+Magdalena
+Majestuoso
+Malabarista
+Maldición
+Malhumor
+Mandarina
+Mandíbula
+Maniquí
+Mantequilla
+Maquillaje
+Maravilla
+Margarita
+Marioneta
+Mariquita
+Marmita
+Mazorca
+Medianoche
+Melancolía
+Melocotón
+Membrillo
+Mendrugo
+Menestra
+Mensajero
+Mercader
+Merengue
+Mermelada
+Meteorito
+Microbio
+Mirador
+Misterioso
+Moribundo
+Mosquitero
+Mostrador
+Muchedumbre
+Murciélago
+Naturaleza
+Naufragio
+Navegante
+Necesidad
+Nenúfar
+Nocturno
+Nostalgia
+Notario
+Obstáculo
+Ordenador
+Orfanato
+Oscuridad
+Pabellón
+Palanca
+Pandereta
+Pantalón
+Pantufla
+Papagayo
+Papelera
+Paracaídas
+Paradoja
+Pararrayos
+Pasadizo
+Pasatiempo
+Pasodoble
+Pegajoso
+Peineta
+Pelirrojo
+Penumbra
+Pepinillo
+Peregrino
+Perezoso
+Pergamino
+Periódico
+Periscopio
+Pesadumbre
+Picadura
+Picaporte
+Pimiento
+Pincelada
+Pingüino
+Pintoresco
+Pisapapeles
+Plumero
+Polvareda
+Porcelana
+Precipicio
+Prestamista
+Primavera
+Princesa
+Prisionero
+Profesor
+Pronóstico
+Puchero
+Puntapié
+Purpurina
+Quebradizo
+Quejumbroso
+Quincalla
+Quisquilloso
+Rabieta
+Rascacielos
+Ratonera
+Rebanada
+Relámpago
+Remolacha
+Remolque
+Renacuajo
+Repisa
+Resbaladizo
+Resfriado
+Retaguardia
+Revoltijo
+Riachuelo
+Rosquilla
+Ruiseñor
+Sabandija
+Sacerdote
+Salamandra
+Salchicha
+Salpicadura
+Saltamontes
+Sanguijuela
+Santuario
+Sarcófago
+Semáforo
+Sepulturero
+Sonajero
+Sonámbulo
+Sortilegio
+Subterráneo
+Superstición
+Taburete
+Tacataca
+Telaraña
+Telescopio
+Tembleque
+Tempestad
+Tenebroso
+Termómetro
+Terremoto
+Tertulia
+Tiovivo
+Tirachinas
+Tiritona
+Tormenta
+Tornado
+Torbellino
+Tortilla
+Tragaluz
+Trampolín
+Trastero
+Travesura
+Trotamundos
+Ultratumba
+Urgencia
+Utensilio
+Vagabundo
+Valentía
+Vendaval
+Ventisca
+Ventrílocuo
+Vestíbulo
+Veterinario
+Vigilante
+Villancico
+Violonchelo
+Visillo
+Vozarrón
+Zalamería
+Zapatero
+Zapatilla
+Zarzamora
+Zigzaguear
+Zoológico
+Zumbador
+Zoo
+Yen
+Web
+Tic
+Tac
+Sed
+Rap
+Pop
+Par
+Oda
+Mus
+Mil
+Lío
+Kit
+Jet
+Haz
+Gel
+Fan
+Fax
+Dúo
+Algo
+Ante
+Aquí
+Allá
+Ahí
+Así
+Aún
+Bien
+Casi
+Como
+Abad
+Acre
+Acta
+Alga
+Aloe
+Amén
+Anís
+Apto
+Aria
+Aro
+Asco
+Azar
+Beca
+Brea
+Brío
+Buzo
+Ceja
+Celo
+Chis
+Clip
+Copo
+Coto
+Crin
+Cuco
+Diva
+Edén
+Elfo
+Emir
+Ente
+Euro
+Fado
+Filo
+Fosa
+Gafe
+Gajo
+Gama
+Gira
+Guay
+Haba
+Hito
+Hola
+Hoz
+Inca
+Jara
+Jota
+Laca
+Lado
+Liso
+Lomo
+Maíz
+Mate
+Mazo
+Mico
+Mies
+Miga
+Mini
+Moco
+Mota
+Mozo
+Nana
+Nene
+Neto
+Obús
+Ocio
+Óleo
+Olor
+Orbe
+Orla
+Ovni
+Pago
+País
+Paro
+Pasa
+Peón
+Pesa
+Peto
+Pito
+Poda
+Poro
+Púa
+Puja
+Rabo
+Raja
+Rape
+Raso
+Real
+Reo
+Riel
+Rifa
+Rima
+Rito
+Roce
+Ruso
+Saga
+Seto
+Sima
+Sino
+Soda
+Solo
+Sota
+Tabú
+Tajo
+Tala
+Tara
+Tasa
+Taxi
+Tino
+Tipo
+Tira
+Toga
+Tono
+Tope
+Topo
+Tul
+Ubre
+Urna
+Vado
+Vaho
+Vale
+Vara
+Veta
+Veto
+Vía
+Viga
+Visa
+Voto
+Yak
+Yodo
+Yugo
+Zinc
+Zulo
+Zen
+Bah
+Uy
+Ea
+Olé
+Pum
+Zas
+Paf
+Clic
+Guau
+Miau
+Muu
+Pío
+Cuac
+Oye
+Anda
+Toma
+Mira
+Calla
+Vete
+Ven
+Pon
+Di
+Ten
+Buenos días
+Buenas tardes
+Buenas noches
+Hasta luego
+Hasta mañana
+Por favor
+Muchas gracias
+De nada, hombre
+Con permiso
+Lo siento mucho
+Que aproveche
+Feliz viaje
+Buen provecho
+Mala suerte
+Que te mejores
+Ni de broma
+Ni en sueños
+Claro que sí
+Claro que no
+Tal vez mañana
+Ahora mismo
+Ahora o nunca
+Nunca jamás
+De vez en cuando
+Poco a poco
+Paso a paso
+Cara a cara
+Codo con codo
+Mano a mano
+Boca abajo
+Boca arriba
+Cuesta arriba
+A toda prisa
+A toda máquina
+A todo gas
+A duras penas
+A ciegas
+A oscuras
+A escondidas
+A regañadientes
+A la carrera
+A la plancha
+A la parrilla
+Al pie de la letra
+Al fin y al cabo
+Al rojo vivo
+Al aire libre
+A pedir de boca
+A ojo de buen cubero
+A cuerpo de rey
+A flor de piel
+A mano armada
+A medio camino
+A punto de nieve
+En un santiamén
+En las nubes
+En pie de guerra
+En cuerpo y alma
+En el quinto pino
+En boca cerrada
+En fila india
+En voz baja
+En voz alta
+En plena noche
+En punto muerto
+En tierra de nadie
+De par en par
+De golpe y porrazo
+De mala gana
+De buena tinta
+De pies a cabeza
+De cabo a rabo
+De carne y hueso
+De pacotilla
+De tal palo
+De sol a sol
+De puntillas
+De color de rosa
+De armas tomar
+Sin ton ni son
+Sin pies ni cabeza
+Sin pena ni gloria
+Sin pelos en la lengua
+Sin blanca
+Sin querer
+Sin rodeos
+Sin aliento
+Sin remedio
+Sin rumbo fijo
+Sin pulso alguno
+Por si acaso
+Por los pelos
+Por las buenas
+Por las malas
+Por arte de magia
+Por narices
+Por la cara
+Por todo lo alto
+Pan duro
+Pan y circo
+Pan de molde
+Pan rallado
+Agua pasada
+Agua bendita
+Agua de borrajas
+Agua fría
+Arroz con leche
+Arroz con cosas
+Café con leche
+Café solo
+Té con limón
+Leche merengada
+Queso curado
+Queso azul
+Jamón serrano
+Tortilla de patata
+Sopa de ajo
+Sopa fría
+Sopa de sesos
+Caldo de huesos
+Huevo frito
+Huevo duro
+Huevos rotos
+Patatas bravas
+Patatas fritas
+Pollo asado
+Carne picada
+Carne fresca
+Carne cruda
+Pescado frito
+Pulpo a la gallega
+Calamares fritos
+Gambas al ajillo
+Mejillones al vapor
+Ensalada mixta
+Fruta madura
+Fruta podrida
+Zumo de naranja
+Tarta de queso
+Tarta de manzana
+Flan de huevo
+Churros calientes
+Chocolate caliente
+Helado de fresa
+Helado derretido
+Miel sobre hojuelas
+Vino tinto
+Vino blanco
+Vino peleón
+Sal y pimienta
+Aceite y vinagre
+Ajo y perejil
+Media naranja
+Mala hierba
+Mala pata
+Mala cara
+Mala racha
+Mala sombra
+Mala uva
+Mal de ojo
+Mal trago
+Buena pinta
+Buena idea
+Buena cara
+Buena racha
+Buen apetito
+Buen mordisco
+Buen susto
+Gato negro
+Gato con botas
+Gato encerrado
+Perro viejo
+Perro faldero
+Perro verde
+Perro ladrador
+Lobo feroz
+Lobo de mar
+Lobo solitario
+Oso polar
+Oso pardo
+Oso hormiguero
+Pez gordo
+Pez espada
+Pez globo
+Rata de biblioteca
+Ratón de campo
+Mosca muerta
+Pájaro de mal agüero
+Burro de carga
+Cabra loca
+Caballo de Troya
+Caballo regalado
+Gallina clueca
+Gallina ciega
+Pollo sin cabeza
+Patito feo
+Cerdo volador
+Mono de feria
+Tigre de papel
+León marino
+Búho real
+Murciélago gordo
+Lagarto verde
+Sapo verde
+Rana de charca
+Araña peluda
+Hormiga reina
+Abeja obrera
+Tortuga veloz
+Zorro astuto
+Cabeza hueca
+Cabeza cuadrada
+Cabeza de turco
+Cabeza rodante
+Cara dura
+Cara de póker
+Cara de pocos amigos
+Cara pálida
+Ojos saltones
+Ojos de besugo
+Ojo de buey
+Ojo morado
+Ojo de cristal
+Ojo avizor
+Nariz roja
+Boca seca
+Boca de lobo
+Lengua larga
+Lengua de trapo
+Lengua muerta
+Dientes largos
+Dientes de leche
+Dientes de ajo
+Diente de león
+Mano dura
+Mano izquierda
+Mano fría
+Manos arriba
+Manos frías
+Dedos de pianista
+Brazo de gitano
+Brazo suelto
+Pie plano
+Pies fríos
+Pies de plomo
+Pierna de palo
+Pata de conejo
+Pata negra
+Piel de gallina
+Piel y huesos
+Pelos de punta
+Corazón de león
+Corazón de piedra
+Corazón partido
+Hígado encebollado
+Sangre fresca
+Sudor frío
+Hueso de santo
+Huesos rotos
+Sesos frescos
+Sesos al ajillo
+Tripas revueltas
+Nudo en la garganta
+Carne de gallina
+Carne de cañón
+Casa encantada
+Casa en ruinas
+Casa de locos
+Casa sin puertas
+Puerta trasera
+Puerta falsa
+Puerta que chirría
+Ventana tapiada
+Escalera oscura
+Escalera de caracol
+Sótano húmedo
+Desván polvoriento
+Pasillo sin fin
+Cuarto oscuro
+Cama deshecha
+Cama con dosel
+Silla coja
+Mesa camilla
+Mesa puesta
+Espejo roto
+Reloj parado
+Reloj de arena
+Lámpara rota
+Vela apagada
+Luz de luna
+Luz de gas
+Luz al final
+Llave maestra
+Llave perdida
+Llave inglesa
+Candado oxidado
+Cerrojo echado
+Cadenas rotas
+Tumba vacía
+Tumba sin nombre
+Lápida torcida
+Cripta familiar
+Cementerio viejo
+Noche cerrada
+Noche de brujas
+Noche toledana
+Luna llena
+Luna nueva
+Luna de miel
+Sol y sombra
+Sol de justicia
+Cielo raso
+Cielo nublado
+Lluvia fina
+Lluvia de ranas
+Lluvia de ideas
+Viento del norte
+Viento helado
+Trueno lejano
+Rayo certero
+Tormenta de verano
+Gota fría
+Ola de calor
+Frío polar
+Calor infernal
+Polvo eres
+Humo negro
+Fuego lento
+Tierra firme
+Tierra de nadie
+Tierra removida
+Mar de fondo
+Mar de dudas
+Río revuelto
+Río abajo
+Bosque animado
+Camino de cabras
+Camino de rosas
+Callejón oscuro
+Calle mayor
+Calle cortada
+Plaza mayor
+Punto final
+Punto y coma
+Punto y aparte
+Punto de mira
+Punto débil
+Punto muerto
+Dos puntos
+Borrón y cuenta nueva
+Cuenta atrás
+Cuento chino
+Cuento de nunca acabar
+Cuento de miedo
+Verdad a medias
+Mentira piadosa
+Mentira cochina
+Secreto a voces
+Vuelta de tuerca
+Vuelta a empezar
+Media vuelta
+Vuelta al ruedo
+Golpe de suerte
+Golpe bajo
+Golpe de efecto
+Golpe de calor
+Salto mortal
+Salto de mata
+Tiro al plato
+Tiro por la culata
+Juego de niños
+Juego de manos
+Juego limpio
+Juego sucio
+Fin del mundo
+Fin de trayecto
+Último aliento
+Última cena
+Última voluntad
+Último mono
+Última hora
+Primer mordisco
+Primera sangre
+Segunda mano
+Segundo plato
+Tercer grado
+Quinta columna
+Séptimo cielo
+Sexto sentido
+Cuarto menguante
+Cuarto creciente
+Medio muerto
+Medio vivo
+Medio dormido
+Medio podrido
+Muerto de risa
+Muerto de miedo
+Muerto de hambre
+Muerto de sueño
+Muerto viviente
+Muerto de frío
+Vivito y coleando
+Sano y salvo
+Sana, sana
+Loco de atar
+Loco de remate
+Tonto de capirote
+Tonto del bote
+Listo como el hambre
+Fresco como una rosa
+Blanco como la cal
+Rojo como un tomate
+Negro como el carbón
+Verde de envidia
+Sordo como una tapia
+Ciego como un topo
+Lento como un caracol
+Terco como una mula
+Fuerte como un roble
+Flaco como un fideo
+Frío como un témpano
+Duro como una piedra
+Fino como el coral
+Feo con ganas
+Guapo de cara
+Calvo y contento
+Viejo zorro
+Vieja gloria
+Nuevo rico
+Pobre diablo
+Alma de cántaro
+Alma gemela
+Ángel de la guarda
+Ángel caído
+Diablo cojuelo
+Bruja novata
+Fantasma tímido
+Fantasma moroso
+Zombi hambriento
+Zombi cansado
+Zombi despistado
+Zombi educado
+Zombi con prisa
+Momia resfriada
+Momia presumida
+Vampiro vegetariano
+Vampiro con caries
+Hombre lobo calvo
+Esqueleto risueño
+Esqueleto friolero
+Monstruo tímido
+Ogro simpático
+Duende travieso
+Gnomo de jardín
+Mago de pacotilla
+Pirata cojo
+Caballero andante
+Dragón afónico
+Sirena ronca
+Gigante bajito
+Payaso triste
+Payaso siniestro
+Mimo charlatán
+Verdugo amable
+Enterrador alegre
+Médico forense
+Cirujano manazas
+Dentista sonriente
+Carnicero nervioso
+Cocinero sospechoso
+Panadero dormido
+Lechero madrugador
+Cartero perseguido
+Bombero pirómano
+Policía despistado
+Ladrón de guante blanco
+Ladrón de tumbas
+Vecina del quinto
+Suegra de visita
+Primo lejano
+Tío abuelo
+Abuela con escoba
+Abuelo cebolleta
+Hermano gemelo
+Hijo de vecino
+Niño mimado
+Niña repelente
+Jefe de pista
+Jefe final
+Rey de copas
+Reina de corazones
+Sota de bastos
+As de espadas
+Caballo de oros
+Comodín gastado
+Carta marcada
+Dados cargados
+Jaque mate
+Tablas, que remedio
+Partida perdida
+Vida extra
+Vida perra
+Vida y milagros
+Fin de partida
+Pulsa una tecla
+Teclado pegajoso
+Tecla atascada
+Dedos veloces
+Falta de ortografía
+Letra pequeña
+Letra de médico
+Mala letra
+Punto en boca
+Coma flotante
+Borrar todo
+Guardar partida
+Sin conexión
+Pantalla azul
+Ratón sin bola
+Disco rayado
+Cinta atascada
+Pilas gastadas
+Cable pelado
+Enchufe flojo
+Mando roto
+Música de ascensor
+Música celestial
+Canción del verano
+Coro de grillos
+Voz de pito
+Voz de ultratumba
+Risa floja
+Risa tonta
+Risa de conejo
+Llanto de cocodrilo
+Lágrimas de cocodrilo
+Grito ahogado
+Grito pelado
+Silencio sepulcral
+Paz de cementerio
+Sueño eterno
+Sueño pesado
+Sueño ligero
+Siesta eterna
+Siesta de pijama
+Pesadilla de martes
+Lunes eterno
+Martes y trece
+Domingo de resaca
+Viernes noche
+Sábado sabadete
+Mañana será otro día
+Ayer por la tarde
+Anteayer mismo
+Hace mil lunas
+Dentro de un rato
+Tarde o temprano
+Antes que nada
+Después de todo
+Mientras tanto
+Entre tanto
+Tanto monta
+Tanto peor
+Menos mal
+Menos da una piedra
+Más vale tarde
+Más o menos
+Más claro, agua
+Más madera
+Ni más ni menos
+Ni fu ni fa
+Ni chicha ni limonada
+Ni corto ni perezoso
+Ni pies ni cabeza
+Ni hablar del peluquín
+Ni pizca de gracia
+Ni rastro
+Ni por asomo
+Qué más da
+Qué le vamos a hacer
+Qué barbaridad
+Qué horror
+Qué miedo
+Qué asco
+Qué rico
+Qué frío hace
+Qué calor hace
+Qué hambre tengo
+Qué sueño tengo
+Qué susto me has dado
+Qué mala pinta
+Qué buena pinta
+Qué casualidad
+Qué cosa más rara
+Que te den morcilla
+Qué noche la de aquel día
+Quién sabe
+Quién anda ahí
+Quién va
+Quién ha apagado la luz
+Como quieras
+Como mandes
+Como Pedro por su casa
+Como pez en el agua
+Como anillo al dedo
+Como una cabra
+Como una tapia
+Como una regadera
+Como un flan
+Como nuevo
+Cuando el río suena
+Donde dije digo
+Donde las dan
+Vaya pinta
+Vaya día
+Vaya noche
+Vaya susto
+Vaya vaya
+Venga ya
+Anda ya
+Erre que erre
+Toma y daca
+Tira y afloja
+Dimes y diretes
+Idas y venidas
+Ir y venir
+Corre que te pillo
+Pies para qué os quiero
+Patitas en polvorosa
+Salir por piernas
+Salir pitando
+Salir de naja
+Echar a correr
+Echar una mano
+Echar un cable
+Echar chispas
+Echar raíces
+Echar de menos
+Echar la siesta
+Echar el cierre
+Echar leña al fuego
+Echarse a temblar
+Dar la lata
+Dar la nota
+Dar la cara
+Dar en el clavo
+Dar gato por liebre
+Dar la vuelta
+Dar el brazo a torcer
+Dar calabazas
+Dar mala espina
+Dar un mordisco
+Dar miedo
+Dar pena
+Dar la murga
+Dar palos de ciego
+Darse por vencido
+Meter la pata
+Meter baza
+Meter las narices
+Meter miedo
+Meter prisa
+Meterse en harina
+Sacar pecho
+Sacar punta
+Sacar los colmillos
+Sacar de quicio
+Sacar tajada
+Tomar el pelo
+Tomar el aire
+Tomar nota
+Tomar las de Villadiego
+Tirar la toalla
+Tirar de la manta
+Tirar la casa por la ventana
+Tirar piedras
+Perder la cabeza
+Perder los papeles
+Perder el hilo
+Perder el norte
+Perder un brazo
+Perder el tren
+Ganar tiempo
+Matar el tiempo
+Matar el gusanillo
+Matar dos pájaros
+Pasar página
+Pasar por el aro
+Pasar la noche en blanco
+Pasarlo bomba
+Pasar de largo
+Hacer la vista gorda
+Hacer novillos
+Hacer el ganso
+Hacer la pelota
+Hacer buenas migas
+Hacer el indio
+Hacer la maleta
+Hacer agua
+Hacer de tripas corazón
+Hacerse el sueco
+Hacerse el muerto
+Ir al grano
+Ir de mal en peor
+Ir por lana
+Ir con pies de plomo
+Irse por las ramas
+Irse al garete
+Irse de la lengua
+Estar en Babia
+Estar en las últimas
+Estar hecho polvo
+Estar como un tren
+Estar al loro
+Estar de vuelta
+Estar sin blanca
+Estar en la luna
+Estar criando malvas
+Ser un cero a la izquierda
+Ser un trozo de pan
+Ser un hueso
+Ser un gallina
+Ser un sol
+Ser un plomo
+Tener mala pata
+Tener cara
+Tener tablas
+Tener mano izquierda
+Tener muchas tablas
+Tener agujetas
+Tener un hambre atroz
+Tener pájaros en la cabeza
+Ver las estrellas
+Ver para creer
+Verle las orejas al lobo
+Oler a chamusquina
+Oler a muerto
+Oler a gato encerrado
+Comer como una lima
+Comerse el coco
+Comerse un cerebro
+Beber como un cosaco
+Dormir a pierna suelta
+Dormir como un lirón
+Dormir la mona
+Roncar como un oso
+Llorar a moco tendido
+Reír a carcajadas
+Reír el último
+Hablar por los codos
+Hablar en plata
+Hablar solo
+Callar como un muerto
+Gritar a pleno pulmón
+Temblar como un flan
+Sudar la gota gorda
+Correr como un galgo
+Andar con cuidado
+Andar a gatas
+Andar de puntillas
+Arrastrar los pies
+Arrastrar una pierna
+Morder el polvo
+Morder la mano
+Morder con ganas
+Cruzar los dedos
+Tocar madera
+Tocar las narices
+Romper el hielo
+Romper una lanza
+Poner el grito en el cielo
+Poner los pelos de punta
+Poner pegas
+Ponerse las botas
+Quedarse de piedra
+Quedarse en blanco
+Quedarse frito
+Quedarse a dos velas
+Quedarse sin habla
+Volver a las andadas
+Volver en sí
+Volver de la tumba
+Levantarse con mal pie
+Levantarse de la tumba
+Buscar tres pies al gato
+Buscar una aguja
+Buscar cerebros
+Llegar y besar el santo
+Llover a cántaros
+Llover sobre mojado
+Nadar entre dos aguas
+Nadar y guardar la ropa
+Vender la moto
+Vender humo
+Comprar gato por liebre
+Pagar el pato
+Costar un ojo de la cara
+Costar un riñón
+Valer un potosí
+Saber a gloria
+Saber a rayos
+Saber a poco
+Saber latín
+Bailar con la más fea
+Bailar sin pies
+Cantar las cuarenta
+Cantar victoria
+Contar los dedos
+Lavarse las manos
+Atar cabos
+Atar los perros con longaniza
+Apretar los dientes
+Apretarse el cinturón
+Arrimar el hombro
+Bajar la guardia
+Subirse a la parra
+Coger el toro por los cuernos
+Colgar las botas
+Consultar con la almohada
+Cortar por lo sano
+Cortar el bacalao
+Chuparse los dedos
+Descubrir el pastel
+Dorar la píldora
+Empezar la casa por el tejado
+Estirar la pata
+Faltar un tornillo
+Jugar con fuego
+Lanzar las campanas al vuelo
+Llevar la contraria
+Llevarse el gato al agua
+Mandar a paseo
+Mirar por encima del hombro
+Montar un pollo
+No dar pie con bola
+No pegar ojo
+No tener abuela
+No ver tres en un burro
+Pedir peras al olmo
+Planchar la oreja
+Rizar el rizo
+Saltar a la vista
+Tragar saliva
+Traer cola
+Venir como caído del cielo
+Venir al pelo
+Vivir del cuento
+El zombi pide la cuenta
+El zombi no deja propina
+El zombi perdió un zapato
+El zombi llega tarde
+El zombi baila fatal
+El zombi quiere un abrazo
+El zombi huele a lunes
+El zombi olvidó su brazo
+El zombi saluda con la otra
+El zombi hace la compra
+El zombi busca aparcamiento
+El zombi ronca de día
+El zombi tiene agujetas
+El zombi estrena dentadura
+El zombi no tiene cobertura
+La momia pierde el hilo
+La momia va muy liada
+La momia pide vendas nuevas
+La momia odia la humedad
+La momia estornuda polvo
+El vampiro odia el ajo
+El vampiro teme al dentista
+El vampiro duerme de día
+El vampiro pide un tinto
+El vampiro no sale en fotos
+El fantasma paga alquiler
+El fantasma plancha su sábana
+El fantasma tiene frío
+El fantasma atraviesa muros
+El fantasma perdió la cadena
+La bruja barre el cielo
+La bruja aparca la escoba
+La bruja remueve el caldero
+La bruja quema las lentejas
+La bruja adopta un sapo
+El esqueleto tiene frío
+El esqueleto no tiene tripas
+El esqueleto cruje al andar
+El esqueleto perdió peso
+El esqueleto toca el xilófono
+El hombre lobo se afeita
+El hombre lobo muda de pelo
+El hombre lobo teme al veterinario
+El monstruo vive en el armario
+El monstruo teme a los niños
+El ogro cocina con ajo
+El verdugo libra los lunes
+El enterrador silba bajito
+El cuervo lo ha visto todo
+El búho no pega ojo
+El gato negro cruza la calle
+El gato duerme en el ataúd
+El perro entierra un fémur
+El perro ladra a la nada
+El loro repite el conjuro
+La araña teje una bufanda
+La rata lleva las cuentas
+El murciélago duerme al revés
+El sapo espera su beso
+La niebla se come el pueblo
+La luna llena se asoma
+La noche es joven
+La noche es muy larga
+La tumba tiene goteras
+La tumba está ocupada
+La cripta tiene eco
+La cripta cierra a las ocho
+El ataúd tiene carcoma
+El ataúd viene sin manual
+El ataúd no trae almohada
+La lápida tiene una errata
+El cementerio abre de noche
+El cementerio está lleno
+El panteón huele a cerrado
+La casa cruje sola
+La casa tiene inquilinos
+La puerta se abre sola
+La puerta chirría mucho
+La escalera no acaba nunca
+El sótano tiene sorpresas
+El desván está habitado
+El espejo me guiña un ojo
+El espejo no me refleja
+El reloj da las trece
+El reloj se paró a medianoche
+La vela se apaga sola
+La lámpara parpadea
+El retrato me sigue con la mirada
+El piano toca solo
+La mecedora se mece sola
+El grifo gotea sangre
+El pozo devuelve el eco
+El armario respira
+La nevera gruñía anoche
+La sopa me mira
+La sopa tiene un dedo
+El caldo lleva un ojo
+El guiso se mueve
+El filete aún late
+La carne está poco hecha
+La cena se ha escapado
+La cena está servida
+El postre ha gritado
+Hoy toca cerebro al ajillo
+Hoy cenamos turista
+Hoy no hay menú del día
+Sesos con patatas
+Sesos a la romana
+Hígado con cebollita
+Riñones al jerez
+Manitas en salsa
+Orejas a la plancha
+Lengua en escabeche
+Morro frito con pimentón
+Callos con garbanzos
+Dedos con tomate
+Ojos en almíbar
+Tripas a la madrileña
+Tuétano en su punto
+Croquetas de la abuela
+Croquetas de dudoso origen
+Tortilla sin cebolla
+Tortilla con cebolla
+Paella con cosas raras
+Gazpacho de la casa
+Cocido de tres vuelcos
+Lentejas, si quieres las comes
+Garbanzos con sorpresa
+Fabada para valientes
+Pulpo con ocho razones
+Calamares en su tinta
+Bacalao al pil pil
+Sardinas en lata
+Boquerones en vinagre
+Jamón del bueno
+Chorizo a la sidra
+Morcilla de la casa
+Queso con agujeros
+Pan con aceite y sal
+Pan de ayer
+Churros con chocolate
+Flan con nata
+Natillas con canela
+Arroz con leche fría
+Torrijas de la abuela
+Turrón del duro
+Polvorones en agosto
+Café para todos
+Café bien cargado
+Una caña y una tapa
+Otra ronda, por favor
+La penúltima y nos vamos
+La cuenta, cuando pueda
+Invita la casa
+Paga el último
+Propina para el verdugo
+Mesa para trece
+Mesa para uno y medio
+Reserva a nombre de Nadie
+Menú infantil para el ogro
+Cubiertos para zurdos
+Servilleta para la baba
+Se me cae la baba
+Se me cayó un ojo
+Se me cayó la oreja
+Se me duerme la pierna
+Se me fue la mano
+Se me fue la olla
+Se me hizo tarde
+Se me hace la boca agua
+Se me pone la piel de gallina
+Se le ve el plumero
+Se le fue el santo al cielo
+Se acabó lo que se daba
+Se acabó la fiesta
+Se armó la gorda
+Se armó la marimorena
+Se va a liar parda
+Se masca la tragedia
+Se nota, se siente
+Se vende ataúd seminuevo
+Se alquila cripta soleada
+Se busca cerebro
+Se busca brazo izquierdo
+Se ofrece zombi con experiencia
+Se necesita enterrador
+Se prohíbe morder
+Se ruega silencio
+Se traspasa cementerio
+Me duele todo
+Me duele hasta el pelo
+Me pica la nariz
+Me pica la curiosidad
+Me rugen las tripas
+Me tiemblan las rodillas
+Me crujen los huesos
+Me zumban los oídos
+Me falta un tornillo
+Me sobra un brazo
+Me suena tu cara
+Me suena a chino
+Me huele mal
+Me huele a chamusquina
+Me da mala espina
+Me da igual
+Me da no sé qué
+Me muero de hambre
+Me muero de sueño
+Me muero de risa
+Me muero de ganas
+Me parto de risa
+Me quedo a cuadros
+Me quedo sin palabras
+Me voy por donde vine
+Me voy a la cama
+Me lo temía
+Me lo dijo un pajarito
+Me lo como todo
+Me he tragado una mosca
+Me he perdido otra vez
+Me han robado la sombra
+Me han mordido un poco
+Me persigue un pato
+Me sigue una nube
+Te lo dije
+Te lo juro
+Te he visto
+Te falta una oreja
+Te sobra cara
+Te huele el aliento
+Te va a caer una buena
+Te vas a enterar
+Te invito a cenar
+Te como a besos
+Te cambio el brazo
+No me toques
+No me mires así
+No me digas
+No me da la gana
+No me queda otra
+No me cabe en la cabeza
+No me entra en la mollera
+No te muevas
+No te rías
+No te fíes
+No te hagas el muerto
+No te comas a los invitados
+No hay moros en la costa
+No hay tu tía
+No hay mal que cien dure
+No hay dos sin tres
+No hay nadie en casa
+No hay pulso
+No hay quien duerma
+No es para tanto
+No es oro todo lo que reluce
+No es lo que parece
+No es mi sangre
+No está el horno para bollos
+No está muerto, solo descansa
+No tengo cuerpo
+No tengo ni idea
+No tengo hambre, miento
+No tiene ni pies ni cabeza
+No tiene remedio
+No tiene pulso ni vergüenza
+No pasa nada
+No queda nadie
+No queda papel
+No queda ajo
+No vuelvas tarde
+No vuelvas mordido
+No abras esa puerta
+No bajes al sótano
+No mires atrás
+No mires debajo de la cama
+No apagues la luz
+No salgas de noche
+No alimentes al zombi
+No pises las tumbas
+No respires tan fuerte
+No hagas ruido
+No corras, que es peor
+No grites, que despiertas
+No toques ese botón
+No leas el libro en voz alta
+Ya es de noche
+Ya es tarde
+Ya vienen
+Ya están aquí
+Ya está el lío armado
+Ya no hay vuelta atrás
+Ya no siento las piernas
+Ya lloverá menos
+Ya será para menos
+Ya veremos
+Ya voy, ya voy
+Hay alguien ahí
+Hay algo en el sótano
+Hay un ojo en mi sopa
+Hay ropa tendida
+Hay gato encerrado
+Hay luz en la cripta
+Hay pasos en el techo
+Hay una mano en el buzón
+Hay cola en el cementerio
+Hay overbooking en el nicho
+Hay que ver
+Hay que fastidiarse
+Hay que morder para vivir
+Esto no pinta bien
+Esto huele raro
+Esto se pone feo
+Esto es un sinvivir
+Esto es la monda
+Esto es pan comido
+Esto no es un simulacro
+Esto no estaba en el folleto
+Esto me pasa por bueno
+Esto me supera
+Eso no se hace
+Eso no se muerde
+Eso es harina de otro costal
+Eso está por ver
+Aquí hay tomate
+Aquí huele a muerto
+Aquí no se salva nadie
+Aquí yace mi paciencia
+Aquí paz y después gloria
+Aquí el que no corre vuela
+Aquí falta alguien
+Aquí sobra un pie
+Allí hay algo
+Allí al fondo
+Allá tú
+Allá penas
+Vamos a ver
+Vamos al grano
+Vamos por partes
+Vamos de mal en peor
+Vamos que nos vamos
+Vamos apañados
+Vaya por Dios
+Vaya noche me espera
+Vaya cara tienes
+Vaya cara traes
+Vaya par de dos
+Vaya cuadro
+Que viene el coco
+Que viene el lobo
+Que vienen los zombis
+Que no cunda el pánico
+Que no me entere yo
+Que sea lo que sea
+Que salga el sol por Antequera
+Que pase el siguiente
+Que pase el difunto
+Que corra el aire
+Que me quiten lo bailado
+Que me aspen
+Que alguien cierre la tumba
+Que tiemble el misterio
+Que empiece la función
+Qué noche más mala
+Qué día más tonto
+Qué frío en la cripta
+Qué bien huele el guiso
+Qué mal huele el invitado
+Qué manos más frías
+Qué ojos más grandes
+Qué dientes más largos
+Qué bien se está muerto
+Quién teclea ahí
+Quién se ha comido mi brazo
+Quién ronca en la cripta
+Quién dejó la tumba abierta
+Quién llama a estas horas
+Quién dijo miedo
+Quién tiene mi cabeza
+Quién paga el entierro
+Cómo está el patio
+Cómo está el servicio
+Cómo me duele la muela
+Cómo muerde el condenado
+Como el perro y el gato
+Como dos gotas de agua
+Como quien oye llover
+Como alma que lleva el diablo
+Como sardinas en lata
+Como un pulpo en un garaje
+Como un elefante en una cacharrería
+Como una moto
+Como un niño con zapatos nuevos
+Como agua de mayo
+Como la seda
+Con la música a otra parte
+Con las manos en la masa
+Con el agua al cuello
+Con la soga al cuello
+Con el corazón en un puño
+Con la boca abierta
+Con la boca pequeña
+Con un pie en la tumba
+Con los ojos cerrados
+Con pelos y señales
+Con mucho gusto
+Con garras y dientes
+Con la cabeza bajo el brazo
+Con el alma en vilo
+Con la mosca tras la oreja
+Con cuentagotas
+Entre pitos y flautas
+Entre la espada y la pared
+Entre dos tierras
+Entre ceja y ceja
+Entre tumbas anda el juego
+Entre bromas y veras
+Entre col y col, lechuga
+Para chuparse los dedos
+Para muestra, un botón
+Para mear y no echar gota
+Para gustos, los colores
+Para una vez que salgo
+Para ti la perra gorda
+Por mí, como si llueve
+Por la boca muere el pez
+Por si las moscas
+Por el interés te quiero
+Por ahí resopla
+Por ahí no es
+Por aquí huele a cerebro
+Por favor, no muerda
+Por favor, pase y muera
+Sin prisa pero sin pausa
+Sin comerlo ni beberlo
+Sin decir esta boca es mía
+Sin oficio ni beneficio
+Sin trampa ni cartón
+Sin cabeza no se piensa
+Sin brazos no hay abrazos
+Sobre gustos no hay nada escrito
+Desde la tumba, con cariño
+Desde que el mundo es mundo
+Hasta el mono
+Hasta las narices
+Hasta la coronilla
+Hasta que la muerte nos separe
+Hasta el rabo todo es toro
+Hasta en la sopa
+Hasta nunca, corazón
+Cada loco con su tema
+Cada oveja con su pareja
+Cada cosa a su tiempo
+Cada uno en su tumba
+Cada mochuelo a su olivo
+Cada dos por tres
+Cada vez más cerca
+Cada vez más verde
+Todo queda en casa
+Todo está en calma
+Todo demasiado tranquilo
+Todo tiene arreglo
+Todo menos la muerte
+Todo el santo día
+Todo se pega
+Todo por un cerebro
+Todo a cien
+Nada por aquí
+Nada del otro mundo
+Nada que declarar
+Nada que morder
+Algo huele a podrido
+Algo me roza el pie
+Algo cruje en el desván
+Algo respira ahí abajo
+Alguien anda por arriba
+Alguien respira en mi nuca
+Alguien ha movido la lápida
+Alguien se ríe en el pozo
+Nadie es perfecto
+Nadie contesta
+Nadie sale vivo de aquí
+Nadie dijo que fuera fácil
+Nadie me entiende
+Muchos pocos hacen un mucho
+Mucho ruido y pocas nueces
+Mucho cuento tienes tú
+Mucho muerto y poco sitio
+Poco ruido y muchos dientes
+Más vale maña que fuerza
+Más vale pájaro en mano
+Más se perdió en Cuba
+Más feo que un pie
+Más listo que el hambre
+Más largo que un día sin pan
+Más viejo que la tos
+Más raro que un perro verde
+Más solo que la una
+Más contento que unas pascuas
+Más tieso que un ajo
+Más muerto que vivo
+Más papista que el papa
+Más chulo que un ocho
+Más sordo que una tapia
+Más bueno que el pan
+Menos lobos, Caperucita
+Menos cuento y más teclear
+Tengo un hambre canina
+Tengo la mosca detrás
+Tengo el corazón en la mano
+Tengo un nudo en el estómago
+Tengo los dedos dormidos
+Tengo frío en los huesos
+Tengo un mal presentimiento
+Tengo una cita a ciegas
+Tengo un muerto en el armario
+Tengo sueño atrasado
+Tengo mono de cerebros
+Tengo la tensión por los suelos
+Tengo telarañas en el bolsillo
+Tienes algo entre los dientes
+Tienes mala cara
+Tienes cara de susto
+Tienes un ojo colgando
+Tienes hora con el forense
+Tiene más cuento que Calleja
+Tiene más peligro que un mono
+Tiene la negra
+Tiene el día torcido
+Tiene malas pulgas
+Tiene los días contados
+Tiene telita la cosa
+Estoy que muerdo
+Estoy hecho un trapo
+Estoy hecho polvo
+Estoy en los huesos
+Estoy para el arrastre
+Estoy de muerte
+Estoy muerto de cansancio
+Estoy como una rosa
+Estoy a dos velas
+Estoy que no vivo
+Estoy fuera de mí
+Estoy fuera de mi tumba
+Estás más pálido que ayer
+Estás como una cabra
+Estás en tu casa
+Estás en tu tumba
+Estás para comerte
+Está lloviendo ranas
+Está que trina
+Está de toma pan y moja
+Está en el ajo
+Está hecho un pincel
+Está hecho un cromo
+Está más allá que acá
+Estamos apañados
+Estamos en paz
+Estamos todos locos
+Estamos rodeados
+Están locos estos vivos
+Soy todo oídos
+Soy un mar de dudas
+Soy un saco de huesos
+Soy puro nervio
+Soy alérgico al sol
+Soy de buen comer
+Soy más de carne
+Soy tumba
+Somos cuatro gatos
+Somos legión
+Somos pocos y mal avenidos
+Eres mi media naranja
+Eres un trozo de pan
+Eres un caso
+Eres lo que comes
+Eres carne fresca
+Es de cajón
+Es el colmo
+Es la gota que colma el vaso
+Es la hora de las brujas
+Es la hora de cenar
+Es mi última palabra
+Es un regalo envenenado
+Es una tumba
+Es de noche y sin embargo llueve
+Fue sin querer
+Fue visto y no visto
+Fue la gota fría
+Fue el mayordomo
+Fue en defensa propia
+Era broma
+Era una noche oscura
+Era tarde para todo
+Era mi brazo bueno
+Voy con retraso
+Voy a por ti
+Voy pisando huevos
+Voy y vuelvo
+Voy a cerrar con llave
+Va de farol
+Va por libre
+Va que chuta
+Va a llover
+Va a haber tomate
+Van a rodar cabezas
+Dame un respiro
+Dame tu cerebro
+Dame veneno
+Dame pan y dime tonto
+Deja de mirarme
+Deja ese hueso
+Deja la luz encendida
+Deja algo para los demás
+Déjame en paz
+Déjame morder
+Déjame dormir
+Dime con quién andas
+Dime algo bonito
+Dime que es mentira
+Dime que no muerde
+Hazme un hueco
+Hazme caso
+Hazte a un lado
+Haz el favor
+Pon la mesa
+Pon el pestillo
+Pon otra vela
+Ponte a salvo
+Ponte cómodo
+Ponte en la cola
+Sal de ahí
+Sal de mi tumba
+Sal por la puerta de atrás
+Ven aquí
+Ven a cenar
+Ven con mamá
+Vete a freír espárragos
+Vete por donde has venido
+Vete tú a saber
+Mira quién habla
+Mira por dónde
+Mira detrás de ti
+Mira lo que ha traído el gato
+Oye, que es broma
+Oye, te falta media cara
+Toma nota
+Toma del frasco
+Trae el ajo
+Trae la pala
+Trae más velas
+Corre, insensato
+Corre más que el zombi
+Cierra la boca
+Cierra con llave
+Cierra el pico
+Cierra la tumba al salir
+Abre la boca
+Abre el ataúd
+Calla y teclea
+Calla y come
+Teclea o muere
+Teclea rápido
+Teclea sin mirar
+Teclea como si te fuera la vida
+Sigue tecleando
+Sigue al conejo
+Sigue la sangre
+Respira hondo
+Respira si puedes
+Cuenta hasta diez
+Cuenta tus dedos
+Cuidado con el perro
+Cuidado con el escalón
+Cuidado con la abuela
+Cuidado, muerde
+Cuidado, piso mojado
+Ojo con el ajo
+Ojo por ojo
+Diente por diente
+Silencio, se muere
+Silencio en la sala
+Socorro, un vivo
+Socorro, un lunes
+Auxilio, me hacen cosquillas
+Alto ahí
+Alto o muerdo
+Manos a la obra
+Manos a la boca
+Pies en polvorosa
+Al ataque
+Al rico cerebro
+Al pan, pan
+Al mal tiempo, buena cara
+Al que madruga, sueño le da
+Al enemigo, ni agua
+A otro perro con ese hueso
+A buenas horas
+A la vejez, viruelas
+A lo hecho, pecho
+A mal tiempo, buena cripta
+A quien le importa
+A rey muerto, rey puesto
+A ver si me muero
+A vivir, que son dos días
+A caballo regalado
+A falta de pan, sesos
+A gusto del difunto
+A la tercera va la vencida
+A la cama sin cenar
+A mí plin
+A que no me pillas
+La abuela guarda un hacha bajo la cama
+El monstruo del armario paga alquiler
+Mi nevera hace un ruido inquietante
+Una mano fría se posa en tu hombro
+Mi carta de dimisión es un epitafio
+El reloj del salón atrasa cada noche
+Esta niebla esconde un zombi tímido
+Los pepinillos flotan con aire sospechoso
+Mi tortilla de patata ha vuelto en sí
+El sótano baja más de lo previsto
+Una cabra pasta las flores del cementerio
+Morder o no morder, esa es la cuestión
+La impresora se ha tragado a otro colega
+Hay que comer cinco cerebros al día
+Autobús 13: fin de trayecto para todos
+Mi lápida tiene una falta de ortografía
+La silla de mi oficina está embrujada
+Receta: 3 siestas, 1 pala y 0 ruidos
+El pozo viejo devuelve los cubos vacíos
+Un trol guarda el puente y el cambio
+Los muertos siempre van de dos en dos
+La lámpara de noche teme a la oscuridad
+El zombi del quinto nunca saluda
+Mi vecino entierra cosas a medianoche
+El cartero solo llama dos veces y huye
+La portera sabe quién no ha vuelto a casa
+El fontanero salió del sótano muy pálido
+El jardinero planta lápidas en primavera
+El panadero amasa algo que se queja
+El carnicero sonríe demasiado esta mañana
+El dentista colecciona colmillos ajenos
+El peluquero corta por lo sano sin avisar
+El taxista no quiere ir al cementerio
+El camarero trae sopa con un dedo dentro
+El cocinero no dice de quién es el caldo
+El médico me busca el pulso y no lo halla
+La enfermera busca una vena con linterna
+El notario lee el testamento con guantes
+El enterrador cobra por adelantado
+El sepulturero tararea mientras cava
+El guardia del cementerio duerme de pie
+El cura bendice la sopa por si acaso
+El alcalde inaugura otra fosa común
+El profesor pasa lista y nadie respira
+El conserje cierra la cripta a las diez
+El bibliotecario muerde si haces ruido
+El farmacéutico vende ajos sin receta
+El veterinario no atiende a hombres lobo
+El fotógrafo no logra enfocar al vampiro
+El pianista toca con tres manos prestadas
+El sastre toma medidas para el ataúd
+El zapatero arregla botas de siete leguas
+El pescadero vende pulpos con mala cara
+El lechero reparte botellas de algo rojo
+El relojero para el tiempo a martillazos
+El pintor retrata a quien no se refleja
+El electricista revive al monstruo gratis
+El albañil tapia la puerta desde dentro
+El socorrista no rescata ahogados viejos
+El árbitro expulsa al zombi por morder
+El portero para balones con su cabeza
+El mister pide más garra y menos brazos
+El bombero apaga velas en el cementerio
+Multan a la bruja por exceso de escoba
+Condenan al fantasma a cadena perpetua
+El abogado defiende al lobo de Caperucita
+El banquero presta sangre a buen interés
+El inspector busca huellas en la niebla
+El detective sigue unas migas muy rojas
+El mayordomo siempre tiene una coartada
+La cocinera afila los cuchillos cantando
+La doncella barre huesos bajo la alfombra
+La condesa no baja nunca a desayunar
+El conde solo recibe visitas de noche
+El marqués duerme en la bodega desde 1790
+La duquesa colecciona maridos disecados
+El barón brinda con una copa muy espesa
+La niñera cuenta cuentos que dan miedo
+El jorobado toca las campanas a deshora
+El cochero no tiene cabeza pero sí prisa
+Los caballos se niegan a cruzar el puente
+Los perros aúllan cuando pasa el cartero
+Los gatos miran fijamente la pared vacía
+Los cuervos hacen cola en el tendedero
+Los murciélagos cuelgan del perchero
+Las ratas abandonan el barco con maletas
+Las arañas tejen cortinas para el desván
+Las polillas se comen el traje del muerto
+Las hormigas llevan un dedo en procesión
+Las moscas rondan al invitado de honor
+Las lechuzas ululan la lista de la compra
+Los lobos aúllan la canción del verano
+Los sapos croan en latín bajo la luna
+Los buitres esperan sentados en la valla
+Los gusanos celebran un banquete privado
+Los grillos callan si alguien se acerca
+Los peces del lago flotan panza arriba
+Las gallinas ponen huevos negros hoy
+Las vacas dan leche agria los martes
+Las ovejas cuentan pastores para dormirse
+El espantapájaros ha cambiado de postura
+El muñeco de nieve aguanta hasta agosto
+La muñeca de porcelana parpadea de noche
+El payaso de la caja salta sin avisar
+El caballito de madera se mece sin viento
+La caja de música suena sin darle cuerda
+El osito de peluche ha perdido otro ojo
+Los soldaditos de plomo cambian de sitio
+El títere mueve los hilos del titiritero
+El tiovivo gira solo al cerrar la feria
+La noria se para con alguien arriba
+El tren de la bruja lleva bruja de verdad
+La casa del terror no devuelve la entrada
+El túnel del amor huele a formol
+El algodón de azúcar tiene telarañas
+La tómbola rifa un jamón que respira
+El circo llegó al pueblo y nadie salió
+El domador mete la cabeza y no la saca
+El mago sierra a su ayudante sin truco
+El faquir se tragó el sable y la funda
+La pitonisa ve mi futuro y se echa a reír
+La bola de cristal solo muestra anuncios
+Todas las cartas del tarot traen calavera
+El horóscopo dice: no salgas de la tumba
+La ouija deletrea la lista de la compra
+El espíritu pide que le dejen dormir
+El médium cobra en efectivo y por delante
+La sesión de espiritismo acabó en cena
+El fantasma arrastra cadenas de saldo
+El fantasma de la ópera desafina mucho
+El fantasma del castillo pide horas extra
+La dama de blanco hace dedo en la curva
+El jinete sin cabeza no halla su casco
+El holandés errante no halla aparcamiento
+El hombre del saco se quedó sin sacos
+El coco no viene porque tiene gripe
+El ratoncito se lleva los dientes a pares
+El monstruo de las galletas prueba sesos
+El hombre invisible no sale en las fotos
+El yeti deja huellas del cuarenta y nueve
+El monstruo del lago posa para turistas
+El chupacabras se ha hecho vegetariano
+El kraken abraza barcos con mucho cariño
+La sirena canta fatal pero ahoga muy bien
+El cíclope guiña el ojo y nadie se entera
+El minotauro se pierde en su laberinto
+La medusa nunca encuentra peluquero
+El dragón tiene ardor de estómago crónico
+El unicornio pincha todos los globos
+El genio de la lámpara da medio deseo
+El trol del puente acepta tarjeta
+El ogro del pantano alquila habitaciones
+El gigante usa un pino como palillo
+El duende esconde las llaves cada mañana
+El gnomo del jardín se muda cada noche
+Las hadas cobran los dientes con retraso
+Los elfos hacen huelga en el taller
+La bruja del bosque tiene casa comestible
+La madrastra consulta el espejo a diario
+El lobo se disfraza de abuela sin arte
+Caperucita lleva la cesta llena de ajos
+Los tres cerditos contratan a un albañil
+La bella durmiente ronca como un oso
+Cenicienta pierde el zapato y medio pie
+Blancanieves desconfía de la fruta
+Pulgarcito deja un rastro de chorizo
+El gato con botas huele a cuero mojado
+Pinocho miente y le crece la factura
+El patito feo se hizo cisne y luego paté
+La ratita presumida barre el cementerio
+El flautista se lleva a los zombis
+Aladino frota la lámpara y sale un zombi
+La lechera tropieza y adiós al negocio
+La cigarra canta y la hormiga cocina
+La liebre duerme y la tortuga la entierra
+El zorro dice que las uvas están verdes
+La gallina de los huevos de oro dimite
+El rey va desnudo y hace un frío que pela
+La princesa besa al sapo y pilla verrugas
+El príncipe azul destiñe con la lluvia
+El dragón rapta a la princesa equivocada
+El caballero olvida la espada en casa
+El escudero carga con culpa y escudo
+El bufón cuenta un chiste y pierde la voz
+El verdugo afila el hacha silbando
+El alquimista convierte el oro en plomo
+El hechicero olvida el final del conjuro
+El aprendiz de brujo inunda el castillo
+La pócima de amor sabe a jarabe
+El elixir de la vida caducó ayer
+La varita mágica viene sin pilas
+La escoba voladora no pasa la revisión
+El caldero hierve desde el siglo catorce
+El libro de hechizos se lee con guantes
+El grimorio muerde a quien lo abre
+El mapa del tesoro lleva al trastero
+El cofre del tesoro guarda calcetines
+El loro del pirata lo cuenta todo
+El capitán pirata se marea en la bañera
+La pata de palo tiene carcoma desde ayer
+El barco fantasma atraca los martes
+El faro alumbra aunque nadie lo enciende
+El náufrago habla con un coco muy serio
+La botella trae un mensaje y una multa
+La isla desierta tiene lista de espera
+El buzo encuentra una puerta en el fondo
+El tiburón sonríe con todos sus dientes
+El pulpo toca ocho tambores a la vez
+La ballena se tragó el barco y el capitán
+Las gaviotas se ríen de los pescadores
+El cangrejo camina de lado hacia la tumba
+La marea trae botas con los pies dentro
+La playa está vacía y el agua burbujea
+El socorrista pita desde debajo del agua
+El castillo de arena tiene mazmorras
+La sombrilla sale volando con el abuelo
+El helado se derrite con cara de susto
+La carretera cruza el cementerio viejo
+El autoestopista desaparece en cada curva
+La gasolinera solo abre a medianoche
+El motel tiene trece cuartos y un sótano
+El mapa dice que este pueblo no existe
+Todo el pueblo cierra las contraventanas
+La posada sirve cena pero no desayuno
+El posadero cuenta huéspedes dos veces
+La habitación trece no figura en el plano
+La cama cruje aunque no haya nadie encima
+El armario de la posada da a otro armario
+La ducha del hotel sale roja los domingos
+El ascensor baja a un piso que no existe
+El botones lleva maletas que se mueven
+La recepcionista lleva muerta tres meses
+El desayuno bufé incluye sesos revueltos
+El minibar está lleno de frascos con ojos
+La piscina del hotel tiene algo al fondo
+El tren nocturno no para en ningún sitio
+El revisor pica billetes con los dientes
+El vagón restaurante sirve al pasajero
+El túnel es más largo a la vuelta
+La estación fantasma no tiene horarios
+El avión despega con un pasajero de más
+El piloto pide un exorcista a bordo
+La azafata reparte ajos y mantas
+El metro va lleno de almas en pena
+El autobús nocturno recoge a los difuntos
+El taxímetro lleva parado desde 1950
+La bicicleta pedalea sola cuesta arriba
+El coche fúnebre adelanta por la derecha
+El semáforo solo se pone en rojo sangre
+La rotonda no tiene ninguna salida
+El atasco llega hasta el otro mundo
+El garaje subterráneo no tiene fondo
+La oficina huele a café quemado y azufre
+El jefe convoca una reunión de ultratumba
+El becario lleva tres siglos de prácticas
+La fotocopiadora escupe caras que gritan
+El ordenador se enciende solo y escribe
+El ratón se mueve sin que nadie lo toque
+El teclado tiene teclas con huellas rojas
+El correo trae una carta de mi yo difunto
+El teléfono suena y solo se oye respirar
+El contestador graba recados del más allá
+La impresora imprime mi nombre mil veces
+El fax manda facturas del infierno
+La grapadora ha mordido a tres contables
+La máquina de café sirve un líquido verde
+El informe trimestral viene en runas
+La nómina del mes trae una maldición
+El lunes ha vuelto de entre los muertos
+El despertador suena antes de existir
+Los zombis de oficina fichan a las nueve
+La hora extra se paga en cerebros frescos
+El comité pide ataúdes más anchos
+Recursos inhumanos te cita en la cripta
+El colegio va de excursión al más allá
+Pasan lista y contestan trece de más
+El esqueleto de ciencias falta a clase
+El recreo acaba cuando aúllan los lobos
+El comedor del cole sirve puré gris
+El examen final se hace con sangre
+La tiza chirría como una puerta vieja
+El gimnasio huele a calcetín embrujado
+La biblioteca tiene un pasillo prohibido
+El bedel guarda llaves de puertas falsas
+Mi hermano discute con la pared y pierde
+Mi hermana mayor sale con un hombre lobo
+Mi primo colecciona insectos y vecinos
+Mi tío abuelo sigue sentado en su butaca
+Mi abuelo cuenta batallitas de la peste
+Mi abuela fríe croquetas para un ejército
+Mi madre dice que me abrigue en la cripta
+Papá aparca el coche fúnebre en la acera
+Mi suegra viene a cenar y trae su ataúd
+Mi cuñado lo sabe todo sobre zombis
+Mi sobrino dibuja monstruos del natural
+Mi perro desentierra vecinos antiguos
+Mi gato trae regalos que aún se mueven
+Mi loro imita los gritos del sótano
+Mi pez de colores flota desde el martes
+Mi tortuga llegó tarde a su entierro
+Mi canario canta marchas fúnebres al alba
+Mi hámster corre en la rueda del destino
+Mi planta carnívora pide segundo plato
+Mi sombra se ha ido de vacaciones sin mí
+Mi reflejo me saluda con retraso
+Mi almohada susurra consejos terribles
+Mi cama tiene un inquilino debajo
+Mi armario cruje cuando cuelgo la capa
+Mi cepillo tiene más dientes que yo
+Mi espejo del baño me pone caras
+Mi tostadora expulsa el pan con rencor
+Mi lavadora devuelve calcetines de otro
+Mi aspiradora se ha tragado al gato
+Mi despertador muerde si lo apago
+Mi paraguas se abre solo dentro de casa
+Mi buzón recibe esquelas y propaganda
+Mi felpudo pone bienvenido y miente
+Mi jardín tiene más lápidas que geranios
+Mi huerto da tomates con cara de pena
+Mi bodega guarda vino y algún pariente
+Mi último deseo: otra ración de croquetas
+Me levanté con el pie izquierdo de otro
+Me he dejado la cabeza en la mesilla
+Me he cosido el brazo del revés
+Me he tragado un diente que no era mío
+Me han enterrado con el móvil sin batería
+Me han cobrado el entierro dos veces
+Me crujen huesos que no sabía que tenía
+Me persigue una nube negra con mi nombre
+Me sigue un gato negro desde el martes
+Me mira raro hasta el espantapájaros
+Me sobra un dedo y me falta una oreja
+Me duele una muela que ya no tengo
+Me pica el brazo que dejé en la cripta
+Me huele el aliento a tumba abierta
+Te cambio un riñón por una hora de siesta
+Te lo digo con el corazón en la mano
+Te veo pálido, hasta para estar muerto
+Te has dejado la tumba abierta otra vez
+Te invito a cenar si pones tú el cerebro
+Te falta un hervor y te sobra un brazo
+Te queda bien la mortaja, que lo sepas
+No es sangre, es salsa de tomate casera
+No hay cerebro que cien bocados dure
+No dejes para luego lo que puedas morder
+No por mucho madrugar resucitas antes
+No se puede estar en misa y mordiendo
+No todo el monte es orégano, zombi
+No hay mal que por bien no venga, dijo
+No tires piedras contra tu propia lápida
+No cuentes muertos antes de enterrarlos
+No es más muerto el que más calla
+Quien mal anda, mal acaba y peor huele
+Quien a buen árbol se arrima ve al lobo
+Quien siembra vientos recoge esqueletos
+Quien ríe el último no ha visto nada
+Quien con zombis duerme, manco amanece
+Quien mucho abarca pierde los dedos
+Quien fue a Sevilla perdió su tumba
+Quien calla otorga y quien muerde repite
+Quien tiene boca se equivoca y muerde
+A quien madruga el zombi le pilla antes
+A buen hambre no hay cerebro duro
+A caballo regalado no le mires el hueso
+A palabras necias, mordiscos certeros
+A cada cerdo le llega su San Martín
+A río revuelto, ganancia de enterradores
+Al barrigón no le cabe la mortaja
+Cuando el río suena, un cadáver lleva
+Cuando el gato no está, los zombis bailan
+Si las barbas de tu vecino ves morder
+Donde hubo fuego, huesos quedan
+Donde comen dos zombis, comen tres
+Donde fueres, muerde lo que vieres
+Más vale zombi conocido que vivo nuevo
+Más sabe el zombi por viejo que por zombi
+Más vale un toma que dos te muerdo
+Más vale llegar tarde que llegar mordido
+El que la sigue la consigue y se la come
+El que ríe el último no pilló el chiste
+El que avisa no es traidor, es pesado
+El que no corre vuela, y el otro se queda
+El que se fue a la cripta perdió su silla
+La mortaja no hace al muerto
+El muerto al hoyo y el vivo al bollo
+El ojo del amo engorda al zombi
+El hambre es muy mala y el zombi lo sabe
+En casa del herrero, ataúd de madera
+En boca cerrada no entran moscas ni sesos
+En abril, tumbas mil
+En martes, ni te cases ni te entierres
+En todas partes cuecen sesos
+Dime de qué presumes y te diré qué falta
+Dime con quién andas y te lo robo
+Dios los cría y ellos se desentierran
+Ojos que no ven, zombi que te muerde
+Zombi gruñón, poco mordedor
+Gato escaldado del agua bendita huye
+Zombi que duerme se lo lleva la corriente
+Agua que no has de beber, para el té
+Cría cuervos y tendrás muchos cuervos
+Haz bien y no mires a quien muerdes
+Piensa mal y acertarás casi siempre
+Barriga llena, corazón parado
+Muerto el perro, se acabó el paseo
+De noche todos los gatos son sospechosos
+De tal palo, tal ataúd
+De grandes cenas están las tumbas llenas
+Desayuno: café, tostada y medio vecino
+Almuerzo: ensalada de dedos con vinagreta
+Merienda: bocadillo de algo que grito
+Cena: sopa de letras que pide auxilio
+Menú del día: sesos, riñones y flan
+Plato del día: turista en su jugo
+Oferta: dos ataúdes al precio de uno
+Rebajas de enero en la funeraria
+Liquidación total por cierre de tumba
+Se vende casa con fantasma incluido
+Se alquila nicho céntrico y ventilado
+Se busca compañero de cripta no fumador
+Se ofrece vampiro para turno de noche
+Se necesita zombi con carnet de conducir
+Se regalan gatitos negros a buen hogar
+Se compra oro, plata y dientes sueltos
+Se arreglan cadenas y sábanas de fantasma
+Se dan clases de mecanografía para zombis
+Perdido brazo derecho, se gratificará
+Encontrada cabeza, razón en portería
+Cambio corazón parado por reloj que ande
+Horario de visitas: de medianoche al alba
+Prohibido alimentar a los difuntos
+Prohibido morder al personal del centro
+Rogamos mantengan la tumba cerrada
+No se admiten devoluciones de cadáveres
+Reservado el derecho de resurrección
+Cuidado con el perro y con el dueño
+Aviso: el suelo se abre sin previo aviso
+Salida de emergencia tapiada por reformas
+Fuera de servicio hasta el juicio final
+Cerrado por defunción, vuelvo enseguida
+El tiempo: niebla, aullidos y ranas
+Pronóstico: lluvia de ranas por la tarde
+Última hora: los muertos piden el voto
+Un zombi gana el concurso de tapas
+Deportes: los difuntos empatan a cero
+Sucesos: desaparece el pueblo de al lado
+Anuncio: crema antiarrugas para momias
+Horóscopo: hoy no salgas de tu ataúd
+Resultado final: vivos 0, muertos 28
+Fallecido en 1847, de vuelta el martes
+Nació un lunes y así le fue la vida
+Aquí yace uno que tecleaba con dos dedos
+Aquí descansa quien nunca descanso
+Murió como vivió: llegando tarde
+Ya os dije que me encontraba mal
+Disculpe, se le ha caído la mandíbula
+¿Perdone, esa oreja de ahí es suya?
+Oiga, su brazo está en mi asiento
+Camarero, hay un vivo en mi sopa
+Doctor, me late algo y me preocupa
+Mamá, el abuelo ha salido del jardín
+Papá, hay un señor verde en mi armario
+Cariño, el niño ha mordido al cartero
+Vecino, su difunto pisa muy fuerte
+Señora, su perro se come mi pierna
+Caballero, lleva un hacha en la espalda
+Jefe, el de contabilidad ya no respira
+Profe, el esqueleto me ha copiado
+Abuela, qué dientes tan largos tienes
+Hija, no traigas novios del cementerio
+Que tiemble el suelo, que vienen cenados
+Tranquilos, que el zombi viene comido
+Calma, solo es una mano sin dueño
+Corred, la abuela ha encontrado el hacha
+Silencio, que se despierta el del nicho
+Atención, cierren las tumbas al salir
+Socorro, me persigue un lunes entero
+Ojo, la alfombra tiene hambre atrasada
+El zombi quiere otra ración
+El zombi no tiene abuela
+El zombi se apunta al gimnasio
+El zombi aprende mecanografía
+El zombi se pide el postre
+El zombi pierde la paciencia
+El zombi pierde la mandíbula
+El zombi se deja los dientes
+El zombi no entiende de modas
+El zombi va en zapatillas
+El zombi se queda sin saliva
+El zombi tropieza con todo
+El zombi saluda a la cámara
+El zombi hace cola en el banco
+El zombi madruga sin motivo
+El zombi lleva tu camiseta
+El zombi tiene mal despertar
+El zombi suspende el teórico
+El zombi se cuela en la boda
+El zombi vota en blanco
+El zombi cobra el paro
+El zombi no cierra la boca
+El zombi se sienta a tu lado
+El zombi mira tu merienda
+El zombi se lima los colmillos
+El zombi estrena mortaja nueva
+El zombi regala flores mustias
+El zombi escribe con faltas
+El zombi cena fuera esta noche
+El zombi viene con hambre
+Un zombi en la sala de espera
+Un zombi con traje y corbata
+Un zombi con mucho mundo
+Un zombi de buena familia
+Un zombi me pidió fuego
+Un zombi me robó el corazón
+Un zombi llama a la puerta
+Un zombi atasca el ascensor
+Un zombi sin pelos en la lengua
+Un zombi de toda confianza
+Dos zombis y un destino
+Dos zombis juegan al mus
+Tres zombis en un banco
+Tres zombis piden un taxi
+Cuatro zombis y un funeral
+Cien zombis no pueden equivocarse
+Mil zombis bajo la lluvia
+Los zombis no usan cubiertos
+Los zombis no piden permiso
+Los zombis nunca tienen prisa
+Los zombis hacen la ola
+Los zombis votan por la noche
+Los zombis odian las escaleras
+Los zombis no saben nadar
+Los zombis llegan en autobús
+Los zombis bailan pasodobles
+Los zombis no tienen modales
+Los zombis también lloran
+Los zombis no pagan impuestos
+Los zombis prefieren el interior
+La momia se lía con la venda
+La momia pide cita con el médico
+La momia tiene alergia al polvo
+La momia se desenrolla sola
+La momia lleva tres mil siestas
+La momia no encuentra su talla
+La momia baila muy envuelta
+La momia guarda un secreto
+La momia quiere ser modelo
+La momia teme a las polillas
+El vampiro pide la carta de vinos
+El vampiro se quema en la playa
+El vampiro no puede peinarse
+El vampiro tiene un diente flojo
+El vampiro dona su capa vieja
+El vampiro odia madrugar
+El vampiro se desmaya con sangre
+El vampiro entra sin invitación
+El vampiro colecciona cuellos
+El vampiro hace turno de noche
+El fantasma se tropieza con la sábana
+El fantasma no llega a fin de mes
+El fantasma asusta por encargo
+El fantasma se queda sin voz
+El fantasma tiene miedo escénico
+El fantasma busca piso compartido
+El fantasma hace buu sin ganas
+El fantasma odia las corrientes
+El fantasma repite curso
+El fantasma se apunta a teatro
+La bruja suspende el examen de vuelo
+La bruja se compra un aspirador
+La bruja pierde la receta
+La bruja tiene un gato rubio
+La bruja estrena verruga
+La bruja se ríe de sus chistes
+La bruja cocina para cien
+La bruja vende manzanas rojas
+La bruja convierte al cartero
+La bruja se equivoca de sapo
+El esqueleto no tiene quien le abrace
+El esqueleto se queda en los huesos
+El esqueleto va ligero de ropa
+El esqueleto tirita en invierno
+El esqueleto pierde una costilla
+El esqueleto hace ruido al bailar
+El esqueleto no tiene estómago
+El esqueleto se ríe por nada
+El esqueleto presume de pómulos
+El esqueleto sale en la radiografía
+El hombre lobo pide hora en la peluquería
+El hombre lobo persigue al cartero
+El hombre lobo aúlla en la ducha
+El hombre lobo odia los lunes
+El hombre lobo pierde pelo
+El hombre lobo entierra un zapato
+El monstruo pide un vaso de agua
+El monstruo tiene miedo al doctor
+El monstruo se lava los dientes
+El monstruo quiere un cuento
+El monstruo duerme con la luz
+El monstruo no cabe en la cama
+El ogro se pone a dieta
+El ogro se come al dietista
+El ogro tiene buen saque
+El verdugo se toma un descanso
+El verdugo pierde la cabeza
+El verdugo pide la baja
+El enterrador llega tarde
+El enterrador hace horas extra
+El enterrador cava por gusto
+El cuervo grazna tu apellido
+El cuervo roba algo brillante
+El cuervo espera en el alféizar
+El búho gira la cabeza del todo
+El búho te mira sin parpadear
+El gato negro tiene siete vidas
+El gato afila sus garras
+El gato duerme sobre la lápida
+El gato maúlla a la pared
+El perro huele algo raro
+El perro se esconde bajo la cama
+El perro trae un hueso enorme
+El loro repite lo que oyó
+El loro sabe demasiado
+La araña baja a saludar
+La araña alquila una esquina
+La rata cocina mejor que tú
+La rata sale de la despensa
+El murciélago se choca con la lámpara
+El murciélago bosteza boca abajo
+El sapo se cree un príncipe
+El sapo pide un segundo beso
+La niebla no deja ver la tumba
+La niebla sube por la escalera
+La luna llena pone nervioso al perro
+La luna se esconde tras la torre
+La noche cae sobre el pueblo
+La noche huele a tierra mojada
+La tormenta apaga las velas
+La tormenta arranca el tejado
+El viento silba una nana
+El viento abre la ventana
+El trueno despierta al muerto
+El rayo cae en el panteón
+La lluvia golpea el ataúd
+La lluvia borra las huellas
+La nieve tapa las lápidas
+El barro se traga las botas
+El pantano burbujea de noche
+El pantano guarda secretos
+El lago está demasiado quieto
+El río baja muy rojo hoy
+El bosque susurra tu nombre
+El bosque no tiene salida
+El árbol tiene cara de pena
+El árbol rasca el cristal
+La cueva tiene dientes
+La cueva huele a oso
+El camino se bifurca en la niebla
+El camino acaba en una tumba
+El puente cruje al pasar
+El puente lleva al otro lado
+La torre no tiene puerta
+La torre tiene luz arriba
+El castillo está en ruinas
+El castillo tiene mil puertas
+El foso está lleno de sorpresas
+La mazmorra tiene overbooking
+La mazmorra huele a humedad
+El calabozo tiene vistas al foso
+La armadura camina sola
+La armadura cruje al saludar
+El cuadro cambia de expresión
+El cuadro llora por las noches
+La alfombra tiene un bulto
+La alfombra tapa una trampilla
+La cortina se mueve sin aire
+La cortina esconde unos pies
+El sofá se tragó el mando
+El sofá se tragó al abuelo
+La chimenea escupe murciélagos
+La chimenea cuenta historias
+El pasillo se estira de noche
+El pasillo huele a cera
+La cocina huele a quemado
+La cocina tiene un cuchillo de menos
+La despensa está bajo llave
+La despensa guarda un pariente
+El baño tiene la cortina echada
+El baño hace gluglú
+El desagüe devuelve un ojo
+La bañera tiene garras
+El jardín está lleno de topos
+El jardín tiene tierra removida
+El huerto da calabazas con cara
+El invernadero respira hondo
+El cobertizo está cerrado por dentro
+El columpio se mueve solo
+El buzón se tragó al cartero
+El timbre suena sin dedo
+El felpudo ha cambiado de sitio
+La veleta señala al cementerio
+El tejado tiene visitas
+La antena capta psicofonías
+La tele se enciende a las tres
+La tele solo da nieve
+La radio emite desde el más allá
+La radio canta en latín
+El teléfono llama desde dentro
+El móvil vibra en el ataúd
+El ascensor para en el piso trece
+El ascensor baja demasiado
+La escalera tiene un peldaño de más
+La escalera cruje en el séptimo
+La luz del portal parpadea
+La luz se va en el peor momento
+La bombilla se funde otra vez
+Las velas se apagan a la vez
+El espejo se empaña solo
+El espejo guarda otra cara
+La sombra no me sigue
+La sombra tiene tres brazos
+El eco contesta otra cosa
+El eco se ríe al final
+El silencio pesa una tonelada
+El silencio da más miedo
+El susto viene de regalo
+El miedo es libre
+El miedo tiene buen oído
+El pánico cunde en el pueblo
+La calma dura muy poco
+La prisa mata, el zombi también
+La curiosidad mató al gato
+La duda ofende
+La cosa está que arde
+La cosa pinta regular
+La suerte está echada
+La suerte no avisa
+La vida da muchas vueltas
+La vida es un carnaval
+La vida es breve, la cripta no
+La muerte tiene mala prensa
+La muerte hace horas extra
+La muerte viaja en bici
+La muerte pierde la guadaña
+La muerte nunca coge vacaciones
+La muerte juega al ajedrez
+La parca llega con retraso
+La guadaña necesita afilado
+El destino llama a la puerta
+El destino tiene mala letra
+El tiempo lo cura todo, menos esto
+El tiempo vuela y muerde
+El tiempo es oro y huesos
+El lunes llega sin avisar
+El lunes no perdona a nadie
+El martes ni te cases
+El viernes sale el vampiro
+El domingo descansan los muertos
+El verano huele a cripta abierta
+El otoño trae hojas y huesos
+El invierno hiela las tumbas
+La primavera la sangre altera
+Hoy ceno fuera de mi tumba
+Hoy me levanto de la tumba
+Hoy toca limpieza de cripta
+Hoy hace un día de perros
+Hoy no muerdo a nadie
+Hoy no estoy para nadie
+Hoy invito yo a sesos
+Hoy el cielo está rojo
+Hoy se sale el difunto
+Hoy no es mi día ni mi noche
+Ayer me morí un poco
+Ayer vi a tu difunto
+Ayer llovieron sapos
+Mañana madrugo para morder
+Mañana será otra noche
+Mañana me entierran temprano
+Anoche soñé con sesos
+Anoche alguien rascó la puerta
+Anoche cantó la lechuza
+Esta noche hay luna llena
+Esta noche cenamos vecino
+Esta noche no duerme nadie
+Esta noche salen todos
+Esta casa es una ruina
+Esta tumba está reservada
+Esta sopa está viva
+Esta cama está muy fría
+Esta puerta no estaba ayer
+Esta mano no es mía
+Esta historia acaba mal
+Este muerto está muy vivo
+Este cuento se acabó
+Este brazo no es el mío
+Este caldo sabe a primo
+Este pueblo no sale en el mapa
+Este ataúd me aprieta
+Este juego me va a matar
+Este teclado tiene mordiscos
+Ese ruido viene del sótano
+Ese cuadro me mira mal
+Ese bulto se ha movido
+Ese olor no es normal
+Ese perro no es un perro
+Ese señor no proyecta sombra
+Esa tos no me gusta nada
+Esa puerta mejor ni tocarla
+Esa lápida lleva mi nombre
+Aquel hombre no tiene pies
+Aquella luz no es una farola
+Tu brazo está en mi plato
+Tu sombra me ha saludado
+Tu abuela corre mucho
+Tu perro me mira con hambre
+Tu cara me suena de un entierro
+Tu tumba o la mía
+Su última cena fue ligera
+Su esposa lo mató a disgustos
+Su sombra llegó antes que él
+Nuestro vecino no envejece
+Nuestra casa tiene un secreto
+Vuestra abuela no parpadea
+Yo solo pasaba por aquí
+Yo no he sido, fue el gato
+Yo ya estaba muerto antes
+Yo de ti no entraría
+Yo me bajo en la próxima
+Yo a esto no le veo salida
+Tú primero, yo vigilo
+Tú verás lo que haces
+Tú eliges: susto o muerte
+Tú sí que das miedo
+Ella no estaba en la foto
+Ella sonríe demasiado
+Él no parpadea nunca
+Ellos viven en las paredes
+Nosotros los muertos
+Vosotros los vivos
+Usted no tiene pulso
+Usted perdone la mordida
+Ustedes no son de aquí
+Alguien ha cenado aquí
+Alguien toca el piano abajo
+Alguien llora en el pozo
+Alguien me ha quitado la oreja
+Nadie baja nunca al sótano
+Nadie vuelve del desván
+Nadie conoce al nuevo vecino
+Nadie sabe quién cocina
+Todos callan cuando entra
+Todos miran hacia la cripta
+Todos a cubierto
+Todos a la mesa
+Todos para uno y uno para cenar
+Ninguno ha vuelto todavía
+Cualquiera diría que estás vivo
+Quién te ha visto y quién te ve
+Quien bien te quiere te hará llorar
+Quien espera desespera
+Quien no llora no mama
+Quien avisa no es traidor
+Quien algo quiere algo le cuesta
+Quien busca halla un zombi
+Que te parta un rayo
+Que te muerda un zombi
+Que te zurzan con hilo negro
+Que la tierra te sea leve
+Que descanse en paz, si puede
+Que aproveche el difunto
+Que pase la siguiente víctima
+Qué poco dura la alegría
+Qué malo es tener hambre
+Qué largo se hace el entierro
+Qué bien te sienta la palidez
+Que nadie salga de esta sala
+Que alguien llame al exorcista
+Que cierren la puerta de la cripta
+Como te lo cuento
+Como lo oyes
+Como quien no quiere la cosa
+Cómo está el mundo de los vivos
+Cuando menos te lo esperas
+Cuando las ranas críen pelo
+Cuando el diablo se aburre
+Cuando cae la noche
+Donde hay pelo hay alegría
+Dónde está mi otra mano
+Dónde he dejado la cabeza
+Dónde se cena esta noche
+Por qué me miras así
+Por qué cruje el techo
+Por qué huele a azufre
+Para qué quieres un hacha
+Sobre mi cadáver, literalmente
+Bajo la cama vive alguien
+Bajo tierra se está fresquito
+Tras la puerta hay alguien
+Tras la tormenta, los zombis
+Ante la duda, corre
+Ante todo, mucha calma
+Contra el vicio de morder
+Desde aquí se ve mi tumba
+Según el forense, sigo vivo
+Durante la cena no se grita
+Mediante un conjuro mal leído
+Hacia la luz no, gracias
+Hasta los huesos de frío
+Mi abuela corre maratones
+Mi abuelo ronca en estéreo
+Mi gato me juzga en silencio
+Mi perro sabe abrir la nevera
+Mi coche tose por las mañanas
+Mi jefe habla con las plantas
+Mi vecino canta en la ducha
+Mi nevera está en huelga
+Mi paraguas odia la lluvia
+Mi reloj va a su aire
+Mi bici tiene las ruedas cuadradas
+Mi sofá se come las monedas
+Mi móvil se ríe de mí
+Mi sombra llega antes que yo
+Mi pelo tiene vida propia
+Mi estómago ruge en misa
+Mi tostada cae del lado bueno
+Mi lavadora baila la conga
+Mi planta se muere de risa
+Mi despertador me odia
+Mi café está más frío que yo
+Mi tía teje bufandas eternas
+Mi primo se cree gracioso
+Mi hermana ronca como un tractor
+Mi cuñado lo arregla todo mal
+Mi suegra cocina con rencor
+Mi loro insulta a las visitas
+Mi tortuga adelanta a mi coche
+Mi ordenador piensa despacio
+Mi teclado se come las letras
+Tengo un pollo en el horno
+Tengo arena en los zapatos
+Tengo una piedra en el riñón
+Tengo la cabeza en otra parte
+Tengo los pies como cubitos
+Tengo más hambre que un oso
+Tengo un calcetín de cada color
+Tengo un amigo que sabe latín
+Tengo una gotera en el salón
+Tengo el cuerpo cortado
+Tengo cita con el dentista
+Tengo un lunes muy largo
+Quiero un bocadillo de calamares
+Quiero dormir hasta el jueves
+Quiero una siesta de tres horas
+Quiero mi merienda ahora
+Quiero la tortilla con cebolla
+Quiero un café con hielo
+Quiero vacaciones pagadas
+Quiero otra ración de bravas
+Necesito un café urgente
+Necesito unas vacaciones
+Necesito gafas nuevas
+Necesito un abrazo y un bocata
+He perdido las llaves otra vez
+He perdido el autobús
+He quemado las lentejas
+He pisado un chicle
+He visto un burro volando
+He dormido como un tronco
+He comido como un rey
+He metido la pata hasta el fondo
+Se me ha roto el paraguas
+Se me ha ido el tren
+Se me ha quemado el arroz
+Se me ha dormido el pie
+Se me ha pegado la tortilla
+Se me ha olvidado el chiste
+Se me ha caído el helado
+Se me ha parado el reloj
+El café está ardiendo
+El pan está recién hecho
+El tren sale con retraso
+El autobús va de bote en bote
+El semáforo está en ámbar
+El gato rasca el sofá
+El perro persigue su rabo
+El loro canta zarzuela
+El burro rebuzna a compás
+El gallo canta a deshora
+El pato cruza la carretera
+El caracol saca los cuernos
+El pulpo aplaude a ocho manos
+El cangrejo camina de lado
+El pez muere por la boca
+El ratón roe el queso
+El oso duerme todo el invierno
+El lobo aúlla a la farola
+El zorro ronda el gallinero
+El buey tira del carro
+La vaca mira pasar el tren
+La gallina cruza el camino
+La cabra tira al monte
+La oveja negra de la familia
+La mosca cae en la sopa
+La hormiga carga con todo
+La cigarra canta al sol
+La rana salta al charco
+La liebre salta donde menos se piensa
+La tortuga llega la primera
+La paloma roba mi bocadillo
+La gaviota me quita el helado
+La abeja zumba en mi oreja
+La lagartija toma el sol
+La mula no quiere andar
+La lechuza no quita ojo
+El panadero madruga mucho
+El cartero teme al perro
+El lechero ya no pasa
+El sereno canta las horas
+El barbero cuenta chismes
+El sastre pierde el hilo
+El pintor se pinta la nariz
+El albañil silba coplas
+El camarero no me ve
+El médico escribe con jeroglíficos
+El taxista conoce un atajo
+El profesor pide silencio
+El árbitro pita el final
+El portero se come el gol
+El torero brinda al tendido
+El payaso pierde la nariz
+El mago pierde el conejo
+El pirata pierde el mapa
+El rey pierde la corona
+El cocinero prueba la sopa
+El pescador exagera el pez
+El cazador vuelve de vacío
+El pastor cuenta ovejas
+El herrero usa cuchara de palo
+El zapatero va descalzo
+El relojero llega tarde
+El bombero juega con fuego
+El jardinero poda de más
+El fontanero viene mañana
+El electricista da chispas
+La abuela fríe croquetas
+La vecina riega a las tres
+La maestra corrige con rojo
+La peluquera lo sabe todo
+La portera barre la escalera
+La panadera guarda el secreto
+La lluvia en Sevilla es una maravilla
+El perro de San Roque no tiene rabo
+Tres tristes tigres comen trigo
+El cielo está enladrillado
+Pablito clavó un clavito
+Pepe Pecas pica papas
+Erre con erre, guitarra
+Como poco coco como
+Cuando cuentes cuentos, cuenta cuántos
+Compré pocas copas
+El hipopótamo tiene hipo
+Pancha plancha con cuatro planchas
+Parra tenía una perra
+Poquito a poquito, Paquito
+Si Sansón no sazona su salsa
+Un burro comía berros
+El otorrino opera al rinoceronte
+Tengo una gallina pinta
+Me han dicho que has dicho un dicho
+Rápido ruedan los carros
+A caballo regalado no le mires el diente
+A quien madruga Dios le ayuda
+A buen entendedor, pocas palabras
+A palabras necias, oídos sordos
+A falta de pan, buenas son tortas
+A cada cerdo le llega su hora
+A grandes males, grandes remedios
+A mal tiempo, buena cara
+Agua pasada no mueve molino
+Al pan, pan, y al vino, vino
+Ande yo caliente y ríase la gente
+Barriga llena, corazón contento
+Cada maestrillo tiene su librillo
+Cría fama y échate a dormir
+Cuando el río suena, agua lleva
+De noche todos los gatos son pardos
+De tal palo, tal astilla
+Del dicho al hecho hay mucho trecho
+Dime con quién andas y te diré quién eres
+Donde hay patrón no manda marinero
+El que algo quiere, algo le cuesta
+El que la sigue la consigue
+El que no llora no mama
+El que parte y reparte
+El que ríe el último ríe mejor
+El que tiene boca se equivoca
+En boca cerrada no entran moscas
+En casa del herrero, cuchillo de palo
+Gato con guantes no caza ratones
+Hombre prevenido vale por dos
+La avaricia rompe el saco
+La cabra siempre tira al monte
+Las apariencias engañan
+Lo barato sale caro
+Lo cortés no quita lo valiente
+Más vale prevenir que curar
+Más vale tarde que nunca
+No hay mal que por bien no venga
+No por mucho madrugar amanece antes
+Ojos que no ven, corazón que no siente
+Perro ladrador, poco mordedor
+Quien mucho abarca poco aprieta
+Quien tiene un amigo tiene un tesoro
+Sarna con gusto no pica
+Zapatero, a tus zapatos
+Tanto va el cántaro a la fuente
+Una golondrina no hace verano
+Un grano no hace granero
+Visión de futuro, cero
+Hace un frío que pela
+Hace un calor de mil demonios
+Hace un sol de justicia
+Hace siglos que no te veo
+Hace mucho que no llueve así
+Llueve a mares
+Llueve sobre mojado
+Nieva en la sierra
+Truena a lo lejos
+Sopla un viento del demonio
+Cae la tarde en el pueblo
+Sale el sol por la ventana
+Canta el gallo a las cinco
+Suena la campana de la iglesia
+Huele a pan recién hecho
+Huele a tierra mojada
+Huele a café y a tostadas
+Huele a pies en este tren
+Sabe a gloria bendita
+Sabe a rayos y centellas
+Sabe más el zorro por viejo
+Suena raro, pero funciona
+Pinta mal la tarde
+Corre el rumor por el barrio
+Corre como alma en pena
+Vuela el tiempo cuando tecleas
+Pasa el tren de las ocho
+Pasa la vida en un suspiro
+Queda una croqueta solitaria
+Quedan cinco minutos de recreo
+Falta sal en la sopa
+Falta un tornillo en la silla
+Sobra un invitado en la mesa
+Sobran las palabras
+Basta de tonterías
+Basta ya de tanto cuento
+Menos mal que nos reímos
+Menos mal que era de mentira
+Por fin es viernes
+Por fin llega la merienda
+Otra vez lentejas
+Otra vez lunes
+Otra vez sin paraguas
+Otra vez tarde al trabajo
+Siempre nos quedará la siesta
+Siempre toca, si no un pito una pelota
+Nunca llueve a gusto de todos
+Nunca es tarde si la dicha es buena
+Nunca digas de este agua no beberé
+Jamás me fío de un gato callado
+Todavía queda tortilla
+Todavía no he merendado
+Aún queda mucha noche
+Aún no ha cantado el gallo
+Casi me caigo de la silla
+Casi me da un patatus
+Apenas queda café
+Quizá mañana haga bueno
+Tal vez llueva café
+Seguro que es el viento
+Claro que tengo miedo
+Vaya manera de llover
+Vaya modo de roncar
+Menuda noche me espera
+Menudo susto me he llevado
+Menuda cara tiene el tío
+Menudo lío se ha montado
+Qué manera de teclear
+Qué ganas de merendar
+Qué pereza madrugar
+Qué suerte tienen algunos
+Qué rica está la paella
+Qué tarde se ha hecho
+Qué largo es el invierno
+Qué poco dura el domingo
+Qué bonito es no hacer nada
+Mucho gusto en conocerle
+Encantado de morderle
+Tanto gusto, tanto susto
+Tanta paz lleves como descanso dejas
+Buenas noches y buena suerte
+Buenos días por la mañana
+Feliz no cumple
+Feliz lunes, dijo nadie
+Felices fiestas y próspero entierro
+Bienvenido a la casa del terror
+Bienvenidos al fin del mundo
+Hasta la vista, vivo
+Adiós, mundo cruel
+Adiós muy buenas
+Gracias por nada
+Gracias por venir a mi entierro
+Perdón por el retraso, estaba muerto
+Disculpen las molestias
+Enhorabuena, sigue usted vivo
+Salud, dinero y cerebros
+Arriba el telón
+Abajo el madrugón
+Fuera de mi cripta
+Dentro de la boca del lobo
+Lejos de aquí, cerca de la cena
+Cerca del cementerio, buen barrio
+Delante va el muerto
+Detrás viene el susto
+Encima, llueve
+Debajo de la cama hay sitio
+Entre tú y yo hay un zombi
+Segunda planta: sustos y ropa de hogar
+Primera planta: ataúdes y complementos
+Planta baja: perfumería y formol
+Próxima parada: el más allá
+Final de trayecto: la cripta
+Atención al hueco entre vagón y tumba
+No apoyarse en las puertas del nicho
+Mantenga a su zombi atado
+Empuje la lápida para salir
+Rómpase el cristal en caso de vampiro
+Guarde su ticket hasta salir del nicho
+Peligro: suelo recién enterrado
+Precaución: muertos trabajando
+Zona de carga y descarga de ataúdes
+Aparcamiento solo para carrozas
+Recién pintado con algo rojo
+Vuelvo en cinco minutos o nunca
+Cerrado por vacaciones eternas
+Abierto de sol a sombra
+No funciona, usen las escaleras
+Timbre averiado, aúlle
+Cuidado con el gato, es abogado
+Se habla latín antiguo
+Hoy no se fía, mañana tampoco
+Hay hielo, leña y sustos
+Tenemos sesos del día
+Prohibido el paso a los vivos
+Solo personal no autorizado
+Reservado para el difunto
+Silencio, estoy tecleando
+Teclee primero, pregunte después
+Tecleando se entiende la gente
+Teclear es de sabios
+Quien teclea su mal espanta
+A teclear tocan
+Dedos, para qué os quiero
+Diez dedos y ninguna prisa
+Dos dedos de frente y ocho de sobra
+Menos mirar el teclado y más fe
+La letra con sangre entra
+La práctica hace al maestro
+Sin tilde también se entiende
+Una coma salva vidas
+Vamos a comer, abuela
+Vamos a comer abuela
+El orden de las teclas si altera el zombi
+Errar es humano, morder es zombi
+Pienso, luego tecleo
+Tecleo, luego existo
+Ser o no ser, esa es la tecla
+Veni, vidi, tecleé
+La suerte favorece a los que teclean
+Un pequeño paso para un zombi
+Houston, tenemos un zombi
+Elemental, querido difunto
+Luke, yo soy tu cena
+Que la siesta te acompañe
+Volveré, dijo el ajo
+Siempre nos quedará la cripta
+Francamente, querida, tengo hambre
+Hasta el infinito y un poco menos
+Mi tesoro, dijo la urraca
+Soy el rey del cementerio
+Tengo una oferta que no podrás morder
+Di hola a mi pequeño hacha
+Nadie pone al zombi en un rincón
+Hogar, dulce cripta
+La venganza se sirve fría, como yo
+El muerto ha muerto, viva el muerto
+Si la vida te da limones, pide sal
+Si la vida te da zombis, teclea
+Quien no arriesga no gana
+Quien no corre, alimenta
+El primero que corra, pierde
+El último que cierre la tumba
+Los últimos serán los cenados
+Ladran, luego cabalgamos
+Mucho ojo, que la vista engaña
+Ojo al parche, pirata
+Al tran tran se llega lejos
+Chitón, que nos oyen
+Aquí no ha pasado nada
+Aquí pasó algo gordo
+Circulen, no hay nada que ver
+Tranquilo, que no cunda el pánico
+Calma, que no llega la sangre al río
+Ánimo, que ya queda menos
+Venga, que tú puedes
+Vamos, que nos vamos
+Arreando, que es gerundio
+Andando, que es gerundio
+Pim, pam, pum, fuego
+Zas, en toda la boca
+Clic, clac, se cerró el ataúd
+Tic, tac, se acaba el tiempo
+Toc, toc, quien es
+Ding, dong, la bruja ha vuelto
+Ñam, ñam, dijo el zombi
+Glup, dijo el vivo
+Ay, mi madre, el bicho
+Ea, ea, a dormir
+Hala, a la cama
+Chas, y aparezco a tu lado
+Abracadabra, pata de cabra
+Colorín colorado, este cuento se acabó
+Y fueron felices y comieron sesos
+Érase una vez un zombi mecanógrafo
+Había una vez un circo de pulgas
+Y aquí paz y después gloria
+Santas pascuas y aquí no ha pasado nada
+Fin de la cita, y de la cena
+Continuará, si queda alguien
+Esta historia es real, más o menos
+Basado en gritos reales
+Ningún zombi sufrió daños en este juego
+Los vivos de esta frase son ficticios
+Gracias por jugar, vuelva vivo
+Inserte otra moneda y otro dedo
+Pulse cualquier tecla para sobrevivir
+Guarde la partida antes de abrir puertas
+Cargando sustos, espere por favor
+Nivel superado, brazo perdido
+Puntuación máxima, pulso mínimo
+Jugador uno, preparado para teclear
+Jugador dos, deje de reírse
+Fin del juego, principio del lunes
+Resultado final: ¡vivos 0, muertos 28!
+Autobús 13: ¡fin de trayecto, bajen todos!
+Almas en stock: 0. Reposición: ¡nunca!
+Aforo de la cripta: 12 muertos, 0 vivos
+Oferta: ¡2 ataúdes por 1, solo hoy, corre!
+Rebajas: tumbas al 50%, lápidas al 30%
+Menú: 1 cerebro, 2 riñones, 3 flanes
+Mesa 13 4 zombis, 1 vampiro, 0 propinas
+Cuenta 6 sesos, 2 tintos, total 66,60
+Planta -3: nichos, osarios y oficinas
+Línea 6: Cementerio - Cripta - Más Allá
+Tren de las 23.59: ¡destino desconocido!
+Vuelo 666 embarque por la puerta 13, ya
+Habitación 1313: ¡no molestar, gracias!
+Llama al 555-0199 y pregunta por Nadie
+Dijo "vuelvo en 5 minutos" en 1899
+Nota: ¡0 en vida, 10 en muerte, notable!
+Edad: 300 más o menos. Estado: regular.
+¿Nombre? Difunto. ¿Edad? 412. ¿Pulso? No
+Peso: 40 kg de huesos, 2 de telarañas
+Altura 1,80 con cabeza, 1,55 sin ella
+Hora del deceso 3.33 Hora del regreso ya
+Zombis 99 Balas 0 Teclas 104 Suerte
+Día 1 todo bien Día 2 muerde Día 3 yo
+¿Lunes, 7.00 suena la alarma Quien vive?
+¿Martes 13, 13.13 h que puede salir mal?
+Regla n. 1: no abrir. Regla n. 2: correr
+Paso 1 teclea Paso 2 respira Paso 3 huye
+¿Plan A correr Plan B correr más Plan C?
+Opción 1: susto. Opción 2: muerte. Elige
+Sí, no, quizá, "depende", dijo el zombi
+"Buenas noches", dijo, y cerró la tumba
+¡Pase, pase, dijo la araña, sin miedo!
+"¿Tiene usted hora?" "Sí: ¡la última!"
+"¿Hay alguien?" "¡No!", contestó alguien
+¡Sal de ahí! No puedo: ¡estoy muerto!
+"¿Qué tal?" "Tirando, de una pierna."
+"¿Me das tu mano?" "¿Cuál: la suelta?"
+¡Camarero! ¿Diga? ¡Mi sopa parpadea!
+¿Doctor, viviré? ¿Usted? Ya no, mire
+Mamá, ¿qué hay de cenar? ¡Tu, cariño!
+¿Quién es? Yo. ¿Quién? ¡Yo, tu sombra!
+Toc, toc. ¿Quién? Nadie. ¡Pues pasa!
+¿Vienes mucho por aquí? Solo de noche.
+"¿Estás vivo?" "Depende: ¿qué hora es?"
+"¿Y el abuelo?" "Arriba, abajo y aquí."
+¿Es grave, doctor? No: ¡es definitivo!
+Atención: 3, 2, 1... se abre la cripta
+Cuidado: ¡suelo mojado, zombi resbalado!
+Aviso: quedan 2 cerebros y 40 comensales
+¡Peligro! Abuela armada: hacha, 2 agujas
+¡Socorro! ¡1 lunes, 2 zombis y 0 cafés!
+¡Ojo! Faltan: 1 brazo, 2 dedos, 3 dientes
+Urgente: ¡se busca cabeza, talla 58, viva!
+Perdido: 1 ojo azul. Razón: cripta n. 7
+Cambio 2 costillas por 1 fémur. ¡Serio!
+Compro dientes 1 a 5, 10 a 40 Sin caries
+Clases de aullido: lunes y jueves, 22.00
+Se dan sustos a domicilio: ¡24 h, 7 días!
+Sorteo: 1.er premio, un jamón que respira
+Bingo Línea: 13, 31, 66, y me muero
+Marcador Difuntos 3 - Vivos 2 (min 90)
+¡Gol en el 93! Cabezazo... y cabeza fuera
+Tiempo: 12 grados, niebla, 80% de ranas
+Mañana: ¡sol, 30 grados y 0 vampiros!
+Hoy: nubes, aullidos y un 100% de sustos
+Tensión 0/0 Pulso 0 Humor excelente
+Dosis: 2 gotas de ajo cada 8 h, sin falta
+Caduca 31/10/1790 Consumir, nunca
+Ingredientes: sal, ajo, 1 dedo (opcional)
+Contiene: gluten, huevo y trazas de primo
+Hornear 40 min. ¡a 180 grados, no mirar!
+Sirve 4 raciones (o 1 ogro, 2 con dieta)
+Talla XXL Color pálido Tejido mortaja
+¿Error 404 alma no encontrada Reintentar?
+Error 666: el infierno no responde...
+¿Guardar partida? Sí / No / "Ya es tarde"
+¿Vidas 0 Continuar? 9, 8, 7, 6, 5
+Récord 1.000.000 de puntos y 0 dedos
+Jugador 1: ¡listo! Jugador 2: ¡mordido!
+¡Pulsa F1 para ayuda, F13 para rezar!
+¡Escribe "socorro" 50 veces, sin errores!
+Teclea: a, s, d, f... ¡y ahora, corre!
+Velocidad 90 palabras/min Pulso 190
+Precisión 100% Dedos restantes 7,5
+Faltas 0 Sustos 12 Gritos incontables
+1, 2, 3, probando... ¿hay algún vivo?
+3 hurras por el muerto: hip, hip... ¿hip?
+¡7 vidas tiene el gato, el zombi, 0,5!
+9 de cada 10 zombis prefieren cerebro
+El 99% de los muertos no opina. El 1%, sí
+100 grados: hierve el agua... ¡y la bruja!
+¡Con 10 cañones por banda, viento en popa!
+¡30 días trae noviembre, y 31 sustos!
+¡A las 10 en casa! - dijo la momia madre
+A la 1, a las 2 y a las 3: ¡enterrado!
+24 h abierto: ¡funeraria "La Última"!
+Calle del Olvido, 13, bajo izda (cripta)
+Apdo de correos 666, 00000 Ultratumba
+C/ Mayor, s/n - ¡pregunte por el difunto!
+P.D.: no abras el sótano. P.P.D.: tarde
+Att.: la Dirección (y sus 13 fantasmas)
+Sr. Zombi: su pedido n. 4077 está vivo
+Estimado vivo: le quedan 3, 2, 1...
+Querido diario: hoy mordí a 2. Bien, ¿no?
+Tareas 1) cavar, 2) cenar, 3) no morir
+Pros: es gratis. Contras: muerde. ¿Y?
+Ventajas de estar muerto 0 lunes, 0 colas
+Inconvenientes: 1) el olor, 2) lo demás
+Fase 1: palidez. Fase 2: hambre. ¿Fase 3?
+Capítulo 13: ¿El mayordomo no fue, o sí?
+Tomo 2: El regreso del lunes, 666 pags
+Garantía: 2 vidas o 100.000 mordiscos
+¡Descuento del 13% si viene ya enterrado!
+¡IVA incluido, el alma, aparte, claro!
+Total: 13,13. ¿Paga en sangre o tarjeta?
+Propina: 0,00. ¡Tacaños!, aulló el ogro

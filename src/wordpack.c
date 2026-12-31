@@ -88,6 +88,15 @@ static Accent g_accent[] = {
     { 0x153, "oe", {0} }, { 0x152, "Oe", {0} }, { 0xE6, "ae", {0} }, { 0xC6, "Ae", {0} },
     { 0x2019, "'", {0} }, { 0xAB, "\"", {0} }, { 0xBB, "\"", {0} }, { 0xA0, " ", {0} }, { 0x202F, " ", {0} },
     { 0x2026, "...", {0} }, { 0x2013, "-", {0} }, { 0x2014, "-", {0} },
+    /* Spanish, Italian, Portuguese, German */
+    { 0xE1, "a", {0} }, { 0xE3, "a", {0} }, { 0xED, "i", {0} }, { 0xEC, "i", {0} },
+    { 0xF3, "o", {0} }, { 0xF2, "o", {0} }, { 0xF5, "o", {0} }, { 0xFA, "u", {0} },
+    { 0xF1, "n", {0} }, { 0xFD, "y", {0} }, { 0xDF, "ss", {0} },
+    { 0xC1, "A", {0} }, { 0xC3, "A", {0} }, { 0xC4, "A", {0} }, { 0xCD, "I", {0} },
+    { 0xCC, "I", {0} }, { 0xD3, "O", {0} }, { 0xD2, "O", {0} }, { 0xD5, "O", {0} },
+    { 0xD6, "O", {0} }, { 0xDA, "U", {0} }, { 0xDC, "U", {0} }, { 0xD1, "N", {0} },
+    { 0xBF, "", {0} }, { 0xA1, "", {0} },            /* inverted ? and !: not typed, not shown */
+    { 0x2018, "'", {0} }, { 0x201C, "\"", {0} }, { 0x201D, "\"", {0} }, { 0x201E, "\"", {0} },
 };
 /* Convert a UTF-8 line to keys and glyphs. Returns the length, or -1 naming the bad character. */
 static int convert(const char *in, char *keys, uint8_t *glyphs, int max, uint32_t *bad) {
@@ -213,6 +222,14 @@ static void pick_language(char *out, size_t max) {
 void totd_wordpack_init(void) {
     char lang[64], path[256];
     pick_language(lang, sizeof lang);
+    /* German writes its umlauts out when it has none: Baer, schoen, muede. */
+    if (!strncmp(lang, "de", 2)) {
+        static const struct { uint32_t cp; const char *keys; } de[] = {
+            { 0xE4, "ae" }, { 0xF6, "oe" }, { 0xFC, "ue" }, { 0xC4, "Ae" }, { 0xD6, "Oe" }, { 0xDC, "Ue" } };
+        for (size_t i = 0; i < sizeof de / sizeof de[0]; i++)
+            for (size_t j = 0; j < sizeof g_accent / sizeof g_accent[0]; j++)
+                if (g_accent[j].cp == de[i].cp) g_accent[j].keys = de[i].keys;
+    }
     if (!lang[0] || !strcmp(lang, "en") || !strcmp(lang, "english")) return;
     snprintf(path, sizeof path, "lang/%s/words.txt", lang);
     FILE *f = fopen(path, "rb");

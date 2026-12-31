@@ -1,0 +1,4786 @@
+# Typing of the Dead - Japanese (romaji) word pack: the dictionaries.
+# Original Japanese words and phrases, sorted into the game's dictionaries by difficulty when the game
+# starts. The US game's font has only Latin letters, so everything is romaji: Hepburn style, no macrons.
+# Long vowels are spelled out as typed in a Japanese input method (ou, uu, ei, oo; loanwords double the
+# vowel: koohii, geemu). Particles are written as pronounced: wa, o, e. Syllabic n before a vowel or y
+# takes an apostrophe (kin'youbi). A small tsu doubles the consonant (kitte, zasshi, bacchiri).
+# Nihongo no roomaji ban desu. Chouon wa ou, uu, ei, oo to kaki, joshi wa wa, o, e to kakimasu.
+# Add your own lines anywhere below.
+@words
+En
+Go
+Un
+On
+Me
+Mi
+Ha
+Su
+Ni
+Ka
+Yu
+Bi
+Ao
+Wa!
+Ooi
+Are
+Kai
+Iji
+Sun
+Nou
+Ibo
+Hee
+Sui
+Eri
+Hen
+Tan
+Asa
+Saa
+Nen
+Sen
+Ato
+Eru
+Mei
+Aru
+Oru
+Ara
+Rei
+Ude
+Moo
+Zou
+Aki
+Iga
+Ron
+Iro
+Ine
+Kan
+Ano
+Kao
+Iki
+Uta
+Fue
+Gou
+Nan
+Aoi
+Zen
+Ane
+Sei
+Jou
+Aza
+Mon
+Den
+Uma
+Goi
+Too
+Aku
+Ido
+Mai
+Imi
+Rin
+Eda
+Umi
+Eki
+Ani
+Kun
+Hei
+Dai
+Yoi
+Tou
+Oku
+Doa
+Zai
+Gai
+Osu
+Nee
+Ume
+Fun
+Ran
+Dan
+Oka
+Kon
+Jin
+Aji
+Koe
+Oji
+Ike
+Igo
+Chi
+Ito
+Uni
+Dou
+Ari
+Isu
+Gan
+Men
+You
+Ebi
+Maa
+Gen
+Oyu
+Hou
+Oto
+Juu
+Hon
+Kou
+Oba
+Ago
+Hae
+Nae
+Kau
+Imo
+Gei
+Mou
+Uri
+Abu
+Kin
+Sou
+Iru
+Oni
+Oke
+Man
+Pan
+Oya
+San
+Hie
+Yuu
+Bun
+Kui
+Uso
+Yaa
+Wan
+Hai
+Fuu
+Bou
+Pen
+Esa
+Nai
+Mae
+Zei
+Bon
+Uun
+Iie
+Kei
+Uji
+Inu
+Gin
+Ono
+Ten
+Uki
+Han
+Ken
+Obi
+Bin
+Aho
+Yon
+Ame
+Shi
+Mite
+Nuno
+Hari
+Mizu
+Hime
+Deru
+Sara
+Buka
+Ocha
+Nete
+Ishi
+Urou
+Kite
+Kyou
+Dasu
+Kabe
+Sume
+Ubae
+Nomu
+Mimi
+Tane
+Kaou
+Heta
+Hiku
+Gofu
+Dame
+Aita
+Fuku
+Aoku
+Fune
+Igai
+Yuzu
+Utta
+Kata
+Roba
+Yobu
+Hiza
+Himo
+Egui
+Kuni
+Kaki
+Hifu
+Chou
+Piza
+Gamu
+Goma
+Horu
+Muko
+Maru
+Nami
+Kiji
+Sumi
+Oita
+Koge
+Kuri
+Kage
+Itte
+Kami
+Kese
+Unda
+Yuri
+Miro
+Koma
+Hana
+Tobe
+Haha
+Suna
+Neru
+Dete
+Hike
+Mada
+Hiji
+Noru
+Nora
+Koya
+Ashi
+Mago
+Kugi
+Moya
+Risu
+Semi
+Isha
+Ihai
+Taki
+Doro
+Zehi
+Hyou
+Togu
+Koto
+Nure
+Kiri
+Mori
+Toru
+Nomi
+Hone
+Hama
+Buri
+Heso
+Kamu
+Kane
+Tako
+Kagi
+Fude
+Basu
+Muri
+Hare
+Hige
+Hade
+Ushi
+Tooi
+Tora
+Kate
+Otto
+Tani
+Toge
+Yome
+Yami
+Niku
+Tori
+Heya
+Kasa
+Kome
+Nuge
+Kijo
+Yuki
+Roji
+Kusa
+Utau
+Nore
+Neko
+Kaku
+Kogu
+Yubi
+Atta
+Hasu
+Sugu
+Fugu
+Mura
+Gaka
+Momo
+Kame
+Koku
+Kiro
+Nuru
+Aisu
+Yobe
+Okou
+Ichi
+Kumo
+Nodo
+Mata
+Niji
+Naru
+Sase
+Sumu
+Tobu
+Sora
+Oden
+Futa
+Eiga
+Haku
+Kigi
+Hito
+Hebi
+Nero
+Muda
+Heru
+Roku
+Tate
+Osou
+Bara
+Nake
+Yake
+Itta
+Umou
+Hore
+Atte
+Oite
+Kita
+Nuou
+Nasu
+Kuse
+Koro
+Onna
+Tore
+Miko
+Haka
+Dero
+Meii
+Ryuu
+Fume
+Keru
+Nuka
+Kagu
+Inko
+Anko
+Kaze
+Teru
+Suri
+Mune
+Udon
+Kyuu
+Fuyu
+Arae
+Suki
+Kago
+Furo
+Utae
+Mote
+Yaku
+Mado
+Kuma
+Asai
+Kike
+Hako
+Fumu
+Iken
+Jamu
+Omou
+Haji
+Geta
+Neji
+Saku
+Kawa
+Sasu
+Ubau
+Wara
+Nugu
+Taka
+Unde
+Neta
+Nori
+Hoho
+Omoe
+Saru
+Suru
+Utou
+Saba
+Nioi
+Nabe
+Mame
+Kuru
+Jimi
+Wani
+Mate
+Yuka
+Koke
+Hake
+Nazo
+Furu
+Niwa
+Dase
+Sobo
+Kani
+Itai
+Sofu
+Kesu
+Same
+Fuke
+Negi
+Mita
+Yama
+Joou
+Soba
+Kiku
+Mari
+Oumu
+Kubi
+Take
+Hiru
+Maou
+Omoi
+Dani
+Kura
+Arau
+Akai
+Majo
+Suou
+Kako
+Kere
+Miso
+Miru
+Mise
+Kafe
+Kaba
+Hima
+Osoi
+Kamo
+Ikou
+Haru
+Kake
+Shio
+Amai
+Utte
+Kazu
+Tana
+Soko
+Yume
+Kase
+Make
+Wain
+Nome
+Kiru
+Buta
+Giri
+Sugi
+Yomu
+Usui
+Aite
+Ouji
+Utsu
+Hato
+Hage
+Tabi
+Naku
+Sake
+Inai
+Kasu
+Nana
+Yoru
+Deta
+Yagi
+Obon
+Yane
+Fuan
+Otona
+Genki
+Yuuki
+Menko
+Tanbo
+Noroi
+Danna
+Michi
+Ooame
+Metta
+Muika
+Jinja
+Inaka
+Kanji
+Nonki
+Shita
+Tooka
+Tabun
+Yatto
+Karei
+Zubon
+Kirin
+Kurai
+Shiwa
+Maeba
+Nashi
+Honoo
+Odori
+Kowai
+Budou
+Tsume
+Kaban
+Ahiru
+Tonbi
+Daizu
+Awabi
+Yowai
+Jorei
+Mairi
+Bunka
+Nigai
+Batta
+Souji
+Ronin
+Fuben
+Koinu
+Karai
+Kirei
+Tokei
+Heiki
+Benri
+Sakki
+Tokai
+Junbi
+Kooto
+Asobi
+Kouma
+Geemu
+Fukou
+Koppu
+Toire
+Kusai
+Konbu
+Rippa
+Saifu
+Sanma
+Manga
+Mirin
+Kazan
+Hashi
+Motto
+Oobun
+Taiko
+Jisho
+Heiwa
+Rouya
+Kouen
+Zouri
+Natsu
+Atama
+Yakan
+Seiji
+Itoko
+Sugoi
+Hitai
+Remon
+Sanpo
+Bochi
+Kuizu
+Hidoi
+Tsuma
+Rajio
+Naifu
+Mochi
+Bideo
+Mikka
+Yonin
+Ichou
+Akumu
+Rouka
+Youka
+Suupu
+Fuman
+Jikan
+Joyuu
+Kyaku
+Nibui
+Sakka
+Botan
+Oudan
+Kitto
+Deshi
+Soosu
+Owari
+Unagi
+Choko
+Ninja
+Atsui
+Hanko
+Kayui
+Yasui
+Kosei
+Kashu
+Kaeru
+Ohagi
+Kinou
+Raion
+Otera
+Anoyo
+Taoru
+Taiya
+Tsuru
+Himei
+Takai
+Shako
+Shida
+Sunao
+Puuru
+Samui
+Hosoi
+Kibou
+Noren
+Aimai
+Nedan
+Shika
+Mushi
+Kozou
+Beddo
+Meeru
+Majuu
+Seigi
+Gohan
+Shiri
+Koara
+Amado
+Jiken
+Seito
+Hoomu
+Doumo
+Kotae
+Nemui
+Fuhai
+Obake
+Onsen
+Kuchi
+Wakai
+Unmei
+Sushi
+Higan
+Yasai
+Iwaba
+Yatta
+Douzo
+Ringo
+Shumi
+Meron
+Hayai
+Denwa
+Jouzu
+Karui
+Kiyoi
+Rakko
+Asari
+Uwagi
+Okayu
+Darui
+Gaman
+Hyaku
+Dashi
+Okuba
+Machi
+Toufu
+Ganko
+Moufu
+Abura
+Chizu
+Zurui
+Umai!
+Hoshi
+Kioku
+Hiroi
+Gooru
+Satou
+Futoi
+Hodou
+Yokka
+Ekubo
+Kenka
+Hachi
+Koshi
+Maigo
+Ii ne
+Yaoya
+Nerou
+Bachi
+Shima
+Shiro
+Mikan
+Akari
+Fukai
+Senzo
+Tsuki
+Houki
+Onaka
+Furui
+Kekka
+Sensu
+Anime
+Sazae
+Matsu
+Zonbi
+Mirai
+Akuma
+Sukoa
+Ookii
+Nagai
+Kaado
+Sofaa
+Yudan
+Kappa
+Renji
+Koori
+Enjin
+Ikoku
+Washi
+Daiku
+Kutsu
+Robii
+Basho
+Nomou
+Juusu
+Futon
+Nooto
+Semai
+Kiken
+Marui
+Suika
+Panda
+Kuroi
+Okane
+Riyuu
+Nouka
+Zerii
+Katai
+Bataa
+Azuki
+Tsuyu
+Share
+Miira
+Denki
+Jiyuu
+Tengu
+Baree
+Iruka
+Gonin
+Sukii
+Keeki
+Ja ne
+Shiso
+Daiji
+Ruuru
+Karee
+Otoko
+Sasuga
+Kobuta
+Futago
+Dentou
+Kyuubi
+Dakara
+Tokage
+Kukkii
+Guuzen
+Moomoo
+Gangan
+Bonjin
+Momiji
+Katsuo
+Kuukou
+Musume
+Tobira
+Hanami
+Anshin
+Jimoto
+Hanten
+Tochuu
+Henjin
+Nadare
+Sakkaa
+Renkon
+Kyuuri
+Yonaka
+Meishi
+Ookami
+Senaka
+Teppen
+Kandou
+Ashika
+Hajime
+Futsuu
+Taifuu
+Tenjou
+Zaazaa
+Junban
+Denchi
+Kurumi
+Gachou
+Kiseki
+Ochiba
+Jigoku
+Ryokou
+Hibana
+Heishi
+Reibou
+Dorama
+Sensou
+Shouri
+Ousama
+Koochi
+Yuumei
+Yakyuu
+Uranai
+Kangae
+Myouga
+Buutsu
+Ryokan
+Wariai
+Kemuri
+Konjou
+Chiimu
+Kurage
+Banzai
+Hatake
+Seetaa
+Shiken
+Saitei
+Tatari
+Okashi
+Kokyou
+Ensoku
+Kachou
+Ninjin
+Kaijuu
+Wakaba
+Hontou
+Maajan
+Suzume
+Tisshu
+Nakama
+Chawan
+Paatii
+Kingyo
+Karasu
+Assari
+Shiroi
+Chikai
+Kamome
+Zettai
+Toudai
+Tomato
+Pinpin
+Futari
+Kyappu
+Dajare
+Ichiou
+Mayuge
+Suupaa
+Hanaya
+Gurasu
+Koufun
+Tensai
+Makura
+Hotaru
+Chokin
+Keikan
+Yanagi
+Karuta
+Uchiwa
+Hazure
+Masani
+Unzari
+Hotate
+Gen'in
+Supuun
+Oshii!
+Banana
+Kansha
+Chousa
+Okujou
+Oishii
+Denshi
+Tenisu
+Koshou
+Mogura
+Gaagaa
+Mousou
+Engawa
+Yahari
+Binbou
+Sarada
+Mikata
+Shawaa
+Maguro
+Tegami
+Ototoi
+Unadon
+Ochoko
+Shinme
+Tamani
+Banken
+Jishin
+Kyuusu
+Senbei
+Kuusou
+Senpai
+Shitai
+Ikiiki
+Densha
+Mimizu
+Hanabi
+Dokuro
+Sakura
+Namazu
+Sorori
+Pengin
+Chiizu
+Chotto
+Ten'in
+Pasuta
+Dondon
+Kokoro
+Shouji
+Souryo
+Geinin
+Yaruki
+Kaerou
+Teinei
+Sekken
+Tendon
+Kyoufu
+Hakaba
+Pointo
+Higasa
+Tenshi
+Itsuka
+Sainou
+Terebi
+Sumire
+Kozaru
+Kotori
+Zoukin
+Kinako
+Tsurai
+Asagao
+Omoide
+Nanoka
+Hayaku
+Keizai
+Hiyoko
+Joushi
+Dachou
+Hansei
+Muchuu
+Mamono
+Bourei
+Yasume
+Yattsu
+Nikibi
+Chichi
+Heibon
+Sannin
+Yuurei
+Obasan
+Haikyo
+Shougi
+Suitou
+Taiyou
+Umeshu
+Wasabi
+Sakana
+Kizuna
+Zenzai
+Hirame
+Maccha
+Mittsu
+Choujo
+Byouin
+Guuguu
+Zuibun
+Pan'ya
+Kouhai
+Medama
+Yukimi
+Tokugi
+Fujimi
+Koushi
+Megane
+Sumaho
+Tantei
+Manjuu
+Hitori
+Shouyu
+Ukkari
+Fusuma
+Raamen
+Ichigo
+Shouga
+Kagaku
+Shibui
+Kotoba
+Wakame
+Reikan
+Sentou
+Kaidan
+Seikou
+Shizen
+Gougou
+Kumori
+Senshu
+Sotoba
+Yukata
+Sensei
+Kujaku
+Nyuusu
+Misoka
+Hon'ya
+Itamae
+Nohara
+Koohii
+Kakato
+Isoide
+Daikon
+Suekko
+Ojisan
+Nikuya
+Doresu
+Kekkai
+Youkan
+Koucha
+Keitai
+Ashita
+Totemo
+Piiman
+Kagami
+Tonton
+Gakkou
+Nimono
+Shison
+Yuukan
+Meijin
+Koubai
+Ozouni
+Aozora
+Nezumi
+Buubuu
+Nattou
+Mukade
+Kaakaa
+Toutou
+Abunai
+Iwashi
+Zannen
+Ongaku
+Kazoku
+Joudan
+Hakken
+Mashin
+Haison
+Genzai
+Yuutai
+Tamago
+Asatte
+Yottsu
+Damare
+Kamera
+Itsumo
+Konoyo
+Tanuki
+Mondai
+Nigate
+Hakari
+Yunomi
+Beruto
+Masuku
+Touzen
+Bentou
+Basuke
+Osechi
+Kimama
+Urusai
+Byoubu
+Senkou
+Asobou
+Onryou
+Minato
+Gantan
+Yasumi
+Kaaten
+Hotoke
+Ohayou
+Ukiuki
+Koguma
+Ginkou
+Taihen
+Buchou
+Kuruma
+Ryouri
+Misaki
+Toutoi
+Kantan
+Arashi
+Maiasa
+Ayatori
+Sukoshi
+Korokke
+Ryouken
+Kitsune
+Oneesan
+Sagishi
+Kabocha
+Seiuchi
+Amazake
+Mugicha
+Kotatsu
+Tatoeba
+Shougun
+Kanpeki
+Chaahan
+Shinbun
+Eigakan
+Karashi
+Shijimi
+Nonbiri
+Yamanba
+Douryou
+Futsuka
+Tengoku
+Nigero!
+Hatsuka
+Kusatta
+Chairoi
+Hitsuji
+Asayake
+Sassoku
+Hakatte
+Kotaeta
+Tabetai
+Iikagen
+Shakkin
+Ayashii
+Shashin
+Hashigo
+Tobitai
+Kokkuri
+Supotto
+Enpitsu
+Rekishi
+Toosuto
+Kouchou
+Zabuton
+Nusutto
+Moyashi
+Rekoodo
+Ganbare
+Juubako
+Fushigi
+Otedama
+Koorogi
+Oyakata
+Bureeki
+Mushiba
+Otousan
+Kayoubi
+Nigatsu
+Bocchan
+Sanshou
+Kantoku
+Tsukimi
+Sukeeto
+Itai yo
+Kossori
+Oshiire
+Jogingu
+Mukaeta
+Mattaku
+Hotondo
+Ikou ka
+Shoubou
+Suugaku
+Pasokon
+Kanpai!
+Shinpan
+Burashi
+Yametai
+Itsutsu
+Okanjou
+Karaoke
+Monooki
+Karaage
+Shuumai
+Shinzou
+Nekutai
+Dorobou
+Torakku
+Keikaku
+Omikuji
+Rousoku
+Pittari
+Gakkari
+Soshite
+Tenchou
+Kemushi
+Subette
+Omamori
+Kenkyuu
+Jagaimo
+Tenpura
+Gogatsu
+Kangeki
+Hakusai
+Chiitaa
+Kagiya!
+Hitotsu
+Gussuri
+Poketto
+Surudoi
+Tsurara
+Katachi
+Kendama
+Futatsu
+Depaato
+Gakusei
+Houchou
+Raishuu
+Dentaku
+Makitai
+Raibaru
+Sukaato
+Tankobu
+Yuugata
+Sukkari
+Agemono
+Shanpuu
+Fumetsu
+Bungaku
+Doyoubi
+Bikkuri
+Daietto
+Tokkuri
+Shippai
+Robotto
+Mitsuba
+Wataame
+Sutaato
+Roketto
+Tonneru
+Gaikoku
+Shinpai
+Sashimi
+Shuyaku
+Satoimo
+Yakiimo
+Gekijou
+Hakkiri
+Chounan
+Kemutai
+Sutoroo
+Hanashi
+Okaasan
+Tsunami
+Soroban
+Doryoku
+Tamaya!
+Byoudou
+Amaguri
+Sentaku
+Shirami
+Kurouto
+Mata ne
+Osaisen
+Shinrei
+Kaichuu
+Yuuutsu
+Sukkiri
+Sokkuri
+Oniisan
+Kagerou
+Okubyou
+Hikouki
+Tashika
+Ojiisan
+Furonto
+Koishii
+Yashiki
+Izakaya
+Wakatta
+Oshimai
+Chikara
+Kedarui
+Hondana
+Seikaku
+Omiyage
+Ijiwaru
+Tobanai
+Ridatsu
+Nemusou
+Handoru
+Akanbou
+Daifuku
+Ohajiki
+Hakitai
+Ikinari
+Ninniku
+Koumori
+Matsuge
+Oyasumi
+Akuyaku
+Chiisai
+Chuumon
+Daisuki
+Gasorin
+Benkyou
+Marason
+Hayashi
+Edamame
+Shiraga
+Nanatsu
+Tsubaki
+Origami
+Konbini
+Sandaru
+Shishou
+Manzoku
+Tekitou
+Kippari
+Koibito
+Akachan
+Yukkuri
+Shizuka
+Onigiri
+Manaita
+Uwabaki
+Yaneura
+Ningyou
+Gyuudon
+Tsubame
+Tanpopo
+Shinobi
+Beigoma
+Tappuri
+Hirotta
+Oyayubi
+Tobasou
+Chikuwa
+Tadaima
+Samurai
+Kedakai
+Kinniku
+Zashiki
+Yappari
+Tenugui
+Fukurou
+Mijikai
+Imasara
+Sakebou
+Harowin
+Shoppai
+Nagutta
+Namaiki
+Teeburu
+Tsubomi
+Takeuma
+Ryoushi
+Nikunde
+Yudoufu
+Mizuumi
+Shamoji
+Soujiki
+Rimokon
+Dashite
+Itoshii
+Kan'oke
+Kugatsu
+Osakini
+Amagasa
+Nokotte
+Kaimono
+Mafuraa
+Jaketto
+Saabisu
+Tsuzuku
+Kaizoku
+Kinchou
+Shitagi
+Taiyaki
+Ureshii
+Mousugu
+Kauntaa
+Shigoto
+Kabutta
+Himitsu
+Sukunai
+Sappari
+Yuuyake
+Kimochi
+Shachou
+Zeitaku
+Sutando
+Monitaa
+Shashou
+Renshuu
+Chikyuu
+Meikyuu
+Gennari
+Itadaki
+Warashi
+Kitanai
+Tsumari
+Shateki
+Shinken
+Kudasai
+Mayotte
+Obaasan
+Takusan
+Baketsu
+Medetai
+Tabeyou
+Arienai
+Gakugaku
+Kanarazu
+Ii kanji
+Himawari
+Pikapika
+Bosoboso
+Nakanaka
+Mofumofu
+Hirihiri
+Yuuenchi
+Mochiron
+Yurayura
+Shikakui
+Zetsubou
+Zarazara
+Gokiburi
+Harumaki
+Konsaato
+Arigatou
+Naruhodo
+Sowasowa
+Maji de?
+Garagara
+Batabata
+Tebukuro
+Kokonoka
+Kansouki
+Jimejime
+Gaikotsu
+Suiyoubi
+Suzushii
+Sunahama
+Koosaten
+Tamanegi
+Shoushou
+Nekomata
+Hitsuzen
+Tekuteku
+Ojousama
+Harahara
+Kirakira
+Zukizuki
+Shirouto
+Kirikiri
+Shamisen
+Ringoame
+Piyopiyo
+Supootsu
+Pokapoka
+Chouchin
+Juugatsu
+Sankanbi
+Kyuuryou
+Setsubun
+Pekopeko
+Udedokei
+Kanashii
+Karendaa
+Shukudai
+Kinketsu
+Purintaa
+Tanabata
+Shikashi
+Oboetero
+Undoukai
+Tonosama
+Tabun ne
+Takenoko
+Uramichi
+Yakitori
+Buruburu
+Kissaten
+Umeboshi
+Gabugabu
+Komorebi
+Dokidoki
+Tatsujin
+Perapera
+Haitatsu
+Sutoresu
+Kagefumi
+Hankachi
+Azarashi
+Oomisoka
+Fumikiri
+Nigiyaka
+Omedetou
+Futomomo
+Shuugaku
+Kibishii
+Gyuugyuu
+Yukionna
+Korokoro
+Tokidoki
+Chunchun
+Hiyahiya
+Mabushii
+Omuraisu
+Kechappu
+Shiokaze
+Yopparai
+Kurakura
+Atsui ne
+Yokozuna
+Sugoroku
+Tonikaku
+Senpuuki
+Kerokero
+Butaniku
+Katakata
+Kotokoto
+Ochazuke
+Bakemono
+Kunoichi
+Girigiri
+Akai ito
+Dotabata
+Gorogoro
+Ganbatte
+Shikkari
+Kusukusu
+Kaji da!
+Yabai zo
+Mikeneko
+Hatsumei
+Herohero
+Teketeke
+Takushii
+Sukiyaki
+Aburaage
+Ikigaeri
+Nouminso
+Kiiboodo
+Matte yo
+Dorayaki
+Yuudachi
+Dekoboko
+Sarasara
+Yakisoba
+Kurushii
+Tanoshii
+Sukusuku
+Kintarou
+Nikoniko
+Furafura
+Geragera
+Kyaputen
+Tenohira
+Shoujiki
+Fukkatsu
+Nurunuru
+Keredomo
+Araiguma
+Okawari!
+Massaaji
+Barabara
+Mogumogu
+Yatta ne
+Untenshu
+Supiikaa
+Jabujabu
+Soredewa
+Oo atari
+Wakuwaku
+Hisohiso
+Mekimeki
+Nokogiri
+Rakugoka
+Kamaboko
+Aoi tori
+Torotoro
+Kowai yo
+Geijutsu
+Kasabuta
+Sorosoro
+Samui ne
+Dabudabu
+Nebosuke
+Haramaki
+Oshiruko
+Wasureta
+Pukapuka
+Takoyaki
+Tonkatsu
+Bon'yari
+Tabibito
+Shonbori
+Atatakai
+Kimagure
+Wakiaiai
+Niwatori
+Shigatsu
+Konsento
+Jitabata
+Potapota
+Noronoro
+Houjicha
+Kutakuta
+Genjitsu
+Wakibara
+Mou muri
+Reshiito
+Yakiniku
+Kangaruu
+Nakayubi
+Jitensha
+Sutasuta
+Burabura
+Gochisou
+Otsukare
+Daikichi
+Kyabetsu
+Dosadosa
+Kaibutsu
+Tasogare
+Omajinai
+Arubaito
+Kangoshi
+Arigatai
+Hanafuda
+Shiawase
+Bikubiku
+Niyaniya
+Shinseki
+Gokugoku
+Doukutsu
+Kasutera
+Zawazawa
+Nyaanyaa
+Mazui...
+Sakusaku
+Okozukai
+Tokonoma
+Ikikaeru
+Katsudon
+Hatsuyuki
+Isamashii
+Nora neko
+Yurushite
+Sunadokei
+Mottainai
+Saiaku da
+Erebeetaa
+Keshigomu
+Sakuranbo
+Yuubin'ya
+Chiheisen
+Yurusanai
+Hitotsume
+Kin'youbi
+Kudaranai
+Oishii ne
+Tsukemono
+Nakanaori
+Yowamushi
+Sentakuki
+Mukaikaze
+Mokuyoubi
+Shitsurei
+Iki ga au
+Tsukareta
+Achikochi
+Uma ga au
+Tsumasaki
+Sumimasen
+Uso desho
+Pasupooto
+Hikidashi
+Waribashi
+Itamemono
+Saikou da
+Nasakenai
+Sukejuuru
+Shitsumon
+Sayounara
+Teiden da
+Taiikukan
+Hodoukyou
+Osoroshii
+Yume ochi
+Fukuzatsu
+Te o nuku
+Sou ka na
+Makeru na
+Ikikaetta
+Daidokoro
+Tasukete!
+Shinsetsu
+Tokubetsu
+Nagagutsu
+Mou ii yo
+Amanogawa
+Tsuitachi
+Nani sore
+Kokonotsu
+Inabikari
+Ninkimono
+Shougatsu
+Rokugatsu
+Setsuyaku
+Haibyouin
+Nakimushi
+Nan da to
+Tanoshiku
+Herumetto
+Ichigatsu
+Shiraseru
+Semakatta
+Masaka ne
+Chimidoro
+Misoshiru
+Yoroshiku
+Hiyayakko
+Mou ikkai
+Sumoutori
+Takakatta
+Furoshiki
+Yawarakai
+Awatenbou
+Yomigaeri
+Mendou da
+Mudazukai
+Kanemochi
+Hourensou
+Sasuga da
+Nemui naa
+Mezamashi
+Yabu isha
+Atsumetai
+Omoshiroi
+Kurejitto
+Kuromitsu
+Atarashii
+Toshiyori
+Shibaraku
+Barentain
+Resutoran
+Kakigoori
+Jinmenken
+Tomodachi
+Chimamire
+Okurimono
+Kogarashi
+Ki no sei
+Okorinbou
+Sangurasu
+Odaiji ni
+Musubitai
+Purezento
+Monosashi
+Kanazuchi
+Mitarashi
+Shinigami
+Te o yaku
+Toosugiru
+Hanbaagaa
+Shirataki
+Betsubara
+Daijoubu?
+Osoushiki
+Shinkirou
+Ikidomari
+Rirakkusu
+Isogashii
+Kuchibiru
+Orinpikku
+Wakaranai
+Chiritori
+Yousuruni
+Dewa mata
+Korosanai
+Me ga nai
+Koukishin
+Shinjitsu
+Momotarou
+Sou da ne
+Fukuwarai
+Nise isha
+Hoshizora
+Hirogetai
+Mayoneezu
+Maa ii ka
+Bounenkai
+Kabedokei
+Haraimasu
+Te no kou
+Kitto sou
+Suiheisen
+Randoseru
+Hanetsuki
+Tayorinai
+Hitorikko
+Tetsugaku
+Chiisasou
+Nokoshita
+Tatsumaki
+Okagesama
+Yamamichi
+Chinpanjii
+Todokemono
+Kawarimono
+Tsurutsuru
+Kasa jizou
+Ushiro da!
+Haitonneru
+Kusuriyubi
+Bijutsukan
+Tamagoyaki
+Mezurashii
+Kokekokkoo
+Tondemonai
+Mechakucha
+Butsubutsu
+Tsuchinoko
+Aiko desho
+Kiiroi koe
+Bashabasha
+Suizokukan
+Neko no te
+Warikan de
+Chapuchapu
+Chuushajou
+Jiga jisan
+Mitsuketa!
+Tsugitsugi
+Nodobotoke
+Mata kondo
+Konnichiwa
+Kyoushitsu
+Doukyuusei
+Konpyuutaa
+Shouboushi
+Shizuka ni
+Shinnenkai
+Oumagatoki
+Juunigatsu
+Tougarashi
+Bajitoufuu
+Kyorokyoro
+Rokurokubi
+Sarariiman
+Hone o oru
+Hachimitsu
+Hoohokekyo
+Pichipichi
+Shabushabu
+Kuroi kage
+Yoku yatta
+Kusuguttai
+Fesutibaru
+Ochitsuite
+Yamaarashi
+Gochagocha
+Moshimoshi
+Chikuchiku
+Umi biraki
+Kurisumasu
+Take tonbo
+Yochiyochi
+Ki ga omoi
+Pachipachi
+Kuishinbou
+Hayaku ute
+Mushimushi
+Soui kufuu
+Janken pon
+Hachigatsu
+Tachimachi
+Genki desu
+Shoutengai
+Nopperabou
+Namakemono
+Toshikoshi
+Pechakucha
+Suika wari
+Yakamashii
+Shiyakusho
+Chikatetsu
+Nichiyoubi
+Doubutsuen
+Nasebanaru
+Namatamago
+Yakizakana
+Otoshidama
+Nikurashii
+Kichikichi
+Bentoubako
+Toreeningu
+Sutorecchi
+Dou shiyou
+Shikushiku
+Satsujinki
+Chibichibi
+Urusai naa
+Chi no ame
+Hara ippai
+Hatsumoude
+Jishin da!
+Shokkidana
+Fukurahagi
+Shakishaki
+Otagaisama
+Shitoshito
+Darashinai
+Mou ii kai
+Tsumaranai
+Tsuribashi
+Muzukashii
+Zuuzuushii
+Kutsushita
+Okyakusama
+Mochimochi
+Pichapicha
+Nomihoudai
+Mondai nai
+Hara hetta
+Futsukayoi
+Chirachira
+Sawagashii
+Yappari ne
+Utsukushii
+Haka mairi
+Momijigari
+Medamayaki
+Tabehoudai
+Zu ni noru
+Getsuyoubi
+Ha ga itai
+Shabondama
+Yukigassen
+Takumashii
+Mishimishi
+Harinezumi
+Yudetamago
+Mou asa ka
+Hazukashii
+Handobaggu
+Tanomoshii
+Gishigishi
+Mada nemui
+Tsumayouji
+Iki youyou
+Intaanetto
+Yukidaruma
+Sandoicchi
+Satsumaimo
+Chikachika
+Esukareetaa
+Naruhodo ne
+Heiki heiki
+Kido airaku
+Kaguya hime
+Mae e narae
+Hatarakitai
+Shimen soka
+Kemonomichi
+Shirasemasu
+Mata ashita
+Norikoshita
+Mune o haru
+Geemu oobaa
+Gokurousama
+Tentoumushi
+Shinpai nai
+Okorimashou
+Muga muchuu
+Mizu no awa
+Arigatou ne
+Shou ga nai
+Kimodameshi
+Oishikereba
+Natsukashii
+Naremashita
+Okaerinasai
+Ude ga naru
+Kokkuri san
+Damashimasu
+Yosemashita
+Yu o wakasu
+Sosokkashii
+Kakushimasu
+Kamimashita
+Kane no oto
+Sabishikute
+Chikoku da!
+Jimon jitou
+Saba o yomu
+Kitanakatta
+Hinamatsuri
+Oyaji gyagu
+Yopparaitai
+Yama biraki
+Kengai desu
+Goma o suru
+Akazu no ma
+Shiranai yo
+Ashi o arau
+Maada da yo
+Sakuramochi
+Onaka suita
+Nan to naku
+Itte kimasu
+Watashimasu
+Waremashita
+Katatsumuri
+Namemashita
+Nebou shita
+Erabimashou
+Chikashitsu
+Chawanmushi
+Ryukkusakku
+Dou demo ii
+Araimashita
+Kimemashita
+Agarimashou
+Oshiemashou
+Gomen nasai
+Uwa no sora
+Yuubinkyoku
+Isogimashou
+Kagi ga nai
+Ki ga chiru
+Mikka bouzu
+Gishin anki
+Rinki ouhen
+Korogasanai
+Sekai heiwa
+Yamemashita
+Urayamashii
+Tsukaremasu
+Mendoukusai
+Samemashita
+Mahoutsukai
+Yasashikute
+Mizu o sasu
+Juuou mujin
+Ochimashita
+Yama o haru
+Yaru ki nai
+Shichigatsu
+Waraimashou
+Sashimashou
+Machimashou
+Kogimashita
+Me ga takai
+Shimemashou
+Kerimashita
+Omoidashita
+Gaden insui
+Hikimashita
+Hokenshitsu
+Kawaisugiru
+Abura o uru
+Okonomiyaki
+Itterasshai
+Kamihikouki
+Azukemashou
+Kyuuketsuki
+Yorokobanai
+Oudan hodou
+Kekkonshiki
+Akiramemasu
+Itadakimasu
+Nagareboshi
+Doumo doumo
+Ogori da yo
+Haka arashi
+Mou dame da
+Fukurokouji
+Keshimashou
+Ashi no ura
+Furimuku na
+Uri futatsu
+Shiran kedo
+Dekimashita
+Ido no soko
+Chiisakunai
+Fuyashimasu
+Kabutomushi
+Goenryonaku
+Kanai anzen
+Kanashibari
+Arukimashou
+Tama ga nai
+Ichiya zuke
+Seijinshiki
+Chiisakatta
+Shikata nai
+Ato de yaru
+Torimashita
+Kagamimochi
+Mochimashou
+Jigou jitoku
+Moraimashita
+Iki o korosu
+Hajimemashou
+Mata raishuu
+Chotto matte
+Natsumatsuri
+Youi shuutou
+Sukuimashita
+Oyasuminasai
+Onko chishin
+Dare ka iru?
+Yoi otoshi o
+Wasurenai de
+Ki ni shinai
+Ichigo ichie
+Tenka taihei
+Nuka ni kugi
+Dou shita no
+Gamen o miro
+Ita ni tsuku
+Taiki bansei
+Kiki ippatsu
+Wara ningyou
+Happou bijin
+Kabe ga usui
+Akirameru na
+Hakubutsukan
+Kubi ga tobu
+Moshikashite
+Yubi ga itai
+Nodo kawaita
+Zen wa isoge
+Kodomo no hi
+Yoroshiku ne
+Seki ga deru
+Shoujikimono
+Sessa takuma
+Wazurawashii
+Juuichigatsu
+Ren'ai jouju
+Manin densha
+Katei houmon
+Kashiwamochi
+Okagesama de
+Gongo doudan
+Seikou udoku
+Isogimashita
+Itsu made mo
+Issun boushi
+Shuubi ikkan
+Ika wa ikaga
+Asameshi mae
+Hone to kawa
+Makka na uso
+Juunin toiro
+Tokorodokoro
+Me ga mawaru
+Yooyoo tsuri
+Namiuchigiwa
+Sankan shion
+Hinan kunren
+Puuru biraki
+Kusatta niku
+Ryuutou dabi
+Isshin furan
+Ohisashiburi
+Zendai mimon
+Hi no kuruma
+Fugen jikkou
+Sagarimashou
+Denshi renji
+Yuujuu fudan
+Oyu ga denai
+Kata o motsu
+Mada ikiteru
+Magirawashii
+Hashigo zake
+Nama hitotsu
+Mimi ga itai
+Mou shinderu
+Kingyo sukui
+Kata ga koru
+Tenka muteki
+Doko made mo
+Otsukaresama
+Ki o tsukete
+Kidoku mushi
+Atsukamashii
+Are wa nani?
+Ookina osewa
+Bakabakashii
+Hatarakimono
+Netsu ga aru
+Gochisousama
+Kaze o hiita
+Hi no youjin
+Kubi ni naru
+Hayaku shite
+Mushi no iki
+Hangan biiki
+Kishi kaisei
+Irasshaimase
+Tama gire da
+Kao ga hiroi
+Undou busoku
+Neraimashita
+Neko ni koban
+Mune ga itamu
+Touhon seisou
+Hana ni tsuku
+Koutsuu anzen
+Hakarimashita
+Yabu kara bou
+Mimi ga hayai
+Hansei hansei
+Seki o yuzuru
+Nyuugakushiki
+Mizu ga denai
+Nebarimashita
+Men ga nobita
+Heso o mageru
+Zonbi ga kita
+Ushimitsudoki
+Mimi o utagau
+Modorimashita
+Goukaku kigan
+Saji o nageru
+Natsu wa yoru
+Kimo ga hieru
+Tanoshisugiru
+Atsumemashita
+Kusa ga kusai
+Onaka ga itai
+Hajimemashite
+Ki ga nukenai
+San pun matsu
+Kakushimashou
+Kusarimashita
+Saisho wa guu
+Shiri ga omoi
+Kyou mo karee
+Ago de tsukau
+Taka o kukuru
+Kozeni ga nai
+Nekojita desu
+Ojama shimasu
+Kikoemasu ka?
+Yukkuri de ii
+Suberimashita
+Hara o kimeru
+Okawari jiyuu
+Yudanemashita
+Obake yashiki
+Neko o kaburu
+Shokuinshitsu
+Hitosashiyubi
+Ishin denshin
+Nigeba ga nai
+Shinjirarenai
+Yubi ga tsuru
+Atama ni kuru
+Saigo no bosu
+Hone ga oreru
+Boujaku bujin
+Sensei, toire
+Hana de warau
+Nidone saikou
+Shouko ga nai
+Bunbu ryoudou
+Sukii ga suki
+Musubimashita
+Hanabi taikai
+Nidoto shinai
+Isseki nichou
+Yudan taiteki
+Koumei seidai
+Kore wa hidoi
+Neko no hitai
+Ganbarimashou
+Anzen daiichi
+Chi ga sawagu
+Kagome kagome
+Ocha o nigosu
+Ha ga tatanai
+Sonna baka na
+Sumeba miyako
+Yareba dekiru
+Hana ga takai
+Korogashimasu
+Manabimashita
+Akazukin chan
+Hara ga tatsu
+Oomori muryou
+Ittou ryoudan
+Koshi ga itai
+Sabishikereba
+Atama ga itai
+Aki no yonaga
+Wasabi ooi me
+Ikkaku senkin
+Kimo o hiyasu
+Hiyashimashita
+Wasabi nuki de
+Hyakunin isshu
+Herashimashita
+Tsuishi kettei
+Kuuzen zetsugo
+Denki ga kieta
+Sodachimashita
+Heishin teitou
+Haiiro no sora
+Docchi demo ii
+Shoubai hanjou
+Koshi o nukasu
+Saifu ga karui
+Kenkou daiichi
+Kusatte mo tai
+Hiza o majieru
+Kuchi ga karui
+Karakasa obake
+Kuchi ga katai
+Kyuukei shiyou
+Uchimachigaeta
+Yawarakakereba
+Toriaezu biiru
+Oni ni kanabou
+Noroi no bideo
+Neko ni maketa
+Muzukashikatta
+Ochitsuite ute
+Kyou wa yasumi
+Aisu ga toketa
+Taipu de taose
+Buta ni shinju
+Rainen koso wa
+Isogashisugiru
+Kankiri ga nai
+Kaeru ga kaeru
+Zen'in shuugou
+Momoiro no zou
+Teiji de kaeru
+Mago ga kawaii
+Deeta ga kieta
+Kimo ga suwaru
+Tsuukin jigoku
+Wakashimashita
+Katazukemashou
+Are mo kore mo
+Odorokimashita
+Momiji ga akai
+Kimi ga oni da
+Kuu neru asobu
+Hoomu pojishon
+Shirabemashita
+Megane wa doko
+Kansen chouaku
+Senzai ichiguu
+Megane, megane
+Kuchisake onna
+Shikarimashita
+Shaberimashita
+Zandaka busoku
+Ato no matsuri
+Niritsu haihan
+Aki wa yuugure
+Yuutai ridatsu
+Taiin omedetou
+Denpa ga warui
+Tsutsumimashou
+Yubi o kuwaeru
+Koshi ga hikui
+Sotsugyoushiki
+Otsukimi dango
+Mizu ni nagasu
+Dokusho no aki
+Kenkou shindan
+Yaru shika nai
+Omoshirosugiru
+Kaichuu dentou
+Kata tataki ki
+Saishoku kenbi
+Isogaba maware
+Mou juunigatsu
+Kyuuryoubi mae
+Urashima Tarou
+Ka ni sasareta
+Reiten o totta
+Mubyou sokusai
+Bikkuri shita?
+Ogenki desu ka
+Tsuburemashita
+Shin kiroku da
+Pinpon ga natta
+Kusuri ga nigai
+Kanashimimashou
+Shisei o tadase
+Shinrei shashin
+Supootsu no aki
+Tekizai tekisho
+Tanoshimimashou
+Kobutori jiisan
+Korogarimashita
+Zettai zetsumei
+Ryuunen no kiki
+Buraindo tacchi
+Mochi ga nobiru
+Yubikiri genman
+Tsutsumimashita
+Katazukemashita
+Ne mo ha mo nai
+Kachou fuugetsu
+Yondo me wa nai
+Tanin no sorani
+Te ga hanasenai
+Denwa ni den wa
+Soko nashi numa
+Shinu hodo hima
+Iruka ga iru ka
+Onigokko shiyou
+Yanagi no shita
+Kekkon omedetou
+Fundari kettari
+Maou no okaasan
+Hara hachibunme
+Senaka o nobase
+Hana yori dango
+Hazukashikereba
+Hanasaka jiisan
+Toshikoshi soba
+Kachikachi yama
+Haru wa akebono
+Kasa o wasureta
+Yorokobimashita
+Hirogarimashita
+Odorokasu na yo
+Atchi muite hoi
+Ron yori shouko
+Honmatsu tentou
+Hana ichi monme
+Nanika ga kusai
+Wasshoi wasshoi
+Shinu hodo umai
+Noroi no tegami
+Nantoka naru sa
+Shoshi kantetsu
+Shime no raamen
+Makeru ga kachi
+Tsuki to suppon
+Kakushi suteeji
+Korogashimashou
+Ki ga ki de nai
+Kyou wa nomikai
+Henshin suru na
+Tsumetai pasuta
+Hatarakimashita
+Atsumarimashita
+Utsukushikereba
+Sanji no oyatsu
+Me ga tsukareta
+Densha ga konai
+Yume wa dekkaku
+Utsukushisugiru
+Bon odori no wa
+Gojuuppo hyappo
+Goshuushou sama
+Haisha ga kowai
+Nou ga toroketa
+Gasu ga tomatta
+Ato go fun dake
+Kawakashimashou
+Oni mo naiteiru
+Hari no mushiro
+Yopparaimashita
+Atatamemasu ka?
+Keisatsu o yobe
+Muzukashisugiru
+Warau shika nai
+Omusubi kororin
+Mikka de yameta
+Kontinyuu suru?
+Muzukashikereba
+Hajimarimashita
+Yane yori takai
+Hazukashisugiru
+Taijuu ga fueta
+Oni san kochira
+Zashiki warashi
+Sabishii tantei
+Ikura wa ikura?
+Shuugaku ryokou
+Seigi no mikata
+Kuchi ga suberu
+Mago ni mo ishou
+Burasagarimashou
+Rousoku wa doko?
+Odorokashimashou
+Gyokuseki konkou
+Mikoshi ga tooru
+Denwa ni deru na
+Banana o kudasai
+Haisha ni haisha
+Isshou wasurenai
+Seebu shite kara
+Mushi no shirase
+Kanashimimashita
+Okaasan ga kowai
+Koe ga tooi desu
+Oni mo utatteiru
+Oni mo odotteiru
+Hana ga tsumatta
+Mochi wa mochiya
+Asagao ga kareta
+Saifu o wasureta
+Me mo aterarenai
+Kappa ga kuru zo
+Dare mo inai eki
+Suupu ga tabetai
+Kaban o wasureta
+Te no naru hou e
+Kotatsu de mikan
+Kouen de karaoke
+Isshou no fukaku
+Ringo ga daisuki
+Onigiri korokoro
+Kashikoi koumori
+Kyou wa mou neru
+Tanoshimimashita
+Kawakashimashita
+Tsunagarimashita
+Yoku dekimashita
+Kappa ga koronda
+Tengu no kintore
+Kashikoi shachou
+Yamai wa ki kara
+Noroi no hashigo
+Kyou wa tsuiteru
+Momo o hitokuchi
+Yama ga hazureta
+Eki made hashiru
+Shinkokyuu shite
+Noroi ga kuru zo
+Ohayou gozaimasu
+Kin'youbi banzai
+Mago ni okozukai
+Jigoku de hotoke
+Yume de aimashou
+Neta furi o suru
+Shitakiri suzume
+Umibe de zangyou
+Docchi mo docchi
+Yuki ga tsumotta
+Ichi ka bachi ka
+Shokuyoku no aki
+Isha no fuyoujou
+Yuurei no denchi
+Dorobou no nikki
+Tantou chokunyuu
+Tsuru no hitokoe
+Buta ga butareta
+Shinu hodo nemui
+Namekuji ni shio
+Abu hachi torazu
+Obake ga koronda
+Ninja no kintore
+Fukitsu na yokan
+Waratte gomakasu
+Saru kani gassen
+Isogashii nezumi
+Hyaku monogatari
+Kamaretara owari
+Kaeru no hanauta
+Kaerenai tonneru
+Me o maruku suru
+Tsumetai korokke
+Chuusha ga deta!
+Hakaba de hanami
+Meeru ga todoita
+Isshou no onegai
+Mushi ga sukanai
+Hadaka no ousama
+Zettai yurusanai
+Isogashii ookami
+Haikyo de neochi
+Fuku ga chijinda
+Shichiten battou
+Midori no obasan
+Ari no gyouretsu
+Yawarakai daikon
+Korogashimashita
+Chuusha ga kowai
+Zonbi da, nigero
+Tsumetai onigiri
+Rousoku ga kieta
+Yawarakai nattou
+Semitori ni ikou
+Suzume no namida
+Yawarakai tenpura
+Tengu no kakurega
+Kappa no arubaito
+Oni mo waratteiru
+Jigoku no ichoume
+Akuma no sasayaki
+Kashikoi gaikotsu
+Kappa no shukudai
+Yuurei no enpitsu
+Shiranu ga hotoke
+Gohan no tabesugi
+Isogashii kitsune
+Aribai wa kanpeki
+Chizu ni nai mura
+Yake ishi ni mizu
+Kubi ga mawaranai
+Zubon ga hairanai
+Chi no ke ga hiku
+Katte mo ataranai
+Sanbiki no kobuta
+Senbei ga tabetai
+Remon o hitokuchi
+Chakku ga aiteiru
+Ninja no shukudai
+Izakaya de neochi
+Mi mo futa mo nai
+Toki wa kane nari
+Kyuubi no kitsune
+Ringoame ga katai
+Atama ga agaranai
+Shachou okotowari
+Tsumetai gyuunyuu
+Ookiku shinkokyuu
+Tsumetai umeboshi
+Bounasu wa doko e
+Dou ni mo naranai
+Udon wa betsubara
+Miira ga naiteiru
+Toire ni itto ire
+Ireba ga kowareta
+E? Nani? Kikoenai
+Futon ga futtonda
+Chuusha okotowari
+Henkan ga okashii
+Rouka de onigokko
+Tesuto wa hakushi
+Omatsuri no yatai
+Obake mo naiteiru
+Eigakan de hanami
+Tatari ga kuru zo
+Kono nioi wa nani
+Raku areba ku ari
+Tebukuro wa doko?
+Tsuru no ongaeshi
+Sabishii kaibutsu
+Kaisha de zangyou
+Dou itashimashite
+Ohaka de undoukai
+Yume no mata yume
+Ninja ga naiteiru
+Hayaben wa bareru
+Burasagarimashita
+Tamago ga daisuki
+Yasashii kyouryuu
+Shitsurei shimasu
+Suika wa yasui ka
+Te moto o miru na
+Tamago kake gohan
+Kyou wa tsuitenai
+Ocha no ko saisai
+Yowamushi kemushi
+Sumimasen deshita
+Tanjoubi omedetou
+Kanzume ga akanai
+Odorokashimashita
+Bentou o wasureta
+Kaidan de ikigire
+Jisho ga shabetta
+Kaizoku no oyatsu
+Kaminari ga deta!
+Shiroi me de miru
+Zonbi ga naiteiru
+Kyouryuu no nikki
+Hasami o wasureta
+Kashikoi kyouryuu
+Majo mo utatteiru
+Otsuri ga tarinai
+Kabe ni te no ato
+Konbini de hanami
+Uchuujin ni chuui
+Suupaa de tsukimi
+Neko no koromogae
+Yume wa nete miro
+Hai sukoa koushin
+Zonbi ni kamareta
+Kusai okonomiyaki
+Noroi no tebukuro
+Fuyu wa tsutomete
+Kappa mo naiteiru
+Ichi nen ga hayai
+Nani ga nan da ka
+Byouki wa ki kara
+Tsumetai tamanegi
+Sushi no tabesugi
+Warai goto ja nai
+Kaigi ga owaranai
+Hone made shaburu
+Ichinichi ichizen
+Gaikotsu ni chuui
+Neko ga nekoronda
+Yawarakai jagaimo
+Isogashii koumori
+Wataame ga toketa
+Gokiburi ga deta!
+Karee wa nomimono
+Shinu ka to omotta
+Mahou no kanazuchi
+Jinja de amayadori
+Nomikai o kotowaru
+Negaigoto ga kanau
+Enikki ga masshiro
+Chokinbako o watta
+Me to hana no saki
+Wani to me ga atta
+Ebi de tai o tsuru
+Yume ka utsutsu ka
+Shachou ga kuru zo
+Neko no menkyoshou
+Jakuniku kyoushoku
+Buchou ga furareta
+Shimekiri wa kinou
+Denchi ga kowareta
+Obaachan no hirune
+Isogashii ojiichan
+Senbei ga shikketa
+Hirakazu no tobira
+Yonaka no yakitori
+Kaminari ga ochita
+Yawarakai takoyaki
+Yuurei ga furareta
+Dorobou no hanauta
+Te ni ase o nigiru
+Osaki ni shitsurei
+Niku o yaku kakari
+Isogashii obaachan
+Hanamizu ga tareru
+Karasu ga naiteiru
+Tanbo de pikunikku
+Shimoyake ga kayui
+Mukashi wa yokatta
+Gokiburi ga tonda!
+Yawarakai harumaki
+Shatsu ga uraomote
+Isogashii kyouryuu
+Mayonaka no gakkou
+Kahou wa nete mate
+Zonbi mo odotteiru
+Teiki ga kireteiru
+Suki kirai wa dame
+Isogashii kaibutsu
+Rui wa tomo o yobu
+Jishin kara nigero
+Ichi, ni, san, shi
+Oishii okonomiyaki
+Yawarakai tonkatsu
+Tantei no teikiken
+Yasai mo tabenasai
+Kono heya wa samui
+Hebi to me ga atta
+Haisha kara nigero
+Panda no rirekisho
+Hanko o kai ni iku
+Ashioto ga kikoeru
+Hashi no mochikata
+Tsumetai hanbaagaa
+Inu no daikoubutsu
+Kaminari wa nigate
+Senbei o hitokuchi
+Kinoko o hitokuchi
+Jumyou ga chijinda
+Yuudan wa kinmotsu
+Kashikomarimashita
+Shiryou o wasureta
+Akuma mo odotteiru
+Rouka o hashiru na
+Tamago no tabesugi
+Keeki wa betsubara
+Murasaki no kemuri
+Umeboshi wa suppai
+Isogashii gaikotsu
+Warai ga tomaranai
+Kawara de gasshuku
+San pun ga matenai
+Hanbaagaa okawari!
+Yawarakai umeboshi
+Shoutou jikan desu
+Noroi no keshigomu
+Kouen de bon odori
+Akuma mo utatteiru
+Sentou de mamemaki
+Toosuto ga tabetai
+Ousama no shukudai
+Ushi no koku mairi
+Kiiboodo o kamaero
+Hasami ga shabetta
+Gorira ga naiteiru
+Houki o kai ni iku
+Yuuenchi de neochi
+Otsuri wa irimasen
+Shinshutsu kibotsu
+Kappa ga okotteiru
+Hana kara gyuunyuu
+Tsumetai tsukemono
+Nana korobi ya oki
+Ninjin o nokosu na
+Okaasan kara nigero
+Koyubi ga todokanai
+Uranai wa shinjinai
+Yabai, chikoku suru
+Obaachan no jakuten
+Sensei no rirekisho
+Deru kui wa utareru
+Nakittsura ni hachi
+Aseru to machigaeru
+Nen ni wa nen o ire
+Kata no ni ga oriru
+Obake nante inai sa
+Tsuushinbo o kakusu
+Rouka ni tattenasai
+Denchi o kai ni iku
+Mi no ke ga yodatsu
+Panda no kutsushita
+Nozokiana o miru na
+Sushi ga mawatteiru
+Kaizoku no hikkoshi
+Toire de doukyuukai
+Minikui ahiru no ko
+Meishi o kai ni iku
+Kyuukyuusha o yonde
+Karaoke de onigokko
+Kyouryuu no oosouji
+Hasami o kai ni iku
+Yawarakai tsukemono
+Shachou ga furareta
+Getsuyoubi ni chuui
+Umeboshi ga daisuki
+Kaibutsu ga koronda
+Shachou kara nigero
+Satsujinki ga deta!
+Kaisha de pikunikku
+Nesugoshite shuuten
+Rusuden ni umekigoe
+Bentou ga yonde iru
+Kappa mo waratteiru
+Ginkou de amayadori
+Tonkatsu ga tabetai
+Panda ga waratteiru
+Iwashi ga iwa shita
+Bochi bochi ikou ka
+Tebukuro o wasureta
+Kao kara hi ga deru
+Medetashi medetashi
+Sushi wa mawaru hou
+Kaizoku ga furareta
+Majo ga ie o tateta
+Dorobou kara nigero
+Uwasa o sureba kage
+Tetsuya de shiageru
+Bochi de tsumamigui
+Yawarakai hanbaagaa
+Hara o watte hanasu
+Oni ga hige o sotta
+Sensei ga odotteiru
+Sashidashinin fumei
+Tsukazu no fumikiri
+Hyappatsu hyakuchuu
+Shuuden o nogashita
+Go kai me no nidone
+Getsuyoubi ga kowai
+Shoppai okonomiyaki
+Toire no Hanako san
+Raamen ga yonde iru
+Chikashitsu de iede
+Akemashite omedetou
+Kippu ga mitsukatta
+Obaachan no omamori
+Zonbi to me ga atta
+Haisha ga odotteiru
+Senbei ga yonde iru
+Erebeetaa de hirune
+Chabashira ga tatta
+Me no ue no tankobu
+Jiken wa meikyuuiri
+Chuusha kara nigero
+Ayashii okonomiyaki
+Yawarakai misoshiru
+Sandome no shoujiki
+Man ga ichi no toki
+Chi no nioi ga suru
+Gohan wa mada ka no
+Tenjou kara ashioto
+Namida ga tomaranai
+Gaikotsu no kushami
+Ha burashi wa doko?
+Ashita kara ganbaru
+Juudenki o wasureta
+Kage ga hitotsu ooi
+Jagaimo o hitokuchi
+Yonaka no tsukemono
+Rimokon ga kowareta
+Kouin ya no gotoshi
+Bentou tsuketeru yo
+Getsuyoubi ga deta!
+Basu gasu bakuhatsu
+Samurai mo naiteiru
+Keitai o kai ni iku
+Kouban de bon odori
+Te mo ashi mo denai
+Gorira ga utatteiru
+Hitori de nerarenai
+Omuraisu ga tabetai
+Raamen ni wa gyouza
+Ashi ga bou ni naru
+Ato go fun nekasete
+Doukutsu de karaoke
+Mahou no ha burashi
+Shinde mo hanasanai
+Majo no ryoushuusho
+Tamago ga yonde iru
+Shoubousha ga tooru
+Sentou de baabekyuu
+Kaizoku no waraigoe
+Atsui uchi ni douzo
+Tana kara botamochi
+Miira no tsumamigui
+Obake to me ga atta
+Chaahan wa chaa han
+Noroi no ha burashi
+Jagaimo no tabesugi
+Ninja to me ga atta
+Samurai no kakurega
+Rousoku o kai ni iku
+Iya na yokan ga suru
+Harumaki no tabesugi
+Denchi ga mitsukatta
+Taifuu to me ga atta
+Deguchi no nai meiro
+Samurai no kuchiguse
+Taipingu wa tanoshii
+Yuusha no tsuushinbo
+Seebu deeta ga kieta
+Karasu no wasuremono
+Ojiichan ga furareta
+Kaban o sagashiteiru
+Tokei o sagashiteiru
+Ousama no hitorigoto
+Mikan no kawa o muku
+Majo ga yume ni deta
+Hara o kakaete warau
+Heso de cha o wakasu
+Konbini de bon odori
+Rimokon o kai ni iku
+Tengu ga nebou shita
+Pasuwaado o wasureta
+Majo ga kami o kitta
+Shiri ni hi ga tsuku
+Kyuuketsuki ga deta!
+Kappa ga nebou shita
+Kaminari kara nigero
+Shimekiri ga kuru zo
+Yakiniku wa nomimono
+Onigiri wa betsubara
+Hi ni abura o sosogu
+Ousama no tsumamigui
+Kappa no kaeri michi
+Karasu ga waratteiru
+Oden hitotsu kudasai
+Doa ga katte ni aita
+Kyouryuu ga naiteiru
+Nadare to me ga atta
+Karasu no tsuugakuro
+Tsume ni hi o tomosu
+Samurai mo okotteiru
+Majo ga kaze o hiita
+Kotoshi mo yoroshiku
+Kinou mo karee datta
+Ame wa nomimono desu
+Miira no kaeri michi
+Hijouguchi wa achira
+Same yori kowai mono
+Hanbaagaa ga daisuki
+Juudenki ga kowareta
+Kumo yori kowai mono
+Neko wa yoku uragiru
+Nodo kara te ga deru
+Keitai ga mitsukatta
+Umeboshi o hitokuchi
+Tamanegi no tabesugi
+Chi to ase to namida
+Gohenkan de daisanji
+Majo ga e o kaiteiru
+Nan to ka shite kure
+Nattou ga ito o hiku
+Karaoke de baabekyuu
+Zangyou dai ga denai
+Subete wa yume datta
+Korokke wa betsubara
+Wani yori kowai mono
+Donguri no seikurabe
+Tenpura wa betsubara
+Uchuujin no hatsukoi
+Tengu ga ie o tateta
+Otera de kekkonshiki
+Hannin wa neko datta
+Meishi ga mitsukatta
+Unmei no wakaremichi
+Daidokoro de tsukimi
+Dore ni shiyou ka na
+Kyouryuu no hikkoshi
+Gaikotsu mo naiteiru
+Uso kara deta makoto
+Heya o katazukenasai
+Ocha ga hairimashita
+Satsujinki okotowari
+Kumo wa ekichuu desu
+Hozon sezu ni tojita
+Okujou de mochitsuki
+Yuurei no wasuremono
+Rusu no furi o shiro
+Konbini de bounenkai
+Kushami ga tomaranai
+Reshiito wa irimasen
+Kyuuketsuki no nikki
+Yuurei no ha burashi
+Fue no ne ga kikoeru
+Ginkou de suika wari
+Omamori o kai ni iku
+Tebukuro ga shabetta
+Otoshidama o choudai
+Izakaya de bon odori
+Toire de oyako genka
+Ookami to me ga atta
+Futon o kabutte neru
+Panda ga nebou shita
+Jagaimo wa betsubara
+Kippu o sagashiteiru
+Misoshiru ga shimiru
+Yakisoba no tabesugi
+Chikashitsu de omiai
+Ojiichan no kyuuryou
+Getsuyoubi wa nigate
+Semi ga urusai natsu
+Kaeru no ko wa kaeru
+Chi mo namida mo nai
+Chizu o sagashiteiru
+Eigakan de puropoozu
+Hashire, furimuku na
+Kaibutsu no teikiken
+Tsumetai okonomiyaki
+Hakaba de machiawase
+Miira ga nebou shita
+Ushiro ni dareka iru
+Hebi yori kowai mono
+Kouri ga kooritsuita
+Gochisousama deshita
+Takoyaki o hitokuchi
+Onigiri ga yonde iru
+Manin densha de yoga
+Kaizoku mo odotteiru
+Shachou ga waratteiru
+Kumo no kehai ga suru
+Megane wa atama no ue
+Dareka ni mirareteiru
+Jinsei wa taipingu da
+Takoyaki ga yonde iru
+Nabe wa nomimono desu
+Akuji senri o hashiru
+Kouban de oyako genka
+Shinigami no kakurega
+Tamanegi wa betsubara
+Sekken o sagashiteiru
+Kaizoku no wasuremono
+Souri daijin ga souji
+Nabe bugyou ga urusai
+Jinsei wa ichido kiri
+Tsukemono o hitokuchi
+Oni ga seki o yuzutta
+Ooya san ga okotteiru
+Dorobou to me ga atta
+Kuroneko ga yokogitta
+Ginkou de kimodameshi
+Harumaki ga yonde iru
+Mata asobi ni kite ne
+Hara no mushi ga naku
+Hitori ooi ki ga suru
+Yakisoba ga yonde iru
+Omen o kabutta kodomo
+Robotto no hitorigoto
+Yakisoba wa betsubara
+Ato ichi suteeji dake
+Shinigami mo naiteiru
+Shachou to me ga atta
+Zettai ni furimuku na
+Zonbi ga kami o kitta
+Makura o sagashiteiru
+Hasami o sagashiteiru
+Koubou fude o erabazu
+Izakaya de nodo jiman
+Ushiro ni majo ga iru
+Zoukin o sagashiteiru
+Yukidaruma o tsukurou
+Gyuunyuu ga yonde iru
+Ashita mo karee darou
+Yuka ga nurunuru suru
+Baketsu ga mitsukatta
+Keshigomu ga kowareta
+Taiyaki wa atama kara
+Ha burashi o wasureta
+Yaneura ni dareka iru
+Majo ga ojigi o shita
+Doukutsu de puropoozu
+Ojiichan mo odotteiru
+Chawan o motte taberu
+Toshokan de bon odori
+Nazo wa subete toketa
+Kaigishitsu de neochi
+Satsujinki ga kuru zo
+Nattou wa yoku mazero
+Kumo ga oikakete kuru
+Kyou wa boku no ogori
+Keshigomu o nakushita
+Zonbi ga yume ni deta
+Ano tobira o akeru na
+Tantei ga ie o tateta
+Hachi yori kowai mono
+Neko wa ekitai de aru
+Ninja mo kaze o hiita
+Ame futte ji katamaru
+Shinigami no tanjoubi
+Saikin no wakamono wa
+Enpitsu ga mitsukatta
+Miira yori kowai mono
+Dorobou no wasuremono
+Omamori ga mitsukatta
+Daruma san ga koronda
+Gaikotsu no rirekisho
+Hebi nanka kowaku nai
+Kutsushita o wasureta
+Kouban de kimodameshi
+Gaikotsu no nuigurumi
+Miira ga yume ni deta
+Umibe de rajio taisou
+Rimokon ga mitsukatta
+Yuusha no daikoubutsu
+Kyuuketsuki no bentou
+Mochi hitotsu kudasai
+Noroi yori kowai mono
+Kaisha de fuufu genka
+Samurai no wasuremono
+Hayasa yori seikakusa
+Neko ga hako ni hairu
+Ousama no daikoubutsu
+Yuurei ni ashi wa nai
+Konbini de machiawase
+Konbini de mochitsuki
+Mou nomanai to chikau
+Doryoku wa uragiranai
+Fukuro wa kekkou desu
+Kanazuchi ga shabetta
+Yuuenchi de nakanaori
+Sentou de kekkonshiki
+Oni ga mago ga dekita
+Zonbi wa ashi ga osoi
+Kaisatsu de hikkakaru
+Moeru gomi wa kayoubi
+Miira ga hige o sotta
+Oden wa nomimono desu
+Rajio taisou dai ichi
+Mori no oku de hanami
+Uchuujin ga odotteiru
+Okaikei onegaishimasu
+Shingou wa itsumo aka
+Kaizoku mo waratteiru
+Kaibutsu no koromogae
+Misoshiru o hitokuchi
+Piiman ga taberarenai
+Gyuunyuu wa betsubara
+Tantei no natsuyasumi
+Ushiro ni kuma ga iru
+Onigiri no gu wa nani
+Akumu yori kowai mono
+Shinjin shanson kashu
+Pengin ga ie o tateta
+Densha ni tobinoru na
+Neko no te mo karitai
+Yawarakai okonomiyaki
+Kami sama no iu toori
+Misu wa ki ni suru na
+Kagami o sagashiteiru
+Yubi ippon de utsu na
+Gaikotsu mo utatteiru
+Sushi hitotsu kudasai
+Obake mo kaze o hiita
+Ringo hitotsu kudasai
+Naze ka shiranai kedo
+Toire ni ikenaku naru
+Kyuuketsuki no negoto
+Yuurei no kekkonshiki
+Karasu wa atama ga ii
+Ki o tsukete kaette ne
+Caps Lock ga haitteiru
+Tsurikawa ni tsukamaru
+Kyou no oyatsu wa udon
+Tantei ga ha ga nuketa
+Yuubinkyoku de daietto
+Kaidan ga ichi dan ooi
+Nadare yori kowai mono
+Yuurei ga kami o kitta
+Dorobou no kaeri michi
+Kotatsu kara derarenai
+Mezametara zonbi datta
+Haisha ga hige o sotta
+Hone yasume ni onsen e
+Obaachan no otoshimono
+Kyouryuu no kutsushita
+Sensei ga kekkon shita
+Tengu ga oikakete kuru
+Teikiken ga mitsukatta
+Kyou no oyatsu wa nabe
+Ohime sama no teikiken
+Ana ga attara hairitai
+Majo no kenkou shindan
+Zonbi wa atama o nerae
+Kowai hanashi o shiyou
+Hachi nanka kowaku nai
+Kata no chikara o nuke
+Kaminari to me ga atta
+Tsuki ga kirei desu ne
+Sara arai wa janken de
+Tamago hitotsu kudasai
+Erebeetaa de bon odori
+Dango wa nomimono desu
+Ushiro ni kappa ga iru
+Yaneura de oyako genka
+Yuurei ga kaze o hiita
+Kutsushita o nakushita
+Baka wa kaze o hikanai
+Kyou no oyatsu wa soba
+Taiko no oto ga hibiku
+Saikidou shite kudasai
+Doukutsu de machiawase
+Suupaa de oogui taikai
+Pasuta hitotsu kudasai
+Miira no kehai ga suru
+Miira ga oikakete kuru
+Robotto no natsuyasumi
+Oni ga kaimono ni itta
+Kyuuketsuki no hanauta
+Kutsushita ga kowareta
+Kyuuketsuki no ashiato
+Kaichuu dentou ga nai!
+Ohime sama no kyuuryou
+Hoppeta ni gohan tsubu
+Ha burashi ga kowareta
+Ushiro ni akuma ga iru
+Rousoku o sagashiteiru
+Keshigomu o kai ni iku
+Ha burashi ga shabetta
+Suika no tane o tobasu
+Kaigishitsu de daietto
+Kaizoku no ryoushuusho
+Choko wa nomimono desu
+Kyou no oyatsu wa aisu
+Mimi ni tako ga dekiru
+Rousoku ippon no akari
+Kutsushita ga shabetta
+Uchuujin mo waratteiru
+Yowari me ni tatari me
+Shinigami ga odotteiru
+Yubi ga katte ni ugoku
+Omamori o sagashiteiru
+Saru mo ki kara ochiru
+Yuurei ga ha ga nuketa
+Kaisha de rajio taisou
+Toshokan de happyoukai
+Ringo wa nomimono desu
+Kin no ono, gin no ono
+Gakkou de oogui taikai
+Ushiro ni obake ga iru
+Washi no wakai koro wa
+Shachou ga nebou shita
+Kami ga nai, kami sama
+Daietto wa ashita kara
+Erebeetaa de pikunikku
+Meron wa nomimono desu
+Sanzu no kawa o wataru
+Noroi ga oikakete kuru
+Kaigi no tame no kaigi
+Akuma to keiyaku shita
+Oni no me ni mo namida
+Shuuten no saki no eki
+Kyuuketsuki ga koronda
+Kukkii hitotsu kudasai
+Tanbo de janken taikai
+Shinda furi wa kikanai
+Kyuuketsuki no daietto
+Sonae areba urei nashi
+Majo ga hikkoshi shita
+Karasu ga kekkon shita
+Gaikotsu no hitorigoto
+Juudenki ga mitsukatta
+Kyou wa nani mo shinai
+Ninja no kehai ga suru
+Fukusui bon ni kaerazu
+Beruto no ana o fuyasu
+Zonbi mo hagaki o dasu
+Majo no kaimono risuto
+Yuurei yori kowai mono
+Baketsu o sagashiteiru
+Ginkou de tanjoubi kai
+Takarakuji ga atattara
+Hone no zui made hieru
+Usagi ga mochi o tsuku
+Tengu no hana wa takai
+Jinrui saigo no hitori
+Budou wa nomimono desu
+Ohime sama no kuchiguse
+Koohii wa nomimono desu
+Zangyou wa shinai shugi
+Kyou no oyatsu wa suika
+Kyou no oyatsu wa sushi
+Juuden ga ichi paasento
+Oni ga rouka de koronda
+Kaizoku ga kaze o hiita
+Teiden no yoru wa nagai
+Oni ga kocchi o miteiru
+Nirei nihakushu ichirei
+Nakitai no wa kocchi da
+Banana wa nomimono desu
+Kyou no oyatsu wa keeki
+Miira ga menkyo o totta
+Shichi korobi hachi oki
+Shinigami no hitorigoto
+Robotto ga ha ga nuketa
+Kasa ga katte ni ugoita
+Ojiichan no natsuyasumi
+Tanzaku ni negai o kaku
+Ushiro ni jishin ga iru
+Wai fai ga tsunagaranai
+Kowai hanashi wa yamete
+Karaoke de tanjoubi kai
+Teikiken o sagashiteiru
+Ohime sama no rirekisho
+Hitosashiyubi wa F to J
+Kanazuchi ga mitsukatta
+Robotto ga kami o kitta
+Onigiri hitotsu kudasai
+Kiri no naka no yashiki
+Shinde mo shini kirenai
+Uma no mimi ni nenbutsu
+Kyou no oyatsu wa mochi
+Doukutsu de oyako genka
+Koshi ga itai toshigoro
+Kukkii wa nomimono desu
+Taifuu ga oikakete kuru
+Chiizu wa nomimono desu
+Doubutsuen de bounenkai
+Uchuujin no kaeri michi
+Ushiro ni tatari ga iru
+Okonomiyaki no tabesugi
+Daikon wa nomimono desu
+Kaigishitsu de konkatsu
+Ushiro ni bourei ga iru
+Miira ga maigo ni natta
+Yuurei ga oikakete kuru
+Tengoku wa manseki desu
+Kaibutsu no ryoushuusho
+Shoushou omachi kudasai
+Furui yashiki de hirune
+Pasuta wa nomimono desu
+Kyoushitsu de tachiyomi
+Kaichuu dentou wa doko?
+Okaasan ni iitsukeru zo
+Chuusha yori kowai mono
+Ha burashi o kai ni iku
+Akuma no shinkon ryokou
+Ikita kokochi ga shinai
+Chikashitsu de undoukai
+Ookami otoko no ashiato
+Okaasan ga yume ni deta
+Manin densha de zangyou
+Gomi no hi o machigaeta
+Konbini de oogui taikai
+Kyou no oyatsu wa karee
+Keizoku wa chikara nari
+Yoru ni tsume o kiru na
+Tatari no kehai ga suru
+Buchou ga koi ni ochita
+Oni ga toire de koronda
+Zonbi no kaichuu dentou
+Pengin ga koi ni ochita
+Otera de hitori gurashi
+Ookami otoko no daietto
+Kutsushita o kai ni iku
+Oni ga tanbo de koronda
+Ichigo wa nomimono desu
+Juudenki o sagashiteiru
+Ookami no kehai ga suru
+Shiken no kehai ga suru
+Oni ga bochi de koronda
+Koko wa ni kai na no ni
+Shiken ga oikakete kuru
+Doubutsuen de bon odori
+Majo ga hirune shiteiru
+Oni ga otera de koronda
+Ka ga mimi moto de tobu
+Inochi atte no monodane
+Zonbi no kenkou shindan
+Mahou no kaichuu dentou
+Ninja no kenkou shindan
+Ishi no ue ni mo sannen
+Zangyou yori kowai mono
+Nadare no kehai ga suru
+Natsuyasumi saigo no hi
+Kagi ga katte ni ugoita
+Zonbi no kaimono risuto
+Nabe no shime wa zousui
+Yuurei nanka kowaku nai
+Korokke hitotsu kudasai
+Me kara uroko ga ochiru
+Robotto ga hige o sotta
+Oni ga kouen de koronda
+Atari ga deta mou ippon
+Kappa no shinkon ryokou
+Gyouza wa nomimono desu
+Keshigomu ga mitsukatta
+Oni ga jinja de koronda
+Noroi no kaichuu dentou
+Ushiro ni nadare ga iru
+Uchuujin ga nebou shita
+Gorira ga koi ni ochita
+Kyou no oyatsu wa suupu
+Kiritsu, rei, chakuseki
+Chikashitsu de gasshuku
+Oni ga michi ni mayotta
+Tebukuro o sagashiteiru
+Oni ga umibe de koronda
+Kyuuketsuki mo naiteiru
+Dare ka ga doa o tataku
+Samurai ga kekkon shita
+Ookami otoko no omamori
+Mainichi juppun renshuu
+Miira no kaimono risuto
+Meitantei wa nemutteiru
+Yonaka no jinja de iede
+Izakaya de rajio taisou
+Kyuushi ni isshou o eru
+Natsuyasumi no shukudai
+Kyuuketsuki no shakkuri
+Majo ga kaimono ni itta
+Doubutsuen de baabekyuu
+Akuma no kenkou shindan
+Chikashitsu de konkatsu
+Kaeru ga kero kero utau
+Kyou no oyatsu wa ringo
+Onryou nanka kowaku nai
+Shachou ga hige o sotta
+Obaachan no chie bukuro
+Raamen wa kanshoku suru
+Dorobou ga yume ni deta
+Suzume ga chunchun naku
+Daidokoro de tsumamigui
+Ookami otoko no okaasan
+Ninja ga hikkoshi shita
+Se ni hara wa kaerarenai
+Ojiichan no ireba ga nai
+Shukudai o wasuremashita
+Futon ga katte ni ugoita
+Kabutomushi o tsukamaeta
+Machi kara hito ga kieta
+Kyou no oyatsu wa banana
+Okaasan ga oikakete kuru
+Ousama no kenkou shindan
+Gorira no kenkou shindan
+Jinsei yama ari tani ari
+Majo ga otera de koronda
+Imouto ga purin o tabeta
+Kanazuchi o sagashiteiru
+Majo ga sukippu shiteiru
+Korokke wa nomimono desu
+Majo ga rouka de koronda
+Kyou no oyatsu wa tamago
+Oya no kokoro ko shirazu
+Yonaka no umibe de omiai
+Kappa no teinen taishoku
+Manin densha de undoukai
+Umeboshi hitotsu kudasai
+Oni ga byouin de koronda
+Dorobou ga oikakete kuru
+Kappa ni kyuuri o ageyou
+Oni no inu ma ni sentaku
+Yonaka no gakkou de iede
+Tonari no heya ga urusai
+Chuusha no kehai ga suru
+Kyou no unsei wa daikyou
+Kyoutsuu no teki wa haha
+Yuurei mo yachin o harae
+Taijuukei ga kowareteiru
+Oni ga kouen de furareta
+Zangyou nanka kowaku nai
+Majo mo yasai o kitteiru
+Ireba ga katte ni ugoita
+Ookami otoko no asagohan
+Oni ga toire de furareta
+Dorobou nanka kowaku nai
+Ha burashi ga mitsukatta
+Kappu men ni yu o sosogu
+Oni ga tanbo de naiteiru
+Namae o kaite oita no ni
+Miira mo kasa o wasureta
+Kumo wa asa wa korosu na
+Rakkii aitemu wa houchou
+Dorobou no kehai ga suru
+Kaigishitsu de kakurenbo
+Gokiburi ga yume ni deta
+Mezamashi ga naranakatta
+Kappa no sara ga kawaita
+Chizu ga katte ni ugoita
+Kemonomichi ni mayoikomu
+Yonaka no ginkou de iede
+Majo ga zangyou shiteiru
+Yuurei no kenkou shindan
+Uchi no neko ga naiteiru
+Shachou ga ojigi o shita
+Miira no teinen taishoku
+Gaikotsu yori kowai mono
+Kagami ni nanika utsutta
+Kaban ga katte ni ugoita
+Asa okitara dare mo inai
+Doubutsuen de suika wari
+Doubutsuen de mochitsuki
+Kyou no oyatsu wa chiizu
+Renshuu areba urei nashi
+Yakitori hitotsu kudasai
+Oni ga okujou de koronda
+Panda ga kaimono ni itta
+Kyou no oyatsu wa sarada
+Houki ga katte ni ugoita
+Dengen wa haitteimasu ka
+Panda ga kasa o wasureta
+Obaachan ga kami o kitta
+Kyou no bangohan wa nani
+Ase to namida no kesshou
+Beddo no shita o miru na
+Majo ga jinja de koronda
+Kutsushita ga mitsukatta
+Yuurei no kaichuu dentou
+Chikashitsu ni wa iku na
+Kotoshi no fuyu wa samui
+Shimekiri wa nobiru mono
+Kangoshi san wa yasashii
+Okonomiyaki wa betsubara
+Okaasan nanka kowaku nai
+Kyuuketsuki no yorimichi
+Katta yokujitsu ni neage
+Pasokon ga furiizu shita
+Asagao no kansatsu nikki
+Mori no oku de pikunikku
+Oni ga rouka de furareta
+Okonomiyaki ga yonde iru
+Chikashitsu de tachiyomi
+Uchuujin mo kaze o hiita
+Tengu no teinen taishoku
+Ookina momo ga donburako
+Ookami otoko no tanjoubi
+Miira no okaasan wa mamii
+Kagami ga katte ni ugoita
+Shinigami ga yume ni deta
+Yuubinkyoku de tsumamigui
+Oni ga bochi de utatteiru
+Zonbi ni michi o kikareta
+Kyuuketsuki no tsuugakuro
+Kyuuketsuki no gomi dashi
+Kaminari nanka kowaku nai
+Tantei ga hirune shiteiru
+Yuurei ga ocha o nondeiru
+Kubi o nagaku shite matsu
+Itadakimasu o wasurezu ni
+Neko ga kiiboodo ni notta
+Eki no hoomu de puropoozu
+Zonbi ga sentaku shiteiru
+Yonaka no kaisha de omiai
+Oni ga ginkou de naiteiru
+Ha burashi o sagashiteiru
+Shachou no shinkon ryokou
+Hochouki no denchi ga nai
+Otousan wa itsumo neteiru
+Harumaki wa nomimono desu
+Tamanegi wa nomimono desu
+Ha ni aonori ga tsuiteiru
+Oni ga bochi de odotteiru
+Tengu mo kagi o nakushita
+Denchi ga katte ni ugoita
+Kaizoku no kaimono risuto
+Pajama no mama gomi dashi
+Meeru o machigaete okutta
+Gokiburi ga oikakete kuru
+Ushiro ni gaikotsu ga iru
+Hanbaagaa hitotsu kudasai
+Hasami ga katte ni ugoita
+Takoyaki wa nomimono desu
+Kuma yori ningen ga kowai
+Ookami otoko no koromogae
+Oku man chouja ni naritai
+Kappa ga otera de koronda
+Uchuujin nanka kowaku nai
+Okaasan suicchi ga haitta
+Zonbi no hada are taisaku
+Oni ga izakaya de koronda
+Neko no shita wa zarazara
+Byouin no yoru wa shizuka
+Hamusutaa ga dassou shita
+Shippai wa seikou no moto
+Kyou wa haka mairi biyori
+Kyou no oyatsu wa jagaimo
+Jihanki ga otsuri o nonda
+Oya ni misenai tsuushinbo
+Koohii ga nai to ugokenai
+Kyou no oyatsu wa korokke
+Onaji kama no meshi o kuu
+Ashita yarou wa bakayarou
+Zonbi ga kouen de koronda
+Haisha ga kasa o wasureta
+Ninja ga sentaku shiteiru
+Michi no nai yama o aruku
+Boushi ga katte ni ugoita
+Keitai ga katte ni ugoita
+Zoukin ga katte ni ugoita
+Kappa ga rouka de koronda
+Kaibutsu ga te o futteiru
+Kyuuketsuki no wasuremono
+Oni ga ginkou de furareta
+Uchuujin no kehai ga suru
+Chikashitsu de doukyuukai
+Doubutsuen de oyako genka
+Kyuuketsuki no otoshimono
+Ningyou no kami ga nobiru
+Kyou no oyatsu wa tenpura
+Kaichuu dentou o wasureta
+Natsukaze wa baka ga hiku
+Ningen banji saiou ga uma
+Kaminari no kehai ga suru
+Hayaoki wa sanmon no toku
+Haisha ga jidori shiteiru
+Haka kara te ga dete kita
+Karasu no teinen taishoku
+Kaisha de taipingu taikai
+Gyuunyuu wa nomimono desu
+Juunin yoreba ki wa toiro
+Ima yarou to omotta no ni
+Jiyuu kenkyuu ga owaranai
+Izakaya de nagashi soumen
+Kyou no oyatsu wa onigiri
+Tantei ga mado o fuiteiru
+Futon kara ashi o dasu na
+Gakkou de taipingu taikai
+Gaikotsu ga oikakete kuru
+Kappa ga kouen de koronda
+Ushiro ni gokiburi ga iru
+Megane ga katte ni ugoita
+Doubutsuen de hatsu deeto
+Dajare o iu no wa dare ja
+Oni wa soto, fuku wa uchi
+Kyuuketsuki no takaramono
+Omamori ga katte ni ugoita
+Yonaka no toire de daietto
+Zonbi ga tonari ni suwatta
+Shimekiri ga oikakete kuru
+Denki dai o harai wasureta
+Arashi no yoru no dekigoto
+Shimekiri no kehai ga suru
+Kuma ni attara shinda furi
+Ninja ga tanbo de naiteiru
+Ichiban kowai no wa ningen
+Yonaka no okujou de neochi
+Nido aru koto wa sando aru
+Wataru seken ni oni wa nai
+Saigo no bansan wa onigiri
+Hashigo ga katte ni ugoita
+Kyouryuu ga maigo ni natta
+Tade kuu mushi mo sukizuki
+Hichakushin wa mushi shiro
+Kyou no oyatsu wa harumaki
+Eki no hoomu de doukyuukai
+Shinigami ga mukae ni kita
+Ensoku wa ie ni kaeru made
+Shinzou ga kuchi kara deru
+Majo ga jinja de odotteiru
+Kyou no oyatsu wa umeboshi
+Kaichuu dentou ga kowareta
+Kakigoori de atama ga kiin
+Kappa ga densha o matteiru
+Karasu ga tanbo de koronda
+Rimokon ga katte ni ugoita
+Ushiro ni shimekiri ga iru
+Kiite gokuraku mite jigoku
+Manin densha de happyoukai
+Mezametara kan'oke no naka
+Shinigami no kehai ga suru
+Kyouryuu no kenkou shindan
+Okaasan ni wa naisho da yo
+Ojiichan no kaimono risuto
+Yonaka no doukutsu de yoga
+Irasshaimase, nanmei sama?
+Seikaku ni, soshite hayaku
+Buchou no hanashi ga nagai
+Kaichuu dentou o nakushita
+Ninja mo tegami o kaiteiru
+Sore wa sore, kore wa kore
+Zonbi ga toire de furareta
+Oyatsu wa sanbyaku en made
+Getsuyoubi ga yume ni deta
+Shimekiri nanka kowaku nai
+Kyou no oyatsu wa takoyaki
+Getsuyoubi yori kowai mono
+Haisha ga kocchi o miteiru
+Reizouko no purin ga kieta
+Gaikotsu no kenkou shindan
+Kyou no oyatsu wa yakitori
+Karasu ni gomi o arasareta
+Ichiman en satsu shika nai
+Yonaka no gakkou de neochi
+Majo ga daietto o hajimeta
+Rousoku ga katte ni ugoita
+Narabu to osoku naru retsu
+Oni ga kouban de utatteiru
+Kyuuketsuki no natsuyasumi
+Yonaka no tanbo de daietto
+Kyuuketsuki no ryoushuusho
+Kamera ga ofu ni natte nai
+Inshu unten wa zettai dame
+Kinjo no neko ga ibatteiru
+Seite wa koto o shisonjiru
+Yachin ga harawanai yuurei
+Yoru ni kuchibue o fuku na
+Oshiire ga sukoshi aiteiru
+Gaikotsu ga karakara warau
+Uso wa dorobou no hajimari
+Toukyou tokkyo kyoka kyoku
+Hannin wa kono naka ni iru
+Hanbaagaa wa nomimono desu
+Uri uri ga uri uri ni kite
+Makura o takaku shite neru
+Oni ga ginkou de okotteiru
+Kingyo ga kocchi o miteiru
+Satsujinki ga yume ni deta
+Uchuujin no kaimono risuto
+Hyaku en dama ga korogatta
+Gaikotsu wa kaze o hikanai
+Baketsu ga katte ni ugoita
+Ninja ga kushami de bareta
+Hyaku nen no koi mo sameru
+Hannin wa yappari shitsuji
+Mado no soto ni kao ga aru
+Kyou no oyatsu wa tonkatsu
+Ishibashi o tataite wataru
+Sensei ga toire de koronda
+Arau to ame ga furu kuruma
+Shachou no teinen taishoku
+Ude o mae kara ue ni agete
+Kyou no oyatsu wa omuraisu
+Kyonen no koto wa wasureta
+Dare demo ii kara tasukete
+Obake ga tachigui shiteiru
+Kuchi kara saki ni umareta
+Miira no houtai ga hodoketa
+Baka wa shinanakya naoranai
+Tomaru to ashioto mo tomaru
+Majo no suupu wa hen na iro
+Inu ga kutsushita o nusunda
+Kyuuketsuki no kouketsuatsu
+Majo: "Nemui... ato 5 fun."
+Azuketa otoshidama no yukue
+Kabi ga haeta pan ga ugoita
+Rika shitsu no jintai mokei
+Hotoke no kao mo sando made
+Inu mo arukeba bou ni ataru
+Shoumi kigen wa san nen mae
+Arumikan no ue ni aru mikan
+Roku ji ni okiru hazu datta
+Owari yokereba subete yoshi
+Taiyaki wa shippo made anko
+E no naka no hito ga ugoita
+Yume wa aru ga jikan ga nai
+Doryoku wa tokidoki uragiru
+Shinigami mo yuukyuu o toru
+Hajime yokereba owari yoshi
+Zonbi ga retsu ni warikonda
+Myuuto no mama hanashiteita
+Tsukue no shita ni kakurero
+Ichiban kowai no wa okaasan
+Shinjiru mono wa sukuwareru
+Sensei wa toire ja arimasen
+Osanai, kakenai, shaberanai
+Taijuukei wa uso o tsukanai
+Hara no mushi ga osamaranai
+Ohashi wa otsuke shimasu ka
+Miira tori ga miira ni naru
+Kyuuketsuki wa asa ga yowai
+En no shita no chikaramochi
+Warau kado ni wa fuku kitaru
+Kita makura wa engi ga warui
+Pengin: "E? Boku, shinderu?"
+Kakurenbo suru mono yottoide
+Ojiichan, sakki tabeta desho
+Geemu wa ichinichi ichijikan
+Gorira: "E? Boku, shinderu?"
+Sake wa nonde mo nomareru na
+Gochuumon wa okimari desu ka
+Kamakura no naka wa atatakai
+Karasu ga megane o kaketeiru
+Samurai ga rouka de naiteiru
+Shinigami no teinen taishoku
+Yonkai no toire wa tsukau na
+Ichi nan satte mata ichi nan
+Pengin ga sushi o nigitteiru
+Chokin wa nai ga yume wa aru
+Yuurei no shumi wa toorinuke
+Ohime sama no kaimono risuto
+Toranu tanuki no kawazan'you
+Majo no houki wa shaken gire
+Ryouyaku wa kuchi ni nigashi
+Kotatsu wa akuma no hatsumei
+Hayaku utanai to kamareru zo
+Hyakubun wa ikken ni shikazu
+Sen ri no michi mo ippo kara
+Purezen de atama ga masshiro
+Okonomiyaki wa nomimono desu
+Obaasan wa kawa e sentaku ni
+Neguse no mama kaigi ni deta
+Tantei ni wa mukanai seikaku
+Yonaka no kouen de nakanaori
+Yuurei wa kabe o toorinukeru
+Sanzu no kawa no watashichin
+Uchuujin ga sentaku shiteiru
+Kyuuketsuki ga oikakete kuru
+Kappa ga rouka de waratteiru
+Yonaka no ginkou de undoukai
+Kaichuu dentou ga mitsukatta
+Gaikotsu ga rentogen o totta
+Okane wa nai ga genki wa aru
+Obaachan ga arubaito shiteiru
+Samurai ga otera de okotteiru
+Uchuujin: "Nou miso, oomori!"
+Dare mo inai noni koe ga suru
+Gaikotsu ga tachigui shiteiru
+Kumo o tsukamu you na hanashi
+Enma sama ni shita o nukareru
+Shachou ga raamen o tabeteiru
+Tengu ga hakaba de waratteiru
+Gaikotsu ga jinja de furareta
+Shakkuri wa odoroku to tomaru
+Gorira ga reizouko o aketeiru
+Yonaka no hakaba de puropoozu
+Kaizoku no shuushoku katsudou
+Erebeetaa ga kakkai ni tomaru
+Samurai ga amayadori shiteiru
+Robotto ga raamen o tabeteiru
+Yonaka no haikyo de baabekyuu
+Kaizoku ga funayoi de neteiru
+Ohime sama no teinen taishoku
+Yonaka no toire de machiawase
+Kawaii ko ni wa tabi o saseyo
+Kakekomi jousha wa kiken desu
+Airon o keshita ka ki ni naru
+Kinou no teki wa kyou no tomo
+Obake yaku ga honmono ni atta
+Chokin: 0 en. Yume: mugendai!
+Buchou ga gakkou de odotteiru
+Zonbi no obaachan ga furareta
+Gorira ga karee o tsukutteiru
+Kaichuu dentou o sagashiteiru
+Kagi o kaketa ka fuan ni naru
+Yonaka no okujou de bounenkai
+Nokori mono ni wa fuku ga aru
+Shachou ga ginkou de furareta
+Kyuuketsuki no kaimono risuto
+Bentou no nakami ga katayotta
+Zonbi ga izakaya de utatteiru
+Kyou no oyatsu wa okonomiyaki
+Umibe de omiai wa kinshi desu
+Samurai no shuushoku katsudou
+Ojiichan, sore sakki mo kiita
+Kyuuketsuki no kenkou shindan
+Oogoe de iwanakute mo kikoeru
+Ginkou de omiai o shimasen ka
+Miira ga konbini de utatteiru
+Suteta ningyou ga kaette kuru
+Yonaka no bochi de suika wari
+Zonbi ga erebeetaa de koronda
+Inu ga shukudai o tabemashita
+Majo ga houki de soku do ihan
+Jigoku no sata mo kane shidai
+Gata! ...ima, nanika ugoita!?
+Kame no kou yori toshi no kou
+Ichiban kowai no wa shimekiri
+Dorobou no shuushoku katsudou
+Yonaka no rouka de machiawase
+Shinigami ga tsuri o shiteiru
+Robotto ga kouen de okotteiru
+Kyuuketsuki no shinkon ryokou
+Mukashi mukashi aru tokoro ni
+Yasu mono gai no zeni ushinai
+Yonaka no haikyo de pikunikku
+Jimu no kaihi dake haratteiru
+Dorobou ga ginkou de furareta
+Buchou ga ginkou de okotteiru
+Dorobou: "E? Boku, shinderu?"
+Shachou no shuushoku katsudou
+Harapeko no zonbi ga furareta
+Owattara kekkon suru to iu na
+Mimai ni kite kurete arigatou
+Hijou shoku o tabete shimatta
+Yonaka no kawara de kakurenbo
+Robotto no shuushoku katsudou
+Ninja no onaka ga natte bareta
+Kubi no nai kishi ga odotteiru
+Gorira ga konbini de odotteiru
+Kyuuketsuki ga ha o migaiteiru
+Kyuuketsuki no teinen taishoku
+Mochi o nodo ni tsumaraseru na
+Samurai ga natsuyasumi o totta
+Ichiban ii toki ni denchi gire
+Yaru ki wa aru ga okane ga nai
+Tantei ga tanjoubi o iwatteiru
+Obaachan ga futon o hoshiteiru
+Koohii o kiiboodo ni koboshita
+Kasa o motsu to ame wa furanai
+Obaachan ga amayadori shiteiru
+Majo ga kyoushitsu de naiteiru
+Shinzou ga tomaru ka to omotta
+Yonaka no yaneura de bon odori
+Obake ga haikyo de nebou shita
+Zonbi ga kawara de nebou shita
+Kinoko ka takenoko ka de kenka
+Kyouryuu no shuushoku katsudou
+Tabi wa michizure yo wa nasake
+Kaizoku ga kouban de utatteiru
+Yonaka no bochi wa nigiyaka da
+Kouen de hanami wa kinshi desu
+Sentakumono ga ame de zenmetsu
+Aka pajama ao pajama ki pajama
+Ojiisan wa yama e shibakari ni
+Yonaka no umibe de hatsu deeto
+Nou aru taka wa tsume o kakusu
+Kyuuketsuki: "Mou kaeritai..."
+Oni ga bochi de maigo ni natta
+Gaikotsu no shuushoku katsudou
+Zonbi ni natte mo shukkin suru
+Haha no "okoranai kara" wa uso
+Ookami otoko no shinkon ryokou
+Yonaka no sentou de tsumamigui
+Shachou ga kouban de odotteiru
+Ongaku shitsu no piano ga naru
+Sumomo mo momo mo momo no uchi
+Tantei ga toshokan de naiteiru
+Ookami otoko no kaimono risuto
+Akuma ga toshokan de odotteiru
+Samurai mo shukudai o wasureta
+Zonbi ga meishi o sashidashita
+Uchi no inu ga ha o migaiteiru
+Haka ba made motte iku himitsu
+Panda ga toshokan de okotteiru
+Anoyo ni okane wa motte ikenai
+Hima na akuma ga te o futteiru
+Ojiichan no shuushoku katsudou
+Kiiboodo no sukima ni pan kuzu
+Tantei ga sentou de waratteiru
+Yonaka no erebeetaa de nomikai
+Yonaka no toire de kekkonshiki
+Jikan wa aru ga yaru ki ga nai
+Kappa: "Oyasumi, mata rainen!"
+Zonbi ni natte mo kimi ga suki
+Ojiisan to obaasan ga imashita
+Hoshii toki ni kagitte urikire
+Tonari no reji no hou ga hayai
+Obaachan no shuushoku katsudou
+Tantei ga doa o nokku shiteiru
+Miira: "Oyasumi, mata rainen!"
+Kuchi no mawari ni gohan tsubu
+Atama kakushite shiri kakusazu
+Namae o yobarete mo kotaeru na
+Tonari no ojisan ga waratteiru
+Yonaka no doubutsuen de hanami
+Uchuujin ga tanbo de odotteiru
+Bochi de nomikai o shimasen ka
+Gaikotsu no daietto wa kanpeki
+Chikyuu saigo no hi mo shukkin
+Kan'oke ni kataashi o tsukkomu
+Yonaka no tanbo de hatsu deeto
+Kaibutsu no shuushoku katsudou
+Kyouryuu ga shinbun o yondeiru
+Uchuujin no shuushoku katsudou
+Aseranai, awatenai, akiramenai
+Kanpai! ...are, 1 nin ooku nai?
+Chiri mo tsumoreba yama to naru
+Dorobou ga izakaya de utatteiru
+Obake ga haikyo de e o kaiteiru
+Inu no sanpo ni tsurete ikareru
+Kyuuketsuki ga yasai o kitteiru
+Sensei ga kouban de nebou shita
+Rouka de undoukai o shimasen ka
+Shashin ni shiranai hito ga iru
+Gakkou de tsukimi o shimasen ka
+Yonaka no daidokoro de gasshuku
+Yonaka no doukutsu de puropoozu
+Enter kii o tsuyoku tataku hito
+Tengu wa masuku ga tsukerarenai
+Yaneura de neochi o shimasen ka
+Shinigami ga suupaa de naiteiru
+P.S. Ushiro o minai de kudasai.
+Haisha ga bideo tsuuwa shiteiru
+Zonbi no kappuru ga ie o tateta
+Tonari no ojisan ga ie o tateta
+Gasu no moto sen wa shimeta kke
+Nekomata wa shippo ga nihon aru
+Uchi no neko ga kasa o wasureta
+Shinigami ga kotatsu de neteiru
+Zonbi: "Uuu..." Boku: "Ohayou!"
+Haisha ga izakaya de waratteiru
+Obake ga kyaku ni odorokasareta
+Nigete mo onaji basho ni modoru
+Samurai ga katana de pan o kiru
+Niwa ni wa niwa niwatori ga iru
+Zonbi ga karaoke de nebou shita
+Sentou de hanami wa kinshi desu
+Miira ga michi o yuzutte kureta
+Buchou ga kawara de nebou shita
+Rokurokubi no kubi ga karamatta
+Robotto ga hitorigoto o itteiru
+Kagi o motta mama kagi o sagasu
+Hitori de chikashitsu ni iku na
+Ichinichi sanshoku hirune tsuki
+1 nen 2 kumi, zen'in... zonbi!?
+Yonaka no hakubutsukan de omiai
+Nama mugi nama gome nama tamago
+Robotto ga doa o nokku shiteiru
+1, 2, 3... are, hitori ooi zo!?
+Kiiboodo o seou to kata ga koru
+Zonbi yori osoi kaisha no netto
+Gamen o mite utetara ichininmae
+Gaikotsu ga inu ni oikakerareru
+Kappa: "Kyuuri, 1 pon kudasai."
+Izakaya de hirune o shimasen ka
+Hato ga mame deppou o kutta you
+Gaikotsu ga ginkou de okotteiru
+Haisha ga daidokoro de furareta
+Beddo no shita kara tsumetai te
+E!? Uso!? Maji de!? Hontou ni!?
+Kuchisake onna ni wa bekkou ame
+Obaachan no ohagi wa sekai ichi
+Kappa ga sentou de kaze o hiita
+Kaigi wa odoru, saredo susumazu
+Jihanki no shita ni te o nobasu
+Dorobou ga dorobou ni hairareta
+Uchuujin ga karee o tsukutteiru
+Nito o ou mono wa itto o mo ezu
+Uso tsuitara hari senbon nomasu
+Kyouryuu ga yuuenchi de koronda
+Mata onaji hon o katte shimatta
+Tantei ga shakkuri ga tomaranai
+Karada ni warui mono hodo oishii
+Toshi o toru to tsukihi ga hayai
+Tabete sugu neru to ushi ni naru
+Horaa eiga no kuruma wa ugokanai
+Wakai zonbi ga taisou o shiteiru
+Shakkuri ga hyakkai de tomaranai
+Koko de matte to iwarete san nen
+Pasuwaado wa tsukue ni hatte aru
+Obake yori kowai no wa shimekiri
+Samurai: "Oyasumi, mata rainen!"
+Haisha ga yaneura de nebou shita
+Kappa to sumou o totte wa ikenai
+Gaikotsu ga samui to gatagata iu
+Gaikotsu wa hone made aishiteiru
+Banana wa oyatsu ni hairimasu ka
+Yuurei wa kutsu dai ga kakaranai
+Shuuten desu. ...koko wa, doko!?
+Kingyo ni mainichi hanashikakeru
+Warau kado ni wa zonbi mo kitaru
+Zonbi no kachou: "Hara hetta..."
+Kinou no bangohan ga omoidasenai
+Uwaa! De, deta! Ho, honmono da!!
+Neko wa isogashii toki dake kuru
+Hakushon! "Odaiji ni." ...dare!?
+Namae o yobareta ga dare mo inai
+Yonaka no ni ji ni denwa ga naru
+Kii... (doa ga katte ni!) Batan!
+Tsuzuki wa... Web de! (mata ka!)
+Reizouko no oku ni nazo no kobin
+Shinigami ga juusho o machigaeta
+Nakimushi kemushi hasande sutero
+Biniiru gasa ga ie ni juppon aru
+Kaeru pyoko pyoko mi pyoko pyoko
+Yuurei ga rirekisho o motte kita
+Kagami no naka no jibun ga warau
+Otoshidama wa okaasan ga azukaru
+Kyuuketsuki wa ninniku ga nigate
+Hima na akuma: "Mou kaeritai..."
+Majo: "Hihihi!" Neko: "...nyaa."
+Zonbi yori kowai getsuyou no asa
+Neko ni koban, zonbi ni keisanki
+Ue no kai de dareka ga odotteiru
+Kiiboodo ni koohii o nomaseru na
+Sentou de undoukai o shimasen ka
+Noroi no ningyou ga modotte kita
+Hinto: deguchi wa nai. Ganbatte!
+Zonbi no ude ga torete korogatta
+Ie o deta shunkan ni ame ga furu
+Tengu ga hana o doa ni butsuketa
+Uchimachigai wa dare ni demo aru
+Wakai zonbi: "Mada 20 dai desu!"
+Toire no Hanako san wa san banme
+Kyuuketsuki ga haikyo de koronda
+Ushimitsudoki ni kugi o utsu oto
+Ashita wa ashita no kaze ga fuku
+Ookami otoko ga saifu o otoshita
+Zen'in ni henshin shite shimatta
+Shitai wa shitai koto ga dekinai
+Sentaku shitara yuudachi ga kita
+Zonbi ga toire de yoga o shiteiru
+Shinigami yori kowai no wa haisha
+Ookami otoko ga datsumou ni kayou
+Ohaka no naka de, haka nai jinsei
+Obake ga obake yashiki de mayotta
+Tengu ga kouban de seki o yuzutta
+Eko baggu o itsumo ie ni wasureru
+Kaminari ga naru to heso o kakusu
+Gozen 3:33, denwa ga 3 kai natta.
+Samurai ga kouban de e o kaiteiru
+Ue no kai ni wa dare mo inai hazu
+Hakaba no sakura ga ichiban kirei
+Reberu 99 no zonbi ga arawareta!?
+Shawaa de me o tojiru no ga kowai
+Takarakuji wa kawanai to ataranai
+Kabe ni mimi ari shouji ni me ari
+Boku no purin o tabeta no wa dare
+Zonbi 100 tai vs. kiiboodo 1 dai!
+Zonbi no mure ga shingou o mamoru
+Teikyuubi: 13 nichi no kin'youbi.
+Shinigami no meishi wa namae dake
+Sagasu no o yameta toki mitsukaru
+"Mou ippai!" to kyouryuu ga itta.
+Obaachan ga umibe de kaze o hiita
+Kyuuketsuki ga kintore o shiteiru
+Ano hito wa mabataki o shite inai
+Kagami no boku wa te o agete inai
+Ookami otoko ga tonari ni suwatta
+Kyuuketsuki ga jinja de odotteiru
+Ookami otoko wa mangetsu ni hoeru
+Tanbo de mochitsuki o shimasen ka
+Kaibutsu: "Oyasumi, mata rainen!"
+Robotto ga juuden gire de taoreta
+Kasa o wasureta hi ni kagitte ame
+Haibyouin no naasu kooru ga natta
+Wakai zonbi: "Itai! Shita kanda!"
+Uchuujin ga michi o tazunete kita
+E!? Ninja ga kintore o shiteiru!?
+"Zettai ni osu na yo!" - (pochi.)
+Okujou de bon odori o shimasen ka
+Obake ga kouen de ha o migaiteiru
+Yonaka no gakkou de piano ga naru
+Hyaku banme no hanashi wa suru na
+Dai 13 wa: "Zonbi, kaisha ni iku"
+Uchi no neko wa shachou yori erai
+Hito no uwasa mo shichijuugonichi
+"Kowai yo!" to pengin ga sakenda.
+Nakimushi no oni ga koi ni ochita
+Kyou no kaigi wa meeru de yokatta
+Karasu ga boku no kao o oboeteiru
+Osoku utsu to zonbi ga akubi suru
+HP 1, tama 0, zonbi 50... owatta.
+Eigakan de onigokko o shimasen ka
+1 oku en atattara...? Mazu, neru!
+Tereya no yuurei: "Hara hetta..."
+Ka wa naze mimi moto o tobu no ka
+Kyuuketsuki: "Itai! Shita kanda!"
+Toire de tsumamigui o shimasen ka
+"Kaeritai!" to pengin ga sakenda.
+Tsukareta sarariiman ga okotteiru
+Robotto ga yasumitai to iidashita
+Kaidan wa 12 dan. ...13 dan aru!?
+Morijio o neko ga namete shimatta
+Rouka de bounenkai wa kinshi desu
+Yonaka no suupaa de janken taikai
+Guu... (onaka ga natta. Bareta!?)
+Ookami otoko wa nukege no kisetsu
+Chuui! 13 kai no botan wa osu na!
+Tsukareta sarariiman ga utatteiru
+Gaikotsu ga karushiumu o katteiru
+Neko ga dare mo inai rouka ni naku
+Zawa zawa... (mori ga, yondeiru!?)
+"Nigero!" to shinigami ga sakenda.
+Obake ga deru node yachin ga yasui
+Okaasan: "Okoranai kara, iinasai!"
+Yonaka no toire wa naze tooi no ka
+Kyuuketsuki no kounetsuhi wa yasui
+Jigoku no kama no futa mo aku obon
+Zonbi no kachou ga yoga o shiteiru
+Obaachan: "Motto tabe!" (5 kai me)
+Oyayubi wa supeesu kii senmon desu
+Sawatte inai noni terebi ga tsuita
+Okaasan wa naze ka zenbu shitteiru
+Gozen 1 ji, majo: "Koshi ga itai!"
+Rainen no koto o ieba oni ga warau
+Ashita dekiru koto wa kyou yaranai
+Kagami no jibun ga saki ni waratta
+Zonbi no kachou: "Kyuuryou agete!"
+Neta furi o shitara hontou ni neta
+Kaibutsu ga michi o yuzutte kureta
+"Mou muri!" to shinigami ga naita.
+"Mou ippai!" to sensei ga waratta.
+"Okawari!" to panda ga tsubuyaita.
+Gyaa! ...nanda, neko ka. (chigau!)
+Shiranu ga hotoke, shitta ga saigo
+Ojiichan ga kusamushiri o shiteiru
+Samurai ga toire de seki o yuzutta
+Zonbi yori kowai no wa okotta haha
+Hima na akuma ga tachigui shiteiru
+Saigo no ikko wa enryo no katamari
+Kappa ni shirikodama o nukareru zo
+Kyuuketsuki wa kagami ni utsuranai
+Sekai ga owaru hi ni nani o taberu
+Yuurei ni natte kara yoku nemureru
+Sensei: "Koko, tesuto ni deru zo!"
+Ichimai, nimai... are? 10 mai aru!
+Otona ni natte mo chuusha wa kowai
+Oshirase: 4 kai wa arimasen. Ijou!
+Yonaka no kawara de nagashi soumen
+Seikai wa... CM no ato de! (eeh!?)
+Ato go fun to itte ichi jikan neta
+Kaigishitsu de yoga wa kinshi desu
+Hyaku monogatari, 99 wa de yamero!
+Yaneura de biidama ga korogaru oto
+3 kai no toire, 3 banme... "Haai."
+Sensei ga toire de ha o migaiteiru
+"Mou ippai!" to gaikotsu ga naita.
+3, 2, 1, zero! ...nanimo okoranai?
+Enma sama no mae de uso o tsuku na
+Chiri mo tsumoreba souji ga taihen
+Tsugi wa, "Kisaragi" eki... doko!?
+Gaikotsu ga odoru to karakara naru
+Gozen 1 ji, kappa: "Hara hetta..."
+Are? Kagi... kagi... kagi ga nai!!
+"Mou ippai!" to buchou ga waratta.
+Shachou ga erebeetaa de waratteiru
+Sensei o okaasan to yonde shimatta
+Kyuuketsuki: "O gata, arimasu ka?"
+Ookami otoko ga inu ni natsukareta
+Kowai hanashi o suru to yotte kuru
+Q: Yuurei no ashi wa? A: Arimasen!
+Shinjiru mono wa ashi o sukuwareru
+Kutsu o hidari migi gyaku ni haita
+"Mou ippai!" to buchou ga sakenda.
+Miira wa kansou hada ni nayandeiru
+Sentakuki wa kutsushita no meikyuu
+Otera de doukyuukai wa kinshi desu
+Heya bangou 404: "mitsukarimasen".
+Anshou bangou wa 4649 (yoroshiku)!
+"Akeru na!" to kaite aru. ...aketa.
+Hakaba no kakurenbo wa mitsukaranai
+Horaa eiga de saisho ni kieru taipu
+Tanuki ga happa no okane de kaimono
+Kekka: 0 shou, 99 hai... mou ikkai!
+Shashin o toru tabi ni hitori fueru
+Zonbi no kachou: "Yachin ga takai!"
+Senkou no kemuri de kushami ga deta
+Shinrei supotto de keitai ga kengai
+"Nemui!" to wakai zonbi ga waratta.
+Yonaka no konbini ni zonbi no retsu
+Ookami otoko ga mangetsu ni yuukyuu
+Ichinichi juppun de zonbi ni kateru
+Yubi ippon demo hayai hito wa hayai
+"Nigero!" to uchi no neko ga naita.
+Okorimasen kara shoujiki ni iinasai
+Toosuto wa bataa no men kara ochiru
+Hotoke no kao wa sando made desu yo
+Yonaka no raamen wa naze umai no ka
+Seiri ken 444 ban no kata, 4 ban e!
+Ojiichan wa nete nai to iu ga ibiki
+Gozen 0 ji, erebeetaa ga B13 e...!?
+Kagi o sagasu toki ni zonbi ga kuru
+Bentoubako o ichi nen buri ni aketa
+Furimuku to inai, mae o muku to iru
+Zonbi ga erebeetaa de aisatsu shita
+E!? Shachou ga amayadori shiteiru!?
+Hato ga dokanai node boku ga yokeru
+Hima na akuma: "Itai! Shita kanda!"
+Gougai! Gaikotsu ga marason de 1 i!
+Ninja ga kakure sugite wasurerareta
+Yonaka no reizouko wa hikatte mieru
+Shiin... (shizuka sugiru. Ayashii!)
+Mado no soto ni kao, koko wa juukai
+Tsundoku wa hon no hakaba de wa nai
+Meeru 1 ken: "Ima, kimi no ushiro."
+Yuurei ga jidou doa ni mushi sareta
+Sukoa: 999,999 ten! Shin kiroku da!
+Tonari no ojisan ga mado o fuiteiru
+Saigo no ippatsu wa itsumo hazureru
+Hashitte mo deguchi ga chikazukanai
+"Okawari!" to yuurei ga tsubuyaita.
+Majo ga tsubo de karee o nikondeiru
+"Oshii!" to kyuuketsuki ga sakenda.
+Kono kugi wa hikinuki nikui kugi da
+Rusuden ni jibun no koe de tasukete
+Tengu: "Hana ga... doa ni... itai!"
+Gozen 0 ji, akuma: "Koshi ga itai!"
+Zonbi no asagohan wa nou miso shiru
+Kappa ga puuru no kanshiin ni natta
+Jinkou 300 nin, uchi zonbi 299 nin!
+Akuma no sasayaki wa yoru no raamen
+Shiranai bangou kara mainichi denwa
+Shinigami: "Otsugi no kata, douzo!"
+"Oshii!" to wakai zonbi ga waratta.
+E!? Sensei ga takoyaki o yaiteiru!?
+Kutsushita no katahou wa doko e iku
+Atama wa wakaru ga yubi ga ugokanai
+Tama wa ichiban ii toki ni nakunaru
+Karasu ga eigakan de maigo ni natta
+Getsuyou no asa wa zonbi no kimochi
+Yonaka no rouka o nanika ga hashiru
+Majo no ringo wa dare mo uketoranai
+Kutsushita ga itsumo kata hou kieru
+Shinigami ga hanauta de kama o togu
+"Mou ippai!" to obaachan ga waratta.
+Itte wa ikenai namae o itte shimatta
+Misoshiru no nioi de asa ga hajimaru
+Sagashimono wa saigo no basho ni aru
+Nopperabou ni michi o kiite shimatta
+Kyou wa koko made, tsuzuki wa ashita
+Kyuuketsuki ga hiyakedome o nutteiru
+Kono ido o nozoku to nozokikaesareru
+Haikyo no kabe ni atarashii rakugaki
+Kaibutsu ga beddo no shita de neochi
+Majime na dorobou: "Kyuuryou agete!"
+Zonbi ga ochita ude o hirotte kureta
+E!? Samurai ga shukudai o wasureta!?
+Ohaka no osonae o karasu ga matteiru
+Ano kado o magaru to mata onaji kado
+Zonbi ga reigi tadashiku doa o nokku
+Uchimachigaeru to zonbi ga ippo kuru
+Yonde wa ikenai hon o yonde shimatta
+Yuurei ga taijuukei ni notte mo zero
+Gokiburi ga tobu to shitte nemurenai
+Megane o kaketa mama megane o sagasu
+Kusuriyubi wa omotta yori bukiyou da
+Kowai eiga no yoru wa ashi o dasenai
+Kyuuketsuki ga tomato juusu de gaman
+Shoujiki ni ittara yappari okorareta
+Hayaku utsu to zonbi mo kanshin suru
+Buchou: "Chotto ii?" (2 jikan keika)
+E!? Akuma ga kasa o kashite kureta!?
+10, 9, 8... mou ii kai? Maada da yo!
+Mikka mae no bangohan ga omoidasenai
+"Kanpai!" to wakai zonbi ga waratta.
+Obaachan no ame wa poketto de tokeru
+"Kowai yo!" to gorira ga tsubuyaita.
+"Oshii!" to shinigami ga tsubuyaita.
+Ofuda ga hagarete kara heya ga samui
+Poketto no tisshu goto sentaku shita
+"Yatta!" to zonbi no kachou ga itta.
+Zonbi ga osokute matsu hou ga tsurai
+Kokkuri san, kotae wa "Hai"? "Iie"!?
+Chuui: ginkou ni uchuujin ga demasu!
+Kiite wa ikenai kyoku o kuchizusanda
+Kyou dekiru koto wa ashita mo dekiru
+Gaikotsu ni mo hone no oreru shigoto
+Obake wa neboketa hito no mimachigai
+Ichiban kowai oto wa mezamashi dokei
+Akuma: "Koko ni sain o. Hai, owari."
+"Yatta!" to shinigami ga tsubuyaita.
+Ireba ga koppu no naka de waratteiru
+Yasetai to ii nagara okawari o shita
+Keikoku: kono saki, zonbi ni chuui!!
+Nabi: "Mokutekichi wa, hakaba desu."
+Shinigami ni mo noruma ga aru rashii
+Harapeko no zonbi: "Kyuuryou agete!"
+Kyuuketsuki wa asa no kaigi ni denai
+Oshiire kara dareka ga te o futteiru
+Renkyuu no shonichi ni kagitte netsu
+Sokuhou! Zonbi ga shichou ni tousen!
+Tesuto 0 ten!? Namae wa kaita no ni!
+Hita, hita... ashioto ga, 1 tsu ooi!
+Aka makigami ao makigami ki makigami
+I no naka no kawazu taikai o shirazu
+Ano mado ni itsumo onaji hito ga iru
+"Hayaku shite!" to akuma ga waratta.
+Zashiki warashi ga iru ie wa sakaeru
+Nodo moto sugireba atsusa o wasureru
+Nemui kyuuketsuki: "Kyuuryou agete!"
+"Tasukete!" to kyuuketsuki ga naita.
+Hana yori dango, dango yori nou miso
+Hanako san, asobimashou! "...ii yo."
+Kyoufu! Zonbi ga ginkou de naiteiru!
+Shukudai? Aa, inu ga... tabemashita!
+Tenjou no shimi ga mainichi fueteiru
+Yuurei ga terebi kara dete korarenai
+Tonari no ie ni kakoi ga dekita, hee
+Ookami otoko: "Kyou wa... mangetsu!?"
+Shusseki bangou 13 ban wa... kesseki?
+Neru mae no sumaho de yoru ga mijikai
+Arekusa... ja nai, dare!? Ima no koe!
+Toshokan de kimodameshi o shimasen ka
+Karaage ni katte ni remon o kakeru na
+Yomanai hon ga tsukue de yama ni naru
+Shimatta! Saifu, kagi, keitai... nai!
+Obaachan wa itsumo motto tabero to iu
+Teiji no ippun mae ni shigoto ga furu
+Zonbi no kachou ga sushi o nigitteiru
+Pinpon! - (yonaka no 3 ji ni, dare!?)
+Nokori mono ni wa fuku mo kabi mo aru
+8:59, kaisha made ato 5 kiro... muri!
+Q: Zonbi no koubutsu wa? A: Nou miso!
+Gozen 2 ji, gaikotsu: "Hara hetta..."
+Zonbi wa hashiranai to dare ga kimeta
+Keisatsu wa 110 ban, kaji wa 119 ban!
+Jumyou ga san nen chijinda ki ga suru
+Akuma ga yomazu ni keiyakusho ni sain
+Reji bukuro o kotowatte te ga tarinai
+Minoru hodo koube o tareru inaho kana
+Koyubi wa itsumo shigoto o sabotteiru
+"Yachin ga takai!" to tantei ga itta.
+Kyoushitsu de onigokko wa kinshi desu
+Yuutai ridatsu shite sono mama nidone
+"Kiken! Hairu na!" - haitte shimatta.
+Kyaa! - "Sumimasen, zonbi desu ga..."
+Zonbi no kachou: "Daietto wa ashita!"
+Chakushin 44 ken, zenbu "hitsuuchi"!?
+Miira: "Houtai, 500 meetoru kudasai."
+Toshokan de kekkonshiki o shimasen ka
+Kono heya no yuurei mo yachin o harae
+Sokuhou: zonbi no akachan ga koronda!
+Chuui: kagami wa 2 byou ijou miru na.
+Uchuujin ga nattou ni odoroite kaetta
+Taijuu ga 3 kiro zou!? Hakari ga hen!
+Toshi o totta majo: "Kyou wa yasumu!"
+Yuurei na no ni kurai tokoro ga kowai
+Gaikotsu wa inu no iru kouen o sakeru
+Kaibutsu ga beddo no shita de kushami
+Kowai kotoba: "Ato de hanashi ga aru"
+Isogu hi ni kagitte densha ga okureru
+Gozen 1 ji, pengin: "Kyuuryou agete!"
+Zonbi ga mado o kirei ni fuite kureta
+Ashita kara honki dasu to mainichi iu
+Gozen 4:44, tokei ga zenbu tomatta...
+Ichi tasu ichi wa? "Ni!" Hai, chiizu!
+Atatakai to tsumetai o oshimachigaeta
+"Mou ippai!" to wakai zonbi ga naita.
+Yuukyuu o toru to naze ka kaze o hiku
+Denwa ni deru to jibun no koe ga suru
+Kyuuketsuki wa kagami nashi de neguse
+Gaikotsu: "Kata kata." Yaku: "Samui."
+Karee wa futsuka me ga ichiban oishii
+Tonari no hito no kaoiro ga midori da
+Oni ga mame o kowagaru no wa arerugii
+Kyoufu! Zonbi ga rouka de waratteiru!
+Zonbi no obaachan ga kocchi o miteiru
+Buchou ga yaneura de sukippu shiteiru
+"Hayaku shite!" to uchuujin ga naita.
+Miira no houtai wa dokomade mo nobiru
+Hoshou kikan ga kireta totan kowareru
+Machigaeta, mou ichido ochitsuite ute
+Zonbi no akachan ga arubaito shiteiru
+Isogaba maware, zonbi wa massugu kuru
+Kappa ga atama no sara o shokusenki e
+Kyuuketsuki ga kenketsu ni narandeiru
+"Hayaku shite!" to haisha ga waratta.
+"Okawari!" to zonbi ga 3 kai sakenda.
+Shinigami ga bochi de mado o fuiteiru
+Gozen 0 ji, yuurei: "Kyou wa yasumu!"
+Majo ga houki kara soujiki ni norikae
+Nemui kyuuketsuki ga yasai o kitteiru
+Dare mo inai kyoushitsu kara waraigoe
+Gozen 4 ji, gakkou de oni ga furareta.
+Shinigami ga kama o dokoka ni wasureta
+Haison no basutei ni jikokuhyou ga nai
+"Mou muri!" to hima na akuma ga naita.
+Sara ga 1 mai, 2 mai... 1 mai tarinai!
+Kyoufu! Shachou ga otera de odotteiru!
+Shiin to shita mura. Kanban: "Nigero!"
+Yachin 3 man en, tadashi yuurei tsuki!
+Okyakusama wa 666 nin me no raijousha!
+Gozen 1 ji, rouka de panda ga koronda.
+Samurai ga katana o densha ni wasureta
+Chuui: doubutsuen ni yuurei ga demasu!
+Otouto ga seebu deeta ni uwagaki shita
+Gozen 1 ji, kouen de tengu ga koronda.
+Shachou no joudan ni wa toriaezu warau
+Kotoshi no mokuhyou wa kyonen to onaji
+Kyoufu! Pengin ga ginkou de okotteiru!
+Saifu no naka ni wa reshiito shika nai
+Nakimushi no oni: "Daietto wa ashita!"
+Sokuhou: dorobou ga densha o matteiru!
+Kyoufu! Karasu ga kouban de utatteiru!
+Zonbi no mure ni mazatte tsuukin shita
+Toki wa kane nari, demo dochira mo nai
+Akete wa ikenai hako hodo aketaku naru
+Neko ga kiiboodo de nazo no bun o utsu
+Otousan no kutsushita wa heiki ni naru
+Dare mo inai noni buranko ga yureteiru
+Ohitori sama ichi pakku made no tamago
+Akuma ga keiyakusho no ji o machigaeta
+Tsukue no hikidashi kara mirai ga kuru
+Zonbi ni natte kara katakori ga naotta
+Kasa wa densha ni wasureru tame ni aru
+Kiiboodo no moji ga surikirete yomenai
+Suteta ningyou ga makura moto de warau
+Ano hito no kage dake ga te o futteiru
+Miira ga kanpou yaku ni machigaerareta
+Manin densha de kutsu ga katahou kieta
+Nakimushi no oni: "Getsuyou wa kirai!"
+Basu ga bakuhatsu, basu gasu bakuhatsu
+Zonbi no hou ga boku yori kaoiro ga ii
+Kono isu ni suwaru to minna inaku naru
+"Hai, chiizu!" - shashin ni 1 nin ooi.
+Zonbi ga konbini de tachiyomi shiteiru
+"Itadakimasu!" - "Matte, boku wa esa?"
+Yuurei wa erebeetaa no botan ga osenai
+"Penki nuritate" - sawatte shimatta...
+Miira ga toiretto peepaa o kai ni kita
+Ashioto ga onaji hayasa de tsuite kuru
+Nanimo inai yo to itta shunkan ni deru
+Kyoufu! Kaizoku ga kawara de furareta!
+Yuurei ga shashin ni utsurou to hisshi
+Pointo kaado wa arimasu ka to kikareru
+Yatta ka? to iu to kanarazu yatte inai
+Kaeri wa nasu no ushi de yukkuri kaeru
+Gozen 3 ji, tanbo de oni ga okotteiru.
+Ano hashi no ue de furimuite wa ikenai
+Suteta ningyou ga genkan ni modotteiru
+"Kanpai!" to zonbi no kachou ga naita.
+Kagi wa itsumo saigo no poketto ni aru
+Kyuuketsuki ga haisha de kiba o migaku
+Gozen 2 ji, kaisha de oni ga furareta.
+Kyoufu! Akuma ga konbini de utatteiru!
+Rainen no hanashi de oni o warawaseyou
+Akuma yori kowai no wa kaado no seikyuu
+Ohaka no mae de oyatsu o hanbun ko suru
+Shinigami ga tonari no ie to machigaeta
+Mite! Dorobou ga bideo tsuuwa shiteiru!
+Daietto 3 kame: keeki 2 ko (betsubara).
+Hassha shimasu. Kakekomi wa kiken desu!
+Rainen no boku ga kitto ganbatte kureru
+Tonari kara mainichi onaji jikan ni koe
+Gozen 1 ji, byouin de oni ga okotteiru.
+Gozen 4 ji, umibe de pengin ga koronda.
+Nani o shi ni kono heya ni kita n dakke
+Gozen 1 ji, byouin de majo ga furareta.
+Zonbi ga boku no bentou dake motte itta
+Kyoufu! Obaachan ga kaisha de furareta!
+Chuui: haikyo ni wakai zonbi ga demasu!
+Ame no hi ni kagitte sentakumono ga ooi
+Kono kan'oke wa igai to nesugoshi yasui
+Karakasa obake wa ame no hi ni yorokobu
+Kyuuryoubi made ato nannichi ka kazoeru
+Gozen 1 ji, bochi de akuma ga furareta.
+Gozen 1 ji, sentou de panda ga koronda.
+Okitara hiru datta node mou ichido neta
+Kage ga 1 tsu, 2 tsu... boku wa hitori!
+Neko ga kiiboodo de neteiru node yasumi
+Kin'youbi no yoru wa dare ni mo makenai
+Imouto ga boku no aisu ni namae o kaita
+Yuurei no koe ga chiisakute kizukarenai
+Ruuru 1: furimuku na. Ruuru 2: hashire!
+Tsukaretara yasumu, yasundara mata utsu
+Kyoufu! Zonbi ga suupaa de nebou shita!
+Kyoufu! Tengu ga shoutengai de koronda!
+Kyoufu! Majo ga shoutengai de furareta!
+Buchou no "chotto ii?" wa chotto ja nai
+Kyoufu! Majo ga suupaa de e o kaiteiru!
+Jinmenken ni "hottoite kure" to iwareta
+Miira ga sanzennen buri ni nobi o shita
+Daietto chuu da kedo keeki wa betsubara
+Zonbi no kai no kaihi wa nou miso barai
+Kyoufu! Gaikotsu ga eigakan de koronda!
+Kyuuketsuki ga ka ni sasarete okotteiru
+Nabi: "300 m saki, gake desu. Massugu."
+Gozen 4 ji, otera de ninja ga furareta.
+Gozen 1 ji, otera de kappa ga naiteiru.
+Inu wa bou ni, boku wa denchuu ni ataru
+Mochimono: ofuda, shio, kaichuu dentou!
+Kyoufu! Oni ga kaigishitsu de naiteiru!
+Yasai juusu o nonda node kyou wa kenkou
+Kowai yume o mita ga naiyou wa wasureta
+"Zangyou wa iya da!" to ninja ga naita.
+Gozen 2 ji, jinja de panda ga furareta.
+"Okaeri." - dare mo inai hazu na no ni!
+Mezamashi o tomete kara no kioku ga nai
+Tadashiku uteba zonbi wa taoreru, tabun
+Kata no chikara o nuite, yubi wa karuku
+Obake yashiki de obake ni michi o kiita
+Gozen 3 ji, bochi de oni ga waratteiru.
+Yuurei yori kowai no wa kyuuryou meisai
+Haka ga 1 tsu, 2 tsu... 1 tsu fueteru!?
+Obaachan no ie no tokei wa zenbu chigau
+Gozen 3 ji, gakkou de panda ga koronda.
+Gozen 1 ji, kaisha de kappa ga koronda.
+Kyoufu! Oni ga hakaba de koi ni ochita!
+Hakaba no pikunikku wa dare mo okoranai
+Rousoku ga 1 pon, 2 hon... zenbu kieta!
+Ano fumikiri wa dare mo inai no ni naru
+Sanzu no kawa no watashichin wa rokumon
+Kyou no unsei: 12 i, "ushiro ni chuui".
+Hamusutaa no kuruma ga yonaka ni mawaru
+Erebeetaa ga dare mo inai kai de tomaru
+Kono ie ni wa mou hitori iru ki ga suru
+Yonaka no reizouko no mae ni dareka iru
+Kyuuketsuki mo ketsuekigata uranai suki
+E no naka no onna ga mainichi chikazuku
+Nichiyou no yoru wa naze kanashii no ka
+Noroi yori kowai no wa kyuu na saikidou
+Gozen 2 ji, tanbo de obake ga furareta.
+Kyoufu! Panda ga erebeetaa de utatteiru!
+Wara ningyou ni kugi o utsu no wa hanzai
+Inu wa sanpo no hitokoto o kikinogasanai
+Gozen 0 ji, toire de obake ga utatteiru.
+Zannen! Seikai wa "furimuku na" deshita!
+Tsuchinoko o mitsuketara shoukin ga deru
+Gozen 0 ji, rouka de haisha ga furareta.
+Kodomo no koro wa jibun no kage ga kowai
+Gozen 2 ji, kouen de samurai ga koronda.
+Dare mo inai erebeetaa ga manin no buzaa
+Kyoufu! Obaachan ga suupaa de okotteiru!
+Kodomo no koro wa oshiire ga uchuu datta
+Mite wa ikenai to iwareru to mitaku naru
+Uso!? Kyouryuu ga doa o nokku shiteiru!?
+Renkyuu ake no asa wa zonbi to kawaranai
+Gozen 1 ji, gakkou de tantei ga koronda.
+Baito boshuu: obake yaku, jikyuu 900 en.
+Neko wa nani mo nai kabe o jitto miteiru
+Chouchin no akari ga hitotsu zutsu kieru
+Otsuri no kozeni de saifu ga futotte iku
+Kaizoku ga kyuuryou ga yasui to naiteiru
+Gaikotsu wa futoranai ga samusa ni yowai
+Kokkuri san, kokkuri san, okaeri kudasai
+Tonari no ojisan ga yuuenchi de furareta
+Futon o hoshita hi ni kagitte niwaka ame
+Gozen 0 ji, hakaba de panda ga furareta.
+Renshuu wa uso o tsukanai, yubi wa tsuku
+Otousan wa rimokon o hanasanai mama neru
+Gozen 1 ji, kawara de haisha ga koronda.
+Keitai de hanashi nagara keitai o sagasu
+Hakubutsukan de baabekyuu wa kinshi desu
+Yaru ki wa aru ga karada ga tsuite konai
+Eigakan de hitori karaoke wa kinshi desu
+Saru mo ochiru, zonbi mo dansa de korobu
+Yuurei ga sara o kazoete ichimai tarinai
+Yaru ki suicchi ga doko ni mo miataranai
+Majime na dorobou ga shukudai o wasureta
+Nana korobi ya oki, hachi kai me wa neru
+Oshite wa ikenai botan o oshite shimatta
+Uchuujin ni sarawareta ga sugu kaesareta
+Obake yashiki no obake ga jikyuu koushou
+Kiiboodo ga areba zonbi nanka kowaku nai
+Kimodameshi de kowai no wa okotta sensei
+Tantei: "Hannin wa... kono naka ni iru!"
+Mi ni iku to iu yatsu ga saisho ni kieru
+Zonbi datte tama ni wa hitori ni naritai
+Ato de yaru to itte yatta tameshi ga nai
+Eki no hoomu de amayadori wa kinshi desu
+Otona ni nattara piiman ga oishiku natta
+Kiiboodo de tatakau to yubi ga tsukareru
+Oni ga setsubun no hi ni yuukyuu o totta
+Kono tonneru o nukeru to kaerenai rashii
+Zonbi ni kamarete mo kaisha wa yasumenai
+Gozen 2 ji, dareka ga doa o nokku shita.
+Omedetou! 1,000 nin me no giseisha desu!
+Asa no zonbi wa teiketsuatsu de ugokenai
+"Nemui!" to zonbi no kappuru ga sakenda.
+Gozen 2 ji, sensei: "Getsuyou wa kirai!"
+Gozen 1 ji, jinja de tengu ga okotteiru.
+Omamori o hyakko motte mo fuan wa kienai
+Uso mo houben, demo haha ni wa tsuujinai
+Neko wa takai tokoro kara ningen o kanri
+Medamayaki ni nani o kakeru ka de sensou
+Wakai zonbi ga byouin de yoga o shiteiru
+Yubi wa oboeteiru ga atama ga oitsukanai
+Hangaku shiiru o matsu yuugata no suupaa
+Hatarakitakunai ga hatarakanai to kuenai
+Gozen 3 ji, kawara de karasu ga koronda.
+Kyoufu! Tantei ga tanbo de e o kaiteiru!
+Tonari no seki no hito ni wa kage ga nai
+Uchi no inu ga eki no hoomu de okotteiru
+Tadaima 23:59, shimekiri made ato 1 pun!
+Gozen 3 ji, otera de gorira ga naiteiru.
+Terebi: "Sunaarashi" - gozen 3 ji no kao!
+Gozen 1 ji, suupaa de karasu ga furareta.
+Kangei! Zonbi mura e youkoso! (jinkou: 0)
+Okaasan no karee ga sekai de ichiban umai
+"Oshii!" to harapeko no zonbi ga sakenda.
+Yuuenchi de hitori gurashi wa kinshi desu
+"Okawari!" to zonbi no obaachan ga naita.
+Kono machi no zonbi wa minna aisatsu suru
+Obaachan ga eigakan de daietto o hajimeta
+Kaisatsu o dete kara wasuremono ni kizuku
+Ojiichan wa terebi o tsuketa mama neteiru
+Gozen 3 ji, hakaba de ninja ga okotteiru.
+Gaikotsu wa nani o tabete mo zenbu ochiru
+Otousan no dajare de heya ga samuku natta
+Uchi no neko ga terebi o senryou shiteiru
+Chikashitsu wa uchigawa kara shika akanai
+Shiroi shatsu no hi ni kagitte karee udon
+Zonbi ni natta rinjin wa mae yori shizuka
+Kyoufu! Sensei ga byouin de e o kaiteiru!
+Bon odori no wa ni shiranai hito ga fueta
+Tsukareta sarariiman ga arubaito shiteiru
+Mayonaka ni ningyou no muki ga kawatteiru
+Zonbi ga yasai shika tabenai to iidashita
+Shinjin no shinigami ga tonari ni suwatta
+Kono shitsuji wa nihyaku nen hataraiteiru
+Gozen 4 ji, sentou de shachou ga koronda.
+Gozen 1 ji, byouin de karasu ga naiteiru.
+Manin densha de suika wari wa kinshi desu
+Kyou no zonbi wa itsumo yori genki ga nai
+Kyoufu! Dorobou ga kyoushitsu de koronda!
+Tonari no kyaku wa yoku kaki kuu kyaku da
+Gozen 3 ji, ginkou de tantei ga furareta.
+Sokuhou: kaibutsu ga takoyaki o yaiteiru!
+Kono shashin, ushiro no te wa dare no te?
+Shinrei shashin ka to omottara yubi datta
+Kyouryuu ga ikiteitara sanpo ga taihen da
+Yonaka ni kuchibue o fuku to hebi ga deru
+Kubi no nai kishi ga doa o nokku shiteiru
+Kyouryuu ga toshokan de arubaito shiteiru
+Gozen 2 ji, kawara de ninja ga okotteiru.
+Furui yashiki de amayadori wa kinshi desu
+Inu ga boku yori saki ni sofaa de neteiru
+Okubyou na obake ga onigiri o hoobatteiru
+Majime na dorobou ga mado kara nozoiteiru
+Sugu modoru to itta hito wa modotte konai
+Kaimono: nou miso, houtai, rousoku 13 bon
+Yonaka no hakubutsukan de hitori yakiniku
+Furui yashiki de baabekyuu wa kinshi desu
+Gozen 2 ji, haikyo de sensei ga furareta.
+Shizuka ni naru made go fun kakarimashita
+Undou no ato no biiru de zenbu moto doori
+Kyouryuu ga kouban de karee o tsukutteiru
+Majo ga yuubinkyoku de daietto o hajimeta
+Kyouryuu ga yaneura de daietto o hajimeta
+Kyouryuu ga kaseki ni naru no o kotowatta

@@ -126,11 +126,25 @@ disc image. A word pack is a folder under `lang\`; choose one in
 
     language = fr
 
-The French pack has two files. `lang\fr\words.txt` holds about 4,700 French
-words and phrases; each line is one entry, and the game sorts them into its
-dictionaries by difficulty when it starts, so you can add your own lines freely.
+Six packs come with the port:
+
+| `language =` | Language | Notes |
+|---|---|---|
+| `fr` | French | |
+| `es` | Spanish | `ñ` shows as `n`; opening `¿` and `¡` are left out |
+| `de` | German | `ä ö ü ß` show and are typed as `ae oe ue ss` |
+| `it` | Italian | |
+| `pt` | Portuguese | |
+| `ja` | Japanese | romaji, typed on a Latin keyboard (`Arigatou`); the disc's font has no kana |
+
+Each pack has two files. `lang\fr\words.txt` holds about 4,700 words and
+phrases; each line is one entry, and the game sorts them into its dictionaries
+by difficulty when it starts, so you can add your own lines freely.
 `lang\fr\script.txt` holds the quiz and boss lines, in the game's own order.
 Set `language = en` (or delete the line) to go back to the disc's words.
+
+The packs were written for this port and have not been proofread by native
+speakers; corrections are welcome.
 
 Limits, for now: accented letters are typed and shown as the plain letter
 (`École` appears as `Ecole`), because the game's font has no accented glyphs

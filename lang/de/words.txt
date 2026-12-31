@@ -1,0 +1,4774 @@
+# Typing of the Dead - deutsches Wortpaket: die Wörterbücher.
+# Eigene deutsche Wörter und Sätze; das Spiel sortiert sie beim Start nach
+# Schwierigkeit in seine Wörterbücher. Umlaute und Eszett werden als ae, oe,
+# ue und ss angezeigt und getippt, weil die Schrift des Spiels sie nicht kennt.
+# Eigene Zeilen können überall unten ergänzt werden.
+@words
+Da
+Ab
+Wo
+Nu
+Er
+Es
+Zu
+Ur
+Im
+Ja
+Au
+Ei
+Ah
+Reh
+Gen
+Mop
+Oje
+Duo
+Wal
+Gar
+Fan
+Arg
+Wer
+Ihr
+Rar
+Nut
+Axt
+Jet
+Gut
+Job
+Zug
+Eta
+Gnu
+Lot
+Fax
+Sud
+Bei
+Jux
+Tut
+Sie
+Erz
+Hey
+Ton
+Ehe
+Rum
+Eck
+Met
+Von
+Mus
+Art
+Kur
+Mob
+Wut
+Hof
+Lob
+Zeh
+Nee
+Pop
+Nie
+Bar
+Zoo
+Oho
+Ohm
+Web
+Wie
+Hui
+Los
+Gel
+Aua
+Tic
+App
+Rot
+Nix
+Opa
+Pub
+See
+Rio
+Rad
+Sog
+Bum
+Her
+Uhr
+Wen
+Kuh
+Gas
+Mir
+Uni
+Bau
+Klo
+Lid
+Elb
+Gig
+Ulm
+Tor
+Ups
+Fit
+Bad
+Alm
+Ufo
+Was
+Typ
+Bit
+Hut
+Aus
+Uff
+Elf
+Ohr
+Hin
+Oma
+Kai
+Fee
+Uhu
+Vor
+Mit
+Kot
+Amt
+Ort
+Hag
+Hub
+Weg
+Lau
+Hoi
+Tat
+Bob
+Pol
+Pst
+Wok
+Lee
+Tja
+Roh
+Muh
+Ast
+Mix
+Nil
+Bub
+Rau
+Abt
+Lux
+Ein
+Eis
+Ren
+Tag
+Pin
+Zar
+Wau
+Weh
+Nun
+Bon
+Bus
+Mai
+Ulk
+Wow
+Zen
+Rat
+Mal
+Ruf
+Arm
+Top
+Hai
+Mut
+Lok
+Bot
+Dir
+Ass
+Hmm
+Nur
+Sack
+Wahl
+Jazz
+Ball
+Putz
+Graz
+Jena
+Heck
+Heft
+Ziel
+Bock
+Amok
+Satt
+Ufer
+Leid
+Asyl
+Wels
+Saft
+Tofu
+Karg
+Geld
+Anis
+Acht
+Last
+Sole
+Kute
+Wand
+Held
+Mild
+Zahm
+Bahn
+Dorf
+Fast
+Aber
+Saum
+Pate
+Moor
+Lang
+Sand
+Seil
+Kino
+Wirr
+Punk
+Nabe
+Joch
+Froh
+Keil
+Lamm
+Auge
+Lama
+Stau
+Pilz
+Auto
+Matt
+Garn
+Loch
+Muff
+Gabe
+Hohn
+Linz
+Eile
+Poet
+Sohn
+Gaul
+Tier
+Eber
+Wall
+Salz
+Doof
+Kalb
+Gast
+Tanz
+Juni
+Laus
+Meer
+Kult
+Fakt
+Werk
+Herz
+Laut
+Beet
+Gong
+Edel
+Seim
+Mett
+Lore
+Bass
+Papa
+Zehn
+Oden
+Stur
+Taub
+Reis
+Grau
+Mond
+Vase
+Maat
+Fies
+Ahoi
+Nass
+Halb
+Kurz
+Mehr
+Form
+Haft
+Riff
+Zimt
+Yoga
+Floh
+Reim
+Oase
+Kauz
+Opal
+Kuss
+Jung
+Hose
+Lust
+Lump
+Okay
+Trog
+Alge
+Vieh
+Ring
+Hula
+Sofa
+Zwei
+Pfad
+Oder
+Jahr
+Flut
+Mehl
+Fell
+Stab
+Jury
+Gier
+Raub
+Fels
+Herd
+Wald
+Pelz
+Frau
+Hohl
+Moos
+Grab
+Huhn
+Luft
+Herr
+Leib
+Fest
+Orca
+Tram
+Haxe
+Zeug
+Mann
+Hieb
+Rang
+Kahn
+Plan
+Pfui
+Fein
+Zink
+Rohr
+Lola
+Lage
+Gnom
+Rahm
+Lieb
+Warm
+Tabu
+Bach
+Qual
+Amme
+Taxi
+Koma
+Bein
+Zelt
+Hopp
+Pony
+Mord
+Neun
+Haus
+Bald
+Mama
+Bern
+Lift
+Dung
+Teig
+Bank
+Kopf
+Nase
+Ahne
+Leer
+Holz
+Bild
+Rind
+Dieb
+Oper
+Vier
+Harz
+Sumo
+Bise
+Ganz
+Akte
+Ritt
+Omas
+Sinn
+Mief
+Blut
+Klar
+Buch
+Wabe
+Rost
+Echo
+Topf
+Raum
+Bart
+Kahl
+Dame
+Wurm
+Dorn
+Zoll
+Papp
+Bär
+Shop
+Arie
+Clou
+Zaun
+Jagd
+Blau
+Blei
+Teil
+Pfau
+Pech
+Bude
+Puls
+Toll
+Gurt
+Fern
+Affe
+Saat
+Beat
+Hand
+Maul
+Maus
+Baum
+Koje
+Nest
+Boot
+Song
+Korb
+Baby
+Sieg
+Irre
+Witz
+Wade
+Berg
+Gips
+Opas
+Lied
+Vage
+Graf
+Furz
+Hund
+Ruck
+Pils
+Ente
+Wild
+Fett
+Jute
+Nein
+Juhu
+Zorn
+Tank
+Most
+Horn
+Treu
+Zank
+Knie
+Rand
+Noch
+Atem
+Auch
+Senf
+Biss
+Flur
+Stil
+Netz
+Boje
+Hupe
+Haut
+Text
+Kilo
+Reue
+Post
+Eule
+Dort
+Mode
+Wund
+Zopf
+Flau
+Kind
+Elch
+Null
+Zart
+Oben
+Grob
+Spuk
+Sims
+Rock
+Doch
+Rute
+Chef
+Eben
+Film
+Sarg
+Wolf
+Main
+Esel
+Bier
+Hexe
+Peng
+Rune
+Zahn
+Dose
+Fink
+Nudel
+Trank
+Laden
+Hotel
+Vogel
+Draht
+Falle
+Lager
+Schal
+Nonne
+Köln
+Gicht
+Enorm
+Motte
+Fibel
+Echse
+Waise
+Bulle
+Pfeil
+Eifer
+Seide
+Zitat
+Beute
+Rhein
+Strom
+Model
+Markt
+Galle
+Grill
+Stirn
+Sacht
+Madig
+Alter
+Biber
+Rasch
+Bauch
+Alibi
+Bahre
+Stumm
+Leine
+Hager
+Oh je
+Tempo
+Party
+Erbse
+Walze
+Knabe
+Achse
+Deich
+Eisen
+Wucht
+Immer
+Narbe
+Sturz
+Enkel
+Gilde
+Stier
+Alarm
+Altar
+Kunst
+Insel
+Busch
+Hobby
+Regen
+Gasse
+Eisig
+Decke
+Weste
+Agent
+Platz
+Gebet
+Reise
+Brise
+Rübe
+Pumpe
+Pilot
+Block
+Probe
+Schaf
+Robbe
+Kante
+Duell
+Lehre
+Kabel
+Klaue
+Nagen
+Geige
+Troll
+Humor
+Kelle
+Ferse
+Fabel
+Sauer
+Genau
+Trick
+Maler
+Kurve
+Donau
+Nackt
+Rache
+Wette
+Musik
+Heiß
+Zwerg
+Geist
+Wunde
+Wange
+Blase
+Prinz
+Jacke
+Fleck
+Wesen
+Hydra
+Tulpe
+Tirol
+Weide
+Kerze
+Kugel
+Wanze
+Milbe
+Rumpf
+Käse
+Knall
+Assel
+Besen
+Niete
+Rasse
+Ziege
+Miene
+Borke
+Fluss
+Sache
+Segel
+Liter
+Joker
+Tiger
+Tadel
+Keule
+Quark
+Sucht
+Stufe
+Hitze
+Jagen
+Ampel
+Album
+Kegel
+Runde
+Uralt
+Fromm
+Untot
+Silbe
+Durst
+Ruine
+Henne
+Sippe
+Drang
+Emden
+Bluse
+Saite
+Beile
+Otter
+Hecke
+Dusel
+Monat
+Kakao
+Tonne
+Basel
+Panik
+Prunk
+Staub
+Krieg
+Lotse
+Kobra
+Macht
+Clown
+Lende
+Seele
+Mango
+Anruf
+Spore
+Lippe
+Taste
+Krake
+Maske
+Steil
+Ruhig
+Genug
+Lauch
+Knapp
+Stuhl
+Klang
+Elend
+Beere
+Raten
+Eifel
+Vater
+Licht
+Stolz
+Mutig
+Krimi
+Mumie
+Hagel
+Knopf
+Husum
+Couch
+Larve
+Krass
+Salat
+Rinde
+Szene
+Eiter
+Meise
+Feige
+Brust
+Treue
+Punkt
+Flair
+Kehle
+Pfand
+Thron
+Gnade
+Raupe
+Zwirn
+Braut
+Lunge
+Kraut
+Eiche
+Ebene
+Sumpf
+Adern
+Masse
+Torte
+Radio
+Pfahl
+Gotha
+Fegen
+Minze
+Salbe
+Hebel
+Haken
+Welpe
+Demut
+Offen
+Kamin
+Feuer
+Fulda
+Socke
+Kreuz
+Hexer
+Dogge
+Halle
+Pfote
+Pudel
+Bogen
+Still
+Lurch
+Adler
+Beruf
+Forst
+Niere
+Pause
+Stiel
+Laune
+Dachs
+Nadel
+Nelke
+Tinte
+Samen
+Eimer
+Frack
+Dünn
+Woche
+Pferd
+Bauer
+Pokal
+Wolle
+Angel
+Funke
+Lemur
+Seife
+Sahne
+Traum
+Liebe
+Zuviel
+Zimmer
+Weinen
+Allein
+Flegel
+Hameln
+Papier
+Riemen
+Spinat
+Platte
+Freund
+Nummer
+Hirsch
+Neblig
+Distel
+Lawine
+Zinken
+Bissig
+Bleich
+Gitter
+Reiben
+Suchen
+Statue
+Banane
+Ostsee
+Stapel
+Anlass
+Ersatz
+Tippen
+Garten
+Fackel
+Duften
+Teufel
+Possen
+Schuld
+Leblos
+Geheul
+Bandit
+Kiefer
+Winkel
+Möhre
+Backen
+Orakel
+Heiter
+Braten
+Ziegel
+Palast
+Schön
+Dusche
+Gewalt
+Streng
+Stimme
+Sünde
+Rennen
+Unheil
+Keiler
+Vampir
+Radies
+Kreide
+Kumpel
+Strand
+Ärmel
+Henker
+Witzig
+Erfurt
+Dinkel
+Achsel
+Kolben
+Kosten
+Weizen
+Pfeife
+Kanone
+Frosch
+Becher
+Muffig
+Zacken
+Jäger
+Matsch
+Flocke
+Witwer
+Tomate
+Lauern
+Kupfer
+Bissen
+Hacken
+Rektor
+Rechen
+Daumen
+Dackel
+Na gut
+Schirm
+Nelken
+Wolken
+Dämon
+Na und
+Widder
+Quelle
+Qualle
+Schwer
+Landei
+Talent
+Wirbel
+Bunker
+Mütze
+Aktion
+Pranke
+Aufzug
+Bohrer
+Gesang
+Rostig
+Kragen
+Sieger
+Berlin
+Brause
+Dotter
+Radler
+Teller
+Schere
+Dreist
+Kassel
+Zocken
+Munter
+Bohnen
+Wasser
+Gondel
+Pansen
+Grieß
+Husten
+Schlaf
+Fohlen
+Leiche
+Jaulen
+Finden
+Delfin
+Kleben
+Stulle
+Gepard
+Ärger
+Grotte
+Friede
+Wunder
+Kralle
+Horten
+Stange
+Nacken
+Spuken
+Bagger
+Modrig
+Doktor
+Hammer
+Besuch
+Mönch
+Morsch
+Ferkel
+Fliege
+Marmor
+Säbel
+Irrtum
+Singen
+Glocke
+Wanken
+Albern
+Semmel
+Maurer
+Bruder
+Mücke
+Küken
+Schuss
+Frisch
+Regent
+Truppe
+Geduld
+Schild
+Bellen
+Bremen
+Niesen
+Krabbe
+Höhle
+Tunnel
+Montag
+Zeiger
+Schutz
+Bohren
+Treppe
+Auster
+Putzen
+Ostern
+Hering
+Donner
+Scharf
+Bezirk
+Silber
+Schock
+Sülze
+Beginn
+Glatze
+Elster
+Kochen
+Tarnen
+Tasche
+Tanzen
+Rochen
+Sofort
+Krampf
+Buckel
+Granit
+Grauen
+Linsen
+Bitter
+Forsch
+Gelenk
+Erbsen
+Sichel
+Pauken
+Schaum
+Spitze
+Leiter
+Bügel
+Pastor
+Hölle
+Quaste
+Dösen
+Ballon
+Gebell
+Ziehen
+Insekt
+Gefahr
+Eltern
+Lustig
+Handel
+Untier
+Tempel
+Sklave
+Zettel
+Ranzig
+Kammer
+Nähen
+Knecht
+Zirkus
+Hessen
+Salzen
+Bonbon
+Sattel
+Zackig
+Flöte
+Gemein
+Fähre
+Gewand
+Bequem
+Fangen
+Koffer
+Mutter
+Zander
+Schnee
+Geruch
+Winken
+Pilger
+Ahnung
+Storch
+Arbeit
+Pocken
+Absatz
+Pfanne
+Mopsen
+Knoten
+Grusel
+Deckel
+Schrei
+Lappen
+Wüste
+Zombie
+Fabrik
+Tresor
+Faulen
+Kaiser
+Werfen
+Kissen
+Leguan
+Kaktus
+Graben
+Bochum
+Rachen
+Gewinn
+Angeln
+Raunen
+Wiesel
+Mantel
+Lügen
+Raufen
+Bremse
+Falter
+Lachen
+Wunsch
+Sommer
+Giebel
+Ausweg
+Hunger
+Knolle
+Hummer
+Himmel
+Riegel
+Unfall
+Hyäne
+Tragen
+Schach
+Kachel
+Modern
+Hengst
+Käfer
+Brezel
+Balken
+Hocker
+Antrag
+Kleber
+Planet
+Herzog
+Morgen
+Beweis
+Brille
+Hopfen
+Pinsel
+Rakete
+Kapuze
+Archiv
+Speise
+Trauer
+Diener
+Kippen
+Spucke
+Spaten
+Marder
+Nichte
+Krähe
+Nudeln
+Verein
+Punsch
+Becken
+Nachts
+Summen
+Kröte
+Galgen
+Fessel
+Stunde
+Keller
+Gaffen
+Umhang
+Weiher
+Abends
+Brunnen
+Wischen
+Stachel
+Pflaume
+Durstig
+Trommel
+Ausflug
+Flasche
+Heimweg
+Sechser
+Abfluss
+Rücken
+Pfeifen
+Fahrrad
+Schwert
+Bahnhof
+Graupen
+Viertel
+Diamant
+Wispern
+Schweif
+Gerippe
+Schrill
+Dampfer
+Fleisch
+Chirurg
+Schmied
+Ehrlich
+Denkmal
+Wacklig
+Bamberg
+Bucklig
+Kranich
+Pfarrer
+Thymian
+Plunder
+Wackeln
+Beißen
+Kassler
+Joghurt
+Nordsee
+Rempeln
+Absicht
+Rostock
+Klopfen
+Pudding
+Gewürz
+Kanarie
+Würfel
+Ehrgeiz
+Tauchen
+Seemann
+Jungfer
+Strudel
+Flicken
+Matrose
+Rettung
+Gulasch
+Bischof
+Trinken
+Stollen
+Amulett
+Besteck
+Seehund
+Million
+Fischer
+Scholle
+Ächzen
+Habicht
+Schmerz
+Schwein
+Würzen
+Aufgabe
+Strauch
+Brocken
+Abwasch
+Staunen
+Polizei
+Nachbar
+Beifall
+Leipzig
+Purzeln
+Basteln
+Kompott
+Eisbein
+Müller
+Familie
+Naschen
+Bulette
+Bibbern
+Humpeln
+Lügner
+Tochter
+Taucher
+Geifern
+Gestern
+Köhler
+Pfeffer
+Finster
+Niemand
+Tümpel
+Gurgeln
+Drinnen
+Fenchel
+Hundert
+Glotzen
+Zittrig
+Oktober
+Kapelle
+Wischer
+Holzweg
+Schrott
+Kellner
+Zaubern
+Kratzen
+Dresden
+Düster
+Kichern
+Zwiebel
+Löffel
+Bottich
+Schwamm
+Grinsen
+Gedicht
+Hälfte
+Spülen
+Stinkig
+Riechen
+Niemals
+Zeugnis
+Heizung
+Endlich
+Teppich
+Grantig
+Erdnuss
+Wachtel
+Bügeln
+Sachsen
+Halsweh
+Sprotte
+Theater
+Trocken
+Verlies
+Stinken
+Mittags
+Kloster
+Gestank
+Kutteln
+Schrank
+Grieben
+Pinguin
+Gebeine
+Zwinger
+Nur Mut
+Sparsam
+Jammern
+Gorilla
+Pfütze
+Richter
+Elefant
+Verband
+Walross
+Februar
+Kitzeln
+Karotte
+Rätsel
+Sittich
+Bastler
+Halunke
+Pfleger
+Erdloch
+Zaudern
+Kajüte
+Knochen
+Komisch
+Schlapp
+Keuchen
+Muschel
+Reißen
+Murmeln
+Runzlig
+Dichter
+Eisbär
+Oberarm
+Stempel
+Brummen
+Kopflos
+Krämer
+Strumpf
+Fliehen
+Skelett
+Frieren
+Zischen
+Hebamme
+Verwest
+Zwickau
+Später
+Ausrede
+Rührei
+Quatsch
+Räuber
+Vorhang
+Freitag
+Sonntag
+Bussard
+Mangold
+Hüpfen
+Zittern
+Gürtel
+Ach was
+Wildsau
+Gaukler
+Tausend
+Stecken
+Seufzen
+Krapfen
+Bäcker
+Hamburg
+Seebär
+Prahlen
+Wirsing
+Tablett
+Torkeln
+Knochig
+Laterne
+Einhorn
+Tropfen
+Blutbad
+Verhext
+Fluchen
+Schloss
+Appetit
+Buddeln
+Antwort
+Fechten
+Garnele
+Wichtig
+Sammeln
+Karpfen
+Würgen
+Bettler
+Hamster
+Dutzend
+Rotkohl
+Stopfen
+Grütze
+Ahnherr
+Nashorn
+Rüssel
+Krabben
+Schmalz
+Kneifen
+Polster
+Panther
+Gähnen
+Wühlen
+Meckern
+Drossel
+Knödel
+Hofnarr
+Samstag
+Schorle
+Scheune
+Hungrig
+Schrift
+Almosen
+Ohrwurm
+Spiegel
+Stiefel
+Krücke
+Metzger
+Libelle
+Forelle
+Atemzug
+Köchin
+Spargel
+Enkelin
+Meister
+Feldweg
+Schritt
+Giraffe
+Rosskur
+Unkraut
+Pfosten
+Knurren
+Fauchen
+Neugier
+Fenster
+Leuchte
+Roboter
+Zeitung
+Flügel
+Sabbern
+Anstand
+Zürich
+Büffel
+Majoran
+Kratzer
+Weichei
+Kümmel
+Abstand
+Kuckuck
+Zwicken
+Papagei
+Gemüse
+Leopard
+Kürbis
+Dreirad
+Bildnis
+Eintopf
+Abgrund
+Trampel
+Werwolf
+Kirsche
+Seeigel
+Kutsche
+Geschirr
+Schimmel
+Herzlich
+Verliebt
+Eselsohr
+Nirgends
+Toilette
+Festmahl
+Birnbaum
+Erbtante
+Tagedieb
+Rouladen
+Ohrfeige
+Gemetzel
+Abgenagt
+Blutegel
+Schäfer
+Hackbeil
+Fernglas
+Rollmops
+Streusel
+Faultier
+Handtuch
+Hochzeit
+Gastwirt
+Dompteur
+Krokodil
+Niedlich
+Postbote
+Abendrot
+Durchzug
+Glasauge
+Schrippe
+Mahlzeit
+Polizist
+Abschied
+Stricken
+Antilope
+Seilbahn
+Mitesser
+Bettzeug
+Trommeln
+Zauberer
+Hufeisen
+Organist
+Reißaus
+Vollmond
+Struppig
+Maultier
+Geistern
+Bauchweh
+Schnecke
+Plumpsen
+Gasthaus
+Flugzeug
+Peinlich
+Erdbeere
+Endspurt
+Spätzle
+Maulwurf
+Angenagt
+Weckglas
+Faulpelz
+Kraftakt
+Mittwoch
+Begraben
+Salzburg
+Abgekaut
+Konstanz
+Truthahn
+Kämpfen
+Manchmal
+Goldzahn
+Hausflur
+Detektiv
+Schürze
+Stolpern
+Wahnsinn
+Eichhorn
+Freiburg
+Übermut
+Fuhrwerk
+Dirigent
+Paradies
+Saufbold
+München
+Luftikus
+Draußen
+Tierarzt
+Mannheim
+Schwalbe
+Verdacht
+Mettigel
+Nilpferd
+Dreizehn
+Schuster
+Sellerie
+Schwager
+Fußpilz
+Gewissen
+Grübeln
+Kapitän
+Launisch
+Schalter
+Veilchen
+Büffeln
+Gesindel
+Erzfeind
+Sandmann
+Schwefel
+Klapprig
+Bestimmt
+Vagabund
+Träumen
+Gewitter
+Röcheln
+Knuddeln
+Seestern
+Verwesen
+Ratgeber
+Alchemie
+Tretboot
+Tuscheln
+Lindwurm
+Trübsal
+Zottelig
+Blutspur
+Liebling
+Kaugummi
+Bandwurm
+Eierkopf
+Zauberin
+Zerzaust
+Zusammen
+Ellbogen
+Ofenrohr
+Seegurke
+Albtraum
+Hannover
+Herzblut
+Holzbein
+Kabeljau
+Einbruch
+Scheusal
+Schüler
+Blutleer
+Irgendwo
+Tischler
+Drehbuch
+Haustier
+Dezember
+Rutschen
+Fleißig
+Dickicht
+Wilderer
+Witzbold
+Dummkopf
+Forscher
+Rülpsen
+Trödeln
+Bohrturm
+Rotkraut
+Gespenst
+Marzipan
+Krawatte
+Kindisch
+Hornisse
+Schinken
+Dickkopf
+Dienstag
+Pflaster
+Grashalm
+Mausetot
+Überall
+Backofen
+Pfirsich
+Kriechen
+Känguru
+Rucksack
+Rammbock
+Erfinder
+Schatten
+Brüllen
+Holzwurm
+Beispiel
+Schaukel
+Fettnapf
+Malzbier
+Stöhnen
+Holzkopf
+Höflich
+Flattern
+Haarnetz
+Aalsuppe
+Wirrkopf
+Barthaar
+Brotkorb
+Zwilling
+Schaurig
+Kohlrabi
+Bis bald
+Giftpilz
+Zahnarzt
+Berliner
+Teekanne
+Pappnase
+Stammeln
+Plaudern
+Verbeult
+Augsburg
+Nörgeln
+Chemnitz
+Förster
+Hausfrau
+Flunkern
+Anhalter
+Bodensee
+Klettern
+Zweifeln
+Duisburg
+Gruselig
+Aussicht
+Tagebuch
+Hamstern
+Klempner
+Zwieback
+Kuscheln
+Bergwerk
+Zylinder
+Jongleur
+Bierkrug
+Andenken
+Fuchsbau
+Aufstand
+Apfelmus
+Praktisch
+Rhabarber
+Dornbusch
+Rohrspatz
+Waschbär
+Dachrinne
+Badewanne
+Wolldecke
+Zimtstern
+Stralsund
+Ablenkung
+Guten Tag
+Jammertal
+Geländer
+Bestatter
+Kopfsalat
+Zitteraal
+Fischkopf
+Tratschen
+Schleppen
+Spitzbube
+Karlsruhe
+Schmatzen
+Kartoffel
+Flensburg
+Rübezahl
+Nachteule
+Eiszapfen
+Spiegelei
+Heuhaufen
+Flohmarkt
+Labyrinth
+Durchfall
+Maikäfer
+Wegweiser
+Vielfraß
+Schlurfen
+Rinnstein
+Altpapier
+Griesgram
+Schnappen
+Nürnberg
+Stinktier
+Totenkopf
+Sturmflut
+Schicksal
+Prügelnd
+Grabstein
+Nachthemd
+Kehrseite
+Professor
+Feldsalat
+Pforzheim
+Verflucht
+Kuschelig
+Ungeheuer
+Hinterhof
+Blaubeere
+Mohnblume
+Federvieh
+Haferbrei
+Flüstern
+Halskette
+Bleistift
+Pechvogel
+Kirchturm
+Brennholz
+Nebelhorn
+Schnaufen
+Schneider
+Elfenbein
+Milchzahn
+Bandsalat
+Geheimnis
+Eisenbahn
+Verlieren
+Karussell
+Sargnagel
+Jahrmarkt
+Fundgrube
+Schrecken
+Faulenzen
+Vermodert
+Stibitzen
+Schwanken
+Katzenklo
+Regenwurm
+Apfelsaft
+Bruchbude
+Eigenbrot
+Paderborn
+Trinkgeld
+Mistgabel
+Schwester
+Irrgarten
+Hellseher
+Glühwein
+Grünkohl
+Handkäse
+Pantoffel
+Schnupfen
+Fegefeuer
+Lachfalte
+Schimpfen
+Rosenkohl
+Irrenhaus
+Fröhlich
+Schnitzel
+Sterblich
+Schlosser
+Kreischen
+Edelstein
+Nachttopf
+Wirtshaus
+Fleischer
+Kellnerin
+Innsbruck
+Schlitten
+Oldenburg
+Na so was
+Hosenbein
+Goldfisch
+Feuerwehr
+Milchbart
+Angsthase
+Gegenteil
+Handschuh
+Neugierig
+Frühjahr
+Marmelade
+Drahtesel
+Schleimig
+Blindgang
+Kalbshaxe
+Sackgasse
+Schummeln
+Klagelied
+Apotheker
+Zwielicht
+September
+Leseratte
+Nasenbär
+Verstaubt
+Bielefeld
+Angefault
+Trottelig
+Beinbruch
+Planschen
+Knoblauch
+Täuschen
+Mausoleum
+Hausgeist
+Kopf hoch
+Schüssel
+Frühling
+Abenteuer
+Abendbrot
+Schwindel
+Fundbüro
+Schlucken
+Buxtehude
+Blutdruck
+Federbett
+Eierlikör
+Ziegenbart
+Fischsuppe
+Zahnlücke
+Eimerweise
+Dicke Ente
+Sargdeckel
+Abendessen
+Brotkrumen
+Edle Warze
+Blaue Bank
+Rotes Fass
+Kluge Tuba
+Stockfisch
+Alte Gruft
+Tintenfass
+Dumme Gans
+Currywurst
+Brechbohne
+Mülleimer
+Plötzlich
+Mondschein
+Alles Gute
+Milchkanne
+Bestattung
+Wetterhahn
+Grabgesang
+Eierbecher
+Welker Hut
+Radieschen
+Bauchnabel
+Kurze Gans
+Ruhe sanft
+Lagerfeuer
+Brieftaube
+Geburtstag
+Große Oma
+Opferstock
+Rollbraten
+Rosenkranz
+Lokführer
+Pulverfass
+Neuer Wurm
+Himmelbett
+Müde Nase
+Einbrecher
+Ausgrabung
+Gründlich
+Heidelberg
+Grillkohle
+Magere Oma
+Eifersucht
+Verstecken
+Petersilie
+Blumentopf
+Dampfnudel
+Rattenloch
+Windmühle
+Gänsehaut
+Gemütlich
+Laubfrosch
+Volle Hand
+Glühbirne
+Ruhig Blut
+Weißwurst
+Magere Uhr
+Dachlawine
+Schlüssel
+Altes Dach
+Teigtasche
+Vielleicht
+Kurzer Tee
+Schlitzohr
+Pferdefuß
+Brecheisen
+Dünne Uhr
+Beerdigung
+Kaffeesatz
+Ruck, zuck
+Teure Hose
+Alter Turm
+Kluges Mus
+Purzelbaum
+Kesse Maus
+Moorleiche
+Krimskrams
+Schmuggler
+Bandagiert
+Lange Eule
+Handwerker
+Butterbrot
+Sandkasten
+Tannenbaum
+Schimmelig
+Langfinger
+Weinkeller
+Kartenhaus
+Frostbeule
+Alles klar
+Gruselfilm
+Frischling
+Aufgeweckt
+Lesebrille
+Saures Mus
+Lachanfall
+Hageres Ei
+Lattenzaun
+Uralte Fee
+Tanzlehrer
+Kellertür
+Sterntaler
+Zaunkönig
+Notausgang
+Leberkäse
+Sauerkraut
+Doofe Burg
+Quälgeist
+Einsiedler
+Windbeutel
+Hohle Bank
+Viel Spaß
+Neue Gruft
+Fahrlehrer
+Tunichtgut
+Rotes Dorf
+Alter Pilz
+Ausreißer
+Gute Nacht
+Bienenkorb
+Suppenhuhn
+Wasserhahn
+Schlaf gut
+Gelächter
+Neues Fass
+Schlurfend
+Feige Hand
+Altes Hemd
+Feierabend
+Edler Graf
+Hackbraten
+Kirschkern
+Leberwurst
+Ekliges Ei
+Göttingen
+Zuckerguss
+Frikadelle
+Langeweile
+Salzstange
+Kränklich
+Saubere Fee
+Neue Chefin
+Ameisenbär
+Nasses Bein
+Knochenmark
+Kräutertee
+Kettensäge
+Schüchtern
+Saurer Pilz
+Sitzfleisch
+Müde Truhe
+Meerschwein
+Kaltes Hemd
+Welke Gurke
+Gartenzwerg
+Blaue Nacht
+Leiser Rabe
+Braver Hund
+Trauerkloß
+Weiser Mond
+Fieses Hemd
+Waschküche
+Zahme Puppe
+Saures Herz
+Lahmes Lied
+Mitternacht
+Edles Kleid
+Krähenfuß
+Geisterbahn
+Kerzenwachs
+Echter Kopf
+Seiltänzer
+Hohles Lamm
+Leichenhemd
+Spukschloss
+Kluge Insel
+Taubes Hirn
+Nasses Hemd
+Morsche Fee
+Teurer Bart
+Langer Koch
+Graue Rübe
+Übeltäter
+Graue Zecke
+Gassenhauer
+Eitles Beil
+Fliegenpilz
+Teure Torte
+Schlaue Oma
+Zahmes Glas
+Kellerassel
+Nette Ruine
+Graue Nacht
+Untote Tür
+Wurstfinger
+Blöde Hose
+Kaltes Auge
+Meine Güte
+Luftschloss
+Meerrettich
+Mollige Fee
+Bademeister
+Doofes Huhn
+Weiße Bank
+Tauber Baum
+Fußabdruck
+Mondgesicht
+Kopfschmerz
+Lange Nonne
+Kluge Mumie
+Galgenhumor
+Nervensäge
+Heidenangst
+Süße Made
+Edler Clown
+Noble Nacht
+Bienenstich
+Böses Huhn
+Blaue Truhe
+Stechmücke
+Pfannkuchen
+Blauer Wald
+Teufelskerl
+Krähennest
+Stolzes Ohr
+Fischgräte
+Voller Koch
+Knochenmann
+Backpflaume
+Staubsauger
+Weiser Turm
+Dummer Dieb
+Ratloses Ei
+Nobler Ghul
+Pech gehabt
+Kurze Truhe
+Taschentuch
+Spinnennetz
+Eitles Bier
+Graues Auto
+Poltergeist
+Abrissbirne
+Alles Käse
+Schlossherr
+Giftmischer
+Nettes Moor
+Dickes Pony
+Zäher Kuss
+Hin und weg
+So ein Mist
+Glückspilz
+Briefkasten
+Heizkörper
+Nette Gurke
+Toi toi toi
+Waschlappen
+Kegelbruder
+Sumpfgebiet
+Teures Bier
+Trampeltier
+Hohle Mumie
+Böser Wurm
+Nebelkrähe
+Zahme Witwe
+Schnurrbart
+Bleigießer
+Müde Katze
+Beichtstuhl
+Hühnerauge
+Zwangsjacke
+Armleuchter
+Kesses Auge
+Kerzenlicht
+Saurer Wald
+Nadelkissen
+Spaßbremse
+Böses Glas
+Freches Mus
+Saures Boot
+Kichererbse
+Giftige Kuh
+Magenbitter
+Alleskleber
+Tauber Koch
+Viel Glück
+Freche Gruft
+Scharfe Nase
+Weiser Salat
+Leerer Traum
+Scheuer Yeti
+Bucklige Uhr
+Fleischklops
+Böser Clown
+Gierige Tuba
+Üble Brille
+Fiese Krähe
+Untoter Kuss
+Fieser Blitz
+Jammerlappen
+Lieber Apfel
+Tanzende Uhr
+Kronleuchter
+Stinkstiefel
+Eitler Zwerg
+Lockeres Tor
+Untote Katze
+Kräuterhexe
+Rumpelkammer
+Feiger Pirat
+Haarbüschel
+Übler Baron
+Kleiderhaken
+Welke Chefin
+Morgengrauen
+Tapsige Maus
+Scheue Zunge
+Krumme Ruine
+Nasser Sturm
+Fauler Brief
+Bauchlandung
+Freche Torte
+Oma und Glas
+Morsche Tür
+Nettes Kreuz
+Schiefe Hose
+Pfandflasche
+Aschenputtel
+Gelbe Wirtin
+Hirngespinst
+Totengräber
+Froschkönig
+Staubige Oma
+Nobles Kreuz
+Suppenkasper
+Blaue Qualle
+Stolperstein
+Achselzucken
+Weiser Bauer
+Wilde Qualle
+Frommer Fuß
+Echtes Kleid
+Fieses Genie
+Ratloser Tee
+Eklige Wiese
+Ohrenschmaus
+Rotes Wasser
+Bärenhunger
+Stubenhocker
+Leises Laken
+Dicke Kröte
+Dünnes Dach
+Eklige Orgel
+Apfelstrudel
+Leckere Bank
+Eitler Sumpf
+Kein Ausgang
+Leerer Teddy
+Magenknurren
+Wetterfrosch
+Gummistiefel
+Aschenbecher
+Wasserleiche
+Rosiges Auto
+Übler Stuhl
+Traumtänzer
+Krumme Nacht
+Schlafmütze
+Lahme Hummel
+Feige Leiche
+Träger Dieb
+Kratzbürste
+Kalte Glocke
+Großer Bart
+Hohler Schuh
+Untoter Wirt
+Dicker Zwerg
+Leeres Kleid
+Rote Forelle
+Katzenjammer
+Lockerer Tee
+Kammerdiener
+Hustenanfall
+Wurmfortsatz
+Feiger Bauer
+Ahnengalerie
+Donnerbalken
+Braver Salat
+Ausgebleicht
+Scheue Hecke
+Bittere Made
+Tausendsassa
+Kurze Höhle
+Langes Kissen
+Zappelphilipp
+Leise Laterne
+Einsame Orgel
+Lahmes Wasser
+Dicke Pfütze
+Leises Zimmer
+Modrige Socke
+Verschrumpelt
+Scheue Leiter
+Urgroßmutter
+Blöder Teddy
+Fettiges Auto
+Falsche Biene
+Bohneneintopf
+Klabautermann
+Voller Finger
+Hund und Bier
+Rostige Nudel
+Graue Forelle
+Dumm gelaufen
+Heisere Witwe
+Rosiger Geist
+Stolzer Onkel
+Bitterer Fuß
+Dieb und Beil
+Panierte Made
+Brummschädel
+Zungenbrecher
+Heulendes Ohr
+Lumpensammler
+Eiserne Hecke
+Grüner Baron
+Dummes Gebiss
+Gelber Kaffee
+Fettige Insel
+Scharfer Mond
+Echter König
+Eintritt frei
+Dünne Krähe
+Wildes Küken
+Weißes Laken
+Nobler Kaffee
+Dorfältester
+Dreikäsehoch
+Doofer Lehrer
+Wilder Butler
+Lockeres Bett
+Heisere Nonne
+Eiserner Kopf
+Pi mal Daumen
+Guten Appetit
+Braves Wasser
+Alles paletti
+Quietscheente
+Zähes Gebiss
+Volle Pfütze
+Bitterer Sarg
+Ratlose Wiese
+Fettiges Moor
+Bissige Mumie
+Hühnerbrühe
+Nobler Mantel
+Fauler Zombie
+Leise Giraffe
+Nachtwächter
+Schwarzes Tor
+Burgfräulein
+Zähes Kissen
+Roter Metzger
+Eis mit Honig
+Drehorgelmann
+Leichtmatrose
+Uraltes Genie
+Bratkartoffel
+Wackelpudding
+Weiser Kessel
+Trockener Tee
+Unglücksrabe
+Scheuer Sumpf
+Welker Kessel
+Nachtgespenst
+Grabinschrift
+Krummer Schuh
+Schattenreich
+Schiefes Beil
+Hinz und Kunz
+Pantoffelheld
+Zahn und Bart
+Netter Mönch
+Stolzes Genie
+Muffiges Dorf
+Bissige Biene
+Rosiger Blitz
+Vogelscheuche
+Schwein gehabt
+Rostige Leiter
+Verliebtes Mus
+Düsteres Bett
+Einsame Treppe
+Tipp schneller
+Lockerer Abend
+Klebrige Wiese
+Verhexte Puppe
+Heulender Zahn
+Taube Königin
+Eiskaltes Herz
+Senf dazugeben
+Munterer Teddy
+Sturm und Graf
+Stachelschwein
+Alles im Eimer
+Eitle Lehrerin
+Hirn und Abend
+Glühwürmchen
+Bitte lächeln
+Ach du Schreck
+Doofer Pinguin
+Wütender Zahn
+Verbeulte Hose
+Blasenpflaster
+Singender Arzt
+Mauerblümchen
+Gruselkabinett
+Knuspriges Tor
+Gute Besserung
+Hart wie Stahl
+Goldene Hummel
+Zahmer Hofnarr
+Schüttelfrost
+Kopfloser Wirt
+Bleicher Salat
+Fix und fertig
+Nicht hinsehen
+Leichenschmaus
+Hans im Glück
+Einbalsamieren
+Kalter Bäcker
+Vorsicht Stufe
+Klebriger Bart
+Suppe mit Zimt
+Halbtoter Zahn
+Müde Schnecke
+Doofer Eintopf
+Klipp und klar
+Kreuz und quer
+Zahmer Pfarrer
+Eiskalter Rabe
+Modrige Leiter
+Falsche Wirtin
+Wütendes Glas
+Goldenes Pferd
+Tanzender Sarg
+Namenlose Gans
+Außer Betrieb
+Kleiderschrank
+Nasser Kürbis
+Singende Geige
+Kellergewölbe
+Daumenschraube
+Finsterer Ghul
+Leerer Brunnen
+Frecher Lehrer
+Baum und Truhe
+Bleicher Traum
+Nichts wie weg
+Karnevalsprinz
+Steinalte Burg
+Harmloses Hirn
+Liebes Dreirad
+Harmlose Witwe
+Verlorene Burg
+Tauber Karpfen
+Morsche Treppe
+Kalte Schnauze
+Kopf einziehen
+Gesichtskrampf
+Prost Mahlzeit
+Lockeres Genie
+Lauwarmes Beil
+Feuerschlucker
+Volles Gerippe
+Wütende Zunge
+Dick und dünn
+Finsteres Hirn
+Dummes Verlies
+Edles Akkordeon
+Falscher Dackel
+Fliegenklatsche
+Stinkende Zunge
+Vorsicht bissig
+Süßes Dreirad
+Zimmer und Rabe
+Alles in Butter
+Schauermärchen
+Schützenkönig
+Nur für Untote
+Struppiger Pilz
+Verstaubter Hut
+Einsamer Hering
+Kichernder Wald
+Wackelndes Bett
+Niere mit Käse
+Blöder Pinguin
+Struppiges Lamm
+Mürrische Hand
+Humpelndes Loch
+Rostiger König
+Scharf wie Senf
+Chefin und Auto
+Brave Kartoffel
+Hagerer Knödel
+Wildes Märchen
+Das Pony in Not
+Munterer Kuchen
+Uralter Toaster
+Vermoderte Nase
+Frischer Kuchen
+Gläsernes Pony
+Bissiger Koffer
+Verliebter Kuss
+Gruseliges Pony
+Blöder Knochen
+Karpfen und Tee
+Ohren mit Honig
+Leichenwäscher
+Giftige Pfütze
+Ratloser Henker
+Vergrabene Tür
+Fieses Gewitter
+Hexe und Montag
+Kessel und Fuß
+Dunkler Pinguin
+Großer Tümpel
+Humpelndes Brot
+Uralter Werwolf
+Verwirrter Bart
+Humpelnder Koch
+Zehen mit Essig
+Auf Wiedersehen
+Suppe und Tante
+Grantige Glatze
+Tödlicher Rabe
+Namenloser Turm
+Namenlose Zecke
+Welkes Krokodil
+Tropfende Gurke
+Finger mit Senf
+Falscher Mantel
+Durstige Mütze
+Blöder Spiegel
+Zitterndes Bett
+Zunge mit Honig
+Fass und Frosch
+Liebe Kartoffel
+Gruseliger Wurm
+Feige Kartoffel
+Namenloses Auto
+Süßes Fahrrad
+Heulender Clown
+Klebrige Höhle
+Gieriger Donner
+Schreckschraube
+Verlorenes Pony
+Verbeultes Herz
+Glocke und Bein
+Leeres Nilpferd
+Wasser und Brot
+Verlorenes Bier
+Gebrauchtes Tor
+Tapfere Baronin
+Leierkastenmann
+Frech wie Oskar
+Knochiger Teddy
+Struppiger Hund
+Verwirrte Ziege
+Genie und Kamel
+Ruhe in Frieden
+Halsbandsittich
+Schlossgespenst
+Humpelnde Nudel
+Kicherndes Echo
+Burg und Hering
+Schwer wie Blei
+Giftiger Kobold
+Singendes Kamel
+Modriger Tümpel
+Zehen mit Spinat
+Glitschige Puppe
+Verstaubtes Sofa
+Zahnlose Ärztin
+Die Hose rutscht
+Straßenmusikant
+Tapsiger Pinguin
+Vergessenes Herz
+Die Wiese in Not
+Zerstreutes Glas
+Hirn mit Pfeffer
+Hirn mit Rotkohl
+Leiter und Katze
+Schleimige Nudel
+Blasses Gespenst
+Verbeulter Bauer
+Augen mit Spinat
+Ich bin ganz Ohr
+Neue Mitternacht
+Tropfende Spinne
+Weich wie Butter
+Kurz und knackig
+Eintopf mit Dill
+Clown und Kuchen
+Schornsteinfeger
+Zotteliger Geist
+Grinsende Spinne
+Puppe und Mönch
+Munteres Denkmal
+Kesses Fräulein
+Der Pilz mit Hut
+Klavier und Ghul
+Praline und Tür
+Eule und Hamster
+Zehn eitle Hexen
+Der Hund mit Hut
+Stolzer Albtraum
+Frittierte Insel
+Finger mit Honig
+Kesse Prinzessin
+Hölzerner Zwerg
+Steinaltes Kreuz
+Untotes Gewitter
+Finger mit Speck
+Trockener Hering
+Bleiche Teekanne
+Schwertschlucker
+Verschnupftes Ei
+Eiskalter Drache
+Gefrorene Hummel
+Auf Holz klopfen
+Stinkende Brezel
+Zehn weise Hexen
+Milz mit Kümmel
+Launische Treppe
+Beleidigte Torte
+Bleiches Fahrrad
+Ins Gras beißen
+Goldener Pfarrer
+Silberne Zwiebel
+Über alle Berge
+Suppe mit Butter
+Lamm und Kürbis
+Schiefer Schnaps
+Hungriger Lehrer
+Lahme Gießkanne
+Tropfsteinhöhle
+Verfluchtes Hirn
+Gelbe Leberwurst
+Null und nichtig
+Ekliges Krokodil
+Großes Kotelett
+Hohles Hexenhaus
+Vier kurze Eimer
+Schrebergärtner
+Böse Bratpfanne
+Lahmes Kaninchen
+Glitschige Insel
+Höfliches Kamel
+Arm, aber sauber
+Suppe mit Bohnen
+Laterne und Moor
+Stolze Sackgasse
+Ohren mit Bohnen
+Sülze mit Speck
+Marinierte Warze
+Stammtischbruder
+Liebe Schubkarre
+Harmlose Kapelle
+Kutteln mit Mayo
+Sabbernde Wirtin
+Gläserne Chefin
+Munterer Knödel
+Versalzenes Auge
+Wiese und Vampir
+Der Kopf wackelt
+Gelber Fahrstuhl
+Alt, aber bissig
+Verstaubtes Haus
+Einsames Kloster
+Rosige Kartoffel
+Herrenloses Brot
+Herrenloser Kopf
+Kaninchenzüchter
+Niere mit Kümmel
+Ranziger Zahnarzt
+Krumme Schubkarre
+Düsteres Klavier
+Du bist mir einer
+Großer Fernseher
+Drei graue Socken
+Wütender Tümpel
+Schwein und Witwe
+Das Pferd mit Hut
+Brücke und Rübe
+Glatt wie ein Aal
+Mit Mann und Maus
+Niesendes Rätsel
+Augen mit Rotkohl
+Spätzle mit Dill
+Elf volle Kröten
+Fröhlicher Blitz
+Verlorener Mönch
+Die Hexe mit Biss
+Zerstreute Tasche
+Grinsendes Küken
+Unheimliches Loch
+Trauriges Schwein
+Knochiges Skelett
+Ärztin und Insel
+Das ist mir Wurst
+Vergessene Leiter
+Metzger und Pirat
+Krethi und Plethi
+Silberne Lehrerin
+Einen Kater haben
+Zotteliger Keller
+Das Dach im Nebel
+Drei nasse Gänse
+Schmatzender Wurm
+Pony und Märchen
+Struppige Straße
+Höfliches Gebiss
+Mir fehlt ein Ohr
+Das Auge isst mit
+Schauriger Mönch
+Frisch gestrichen
+Mantel und Glatze
+Zwieback mit Senf
+Ekliges Testament
+Mit Sack und Pack
+Betreten verboten
+Schusseliger Yeti
+Schwarzes Skelett
+Schusseliger Mond
+Mond und Albtraum
+Unheimlicher Baum
+Gebrauchter Nebel
+Hier ruht niemand
+Mit Ach und Krach
+Bissige Bratwurst
+Zwei fromme Augen
+Der Schuh drückt
+Höfliche Gräfin
+Sauberes Kotelett
+Weißes Geheimnis
+Vier feige Finger
+Trockener Schrank
+Braut und Schnaps
+Heute geschlossen
+Steinalte Giraffe
+Niesender Hofnarr
+Geklautes Kloster
+Trockener Knödel
+Gestohlener Abend
+Zitternder König
+Wütendes Skelett
+Rostige Nachbarin
+Wilde Kuckucksuhr
+Lass das Licht an
+Zahnloses Fenster
+Gruseliges Wasser
+Hier ist was faul
+Eiskalter Werwolf
+Gestohlener Stuhl
+Es klopft im Sarg
+Leuchtturmwärter
+Hölzerne Straße
+Hölzerne Gräfin
+Schläfriger Kuss
+Hölzerner Kobold
+Finsterer Metzger
+Dunkles Hexenhaus
+Struppige Laterne
+Gelbe Mitternacht
+Staubiger Friseur
+Düsteres Rätsel
+Schmatzendes Beil
+Leckerer Kalender
+Launischer Schrei
+Leber mit Pfeffer
+Kuchen geht immer
+Goldenes Märchen
+Rostiger Postbote
+Verliebte Praline
+Schläfriges Lamm
+Keller und Henker
+Knochen mit Sahne
+Stur wie ein Esel
+Spätzle mit Mayo
+Ranziges Tagebuch
+Schleimige Qualle
+Grinsender Donner
+Niesendes Klavier
+Hut und Dachboden
+Schrumpelige Tür
+Zahnarzt und Sofa
+Einen Vogel haben
+Hölzerner Teppich
+Haxe mit Streuseln
+Gestohlener Kuchen
+Eingelegte Laterne
+Üble Schildkröte
+Die Kuh hat Hunger
+Nachbar und Ritter
+Modriges Fräulein
+Ab durch die Mitte
+Der Kuss auf Toast
+Knödel und Tasche
+Munteres Testament
+Bleich wie der Tod
+Milz mit Lebertran
+Den Kopf verlieren
+Hokuspokus Fidibus
+Scharfes Geheimnis
+Zitternder Nachbar
+Das ist der Hammer
+Ratlose Zahnlücke
+Der Zwerg am Stiel
+Lauwarmer Postbote
+Acht grüne Warzen
+Schrumpelige Gurke
+Pudding mit Bohnen
+Wo ist der Ausgang
+Eiserner Grabstein
+Kuchen mit Rotkohl
+Mein Name ist Hase
+Klebriges Nilpferd
+Verfluchter Donner
+Humpelnder Werwolf
+Kesser Hausmeister
+Nasses Spukschloss
+Vergessliche Ziege
+Dummes Spukschloss
+Hals und Beinbruch
+Tipp um dein Leben
+Hummeln im Hintern
+Lauf um dein Leben
+Knödel mit Gurken
+Der Tee am Abgrund
+Forsches Stinktier
+Alt wie Methusalem
+Das Fass im Glück
+Briefmarkensammler
+Da steppt der Bär
+Fröhliches Küken
+Kotelett und Ziege
+Schüchterner Zahn
+Mit Kind und Kegel
+Milz mit Marmelade
+Kichernder Fischer
+Hummel und Nashorn
+Drei blaue Kröten
+Rund wie ein Kloß
+Die Sau rauslassen
+Müdes Taschentuch
+Augen zu und durch
+Zwiebel und Brezel
+Zehen mit Knödeln
+Sabberndes Fenster
+Lustige Schubkarre
+Einen Zahn zulegen
+Bleib mir vom Leib
+Braten und Köchin
+Harmlose Bratwurst
+Höflicher Brunnen
+Silberner Friedhof
+Sauer macht lustig
+Hungriger Rollmops
+Den Geist aufgeben
+Düstere Sackgasse
+Vergessene Pfütze
+Kaninchen und Grab
+Stolz wie ein Pfau
+Bratwurst mit Senf
+Mach das Licht aus
+Rührei mit Butter
+Gestohlener Koffer
+Unter aller Kanone
+Blass wie die Wand
+Pudding mit Butter
+Einmal ist keinmal
+Gebratener Pudding
+Schrumpeliges Boot
+Scharfe Schubkarre
+Bin gleich zurück
+Gießkanne und Uhr
+Verliebte Schürze
+Vermoderter Kuchen
+Der Zahn muss raus
+Es spukt im Keller
+Wirtshaus und Turm
+Müde wie ein Hund
+Die Puppe mit Biss
+Still wie ein Grab
+Glück im Unglück
+Denkmal und Wunder
+Klein, aber gemein
+Keine Fee ohne Buch
+Die Kuh des Grauens
+Handkäse mit Musik
+Die Daumen drücken
+Bitte nicht stören
+Elf blöde Skelette
+Leberkäse mit Mayo
+Einen Korb bekommen
+Acht lustige Torten
+Herrenloser Metzger
+Augen mit Knoblauch
+Hoppe, hoppe Reiter
+Mit Haut und Haaren
+Ohren mit Knoblauch
+Acht muffige Butler
+Bei Nacht und Nebel
+Sieben weise Ratten
+Verschwundene Gruft
+Forelle und Verlies
+Acht eiskalte Raben
+Giftiges Sauerkraut
+Durstiger Dachboden
+Lustiger Schlüssel
+Krummer Staubsauger
+Der Käse lebt noch
+Sabbernder Friedhof
+Kurz und schmerzlos
+Verschwundenes Sofa
+Beleidigter Metzger
+Schnarchendes Kamel
+Komme gleich wieder
+Der Bart auf Urlaub
+Drunter und drüber
+Der Sturm auf Probe
+Rührei mit Rotkohl
+Zwei modrige Mumien
+Zerstreutes Skelett
+Regenschirm und Kuh
+Mein lieber Scholli
+Wir haben den Salat
+Bohnen in den Ohren
+Die Ente hat Hunger
+Bratwurst mit Sahne
+Ein Auge zudrücken
+Rette sich wer kann
+Neun weiße Knödel
+Gulasch mit Ketchup
+Putzfrau und Höhle
+Das Schaf im Glück
+Vier halbtote Eulen
+Die Ärztin mit Hut
+Steinaltes Gespenst
+Gefrorener Schatten
+Vergessene Perücke
+Kein Fass ohne Brot
+Krokodil und Gebiss
+Die Zunge ohne Kopf
+Moorwasser mit Mayo
+Die Ruine auf Toast
+Schnitzel mit Käse
+Aus der Haut fahren
+Bis auf die Knochen
+Fettiges Sauerkraut
+Liebe Vogelscheuche
+Gebrauchtes Gulasch
+Das Bein auf Urlaub
+Sechs durstige Igel
+Zwei blaue Skelette
+Darf ich mal kosten
+Alles für die Katz
+Vier fettige Nonnen
+Der Pilz auf Urlaub
+Schielender Schrank
+Fünf teure Brezeln
+Bäuerin und Zombie
+Beleidigte Perücke
+Acht tanzende Eulen
+Schrumpelige Chefin
+Acht faule Pralinen
+Zwölf leise Clowns
+Qualle und Schürze
+Verfluchter Kürbis
+Schiff und Gespenst
+Bratwurst mit Käse
+Düsteres Schnitzel
+Sieben lange Clowns
+Schneemann und Dorf
+Bett und Prinzessin
+Pudding mit Kümmel
+Den Löffel abgeben
+Verfluchter Toaster
+Verschnupfter Kater
+Backe, backe Kuchen
+Schleimiges Gulasch
+Milz mit Kartoffeln
+Tausend brave Onkel
+Du siehst blass aus
+Stumm wie ein Fisch
+Die Kuh kocht Suppe
+Silberne Gießkanne
+Zehn schlaue Ritter
+Bleicher Schneemann
+Durch Mark und Bein
+Die Wolke des Todes
+Halbtotes Akkordeon
+Die Wirtin im Nebel
+Niesender Fahrstuhl
+Mahlzeit allerseits
+Die Uhr mit Zahnweh
+Ende gut, alles gut
+Zwieback mit Zucker
+Vornehmes Nachthemd
+Zerstreutes Schwein
+Steif wie ein Brett
+Gläsernes Kotelett
+Der Käse auf Toast
+Kein Mond ohne Pilz
+Beleidigter Karpfen
+Schatten und Jäger
+Zwölf faule Köche
+Trommel und Pudding
+Verschimmelte Geige
+Rosiger Gartenzwerg
+Der Schuh ohne Hose
+Der Zahnarzt in Not
+Der König am Stiel
+Auf Teufel komm raus
+Extrawurst gefällig
+Tausend neue Geister
+Kutteln mit Knödeln
+Eintopf und Perücke
+Klar wie Kloßbrühe
+Kein Baum ohne Sense
+Besser spät als tot
+Der Hund auf Abwegen
+Matschiges Nachthemd
+Buckliger Schlüssel
+Fliegendes Nachthemd
+Der Turm mit Zahnweh
+Elf gruselige Kessel
+Schielende Nachbarin
+Zwei panierte Socken
+Zwei singende Warzen
+Es regnet Bindfäden
+Die Blutwurst in Not
+Schlau wie ein Fuchs
+Das Bett auf Abwegen
+Einen Frosch im Hals
+Kein Brief ohne Zahn
+Spätzle mit Ketchup
+Vier düstere Ritter
+Der Geist am Abgrund
+Kein Ghul ohne Wiese
+Sechs dunkle Heringe
+Freche Waschmaschine
+Der Igel des Grauens
+Das Wasser mit Sahne
+Die Krähe ohne Hose
+Zahnlücke und Geige
+Die Tante am Abgrund
+Hungriger Schlüssel
+Steinalter Fernseher
+Verstaubtes Märchen
+Es knarrt im Gebälk
+Gläserne Fledermaus
+Mürrisches Faultier
+Die Höhle im Keller
+Bitte nicht füttern
+Sechs wütende Augen
+Tropfendes Stinktier
+Kleider machen Leute
+Der Donner ohne Kopf
+Schüchterner Finger
+Sieben doofe Knödel
+Fünf scheue Brezeln
+Die Qualle ohne Hose
+Heiserer Regenschirm
+Fünf stumme Heringe
+Acht vornehme Zwerge
+Herrenloses Krokodil
+Zwölf teure Mönche
+Vier hungrige Dackel
+Lieber spät als nie
+Besen und Klobürste
+Da ist der Wurm drin
+Ich bin dann mal weg
+Zwanzig nette Nonnen
+Hungriges Würstchen
+Verwirrte Klobürste
+Es schlägt dreizehn
+Nicht beißen, bitte
+Pudding mit Knödeln
+Das Boot auf Abwegen
+Bratwurst mit Zucker
+Die Leertaste klemmt
+Schläfriges Verlies
+Morscher Rasenmäher
+Vergessliche Kutsche
+Der Lehrer im Glück
+Hungrig wie ein Wolf
+Kein Feuer ohne Hirn
+Kein Opa ohne Kissen
+Dumm wie Bohnenstroh
+Tot, aber pünktlich
+Verstaubter Kalender
+Zehn modrige Würste
+Vergessliche Kapelle
+Zwei sabbernde Ohren
+Elf fröhliche Enten
+Elf fliegende Zwerge
+Zehn forsche Würste
+Das Hemd mit Zahnweh
+Kein Bauer ohne Gans
+Fünf launische Igel
+Pfannkuchen mit Zimt
+Hunde bitte anleinen
+Sieben dunkle Kerzen
+Suppe mit Petersilie
+Sieben dicke Brezeln
+Verlorene Gießkanne
+Kein Ohr ohne Krähe
+Das Zeitliche segnen
+Wackelnde Bratpfanne
+Hundert Jahre Schlaf
+Knödel mit Schimmel
+Durstige Mitternacht
+Hundert kalte Mumien
+Vier müde Kürbisse
+Sechs rosige Spinnen
+Die Straße mit Biss
+Wie Kraut und Rüben
+Verschwundene Brille
+Das Fenster im Nebel
+Die Zwiebel im Nebel
+Toast mit Petersilie
+Der Zahn auf Abwegen
+Elf zitternde Kessel
+Verschwundener Riese
+Elf schleimige Enten
+Mariniertes Tagebuch
+Klebrige Zahnbürste
+Zwanzig alte Kellner
+Kein Kuss ohne Teddy
+Kein Lied ohne Orgel
+Sieben weiße Gurken
+Sie hat die Hosen an
+Zottelige Klobürste
+Vier schiefe Knödel
+Die Warze am Abgrund
+Das Kissen im Glück
+Sieben kleine Motten
+Das Nilpferd mit Hut
+Tischlein, deck dich
+Es riecht nach Moder
+Drei gefrorene Gänse
+Ich glaub, ich spinne
+Das Herz bei Vollmond
+Elf lockere Schnecken
+Hundert süße Gurken
+Der Spiegel ohne Kopf
+Der Wirt will ein Eis
+Sechs stumme Laternen
+Niere mit Meerrettich
+Zwölf fromme Glocken
+Der Rabe tanzt Walzer
+Schrumpelige Krawatte
+Madenragout mit Käse
+Hundert kurze Heringe
+Mürrisches Stinktier
+Das Huhn will ein Eis
+Zehn matschige Tanten
+Zwei verlorene Mumien
+Der Metzger im Keller
+Die Zwiebel im Keller
+Kein Nebel ohne Kerze
+Kalte Füße bekommen
+Schusseliger Friedhof
+Wer hat hier gebissen
+Das Lamm im Fegefeuer
+Das Fenster ohne Kopf
+Zerstreute Bratpfanne
+Tausend noble Knochen
+Wie Pech und Schwefel
+Die Nudel des Grauens
+Der Graf bei Vollmond
+Das Märchen am Stiel
+Moorwasser mit Spinat
+Keine Nonne ohne Auto
+Die Straße auf Diät
+Die Fee zählt Erbsen
+Die Ente im Ruhestand
+Madenragout mit Essig
+Vermoderter Grabstein
+Dreizehn wilde Truhen
+Neun falsche Pinguine
+Kein Loch ohne Wecker
+Schon wieder vertippt
+Garantiert ohne Leben
+Kichernder Schlüssel
+Nachthemd und Kellner
+Versalzene Bratpfanne
+Bratpfanne und Butler
+Die Kapelle im Keller
+Taschentuch und Pferd
+Schmatzende Blutwurst
+Fünf schwarze Ritter
+Elf verliebte Piraten
+Die Nase läuft davon
+Schauriges Butterbrot
+Licht und Spukschloss
+Fremde Zähne im Glas
+Der Hut steht dir gut
+Wegen Tod geschlossen
+Zwei schwarze Vampire
+Nur echt mit Schimmel
+Auf den Hund gekommen
+Neun krumme Perücken
+Kein Igel ohne Leiche
+Eiserne Vogelscheuche
+Zwanzig träge Torten
+Das Monster auf Toast
+Der Kürbis auf Diät
+Kein Gebiss ohne Kopf
+Kein Zahn ohne Jäger
+Fünf verhexte Clowns
+Verhexte Schildkröte
+Sechs morsche Würste
+Sechs feige Ostereier
+Der Kürbis im Glück
+Spinnenbeine mit Dill
+Keine Nacht ohne Lamm
+Kein Apfel ohne Zwerg
+Mir fällt ein Arm ab
+Fit wie ein Turnschuh
+Hundert noble Hühner
+Kein Montag ohne Auge
+Ich fress einen Besen
+Dreizehn nette Tanten
+Kein Blitz ohne Sumpf
+Gulasch mit Knoblauch
+Keine Geige ohne Hose
+Butter bei die Fische
+Fröhlicher Fahrstuhl
+Vier gebrauchte Maden
+Die Köchin auf Toast
+Gierige Waschmaschine
+Drei klebrige Mönche
+Die Pfütze ohne Hose
+Sechs bissige Karpfen
+Kuchen mit Sauerkraut
+Der Nachbar mit Sahne
+Fünf verbeulte Enten
+Kein Lamm ohne Brezel
+Krumm wie eine Banane
+Das ist kalter Kaffee
+Angebrannter Schädel
+Glitschiges Testament
+Drei silberne Karpfen
+Tödliche Zahnbürste
+Fliegende Mitternacht
+Fünf scharfe Knochen
+Moorwasser mit Gurken
+Zwölf süße Geister
+Zehn höfliche Kerzen
+Verfluchtes Geräusch
+Vergesslicher Schrank
+Tausend freche Truhen
+Elf knusprige Kröten
+Sechs heisere Glocken
+Tomaten auf den Augen
+Der Zwerg kocht Suppe
+Das Gebiss am Abgrund
+Dreizehn große Onkel
+Unheimliches Gespenst
+Blutwurst mit Ketchup
+Drei taube Pantoffeln
+Ein Haar in der Suppe
+Der gestiefelte Kater
+Baronin und Schnitzel
+Keine Orgel ohne Baum
+Leiche und Sauerkraut
+Grinsendes Sauerkraut
+Unkraut vergeht nicht
+Drei tödliche Motten
+Hundert saubere Eulen
+Kein Buch ohne Finger
+Die Warze mit Zahnweh
+Knüppel aus dem Sack
+Sechs trockene Butler
+Zwei hohle Kartoffeln
+Oma verliert den Kopf
+Leicht wie eine Feder
+Eintopf mit Streuseln
+Das Gerippe ohne Hose
+Zwanzig zähe Schädel
+Ich habe die Nase voll
+Das Küken des Grauens
+Kein Brunnen ohne Beil
+Zehn lange Frostbeulen
+Der Kopf außer Dienst
+Keine Glatze ohne Arzt
+Keine Gruft ohne Kleid
+Reich mir mal das Salz
+Kein Kellner ohne Sarg
+Der Zombie hat Zahnweh
+Kein Mantel ohne Braut
+Das Pferd bei Vollmond
+Der Turm im Mondschein
+Der Chef zieht den Hut
+Vier wackelnde Mönche
+Platt wie eine Flunder
+Zwölf eklige Zwiebeln
+Kein Kreuz ohne Küken
+Blutwurst und Lehrerin
+Das Brot ist steinhart
+Kein Kopf ohne Fahrrad
+Da haben wir den Salat
+Mit einem Bein im Grab
+Zombies bitte anleinen
+Bienenstich zum Kaffee
+Knochen mit Petersilie
+Schüchterner Schatten
+Schimmelbrot mit Essig
+Der Teddy aus dem Moor
+Kein Wald ohne Fenster
+Der Werwolf hat Flöhe
+Ohne Fleiß kein Preis
+Der Doktor hat Zahnweh
+Lehrer und Staubsauger
+Kein Knödel ohne Grab
+Dreizehn kleine Gurken
+Das Huhn zupft Unkraut
+Tausend saubere Kerzen
+Die Bank zum Mitnehmen
+Die Puppe bei Vollmond
+Zähne zusammenbeißen
+Schwarze Waschmaschine
+Der Apfel in der Suppe
+Der Keller ohne Zähne
+Zwei matschige Gräber
+Gartenzwerg und Ferkel
+Leben und leben lassen
+Der Friedhof des Todes
+Wo ist mein linker Arm
+Das Krokodil auf Probe
+Das Dach im Stimmbruch
+Keine Eule ohne Spinne
+Verwirrtes Taschentuch
+Wackelpudding mit Senf
+Keine Wiese ohne Hecke
+Zwölf tropfende Eimer
+Kein Mönch ohne Puppe
+Pfannkuchen mit Butter
+Keine Kerze ohne Witwe
+Der Nebel im Ruhestand
+Kein Schiff ohne Brief
+Schleimiger Schneemann
+Vier gebratene Vampire
+Die Hose im Mondschein
+Hier riecht es komisch
+Die Zunge vom Friedhof
+Dreizehn scheue Zwerge
+Übles Meerschweinchen
+Kein Käse ohne Schrei
+Hundert leckere Ratten
+Sauer wie eine Zitrone
+Sechs höfliche Särge
+Zwei hölzerne Kellner
+Kein Toaster ohne Wurm
+Die Mütze ohne Zähne
+Die Kröte mit Zahnweh
+Verschnupftes Tagebuch
+Zwieback mit Marmelade
+Das Monster auf Urlaub
+Zehn steinalte Karpfen
+Opa tanzt allein Tango
+Kein Ritter ohne Gruft
+Ich bin fix und fertig
+Tausend und eine Gruft
+Blass, aber glücklich
+Launischer Rasenmäher
+Hier wohnt keiner mehr
+Sieben wilde Ostereier
+Auf der Leitung stehen
+Acht zitternde Vampire
+Wer rastet, der rostet
+Hundert echte Laternen
+Unheimliches Geräusch
+Komm mir nicht zu nahe
+Freitags gibt es Fisch
+Zwei Augen im Gebüsch
+Das Faultier auf Probe
+Tante Erna hat Heimweh
+Das Kamel in der Suppe
+Das Genie in der Suppe
+Bitte recht freundlich
+Leise rieselt der Kalk
+Vier beleidigte Katzen
+Sieben silberne Butler
+Forsches Eichhörnchen
+Der Postbote des Todes
+Der Sumpf im Fegefeuer
+Der Sturm vom Friedhof
+Die Brezel auf Abwegen
+Kein Wunder ohne Truhe
+Die Raben warten schon
+Vergesslicher Postbote
+Der Nebel kommt näher
+Dreizehn volle Gräber
+Über den Jordan gehen
+Die Ohren steif halten
+Die Made mit Schluckauf
+Es zieht wie Hechtsuppe
+Das Brot für Anfänger
+Sieben lockere Schädel
+Keine Katze ohne Keller
+Verbeulte Waschmaschine
+Kein Schatten ohne Herz
+Der Nebel außer Dienst
+Tot wie eine Türklinke
+Mein Dackel hat Zahnweh
+Trockenes Eichhörnchen
+Kein Kleid ohne Toaster
+Opa beißt nur sonntags
+Die Würmer freuen sich
+Zwieback mit Sauerkraut
+Das ist nicht mein Bier
+Fleißig wie eine Biene
+Stille Wasser sind tief
+Der Teppich von nebenan
+Zwischen Tür und Angel
+Verschwundene Badewanne
+Die Kröte aus dem Moor
+Tausend düstere Torten
+Keine Straße ohne Wald
+Die Nonne zählt Erbsen
+Der Pinguin ohne Zähne
+Der Braten im Fegefeuer
+Es tropft von der Decke
+Aus allen Wolken fallen
+Das Butterbrot mit Biss
+Grabkresse mit Zwiebeln
+Schnitzel mit Lebertran
+Sieben dumme Grabsteine
+Dreizehn freche Spinnen
+Dreizehn lustige Katzen
+Die Nachbarin auf Diät
+Tausend klebrige Köche
+Sechs fröhliche Zähne
+Acht singende Papageien
+Scherben bringen Glück
+Opa Gustav tanzt Walzer
+Tote Oma mit Sauerkraut
+Der Zahnarzt hat Hunger
+Du riechst etwas streng
+Tausend verhexte Motten
+Die Leiter vom Friedhof
+Moorwasser mit Zwiebeln
+Neun glitschige Zombies
+Kein Pfarrer ohne Kamel
+Der Kessel in der Suppe
+Kutteln mit Schokosoße
+Das Moor unter dem Bett
+Der Arzt der Finsternis
+Der Teddy hasst Montage
+Zwölf krumme Schnecken
+Es ist fünf vor zwölf
+Der Rabe steht im Regen
+Kein Kobold ohne Hummel
+Der Zwerg ist auf Diät
+Sieben wackelnde Dackel
+Rasen betreten verboten
+Forsche Schwiegermutter
+Die Uhr auf Rollschuhen
+Ich bin schon lange tot
+Das Dreirad ohne Zähne
+Neun hagere Frostbeulen
+Acht vornehme Schnecken
+Kein Teppich ohne Mumie
+Die Chefin im Ruhestand
+Die Klobürste im Nebel
+Zwanzig tanzende Nonnen
+Der Riese zieht den Hut
+Kein Gespenst ohne Ghul
+Du bist ein Glückspilz
+Es raschelt im Gebüsch
+Der Chef harkt das Laub
+Ohren mit Preiselbeeren
+Die Gans im Schlafanzug
+Pfannkuchen mit Kümmel
+Der Bestatter auf Diät
+Der Wald auf Bewährung
+Hundert mollige Hamster
+Das Mus im Winterschlaf
+Höflicher Totengräber
+Das Loch unter dem Bett
+Das Feuer im Schlafrock
+Knochen mit Puderzucker
+Der Geist zum Mitnehmen
+Er lebt hinter dem Mond
+Tausend lahme Perücken
+Fünf eingelegte Ratten
+Fauliger Atem im Nacken
+Frittierter Regenschirm
+Das Huhn liebt Schlager
+Vermoderter Hausmeister
+Tausend echte Kürbisse
+Kein Skelett ohne Torte
+Hier stimmt etwas nicht
+Die Gräfin des Grauens
+Die Eule der Finsternis
+Pfannkuchen mit Pfeffer
+Die Kutsche von nebenan
+Acht welke Fledermäuse
+Matschiger Kühlschrank
+Hausmeister und Schloss
+Hundert frische Hühner
+Augen mit Preiselbeeren
+Keine Suppe ohne Qualle
+Der Butler will ein Eis
+Das ist ein dicker Hund
+Das Testament im Keller
+Keine Uhr ohne Lehrerin
+Die Zecke im Stimmbruch
+Tausend muffige Gräber
+Kein Beil ohne Krawatte
+Wie die Faust aufs Auge
+Kein Schuh ohne Ärztin
+Rattenschwanz mit Sahne
+Die Wurst sieht mich an
+Zehn verschwundene Omas
+Das Auto auf Bewährung
+Beleidigter Rasenmäher
+Blutwurst mit Marmelade
+Der Blitz im Mondschein
+Die Praline von nebenan
+Zwei zahme Gartenzwerge
+Kein Sofa ohne Gespenst
+Schüchterner Fernseher
+Aller Anfang ist schwer
+Keine Tante ohne Mütze
+Die Bank unter Verdacht
+Bitte nicht in den Hals
+Zwei hölzerne Schädel
+Kein Verlies ohne Warze
+Darf es etwas mehr sein
+Guten Abend, gute Nacht
+Der Kuss auf Bewährung
+Kein Pilz ohne Nilpferd
+Der Bart für Anfänger
+Zwei graue Regenschirme
+Der Clown im Schlafrock
+Die Zahnlücke am Stiel
+Sieben falsche Skelette
+Wir sitzen in der Tinte
+Das Geheimnis auf Probe
+Sauerkraut macht lustig
+Tausend knochige Zähne
+Keine Zunge ohne Leiter
+Acht stinkende Perücken
+Dreizehn wütende Finger
+Die Kuh spielt Akkordeon
+Der Pinguin aus dem Moor
+Zehn eingelegte Zwiebeln
+Tausend gestohlene Augen
+Die Gurke der Finsternis
+Fünf namenlose Pralinen
+Das Kissen im Schlafrock
+Schlaf, Kindlein, schlaf
+Zwanzig panierte Geister
+Der Clown auf Bewährung
+Es geht um Leben und Tod
+Der Mönch wird seekrank
+In Teufels Küche kommen
+Das Fahrrad in der Suppe
+Übung macht den Meister
+Keine Bäuerin ohne Wirt
+Kein Braten ohne Straße
+Der Werwolf vom Friedhof
+Der Untote melkt die Kuh
+Mit Pauken und Trompeten
+Tausend geklaute Hamster
+Der Friseur will ein Eis
+Kein Testament ohne Bein
+Der Pudding vom Friedhof
+Die Gruft unter Verdacht
+Keine Leiter ohne Kröte
+Die Klobürste mit Sahne
+Das Taschentuch am Stiel
+Der Kaffee im Mondschein
+Mein Bein ist abgefallen
+Kein Echo ohne Geheimnis
+Weder Fisch noch Fleisch
+Schwere Schritte im Flur
+Zwölf hungrige Pinguine
+Kein Butler ohne Tümpel
+Einmal untot und zurück
+Das Lamm im Kühlschrank
+Die Katze im Sack kaufen
+Kutteln mit Vanillesoße
+Abwarten und Tee trinken
+Der Albtraum ohne Zähne
+Der Rabe im eigenen Saft
+Wie ein begossener Pudel
+Um Kopf und Kragen reden
+Hundert knusprige Dackel
+Alles im grünen Bereich
+Die Katze auf der Flucht
+Ich bin gleich wieder da
+Fledermausohren mit Dill
+Früher war mehr Lametta
+Kein Gewitter ohne Nacht
+Dreizehn knochige Warzen
+Lügen haben kurze Beine
+Mein Chef harkt das Laub
+Halber Hahn mit Zwiebeln
+Hast du mal ein Pflaster
+Die Made im Kühlschrank
+Sechs geräucherte Raben
+Die Suppe starrt zurück
+Er hat einen Dachschaden
+Vier verschimmelte Ohren
+Die Wurst auf der Flucht
+Der Mönch ist auf Diät
+Schüchterner Schneemann
+Das Huhn pfeift ein Lied
+Sieben auf einen Streich
+Zehn Finger, kein Fehler
+Totgesagte leben länger
+Die Königin macht Diät
+Die Mumie unter dem Bett
+Zwölf gebratene Glocken
+Das Schiff im Mondschein
+Schmatzende Schildkröte
+Die Fledermaus auf Diät
+Die Katze mit Schluckauf
+Der Kobold hört Stimmen
+Der Mond ist aufgegangen
+Die Tuba im Kühlschrank
+Keine Mütze ohne Dackel
+Zwölf schielende Katzen
+Ich verstehe nur Bahnhof
+Hundert verstaubte Raben
+Die Leiche im Stimmbruch
+Keine Ziege ohne Klavier
+Arm wie eine Kirchenmaus
+Es war einmal ein Zombie
+Fünf kopflose Ostereier
+Der Jäger zählt Erbsen
+Die Giraffe im Fegefeuer
+Das Rätsel im Ruhestand
+Fünf zottelige Pinguine
+Sechs zähe Totengräber
+Die Hand hinter der Tür
+Da lachen ja die Hühner
+Er hat zwei linke Hände
+Er hat den Kopf verloren
+Das Wasser außer Dienst
+Keine Braut ohne Pfütze
+Keine Hecke ohne Forelle
+Die Krähe unter Verdacht
+Der Sumpf mit Sonnenbrand
+Der Riese stapelt Knochen
+Das Gebiss im Schlafanzug
+Keine Oma ohne Würstchen
+Der Friseur außer Dienst
+Was riecht hier so streng
+Der Pfarrer im Stimmbruch
+Kein Geist ohne Fräulein
+Zwei schlaue Totengräber
+Die Hand in Essig und Öl
+Auf heißen Kohlen sitzen
+Die Giraffe zum Mitnehmen
+Das Fleisch ist noch warm
+Das Huhn in der Sackgasse
+Früher war ich hübscher
+Die Köchin hört Stimmen
+Der König braucht Urlaub
+Der Schnaps außer Dienst
+Was Hänschen nicht lernt
+Die Nudel mit Sonnenbrand
+Der Yeti sucht die Brille
+Tante Erna braucht Urlaub
+Mir ist heute so gruselig
+Krötenschleim mit Bohnen
+Knochenbrühe mit Pfeffer
+Zwischen Gruft und Garten
+Er hat den Faden verloren
+Der Untote klingelt Sturm
+Die Witwe im eigenen Saft
+Keine Tuba ohne Akkordeon
+Die Glatze für Anfänger
+Kalter Hund zum Nachtisch
+Der Blitz im eigenen Saft
+Der Zombie um Mitternacht
+Kleinvieh macht auch Mist
+Der Frosch um Mitternacht
+Kein Pony ohne Bratpfanne
+Ich will doch nur spielen
+Keine Motte ohne Falltür
+Mein Onkel braucht Urlaub
+Dreizehn brave Pantoffeln
+Arme Ritter in der Pfanne
+Die Trommel zum Mitnehmen
+Der Friedhof bei Vollmond
+Die Kirche im Dorf lassen
+Fünf schrumpelige Finger
+Kein Nachthemd ohne Ruine
+Warum guckst du so bleich
+Zwanzig durstige Laternen
+Heute frisch aus dem Grab
+Keine Nase ohne Hexenhaus
+Wer hat mein Hirn gesehen
+Der Hofnarr zieht den Hut
+Die Mitternacht auf Probe
+Mein Chef stapelt Knochen
+Das Brot auf Wanderschaft
+Das Auto im Sonderangebot
+Die Dauerwelle sitzt noch
+Der Vampir ist Vegetarier
+Die Perücke im Fegefeuer
+Das Haus in der Badewanne
+Der Sarg auf Wanderschaft
+Der Clown hat einen Vogel
+Zwölf kalte Fledermäuse
+Der Bestatter hat Heimweh
+Die Ruine hinter der Tür
+Der Vampir fährt Fahrrad
+Kaffee und Kuchen um drei
+Die Müllabfuhr kommt nie
+Der Friseur im Stimmbruch
+Die Blutwurst von nebenan
+Die Köchin zieht den Hut
+Die Mumie hat einen Vogel
+Das Laken im Winterschlaf
+Er steht auf dem Schlauch
+Hunger ist der beste Koch
+Das tapfere Schneiderlein
+Rattenschwanz mit Ketchup
+Zwanzig gruselige Zombies
+Sechs sabbernde Papageien
+Kopf und Kragen riskieren
+Der Frosch unter dem Bett
+Spätzle mit Vanillesoße
+Der Henker hat heute frei
+Die Suppe hinter der Tür
+Kein Schädel ohne Glocke
+Die Kerze auf Rollschuhen
+Du hast da was im Gesicht
+Kein Schwein ohne Bäcker
+Du gehst mir auf den Keks
+Der Kater pfeift ein Lied
+Der Ghul sucht das Gebiss
+Keine Perücke ohne Traum
+Das Kotelett aus dem Moor
+Die Schildkröte mit Biss
+Das Gespenst aus dem Moor
+Hast du mein Bein gesehen
+Drei Tote zum Frühstück
+Wieso bewegt sich der Sarg
+Rattenschwanz mit Schimmel
+Jetzt geht es um die Wurst
+Kalter Kaffee macht schön
+Leises Kratzen an der Tür
+Was gibt es heute zu essen
+Die Putzfrau melkt die Kuh
+Der Zombie übt Tonleitern
+Noch ein Knödel gefällig
+Keine Teekanne ohne Zombie
+Der Pfarrer ist stinksauer
+Arbeit ist das halbe Leben
+Sieben Zwerge und ein Sarg
+Der Frosch pfeift ein Lied
+Mein Chef träumt vom Meer
+Dann tippen sie noch heute
+Der Papagei der Finsternis
+Die Brücke mit Schluckauf
+Die Pfütze unter dem Bett
+Totengräber und Hexenhaus
+Mein Bruder liebt Schlager
+Kein Fernseher ohne Ritter
+Der Kellner fährt Fahrrad
+Erst mal eine Tasse Kaffee
+Es spukt auf dem Dachboden
+Der Dieb verliert den Kopf
+Strammer Max mit Spiegelei
+Das kommt mir spanisch vor
+Der Pirat sucht die Brille
+Hände hoch oder ich tippe
+Der Roboter hat Schluckauf
+Die Bremer Stadtmusikanten
+Das Klavier auf Bewährung
+Die Putzfrau zählt Erbsen
+Kein Auto ohne Gartenzwerg
+Die Hebamme um Mitternacht
+Elf angebrannte Grabsteine
+Das Glas im Kleiderschrank
+Im Dunkeln ist gut munkeln
+Das Kloster der Finsternis
+Tausend schleimige Hamster
+Zwischen Himmel und Hölle
+Der Roboter mit Schluckauf
+Sieben angebrannte Knochen
+Das geht auf keine Kuhhaut
+Der Kessel im eigenen Saft
+Beißen und beißen lassen
+Finger und Meerschweinchen
+Das Messer auf Rollschuhen
+Liebe geht durch den Magen
+Ich rieche Menschenfleisch
+Die Ente poliert die Sense
+Der Kuchen mit Sonnenbrand
+Der Karpfen auf der Flucht
+Der Bauer hat kalte Füße
+Die Eule auf dem Dachboden
+Dreizehn verfluchte Zähne
+Mein Vetter ist stinksauer
+Der Papagei auf der Flucht
+Die Köchin braucht Urlaub
+Schildkröte und Grabstein
+Die Biene im Sonderangebot
+Sterben und sterben lassen
+Der Kobold hinter der Tür
+Die Zeit heilt alle Wunden
+Wann gibt es endlich Essen
+Friedhofserde mit Schimmel
+Die Tür knarrt von allein
+Die Kuh wirft mit Knödeln
+Der Zwerg kommt zum Kaffee
+Der Friseur steht im Regen
+Unsere Katze ist auf Diät
+Schwiegermutter und Kaffee
+Die Praline unter Verdacht
+Der Vampir mit Sonnenbrand
+Die Flinte ins Korn werfen
+Das Leben ist kein Ponyhof
+Der Ghul muss zum Zahnarzt
+Das Licht im Sonderangebot
+Der Vampir hat Sonnenbrand
+Das Gespenst melkt die Kuh
+Das ist Schnee von gestern
+Mein Dackel liebt Schlager
+Das Hirn im Kleiderschrank
+Die Burg auf dem Dachboden
+Mein Arm ist eingeschlafen
+Wer hat an der Uhr gedreht
+Das Stinktier im Ruhestand
+Die Hecke in der Sackgasse
+Der Sensenmann macht Diät
+Die Prinzessin von nebenan
+Der Salat im Sonderangebot
+Die Krawatte im Schlafrock
+Ich bin nur zum Essen hier
+Da liegt der Hund begraben
+Die Kapelle unter Verdacht
+Finger weg von meinem Hirn
+Das Schwein um Mitternacht
+Kein Würstchen ohne Rübe
+Mein Hamster hört Stimmen
+Sechs trockene Frostbeulen
+Kalt wie eine Hundeschnauze
+Hänschen klein ging allein
+Dreizehn Raben auf dem Dach
+Aller guten Dinge sind drei
+Der Kühlschrank auf Urlaub
+Der Zombie nimmt die Treppe
+Ordnung ist das halbe Leben
+Lautes Schmatzen im Dunkeln
+Nicht auf die Tasten gucken
+Die Hoffnung stirbt zuletzt
+Mit dem Kopf durch die Wand
+Einmal Zombie, immer Zombie
+Die Königin lacht sich tot
+Tür bitte leise schließen
+Die Ratte im Kleiderschrank
+Der Kater bringt Kuchen mit
+In den sauren Apfel beißen
+Du gehst mir auf den Wecker
+Zwanzig hagere Fledermäuse
+Morgen kommt der Sensenmann
+Madenragout mit Puderzucker
+Das ist ja zum Mäusemelken
+Mit allen Wassern gewaschen
+Darf ich Ihr Hirn probieren
+Ich könnte ein Pferd essen
+Die Wiese im Dreivierteltakt
+Mach bitte den Sargdeckel zu
+Herr Schmidt hat morgen frei
+Wo geht es hier zum Friedhof
+Der Briefkasten quillt über
+Eine Portion Finger mit Senf
+Sie hat einen grünen Daumen
+Simsalabim, der Kopf ist hin
+Aus dem letzten Loch pfeifen
+Hast du heute schon gegessen
+Heute bleibt die Küche kalt
+Mein Vetter jagt die Hühner
+Der Förster liebt Blutwurst
+Der Rattenfänger von Hameln
+Mein Vetter spielt Akkordeon
+Was du heute kannst besorgen
+Scharfer Senf treibt Tränen
+Jemandem die Daumen drücken
+Mein Chef zählt die Knochen
+Nachts sind alle Katzen grau
+Der Werwolf muss zum Friseur
+Abrakadabra, weg ist der Arm
+Herzhaft, saftig, etwas zäh
+Morgenstund hat Gold im Mund
+Er redet um den heißen Brei
+Hinter schwedischen Gardinen
+Wer andern eine Grube gräbt
+Wie vom Erdboden verschluckt
+Der Zwerg in der Geisterbahn
+Die Forelle aus zweiter Hand
+Jemanden um die Ecke bringen
+Die Hexe kocht heute Eintopf
+Den Bock zum Gärtner machen
+Das Hemd ohne Rückfahrkarte
+Die Uhr schlägt Mitternacht
+Mein Onkel schnarcht im Sarg
+Auf dem letzten Loch pfeifen
+Sieben schielende Grabsteine
+Den Teufel an die Wand malen
+Knusper, knusper, Knäuschen
+Weiche Knie und nasse Hände
+Sie lässt die Puppen tanzen
+Mir ist ein Licht aufgegangen
+Zwei Fliegen mit einer Klappe
+Haltbar bis zum Jüngsten Tag
+Ene mene muh und raus bist du
+Ich komme wieder, keine Frage
+Die Chefin hat die Hosen voll
+Der Nachbar spielt Verstecken
+Die Wirtin probiert die Suppe
+Nimm die Finger aus der Suppe
+Die Kuh bringt den Müll raus
+Kalter Schweiß auf der Stirn
+Besser untot als gar nicht da
+Knochenbrühe mit Puderzucker
+Keine Klobürste ohne Hebamme
+Der Ghul außer Rand und Band
+Der Nachbar pokert um Knochen
+Die Kröte häkelt Topflappen
+Das Rätsel auf dem Jahrmarkt
+Lieber ein Ende mit Schrecken
+Die Mumie hat sich verheddert
+Das Fräulein mit Sonnenbrand
+Der welke Baron hasst Montage
+Kein Grabstein ohne Blutwurst
+Der Lehrer für Feinschmecker
+Einmal Hirn mit Pommes, bitte
+Lieber tot als ohne Nachtisch
+Keiner verlässt den Friedhof
+Mein Dackel taucht im Tümpel
+Der Werwolf auf dem Dachboden
+Der Wirt außer Rand und Band
+Der Zahnarzt kommt zum Kaffee
+Die Krawatte aus zweiter Hand
+Mein Hirn ist heute im Urlaub
+Die nette Mumie ist auf Diät
+Was machst du in meiner Gruft
+Kein Geheimnis ohne Bestatter
+Der Roboter verliert den Kopf
+Der Dieb spukt im Treppenhaus
+Das Gulasch auf dem Jahrmarkt
+Keine Kuckucksuhr ohne Brille
+Der Kellner heult den Mond an
+Der Kellner macht den Abwasch
+Sie tanzt auf zwei Hochzeiten
+Der Metzger macht den Abwasch
+Die Lehrerin im dritten Stock
+Der Clown ist eine Naschkatze
+Der Kobold sammelt Kronkorken
+Der Untote mag keine Zwiebeln
+Das Tagebuch in der Badewanne
+Der Mönch turnt auf dem Dach
+Der Kalender im dritten Stock
+Rote Grütze mit Vanillesoße
+Der Zwerg zieht in den Keller
+Die Königin sucht die Brille
+Die Lehrerin auf Wanderschaft
+Der Zwerg humpelt zum Bäcker
+Der Ritter probiert die Suppe
+Mein Kaktus hat mich gebissen
+Der Pinguin mischt die Karten
+Opa spielt Schach mit dem Tod
+Die Mumie braucht neue Binden
+Das Schwein streicht den Zaun
+Wer A sagt, muss auch B sagen
+Der Kellner pokert um Knochen
+Das Faultier fällt vom Stuhl
+Fledermausohren mit Marmelade
+Der Kobold wirft mit Knödeln
+Jemandem auf den Zahn fühlen
+Der Vampir trinkt Tomatensaft
+Himmel und Erde mit Blutwurst
+Das Monster poliert die Sense
+Mein Bruder muss zum Zahnarzt
+Der Zombie sucht seine Brille
+Rattenschwanz mit Bratensoße
+Der Werwolf kratzt an der Tür
+Mein Magen knurrt wie ein Wolf
+Die Katze vergräbt den Wecker
+Ohne Kaffee bin ich ein Zombie
+Dienstags beiße ich niemanden
+Der Friseur wirft mit Knödeln
+Was sich liebt, das neckt sich
+Der Busfahrer gewinnt im Lotto
+Unsere Katze macht den Abwasch
+Meine Kusine will nur kuscheln
+Mein Hamster ist ein Angsthase
+Unsere Katze isst kalte Nudeln
+Der Gartenzwerg für Anfänger
+Wer anderen in die Wade beißt
+In der Kürze liegt die Würze
+Das Huhn isst den letzten Keks
+Aus dem Nähkästchen plaudern
+Probieren geht über Studieren
+Die Hexe rührt im Hexenkessel
+Der Rabe wirft keinen Schatten
+Der Dieb zittert wie Espenlaub
+Der Pudding wackelt bedrohlich
+Die Nonne backt Pflaumenkuchen
+Das Schwein mag keine Zwiebeln
+Der Bestatter im dritten Stock
+Keine Sackgasse ohne Grabstein
+Der Pirat angelt im Burggraben
+Mein Bruder wartet auf den Bus
+Mein Dackel mag keine Zwiebeln
+Onkel Willi häkelt Topflappen
+Der Teppich im Dreivierteltakt
+Die Prinzessin im Kühlschrank
+Herr Schmidt gießt die Blumen
+Wir sitzen alle im selben Boot
+Der Zwerg geht nie ans Telefon
+Ich glaub, mein Schwein pfeift
+Den Nagel auf den Kopf treffen
+Das Stinktier aus zweiter Hand
+Die Königin gurgelt mit Essig
+Die Leiche unterrichtet Heulen
+Der Pinguin häkelt Topflappen
+Der Fischer im Dreivierteltakt
+Der Nachbar zählt die Knochen
+Der Pinguin tanzt allein Tango
+Mein Vetter niest in die Suppe
+Wie von der Tarantel gestochen
+Die Gruft ist frisch renoviert
+Die Forelle für Feinschmecker
+Das Nachthemd aus zweiter Hand
+Jemanden auf die Palme bringen
+Mein lieber Herr Gesangsverein
+Die Bratwurst in der Badewanne
+Montags bin ich immer halb tot
+Untot und trotzdem gut gelaunt
+Das Huhn schwimmt im Dorfteich
+Die Putzfrau putzt die Fenster
+Eltern haften für ihre Kinder
+Das Taschentuch im Schlafanzug
+Jemanden hinters Licht führen
+Der Roboter im Dreivierteltakt
+Der Totengräber zum Mitnehmen
+Der Dachboden im dritten Stock
+Der Untote gibt den Löffel ab
+Der Karpfen im Dreivierteltakt
+Die Hexe hat Angst vor Mäusen
+Munter wie ein Fisch im Wasser
+Opa rasiert sich mit der Sense
+Der Metzger wird langsam grün
+Mein Vetter häkelt Topflappen
+Mein Bruder turnt auf dem Dach
+Die Kerze flackert verdächtig
+Um den heißen Brei herumreden
+Der Schaffner fällt vom Stuhl
+Die nette Mumie hat Schluckauf
+Das Geheimnis im Sonderangebot
+Euer Hund backt Pflaumenkuchen
+Zitternde Hände am Sargdeckel
+Das Huhn hat Angst vor Mäusen
+Knochenbrühe mit Vanillesoße
+Das rote Lamm pokert um Knochen
+Meine Finger sind eingeschlafen
+Der Mönch kann kein Blut sehen
+Ich glaub, mich tritt ein Pferd
+Kein Bäcker ohne Vogelscheuche
+Der Fischer schnarcht im Keller
+Tante Hedwig kratzt an der Tür
+Der Hausgeist lernt Blockflöte
+Stille Nacht, unheimliche Nacht
+Ich bin heute nicht ganz frisch
+Die Wirtin vergräbt den Wecker
+Das Monster geht früh ins Bett
+Onkel Heinz friert in der Gruft
+Der Busfahrer ist ein Angsthase
+Das Huhn sitzt in der Badewanne
+Die Nonne badet in Tomatensuppe
+Der Wirt redet mit den Würmern
+Der Kobold angelt im Burggraben
+Der Totengräber hat Feierabend
+Das Wirtshaus auf dem Dachboden
+Wie bestellt und nicht abgeholt
+Die nette Mumie pfeift ein Lied
+Das Auge kullert unter das Sofa
+Der Friedhof schließt um sechs
+Die Wirtin hört gern Blasmusik
+Der Riese fällt in den Brunnen
+Der Nachbar pult in den Zähnen
+Kein Friseur ohne Waschmaschine
+Meine Kusine zählt die Knochen
+Der letzte Gast hasst Knoblauch
+Viele Köche verderben den Brei
+Der Drache schmeißt eine Party
+Der Dieb sperrt den Friedhof zu
+Opa tippt schneller als der Tod
+Der Busfahrer spielt Verstecken
+Die Katze erschreckt die Tauben
+Die Leiche kann kein Blut sehen
+Die Schwiegermutter macht Diät
+Morgen ist auch noch eine Nacht
+Zweimal Blutwurst zum Mitnehmen
+Das Nilpferd in der Geisterbahn
+Mein Chef liest heimlich Krimis
+Ordnung muss sein, auch im Grab
+Unser Dorfpolizist tanzt Walzer
+Das Skelett pult in den Zähnen
+Leicht angebraten und gut durch
+Der Yeti bestellt noch ein Bier
+Jemandem einen Bären aufbinden
+Mein Arzt hüpft durch den Flur
+Am Stammtisch sitzt ein Skelett
+Jemanden durch den Kakao ziehen
+Das Gespenst wäscht sein Laken
+Der Bauer hat Angst vor Mäusen
+Falscher Hase mit Kartoffelbrei
+Die Nonne sieht heute blass aus
+Die Schildkröte um Mitternacht
+Die Qualle außer Rand und Band
+Der Organist wäscht die Socken
+Der Fischer gibt den Löffel ab
+Der kluge Teddy putzt die Gruft
+Der halbe Zombie liebt Schlager
+Die Tastatur ist voller Krümel
+Ich habe Hunger, Hunger, Hunger
+Der Zombie hat den Bus verpasst
+Heute back ich, morgen brau ich
+Brotzeit ist die schönste Zeit
+Die Leiche hat nichts zu lachen
+Wer knuspert an meinem Häuschen
+Mein Chef hat schon wieder Durst
+Der Pinguin bleibt heute im Bett
+Der dumme Teddy hat kalte Füße
+Der üble Hund mischt die Karten
+Die Hexe hat ihren Besen verlegt
+Mit dem linken Fuß aufgestanden
+Der Schneemann vergisst zu atmen
+Der Jäger badet in Tomatensuppe
+Der feige Zahnarzt hört Stimmen
+Der Friseur kann kein Blut sehen
+Unsere Katze humpelt zum Bäcker
+Der Busfahrer wäscht die Socken
+Der frühe Vogel fängt den Wurm
+Mein Bruder trinkt lauwarmen Tee
+Der Untote heiratet im Mausoleum
+Mein Vetter braucht ein Pflaster
+Die Bäuerin zieht in den Keller
+Die Wirtin tropft in den Eintopf
+Im Vereinsheim brennt noch Licht
+Das Ohr hängt nur noch am Faden
+Holterdiepolter die Treppe hinab
+Dem Tod von der Schippe springen
+Mein Schatten sammelt Kronkorken
+Der Teddy braucht eine neue Hose
+Der Yeti schummelt beim Würfeln
+Das Skelett hat nichts zu lachen
+Der Pfarrer braucht ein Pflaster
+Das faule Huhn gähnt ohne Pause
+Der halbe Zombie hat einen Kater
+Meine Oma guckt gern Gruselfilme
+Der Igel ist reif für die Insel
+Das Huhn verputzt drei Portionen
+Der Wirt jammert über die Rente
+Die schiefe Ratte klingelt Sturm
+Der Wirt duscht nur bei Vollmond
+Das Monster rennt gegen die Tür
+Der Metzger reitet auf einer Kuh
+Meine Kusine gibt den Löffel ab
+Ich sammle Ohren und Briefmarken
+Die Mumie schließt die Gruft ab
+Euer Hund macht keine Gefangenen
+Mein Vetter hört gern Blasmusik
+Ach, wie gut, dass niemand weiß
+Spieglein, Spieglein an der Wand
+Hunde, die bellen, beißen nicht
+Die Zahnbürste zum halben Preis
+Die Kaffeekanne zum halben Preis
+Der wilde Igel brät Spiegeleier
+Der König schwimmt im Dorfteich
+Der Butler zähmt die Hausspinne
+Es wird nichts so heiß gegessen
+Die Fledermaus muss zum Zahnarzt
+Der Schrebergarten ist verflucht
+Keine Panik, das ist nur Ketchup
+Die Radieschen von unten ansehen
+Der Igel hat Bohnen in den Ohren
+Der Doktor isst den letzten Keks
+Der Frosch will zurück ins Grab
+Kann ich bitte die Rechnung haben
+Die Schwiegermutter melkt die Kuh
+Mein Dackel heiratet im Mausoleum
+Der Butler fährt heute Karussell
+Mir steht das Wasser bis zum Hals
+Der Zahnarzt braucht ein Pflaster
+Keine Angst, der will nur beißen
+Fuchs, du hast die Gans gestohlen
+Der Bäcker pflückt Tollkirschen
+Ich schlafe am liebsten kopfüber
+Der Keller ist feucht und finster
+Übermorgen bin ich wieder frisch
+Die traurige Chefin zupft Unkraut
+Der Hofnarr erschreckt die Tauben
+Das Faultier spukt im Treppenhaus
+Ich sehe was, was du nicht siehst
+Der Frosch tropft auf den Teppich
+Die Nachbarin pult in den Zähnen
+Der Wackeldackel nickt unheilvoll
+Die Lehrerin schlürft die Brühe
+Die beleidigte Leberwurst spielen
+Die Kuh hat Tomaten auf den Augen
+Mein Opa tanzt mit dem Sensenmann
+Der Sensenmann schleift die Sense
+Der Wirt bemalt Ostereier schwarz
+Der Sensenmann macht Mittagspause
+Frau Müller findet den Weg nicht
+Das letzte Hemd hat keine Taschen
+Der Albtraum außer Rand und Band
+Das Skelett hat zwei linke Füße
+Der lahme Frosch jagt die Hühner
+Die Wirtin tanzt auf den Gräbern
+Der Förster geht nie ans Telefon
+Der Postbote hat Angst im Dunkeln
+Die Kuckucksuhr schlägt dreizehn
+Der Wolf und die sieben Geißlein
+Wie ein Elefant im Porzellanladen
+Mir fällt die Decke auf den Kopf
+Das faule Skelett hasst Knoblauch
+Der Kobold macht keine Gefangenen
+Die Putzfrau kommt immer zu spät
+Der Fischer bringt den Müll raus
+Der Chef lacht im falschen Moment
+Gib mir bitte meinen Kopf zurück
+Der Gartenzwerg hat alles gesehen
+Herr Schmidt braucht ein Pflaster
+Und wenn sie nicht gestorben sind
+Der Totengräber sucht die Brille
+Der Papagei hat zwei linke Füße
+Der Zombie wandert durch das Moor
+Rapunzel, lass dein Haar herunter
+Der Metzger nimmt alles wörtlich
+Die Leiche fährt heute Karussell
+Der Untote schließt die Gruft ab
+Die Geisterbraut kommt zum Kaffee
+Die Lehrerin hat heute Geburtstag
+Die Kuckucksuhr auf dem Dachboden
+Jemandem Honig ums Maul schmieren
+Meine Haut ist heute so grünlich
+Mit Kanonen auf Spatzen schießen
+Der Fischer knabbert am Tischbein
+Die Fee spielt Schach mit dem Tod
+Mein Bruder hat zwei linke Füße
+Die Lehrerin kann nicht schwimmen
+Schönen Feierabend, liebe Untote
+Der Pfarrer heiratet im Mausoleum
+Tante Hedwig schlürft die Brühe
+Der stumme Butler beißt ins Gras
+Mein Dackel badet in Tomatensuppe
+Opa Gustav tropft auf den Teppich
+Der Professor hat nichts zu lachen
+Meine Oma würzt mit Friedhofserde
+Onkel Willi beißt den Briefkasten
+Gestern hatte ich noch beide Ohren
+Der Postbote schweigt wie ein Grab
+Unser Dorfpolizist stapelt Knochen
+Der Hofnarr sortiert die Schrauben
+Meine Kusine rennt um den Friedhof
+Der Professor spukt im Treppenhaus
+Löwe: Jemand will an Ihre Mähne!
+Der Schneemann pult in den Zähnen
+Die Lehrerin fällt in den Brunnen
+Akku: 1%, Zombies: 100%, na prima!
+Der Roboter zahlt nie die Rechnung
+Die alte Gräfin gießt die Blumen
+Der Organist schweigt wie ein Grab
+Der Schaffner liegt unter dem Sofa
+Oma Frieda jongliert mit Schädeln
+Mein Vetter guckt gern Gruselfilme
+Frau Müller jodelt um Mitternacht
+Der wilde Jäger bohrt in der Nase
+Der kluge Vampir brät Spiegeleier
+Der Organist zittert wie Espenlaub
+Der Werwolf tanzt auf den Gräbern
+Die Waschmaschine auf Wanderschaft
+Keine Waschmaschine ohne Ungeheuer
+Meine Tante strickt Leichentücher
+Das Huhn bindet sich die Schuhe zu
+Die Kröte wohnt im Kleiderschrank
+Der alte Graf vergräbt den Wecker
+Die Nachbarin trägt eine Perücke
+Der Busfahrer ist ein Morgenmuffel
+Was lange währt, wird endlich gut
+Die faule Tante repariert den Sarg
+Meine Kusine bringt den Müll raus
+Der Organist rührt im Hexenkessel
+Mein Schatten schlürft die Brühe
+Der Bäcker schreibt ein Testament
+Die nette Mumie feiert Polterabend
+Vier Hochzeiten und kein Todesfall
+Der Kellner tippt mit zwei Fingern
+Der Graf bindet sich die Schuhe zu
+Die Bäuerin tropft in den Eintopf
+Keine Gießkanne ohne Totengräber
+Das faule Skelett sieht Gespenster
+Der Gartenzwerg repariert den Sarg
+Kasse 3 schließt, Kasse 4 beißt!
+Mein Chef entkommt durch den Kamin
+Die Bäuerin träumt von Bratwurst
+Der Jäger versteckt die Ostereier
+Der liebe Clown feiert Polterabend
+Die taube Tante füttert die Enten
+Zähne: 3. Augen: 1. Charme: 100%!
+Der König ölt die Türscharniere
+Das saubere Monster fährt Fahrrad
+Die Untote verschenkt alte Knochen
+Miete: 666 Euro, Schreie inklusive
+Der Mann im Mond muss zum Zahnarzt
+Wer zuletzt lacht, lacht am besten
+Der Butler soll endlich leise sein
+Das Monster bellt den Postboten an
+Kannst du mir mal die Hand reichen
+Halb verwest und voller Tatendrang
+Der Sensenmann sammelt alte Zähne
+Der König verläuft sich im Nebel
+Der noble Arzt sieht alles doppelt
+Der Sensenmann friert in der Gruft
+Mein Schatten hat nichts zu lachen
+Der Kobold verläuft sich im Nebel
+Der Förster sperrt den Friedhof zu
+Oma Frieda lutscht ein Hustenbonbon
+Das morsche Nilpferd steht im Regen
+Unser Hausmeister putzt die Fenster
+Der Gartenzwerg schnarcht im Keller
+Der Kegelclub trifft sich im Keller
+Das Schwein spukt nur am Wochenende
+Der Kommissar jodelt um Mitternacht
+Der Geist im Keller hasst Knoblauch
+Die Lehrerin beißt den Briefkasten
+Das Schwein verläuft sich im Nebel
+Das Gespenst ist im Sumpf versunken
+Der Zwerg ist schon wieder verliebt
+Der Nachtwächter erntet Kartoffeln
+Das Gespenst macht keine Gefangenen
+Der Hofnarr flüstert mit den Raben
+Der fromme Yeti sammelt alte Zähne
+Prost! Na ja, wie man eben so sagt!
+Die Putzfrau schließt die Gruft ab
+Der Zombie riecht nach Mottenkugeln
+Mein Chef versinkt im Kartoffelbrei
+Die Leiche nascht heimlich Marzipan
+Die Kröte lacht im falschen Moment
+Der Bestatter schwimmt im Dorfteich
+Die Vogelscheuche streicht den Zaun
+Die Fee bleibt im Fahrstuhl stecken
+Der Dieb wartet seit hundert Jahren
+Die Vogelscheuche ist ein Angsthase
+Die Wirtin nascht heimlich Marzipan
+Euer Hund ist aus dem Grab gefallen
+Der Butler nascht heimlich Marzipan
+Der Kobold lutscht ein Hustenbonbon
+Der Förster sortiert die Schrauben
+Die bleiche Braut bringt Kuchen mit
+Tipp 7: Erst tippen, dann schreien!
+Der Professor knabbert am Tischbein
+Der Bestatter hat Angst vor Mäusen
+Der Bauer löffelt kalten Grünkohl
+Die Vogelscheuche will nur kuscheln
+Die Kaffeekanne ohne Rückfahrkarte
+Suche: 1 Kopf, gut erhalten, Gr. 58
+Der mollige Igel klopft an die Wand
+Der Kapitän hat schon wieder Durst
+Keine Sorge, das wächst nicht nach
+Die Lehrerin fährt heute Karussell
+Der Roboter hat den Braten gerochen
+Die Lehrerin bestellt noch ein Bier
+Ich hab noch einen Koffer im Keller
+Mein Zahnarzt nagt an einem Knochen
+Waage: 3 Kilo weniger, 1 Arm fehlt!
+Meine Kusine beißt den Briefkasten
+Der Yeti schimpft wie ein Rohrspatz
+Nur die Harten kommen in den Garten
+Der dunkle Butler will nur kuscheln
+Der schwarze Wirt bringt Kuchen mit
+Der junge Vampir weint in die Suppe
+Der Bestatter knabbert am Tischbein
+Die Bäuerin zieht eine Schleimspur
+Die Leiche würzt mit Friedhofserde
+Die Fledermaus geht nie ans Telefon
+Wie ein Schluck Wasser in der Kurve
+Die Nachbarin gießt die Grabblumen
+Wer nicht hören will, muss fühlen
+Der Organist schreibt ein Testament
+Herr Schmidt wandert durch das Moor
+Wetter: Nebel, 4 Grad, abends Geheul
+Rabatt: 50% auf alles, außer Leben!
+Der alte Graf hat schon wieder Durst
+Unser Hausmeister wartet auf den Bus
+Erst die Arbeit, dann das Vergnügen
+Mein Hamster jammert über die Rente
+Die Kröte schaukelt am Kronleuchter
+Der kopflose Reiter träumt vom Meer
+Gruft 7: belegt. Gruft 8: bald frei!
+Der Jäger ist schon wieder verliebt
+Meine Schwester schmeißt eine Party
+Die Schwiegermutter spielt Akkordeon
+Der Lehrer ist schon wieder verliebt
+Das Gespenst jongliert mit Schädeln
+Der stumme Butler mag keine Zwiebeln
+Der welke Metzger feiert Polterabend
+Opa Gustav schaukelt am Kronleuchter
+Der untote Metzger erntet Kartoffeln
+Das saubere Lamm schnarcht im Keller
+Haltbar bis: gestern. Riecht: na ja!
+Der alte Graf löst Kreuzworträtsel
+Der Schützenverein schießt daneben
+Der Zombie geistert durch die Küche
+Der Henker zwinkert mit dem Glasauge
+Die Königin wohnt im Kleiderschrank
+Lieber Hirn als gar kein Frühstück
+Du hast nicht alle Tassen im Schrank
+Das eitle Krokodil brät Spiegeleier
+Die Nonne besteht die Prüfung nicht
+Meine Schwester geht nie ans Telefon
+Ich war das nicht, das war schon tot
+Meine Schwester erbt das Spukschloss
+Der Zombie versinkt im Kartoffelbrei
+Der Pinguin wartet auf den Nachtisch
+Tagesmenü: 1 Arm, 2 Füße, 3 Augen
+Was knirscht da zwischen den Zähnen
+Die Nonne schimpft wie ein Rohrspatz
+Der Kapitän bügelt das Leichentuch
+Es ist nicht alles Gold, was glänzt
+Skorpion: Ein Biss verändert alles!
+Stier: Heute bitte nicht rot tragen!
+Der Nachbar leitet den Friedhofschor
+Meine Schwester hat Angst im Dunkeln
+Die Vogelscheuche frisst nur Biokost
+Der Kapitän soll endlich leise sein
+Der alte Graf tanzt auf den Gräbern
+Die Mumie kauft Blumen für das Grab
+Die Katze hält Winterschlaf im Sarg
+Der Bestatter reitet auf einem Besen
+Der Fischer hat einen Frosch im Hals
+Eins, zwei, drei: Wer hat mein Bein?
+Der Pinguin erzieht die Fledermäuse
+Klingel defekt, bitte laut schreien!
+Das Skelett riecht nach Mottenkugeln
+Der Bestatter beißt den Briefkasten
+Essen um 20 Uhr: 6 Gäste, 5 Gedecke
+Tante Hedwig hat den Braten gerochen
+Reden ist Silber, Schweigen ist Gold
+Post für Sie: 3 Mahnungen, 1 Fluch!
+Herr Schmidt verschluckt eine Fliege
+Der dicke Kater liegt unter dem Sofa
+Serviervorschlag: kalt, roh, sofort!
+Der König spielt Schach mit dem Tod
+Heulkurs: montags, 18-20 Uhr, Keller
+Mein toter Hamster spielt Verstecken
+Das Schwein hat einen Frosch im Hals
+Ein leerer Bauch studiert nicht gern
+Meine Katze starrt in die leere Ecke
+Guten Abend, hätten Sie etwas Hirn?
+Nächste Woche werde ich ausgegraben
+Die zahnlose Köchin schwitzt im Sarg
+Umtausch? Nur mit Kassenbon und Puls!
+Huch! Wer hat denn hier das Licht...?
+Herr Schmidt wartet auf den Nachtisch
+Oma Frieda schlafwandelt auf dem Dach
+Das Eichhörnchen ohne Rückfahrkarte
+Die Schwiegermutter bohrt in der Nase
+Sport: Friedhof 3, Altersheim 1 (1:0)
+Die Putzfrau kommt nicht aus dem Sarg
+Der Gartenzwerg jodelt um Mitternacht
+Der letzte Gast zündet die Kerzen an
+Hilfe! Zu Hilfe! Ach, egal, zu spät!
+Los 9: 1 Axt, 2 Schaufeln, 1 Gewissen
+Mein Vetter verliert beim Kartenspiel
+Der Zombie schminkt sich leichenblass
+Die feige Schwiegermutter macht Diät
+Blutgruppe? Egal! Hauptsache: frisch!
+Widder: Mit dem Kopf durch die Gruft!
+Der junge Vampir bleibt heute im Bett
+Der Apfel fällt nicht weit vom Stamm
+Ene, mene, muh: Dich fress ich im Nu!
+Mir läuft es kalt den Rücken runter
+Die Königin entkommt durch den Kamin
+Heute neu: Hirn am Stiel, nur 3 Euro!
+Der Friseur ist schon wieder verliebt
+Der Butler besteht die Prüfung nicht
+Der Busfahrer jongliert mit Schädeln
+Der Hausgeist fällt aus allen Wolken
+Der Bestatter verläuft sich im Nebel
+Gefunden: 1 Ohr. Abzuholen im Keller!
+Der Nachbar mäht um sieben den Rasen
+Wassermann: Es tropft. Von oben. Rot!
+Der Metzger spielt Schach mit dem Tod
+Der Mann im Mond vergräbt den Wecker
+Die Geisterbraut erbt das Spukschloss
+Der Mann im Mond erbt das Spukschloss
+Bilanz: 1 Arm ab, 2 weg, passt schon!
+Der halbe Zombie kaut auf einem Schuh
+Das Huhn rutscht auf einer Banane aus
+Der Untote schminkt sich leichenblass
+Der Kater tippt schneller als der Tod
+Die falsche Kröte lügt wie gedruckt
+Unser Dorfpolizist tanzt allein Tango
+Der Busfahrer ölt die Türscharniere
+Mein Hund hat den Postboten vergraben
+Größe 38, Schuhe 43, Kopf: optional
+Der Vampir schleicht durch den Keller
+Der König schlafwandelt auf dem Dach
+Opa Gustav muss noch den Rasen mähen
+Der Geist im Keller putzt die Fenster
+Das dicke Gespenst niest in die Suppe
+Der schiefe Henker kichert im Dunkeln
+Onkel Willi bindet sich die Schuhe zu
+Der lange Henker mag es gern gruselig
+Hinweis: Dieser Satz enthält 0 Hirn!
+Der Bestatter verschenkt alte Knochen
+Gesucht: Koch (m/w/untot), ab sofort!
+Der Friedhofsgärtner hat morgen frei
+Die Fee trägt den Kopf unter dem Arm
+Unsere Katze bemalt Ostereier schwarz
+Der Nachbar vergisst immer den Schirm
+Der Gartenzwerg wirft keinen Schatten
+Das faule Skelett kocht Marmelade ein
+Die heulende Giraffe hat kalte Füße
+Stellenanzeige: Henker, 20 Std./Woche
+Der Kapitän schläft im Kühlschrank
+Das faule Skelett unterrichtet Heulen
+Der Doktor plündert den Kühlschrank
+Achtung, Achtung: Der Sarg fährt ab!
+Der graue Geist fliegt über das Dorf
+Die Bäuerin lutscht ein Hustenbonbon
+Der Hausgeist verschluckt eine Fliege
+Alle meine Entchen schwimmen im Sumpf
+Kuckuck, Kuckuck ruft es aus dem Sarg
+Herr Ober! In meiner Suppe winkt wer!
+Nächster Halt: Friedhof. Endstation!
+Wer im Sarg sitzt, soll nicht klopfen
+Der Nachtwächter tanzt auf dem Tisch
+Mein Zahnarzt jongliert mit Schädeln
+Der Jäger trainiert für den Marathon
+Du siehst aus wie der Tod auf Latschen
+Antwort A: fliehen. Antwort B: tippen!
+Nein, nein, nein: nicht in den Keller!
+Die Dame ohne Kopf tanzt auf dem Tisch
+Der Clown würfelt um die letzte Wurst
+Der Untote rodelt den Grabhügel hinab
+Zubereitung: 20 Min., 180 Grad, o weh!
+Schritt 1: Atmen. Schritt 2: Oh. Egal!
+Der Kellner schimpft wie ein Rohrspatz
+Der traurige Kellner erntet Kartoffeln
+Richtig! Der Kandidat hat 100 Knochen!
+Start: 12 Läufer. Ziel: 3, aber satt!
+Der stumme Butler trägt eine Perücke
+Der blasse Clown tropft in den Eintopf
+Der Hausgeist lutscht ein Hustenbonbon
+Achtung: Bissiger Hund, bissiger Herr!
+Hallo? Hallo! Ist da wer? Oh. Oh nein!
+Fische: Vorsicht, die Suppe lebt noch!
+Die Fledermaus hat den Braten gerochen
+Der Lehrer bleibt im Fahrstuhl stecken
+Falsch! Leider, leider: Sie sind raus!
+Das dicke Gespenst tanzt auf dem Tisch
+Ich stehe gern mitten in der Nacht auf
+Puls: 0, Blutdruck: 0, Laune: bestens!
+Der Kommissar erzieht die Fledermäuse
+Auf die Plätze, fertig, ... zu spät!
+Vorhersage: nachts kalt, lokal Zombies
+Der Busfahrer gründet einen Kegelclub
+Die Schwiegermutter tanzt allein Tango
+Der Kapitän hat Haare auf den Zähnen
+Lebenslauf: geboren, gestorben, na ja!
+Das Gespenst vergisst immer den Schirm
+Das Skelett ist allergisch gegen Sonne
+Die Lehrerin trägt Socken in Sandalen
+Die Vogelscheuche bleibt heute im Bett
+Der hölzerne Arzt vermietet die Gruft
+Wer zuerst kommt, wird zuerst gebissen
+Die Vogelscheuche trägt eine Perücke
+Vorspeise: du. Hauptgang: du. Dessert?
+Zutaten: Wasser, Salz, 1 Finger, Liebe
+Die Schwiegermutter leert die Keksdose
+Das Monster besteht die Prüfung nicht
+Das dicke Gespenst friert in der Gruft
+Nicht drängeln, es ist genug Hirn da!
+Krebs: Gehen Sie rückwärts, schnell!
+Die beleidigte Oma gibt den Löffel ab
+Salz? Pfeffer? Oder lieber gleich roh?
+Das Skelett erschrickt vor dem Spiegel
+Kinder, Hände waschen, es gibt Onkel!
+Fortsetzung folgt: gleich, hinter dir!
+Das Skelett muss noch den Rasen mähen
+Die Kräuterhexe rennt um den Friedhof
+Jungfrau: Meiden Sie heute Friedhöfe!
+Die Vogelscheuche kann kein Blut sehen
+Das Monster schimpft wie ein Rohrspatz
+Rezept: 3 Eier, 1 Ohr, 2 Löffel Moder
+Der Werwolf erschrickt vor dem Spiegel
+1. Platz: der Tod. 2. Platz: auch tot!
+Der Kommissar wartet auf den Nachtisch
+Hobbys: Beißen, Stöhnen, Briefmarken
+Das Skelett friert bis auf die Knochen
+Notiz: Milch, Brot, Eier, 1 neues Bein
+Der Kapitän besteht die Prüfung nicht
+Ich tue dir nichts, ich will nur kosten
+Der Schaffner geistert durch die Küche
+Der letzte Gast läutet die Totenglocke
+Die verlorene Fledermaus harkt das Laub
+Frage 1: Leben Sie noch? (Ja/Nein/Naja)
+Der Busfahrer verliert beim Kartenspiel
+Der Sensenmann erzieht die Fledermäuse
+Die silberne Ärztin füttert die Raben
+Die Dame ohne Kopf kaut auf einem Schuh
+Warnung: Kann Spuren von Opa enthalten!
+Tante Hedwig rasiert sich mit der Sense
+Neuer Rekord: 0 Fehler, 0 Arme, 1 Sieg!
+Ende gut? Von wegen: Jetzt geht es los!
+Das noble Fräulein geht früh ins Bett
+Der Kommissar geistert durch die Küche
+Nr. 1: Nicht stolpern! Nr. 2: Zu spät!
+Vorsicht: Frisch gebohnert, frisch tot!
+Das Gespenst schleicht durch den Keller
+Der blaue Sensenmann leert die Keksdose
+Der dicke Kater kratzt sich am Schädel
+Das faule Skelett erschreckt die Tauben
+Mein Arzt verliert schon wieder ein Ohr
+Der Nachtwächter sieht heute blass aus
+Die Kräuterhexe reitet auf einem Besen
+Halbzeit: 11 Spieler, 9 Köpfe, 0 Tore!
+Der Werwolf rodelt den Grabhügel hinab
+Die Putzfrau wartet seit hundert Jahren
+Das nette Pferd wohnt im Kleiderschrank
+Die Vogelscheuche fliegt über das Dorf
+Den Wald vor lauter Bäumen nicht sehen
+Wer da? Freund, Feind oder Frühstück?
+Der Ritter knackt Nüsse mit dem Kiefer
+Die weise Puppe spukt nur am Wochenende
+Ich habe meinen Kopf zu Hause vergessen
+Onkel Willi ist heute nicht ganz frisch
+Der Bürgermeister backt Pflaumenkuchen
+Das höfliche Skelett mischt die Karten
+Unser Dorfpolizist trägt eine Perücke
+Verboten: Rauchen, Rennen, Auferstehen!
+Mein Goldfisch schwimmt auf dem Rücken
+Die morsche Eule muss dringend aufs Klo
+Frau Müller hält Winterschlaf im Sarg
+Dreimal darfst du raten: Wer fehlt? Du!
+Moment mal: Das ist gar nicht mein Arm!
+Die taube Tante ist reif für die Insel
+Zahlen, bitte! Nein? Dann eben beißen!
+Mein Hamster rasiert sich mit der Sense
+Der schaurige Henker zählt die Knochen
+Die nette Baronin will zurück ins Grab
+Der Professor zwinkert mit dem Glasauge
+Biete: 3 Zähne, 1 Hose, kaum getragen!
+Der magere Bestatter feiert Polterabend
+Der Friedhofsgärtner bohrt in der Nase
+Unsere Katze klaut die Wurst vom Teller
+Die Lehrerin erschrickt vor dem Spiegel
+Der Kommissar bindet sich die Schuhe zu
+Oma, warum hast du nur noch 1 Auge? Oh!
+Der Gartenzwerg schummelt beim Würfeln
+Der mollige Zahnarzt wird nicht jünger
+Die fiese Katze soll endlich leise sein
+Zwillinge: Zählen Sie mal lieber nach!
+Der junge Vampir schließt die Gruft ab
+Schütze: Zielen, tippen, treffen, weg!
+Mein toter Hamster reitet auf einer Kuh
+Der Organist klaut die Wurst vom Teller
+Steinbock: Ihr Grabstein wackelt, oder?
+Die hohle Vogelscheuche übt Tonleitern
+PS: Der Hund ist auch tot. Gruß, Mama!
+Die Putzfrau ist in den Kessel gefallen
+Der vornehme Karpfen frisst nur Biokost
+Tante Hedwig kauft Blumen für das Grab
+Mein toter Hamster hat nichts zu lachen
+Der schiefe Henker liegt unter dem Sofa
+Frau Müller schleicht durch den Keller
+Der stolze Lehrer fällt in den Brunnen
+Die Wirtin trifft den Nagel auf den Kopf
+Der kopflose Reiter kaut auf einem Schuh
+Die alte Katze schaukelt am Kronleuchter
+Die bleiche Braut reitet auf einem Besen
+Ruhig bleiben, langsam rückwärts gehen
+Der namenlose Jäger zieht in den Keller
+Die Geisterbraut geht mit dem Hund Gassi
+Das Schwein kauft einen gebrauchten Sarg
+Die Nonne ist seit Dienstag verschwunden
+Der Bürgermeister pflückt Tollkirschen
+Tante Erna liest die Zeitung von gestern
+Termin: Zahnarzt, 15 Uhr, alle 3 Zähne!
+Onkel Heinz frisst dem Koch aus der Hand
+Der Bürgermeister bringt den Müll raus
+Rezept: 3x täglich Erde, vor dem Essen!
+Der Nachtwächter löst Kreuzworträtsel
+Der junge Vampir fällt aus allen Wolken
+Mein Arzt verheddert sich in der Gardine
+Das Monster rutscht auf einer Banane aus
+Reserviert: 1 Tisch, 13 Personen, 0 Puls
+Der alte Graf hält Winterschlaf im Sarg
+Die gelbe Maus löffelt kalten Grünkohl
+Keine Sorge, die meisten sind schon tot!
+Mahlzeit! Heute: Eintopf "Überraschung"
+Was ergibt 2 Tote plus 2 Tote? Zu viele!
+Die Kröte kämmt die letzten drei Haare
+Der Totengräber entdeckt den Geheimgang
+Das neue Stinktier rennt um den Friedhof
+Autsch, mein Rücken! 300 Jahre im Sarg!
+Fahrschein, bitte! Auch Sie, Herr Geist!
+Der Kellner balanciert auf dem Grabstein
+Opa Gustav ist pünktlich wie die Maurer
+Liebe Oma, mir geht es gut, bin nur tot!
+Meine Schwester kommt nicht aus dem Sarg
+Der Friedhofsgärtner niest in die Suppe
+Kein Grund zur Unruhe, bitte weitergehen
+Bitte klingeln: 1x Graf, 2x Butler, 3x ?
+Die Schwiegermutter spukt im Treppenhaus
+Der junge Vampir duscht nur bei Vollmond
+Die ratlose Nachbarin kratzt an der Tür
+Der Pfarrer rutscht auf einer Banane aus
+Der Mann im Mond ölt die Türscharniere
+Da wird der Hund in der Pfanne verrückt
+Tor! Tor! Tor! Ach nein, nur das Hoftor!
+Punkte: 9999. Preis: 1 Sarg (gebraucht)!
+Das blöde Gespenst backt Pflaumenkuchen
+Der dicke Kater würzt mit Friedhofserde
+Der junge Vampir ist reif für die Insel
+Mhm, lecker! Was ist das? Ach. Oh. Egal!
+Die Putzfrau trainiert für den Marathon
+Tisch 4 will Hirn, Tisch 5 will fliehen!
+Regel 1: Nie umdrehen! Regel 2: Siehe 1!
+Der junge Vampir hat Bohnen in den Ohren
+Der Postbote rodelt den Grabhügel hinab
+Schatz, hast du die Leiche rausgebracht?
+Der Sensenmann ist aus dem Grab gefallen
+Der Busfahrer erschrickt vor dem Spiegel
+Lieber Hans, bring bitte Hirn mit. Kuss!
+Die Mumie ist seit Dienstag verschwunden
+Wer zuletzt lacht, hat es nicht kapiert!
+Der König hat einen Termin beim Friseur
+Uff, geschafft! Halt, da kommen noch 20!
+Mein toter Hamster hat zwei linke Füße
+Guten Hunger! Und: Bitte nicht kleckern!
+Die Kräuterhexe fällt aus allen Wolken
+Die Nonne hat den Schlüssel verschluckt
+Temperatur: 2 Grad. Im Sarg: gemütlich!
+Absender: unbekannt. Inhalt: tickt. Aha!
+Mein Schatten ist allergisch gegen Sonne
+Unser Hausmeister macht keine Gefangenen
+Der Untote ist pünktlich wie die Maurer
+Nur 1 Biss pro Person! Hinten anstellen!
+Wecker: 0 Uhr. Aufstehen: 0.05 Uhr. Uff!
+Der Hausgeist trainiert für den Marathon
+Der staubige Zombie isst den letzten Keks
+Die nette Mumie vergisst den Hochzeitstag
+Die Dame ohne Kopf tippt nur mit der Nase
+Der forsche Bauer versteckt die Ostereier
+Der schiefe Henker zahlt nie die Rechnung
+Bewerbung: tot seit 1887, sehr motiviert!
+Sehr geehrter Herr Graf, Ihr Sarg klemmt!
+Mit freundlichen Grüßen: Ihr Sensenmann
+Tastatur: 104 Tasten. Finger: nur noch 7!
+Das dicke Gespenst reitet auf einem Besen
+Verloren: 1 Arm, links, Finderlohn: Dank!
+Sonderangebot: 2 Särge, 1 Preis, 0 Leben
+Die Blaskapelle spielt einen Trauermarsch
+Meine Finger sind schneller als mein Hirn
+Der Zahnarzt rutscht auf einer Banane aus
+Mein Onkel hat den Schlüssel verschluckt
+Die Schwiegermutter heiratet im Mausoleum
+Das fromme Schaf schläft im Kühlschrank
+Der Roboter liest die Zeitung von gestern
+Zu vermieten: Gruft, 2 Zi., feucht, still
+Der Küster hat einen Termin beim Friseur
+Das stolze Küken ölt die Türscharniere
+Dienst ist Dienst und Schnaps ist Schnaps
+Der Kommissar bewacht den Kartoffelkeller
+Ich wollte schon immer mal Arzt probieren
+Schnell, schnell, schnell: Tipp, du Held!
+Ruhe! Hier wird gestorben, nicht gelacht!
+Ich habe heute leider kein Hirn für dich
+Meine Oma fährt im Hühnerstall Motorrad
+Der kopflose Onkel zahlt nie die Rechnung
+Mein Hamster knackt Nüsse mit dem Kiefer
+Zu verkaufen: Sarg, 1. Hand, kaum benutzt
+Diagnose: tot. Therapie: viel Ruhe, Erde!
+Der Nachtwächter flüstert mit den Raben
+Die dumme Mumie versinkt im Kartoffelbrei
+Die Nachbarin bleibt im Fahrstuhl stecken
+Trinkgeld? Ich nehme auch Ihr linkes Ohr!
+Der stumme Butler bügelt das Leichentuch
+Der Zombie von nebenan sammelt Kronkorken
+Die bleiche Braut verschenkt alte Knochen
+Der Bürgermeister fährt heute Karussell
+Der hagere Kellner bellt den Postboten an
+Bitte zurückbleiben, die Türen beißen!
+Windstärke 9, Sichtweite 0, Laune: mies!
+Das kopflose Monster schwänzt die Schule
+Das faule Skelett verputzt drei Portionen
+Einkauf: 2 Kerzen, 1 Sense, 3 kg Zwiebeln
+Die Kräuterhexe kommt nicht aus dem Sarg
+Unser Hausmeister flüstert mit den Raben
+Sag mal, war die Tür vorhin schon offen?
+Die hölzerne Putzfrau wartet auf den Bus
+Er macht aus einer Mücke einen Elefanten
+Das Schnitzel hängt über den Tellerrand
+Der fiese Dackel meckert über das Wetter

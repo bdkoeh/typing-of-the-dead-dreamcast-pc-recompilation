@@ -1,0 +1,4034 @@
+# Typing of the Dead - pacote de palavras em português: quizzes, perguntas dos chefes e frases de cena.
+# Uma linha por entrada, na ordem dos arquivos do disco (@número).
+@34
+Qual é um estado dos EUA?
+Alabama
+Flórida
+Geórgia
+Havaí
+Louisiana
+Montana
+Nova York
+Tennessee
+Órgão
+África
+Boston
+Confusão
+Del Monte
+Euforia
+Índigo
+Lapisvânia
+Ilha Esquisita
+Kansas do Sul
+@35
+Qual é um sintoma de morte?
+Enterrado
+Decomposição
+Cheiros horríveis
+Dentro de um caixão
+Sem pulso
+Não respira mais
+Cheiro de podre
+Rigidez cadavérica
+Ossos doloridos
+Família de malucos
+Queijo extra
+Bom cozinheiro
+Grande apetite
+Sotaque jamaicano
+Mora em Miami
+Conjuntivite
+Coberto de açúcar
+Sente cócegas
+@36
+Qual é uma matéria da escola?
+Álgebra
+Biologia
+Alemão
+Inglês
+Geometria
+História
+Trigonometria
+Espanhol
+Devaneio
+Ferimentos falsos
+Construção de iglus
+Taxidermia
+Matemática freudiana
+Lipoaspiração
+Líder de torcida
+Matar aula
+Higiene bucal
+Acne nível 1
+@37
+Qual é um tempero?
+Pimenta em pó
+Canela
+Noz-moscada
+Orégano
+Páprica
+Pimenta
+Alecrim
+Manjericão
+Comprimido antiácido
+Gordura de bacon
+Desodorante
+Cera de ouvido
+Ração para peixes
+Tripas de marmota
+Caroços de limão
+Larvas
+Piadas de mau gosto
+Insetos nojentos
+@38
+Qual lembra o Natal?
+8 renas
+Árvores de Natal
+Gemada
+Bate o sino
+Gordinho alegre
+Enfeites
+Presentes
+Papai Noel
+4 cavaleiros
+3 espertinhos
+Ângulos
+Coelhos
+Mitologia grega
+Macacos mortos
+Idiotas
+Véspera de Ano-Novo
+Santa Mônica
+Ação de Graças
+@39
+Qual é um feriado nos EUA?
+Dia da Árvore
+Natal
+Dia de Colombo
+Domingo de Páscoa
+Dia dos Pais
+Dia das Mães
+Dia dos Presidentes
+Ação de Graças
+Baile de volta às aulas
+Dia do Burro
+Grande quinta-feira
+Juízo Final
+Este não
+Ação de Nádegas
+Dia da Flor Branca
+Nahtal
+Seu cabelo está em chamas
+Zábado
+@40
+Quem tem exatamente 4 pernas?
+2 pessoas
+Bisão
+Guepardo
+Uma mesa
+Elefante
+2 abutres
+Uma cadeira
+Iguana
+Flamingo
+Feijão saltador
+Abelha assassina
+Centopeia
+Tubarão-lixa
+Polvo
+Píton
+Tarântula
+3 pessoas
+Morcego-vampiro
+@41
+Qual é um cachorro?
+Beagle
+Buldogue
+Collie
+Dálmata
+Dogue alemão
+Setter irlandês
+Pitbull
+Rottweiler
+Carteiro furioso
+Castor esforçado
+Salsicha de Frankfurt
+Cachorro-quente
+Cão Juju
+Lula
+Leopardo
+Mustang
+Avestruz
+Nham nham
+@42
+Qual vive debaixo d'água?
+Baleia-azul
+Golfinho
+Enguia elétrica
+Ostra gigante
+Lagosta
+Polvo
+Piranha
+Moreia
+20 000 litros
+Albatroz
+Baratas
+Peixe empanado
+Não sei nadar
+Gelatina
+Abelhas-rainhas
+Gaivotas
+Sanduíche de atum
+Barcos amarelos
+@43
+Qual é um tipo de peixe?
+Anjo
+Gato
+Palhaço
+Lua
+Serra
+Papagaio
+Piloto
+Borboleta
+Treco
+Elevador
+Garfo
+Bom dia
+Imagem
+Pular
+Grana
+Rival
+Viagem
+Zeloso
+@44
+Come-se com as mãos
+Bagel
+Barra de chocolate
+Croissant
+Barra de cereal
+Groselha espinhosa
+Hambúrguer
+Cachorros-quentes
+Casquinha de sorvete
+Purê de maçã
+Fettuccine
+Suco
+Escorpiões vivos
+Sopa minestrone
+Spray nasal
+Suco de abacaxi
+Bife malpassado
+Sopa de espinafre
+Água
+@45
+Quem daria um bom encontro?
+O vizinho do lado
+Garota bonitinha
+Rapaz gentil
+A vizinha do lado
+Bonitão
+Gata
+Manequins
+Top models
+Vovó falecida
+Querido papai
+Jovem demais para você
+O bicho-papão
+Irmãzinha
+Um assassino em série
+Irmão mais velho
+Zumbi
+Tio Ted
+Sua mãe
+@46
+Qual é um sinal de vampirismo?
+Sede de sangue
+Cama-caixão
+Sorriso com presas
+Imortal
+Sem reflexo
+Noturno
+Pele pálida
+Você é um morcego
+Tosse irritante
+Bebe café
+Pelos em excesso
+Vai a piqueniques
+Mãos mornas
+Adora alho
+Corrida matinal
+Vive bronzeado
+Bom no sapateado
+Cabelo oleoso
+@47
+Qual rima com tumba?
+Rumba
+Zumba
+Macumba
+Catacumba
+Zabumba
+Sucumba
+Retumba
+Bumba
+Tômbola
+Tomate
+Túmulo
+Piada
+Tromba
+Tomo
+Azeitona
+Arrepio
+Tambor
+Zumbi
+@48
+Qual é barulhento?
+Fliperamas
+Bebê faminto
+Chihuahua
+Ópera chinesa
+Mãe dando bronca
+Marido roncando
+Engarrafamentos
+Escola de datilografia
+Assar um bolo
+Deixar cair roupa
+Comer gelatina
+Briga de mímicos
+Lesmas preguiçosas
+Desfile de formigas
+Mosteiro
+Cair da noite
+Esboçar um sorriso
+Tubo de vácuo
+@49
+Qual fede?
+Pés sujos
+Cabeças de peixe
+Gasolina
+Mau hálito
+Suporte atlético
+Peixe-sapo
+Ovos velhos
+Molho de peixe
+Bar mitzvá
+Cacofonia
+Perseverança
+Insolência
+Langor
+Necessidades
+Peregrinação
+Restituição
+Sanguíneo
+Potro
+@50
+Encontre a constelação
+Aquário
+Ursa Maior
+Capricórnio
+Gêmeos
+Órion
+Sagitário
+Escorpião
+Virgem
+Bolsa Maior
+Elefante
+Flatulência
+Halitose
+Indigestão
+Abóbora de Halloween
+Rei Urano
+Ursa Medrosa
+Musse Maior
+Mini Ursinho
+@51
+Qual é uma bebida deliciosa?
+Suco de maçã
+Leite de vaca
+Refri de gengibre
+Chá gelado
+Limonada
+Suco de laranja
+Guaraná gelado
+Refrigerante
+Gordura de bacon
+Veneno mortal
+Tripas de peixe
+Suco de presunto
+Larvas suculentas
+Ova de peixe
+Óleo de narina
+Testosterona
+Venenonada
+Pressão da água
+@52
+Qual é um som de animal?
+Au au
+Uivo
+Miau
+Muu
+Oinc oinc
+Quá quá
+Croac
+Cocoricó
+Formigas
+Enseada
+Golfinho
+Coelho
+Aves
+Gansos
+Coringa
+Lhama
+Poodle
+Zebra
+@53
+Qual é quente?
+Fogo
+Chamas
+Inferno
+Lava
+Magma
+Vapor
+O sol
+Vulcão
+Amianto
+Bicarbonato
+Queijo
+Folhas secas
+Fada
+Sem água
+Perfume
+Rápido
+Sapato vermelho
+Guarda-chuva
+@54
+Qual é frio?
+Nevascas
+Geada
+Congelados
+Geleiras
+Sorvete
+Cubos de gelo
+Polo Norte
+Neve
+Xarope para resfriado
+Toalhas secas
+Todo verão
+Uma febre
+Jaquetas
+Piolhos
+Lamparinas
+Inverno havaiano
+Capas de chuva
+Guarda-chuvas
+@55
+Qual tem 5 letras?
+Anjos
+Banal
+Morte
+Cinco
+Reino
+Tumba
+Vazio
+Perda
+Frio
+Três
+Fantasmas
+Soluço
+Nojento
+Jackson
+Perder
+Labirinto
+Níquel
+Dez
+@56
+Qual rima com medo?
+Dedo
+Cedo
+Segredo
+Brinquedo
+Azedo
+Enredo
+Rochedo
+Torpedo
+Medalha
+Médico
+Dado
+Fantasma
+Joia
+Fugir
+Ai
+Feno
+Fogo
+Moda
+@57
+Qual contém a palavra "mar"?
+Amargo
+Marido
+Martelo
+Calamar
+Marmota
+Tomar
+Armadilha
+Margarida
+Mal
+Nuvem
+Cotovelo
+Telefone
+Trombone
+Casa
+Rio
+Noz
+Anão
+Aberto
+@58
+Qual é uma parte do corpo humano?
+Braços
+Peito
+Olhos
+Pés
+Cabeça
+Pernas
+Pescoço
+Nariz
+Feras
+Que coça
+Guelras
+Kilt
+Mamíferos
+Público
+Recife
+Tentáculos
+Virgínia
+Quebra-queixo
+@59
+Qual palavra tem 2 "m"?
+Mamute
+Mamãe
+Memória
+Múmia
+Momento
+Mesmo
+Mármore
+Homem
+Animal
+Coelho
+Venha
+Droga
+Quadro
+Cassino
+Humano
+Nulo
+Permanente
+Vampiro
+@60
+Qual palavra tem 2 "n"?
+Banana
+Ninho
+Canino
+Inocente
+Nunca
+Ninguém
+Engano
+Ganhando
+Perigo
+Engajar
+Cerca
+Ganho
+Juros
+Azar
+Perdedor
+Mustang
+Algum
+Aberto
+@61
+Qual é um inseto?
+Borboleta
+Grilo
+Besouro
+Gafanhoto
+Mutuca
+Mosquito
+Joaninha
+Louva-a-deus
+Aracnídeos
+Epiderme
+Peixe-voador
+Trequinho
+Lobo solitário
+Rouxinol
+Louco furioso
+Batata-doce
+Extrato de tomate
+Dentes amarelos
+@62
+Qual é da família do pão?
+Pão de banana
+Panquecas
+Rabanada
+Pão de alho
+Muffins
+Flocos de aveia
+Pão de passas
+Waffles
+Damascos
+Ketchup
+Dálmatas
+Gemas de ovo
+Mostarda com mel
+Feijão-de-lima
+Alimentar
+Batatas
+Geleia de morango
+Nabos
+@63
+Qual vale um dólar americano?
+100 moedas de 1 centavo
+4 moedas de 25 centavos
+Dez moedas de 10 centavos
+2 meios dólares
+20 moedas de 5 centavos
+10 moedas de 10 centavos
+Dois meios dólares
+Vinte moedas de 5 centavos
+Um quarto de bolo
+50 moedas de 1 centavo
+31 moedas de 5 centavos
+75 moedas de 1 centavo
+80 moedas de 10 centavos
+9 moedas de 10 e 11 centavos
+Oito moedas de 25 centavos
+Uns meios dólares
+6 de 5 centavos e 6 de 10
+Seis de 10 centavos, 4 avelãs
+@64
+O que vai no sushi?
+Enguia
+Polvo
+Salmão
+Camarão
+Pargo
+Lula
+Atum
+Wasabi
+Maçãs
+Bacon
+Torradinhas
+Caspa
+Girafa
+Hamsters
+Gelatina
+Ketchup
+Amendoins
+Porco cru
+@65
+O que vai num sanduíche normal?
+Geleia
+Mostarda
+Presunto
+Pastrami
+Salame
+Alface
+Cebola
+Picles
+Pinheiro
+Carvão
+Cascalho
+Sorvete
+Água-viva
+Querosene
+Macarrão
+Beterrabas assadas
+Texas
+Água
+@66
+Qual país fica na Europa?
+Bélgica
+Grã-Bretanha
+Dinamarca
+Finlândia
+França
+Alemanha
+Itália
+Espanha
+Arcádia
+Canadá
+Egito
+Japão
+Laputa
+México
+Paris
+Quebec
+Roma
+Vermont
+@67
+Dá para ir de carro do Texas
+México
+Maine
+Montana
+Chile
+Colorado
+Canadá
+Brasil
+Bolívia
+Havaí
+Austrália
+China
+França
+Alemanha
+Rússia
+Tibete
+Xangai
+Índia
+Jacarta
+@68
+Quem foi rei da Inglaterra?
+Henrique
+Eduardo
+Jorge
+Carlos
+Ricardo
+João
+Jaime
+Guilherme
+Boris
+Clayton
+Frank
+Keith
+Mickey
+Nicolau
+Pedro
+Roberto
+Scott
+Teddy
+@69
+O que NÃO se compra em loja?
+A Bélgica
+Órgãos
+Crianças
+A cidadania
+A resistência
+Minas terrestres
+Plutônio
+O amor verdadeiro
+Fraldas
+Fibra de vidro
+Uma britadeira
+Remédios
+Gás natural
+Uma espingarda
+Mantimentos
+Um sutiã com aro
+Camisas amarelas
+Melancias
+@70
+Do que se brinca com a mamãe?
+Amarelinha
+Gamão
+Frisbee
+Buraco
+Jogo da memória
+Bolinhas de gude
+Bingo
+Videogames
+Jogos de raiva
+Medroso
+Jogos mortais
+Engraxar sapatos
+Jogos de ciúme
+Jogos de renas
+Jogo da garrafa
+Pega-beijo
+Verdade ou desafio
+Jogos cruéis
+@71
+Qual é uma coisa desastrosa?
+Furacão
+Acidente de carro
+Desastre
+Terremoto
+Morte nas chamas
+Perigoso
+Tornado
+Ciclone
+Abraços apertados
+Talentoso
+Iminente
+Jubiloso
+Coreia
+Mascaramento
+Novato
+Fibras alimentares
+Vladimir
+Zoologia
+@72
+Qual comida faz sujeira?
+Torta de maçã
+Fritas com chili
+Toranja
+Hambúrguer
+Mangas
+Porco mu shu
+Laranjas
+Kebab com molho
+Castanha-do-pará
+Assadura
+Barra de cereal
+Zimbros
+Silencioso
+Centavos
+Moedas de 25 centavos
+Rasputin
+Tennyson
+Roupa íntima
+@73
+Não diga isso aos seus sogros
+Sumam
+Sogra gata
+Estou morrendo
+Infeccionou
+Vamos flertar
+Case comigo
+Ela é gata
+Vocês são ruins
+Tudo bem
+Acreditem
+Cozinhem isso
+Delicioso!
+Elegância
+Deixem pra lá
+Só eu
+Aqui não
+Tentem só
+Por que não?
+@74
+Para fazer antes de ir dormir
+Escovar os dentes
+Beber leite
+Afofar o travesseiro
+Beijar a esposa
+Ler um livro
+Vestir o pijama
+Tomar um banho
+Bocejar muito
+Bancar o bobo
+Pigarrear
+Exorcizar um fantasma
+Enlouquecer
+Fazer reuniões
+Inventar a roda
+Fazer estátuas
+Pedir comida
+Fingir de morto
+Largar a dieta
+@75
+O que os adultos têm de fazer
+Respirar
+Consumir
+Fazer cocô
+Envelhecer
+Dormir
+Tomar banho
+Impostos
+Fazer xixi
+Aplicar
+Elevar
+Fortuito
+Ignorar
+Minotauro
+Cancelar
+Ordenar
+Cueca
+Quantificar
+Garantia
+@76
+Encontre a coisa de menina
+Cosméticos
+Vestidos
+Fofocas
+Manicure
+Joias
+Parto
+Bolsas
+Meias
+Caminhões grandes
+Halteres
+Pesadelos
+Ostras
+Perguntas
+Primeiros socorros
+Demissão
+Atrofia
+Indigno
+Larvas jovens
+@77
+Qual é um bom lugar para as férias?
+Praia
+Europa
+Havaí
+Ilha
+Itália
+Bali
+Estação de esqui
+Parque de diversões
+Parada de caminhão
+Cemitério
+Casa do papai
+Sexta-feira
+Mausoléu
+Asilo de velhos
+Delegacia
+Casa de repouso
+Debaixo da cama
+Zona de guerra
+@78
+Como conquistar as pessoas?
+Aprovar
+Cozinhar
+Doar
+Ajudar
+Abraçar
+Escutar
+Compartilhar
+Sorrir
+Empurrar
+Largar
+Comê-las
+Mutilar
+Nerd
+Ordenar
+Feder
+Berrar
+Torcer
+Dormir
+@79
+Uma cabana de criança seria feita de
+Papelão
+Caixotes
+Travesseiros
+Lençóis
+Gravetos
+Barraca
+Árvore
+Madeira
+Formigas
+Animais mortos
+Ovos
+Molho
+Cabelo
+Almoço
+Meleca
+Vizinhos
+Cuecas
+Peixe empanado
+@80
+O que deixa um gato feliz
+Alimentá-lo
+Amá-lo
+Ratos
+Aninhá-lo
+Brincar
+Creme
+Acariciá-lo
+Atum
+Gritar com ele
+Dar banho nele
+Agarrá-lo
+Largá-lo
+Evitá-lo
+Puxar o rabo dele
+Ignorá-lo
+Bater nele
+Olhar torto para ele
+Depilá-lo
+@81
+O que impressiona uma mulher?
+Eloquência
+Cavalheirismo
+Humor
+Saber
+Atenção
+Romantismo
+Valentia
+Bravura
+Brigar
+Ser chato
+Machismo
+Breguice
+Burrice
+Ignorância
+Ciúme
+Maldade
+Grosseria
+Cuspe
+@82
+O que ajuda a aliviar um resfriado?
+Canja de galinha
+Beber água
+Remédios
+Bom sono
+Banho quente
+Muito repouso
+Vitamina C
+Calor
+Animosidade
+Bicarbonato
+Exorcismo
+Fio dental
+Interrogatório
+Fast-food
+Namorada nova
+Tinta laranja
+Pés de porco
+Tortura
+@83
+Um tipo de água
+Filtrada
+Benta
+De lago
+Do oceano
+De poça
+De chuva
+Do mar
+Morna
+Animal
+Bovina
+Ingênua
+Carente
+De vidro
+Jovial
+Melaço
+Nova
+Rápida
+Maluca
+@84
+Qual é "junk food"?
+Torta de maçã
+Banana split
+Barras de chocolate
+Bolo de chocolate
+Hambúrguer
+Fritas em espiral
+Rosquinhas
+Cachorro-quente
+Barra de cereal
+Rabanada
+Salada verde
+Aipo
+Caquis
+Suco de laranja
+Shake de proteína
+Ravióli
+Salsicha de tofu
+Melancia
+@85
+Qual é um nome de menina?
+Frederica
+Chantal
+Vitória
+Bárbara
+Teresa
+Anastácia
+Samanta
+Jolene
+Norberto
+Olavo
+Wendell
+Haroldo
+Leonardo
+Derrick
+Xavier
+Maverick
+Emílio
+Totó
+@86
+Qual é um nome de menino?
+Estêvão
+Franklin
+Pedro
+Dylan
+Abraão
+Rafael
+Manuel
+Vítor
+Barbie
+Heloísa
+Jaqueline
+Emília
+Elisabete
+Gwyneth
+Catarina
+Antonieta
+Olívia
+bombom
+@87
+O que você diria ao seu cachorro?
+Rola
+Pega
+Busca
+Pula
+Finge de morto
+Dá a pata
+De pé
+Late
+Banca o machão
+Enterra o vovô
+Cancela
+Faz crescer polegares
+Fica frio
+Me ignora
+Faz a lição de casa
+Prepara o jantar
+Larga a dieta
+Digita rápido
+@88
+Qual é um meio de transporte?
+Automóvel
+Avião
+Iate de luxo
+Jato Harrier
+Cavalo
+Tapete voador
+Lancha
+Submarino
+Asas de frango
+Macacos loucos
+Cavalo morto
+Queijo de cabra
+Idosos
+Pinguim
+Cavalo de balanço
+Avião de brinquedo
+Feijões saltadores
+Moinho de vento
+@89
+Uma coisa que dá para fazer pelado
+Banhar-se
+Nadar
+Comer
+Cozinhar
+Tomar ducha
+Vadiar
+Dançar
+Barbear-se
+Vítima
+Touro
+Gelatina
+Manga
+Depois
+Alena
+Girafa
+Fíbula
+Peixe cru
+Órgão
+@90
+Qual é um dinossauro?
+Alossauro
+Anquilossauro
+Apatossauro
+Dimetrodonte
+Estegossauro
+Tricerátops
+Tiranossauro rex
+Velociraptor
+Bundãoraptor
+Bronquite
+Afta
+Petróleo bruto
+Extintossauro
+Frutossauro
+Gigantossauro
+Herassauro
+Carnessauro
+Plantossauro
+@91
+Qual é um deus grego?
+Afrodite
+Apolo
+Ares
+Ártemis
+Atena
+Morfeu
+Poseidon
+Zeus
+Cupido
+Gyros
+Herpes
+Presidente
+Elroy
+César
+Touro
+Urano
+Nero
+Xenia
+@92
+Qual animal é venenoso?
+Viúva-negra
+Monstro-de-gila
+Água-viva
+Cobra-real
+Cascavel
+Escorpião
+Tarântula
+Vespa
+Antílope
+Caucasianos
+Víbora morta
+Ex-namorada
+Ouriço
+Sogra
+Peixe empanado
+Morcego-vampiro
+Iguana
+Lagosta
+@93
+Ache a peça importante do carro:
+Airbag
+Pastilhas de freio
+Para-choque
+Motor
+Faróis
+Radiador
+Cinto de segurança
+Volante
+Telefone celular
+Desodorante
+Lanterna
+Garagem
+Britadeira
+Ímã
+Enfeite
+Pit stop
+Mapa rodoviário
+Chave inglesa
+@94
+O que você faria no churrasco?
+Costela de boi
+Frango
+Coxas de frango
+Filé mignon
+Salmão
+Robalo
+Espetinhos
+Bife
+Tia Judite
+Sorvete
+Alface
+Pasta de amendoim
+Animal atropelado
+Pneus
+Melancia
+Iogurte
+Carteiro
+Nachos
+@95
+Qual é uma fruta redonda?
+Melão
+Cereja
+Tangerinas
+Jabuticabas
+Toranja
+Laranja
+Tomate
+Uvas
+Torta de maçã
+Banana
+Linguado
+Abelhas
+Alface
+Cogumelo
+Sorvete de pêssego
+Picles
+Ovo de Páscoa
+Abobrinha
+@96
+Qual não voa longe?
+Lemingues
+Peixe-voador
+Esquilo-voador
+Avestruz
+Pinguim
+Ornitorrinco
+Peru
+Tartarugas
+Albatroz
+Borboleta
+Libélula
+Águia
+Mutuca
+Canários
+Mosquito
+Corvos
+Gaivota
+Abutre
+@97
+Qual está em Os Três Porquinhos?
+3 porcos
+Lobo mau
+Soprar
+Casa de tijolos
+Soprar & soprar
+Casa de madeira
+Casa de palha
+3 porquinhos
+2 crianças alemãs
+5 ursos
+Um sapato velho
+Loja de cimento
+Bruxa malvada
+Pão de mel
+Lenhador
+Porco caramelado
+Mingau
+Chapeuzinho
+@98
+Qual contém madeira?
+Um taco de beisebol
+Uma catapulta
+Uma diligência
+Uma tábua de madeira
+Móveis de carvalho
+Uma cerejeira
+Navios piratas
+Pinheiros
+Torta de cereja
+Gente entediada
+Cogumelos secos
+Homens-macaco gelados
+Abóboras de Halloween
+Minerais
+Ovos podres
+Rádios roubados
+Vitaminas
+Pica-pau
+@99
+Qual se serve de preferência frio?
+Um combinado de sushi
+Banana split
+Salada César
+Champanhe
+Sorvete
+Chá gelado
+Limonada
+Iogurte de baunilha
+Fritas
+Meleca verde
+Hambúrgueres
+Carne de pescoço
+Contrafilé
+Linguiça polonesa
+Ravióli
+Espaguete
+Bolinhas de batata
+Cuecas
+@100
+Qual é um planeta?
+Terra
+Júpiter
+Mercúrio
+Netuno
+Plutão
+Saturno
+Urano
+Vênus
+Andrômeda
+Buraco negro
+Cometa
+Fidelidade
+Gyros
+Xantipa
+Anos-luz
+Outubro
+Quasar
+Zeus
+@101
+Qual respira ar?
+Jacarés
+Elefante
+Iguana
+Orca
+Peixe-boi
+Leão-marinho
+Lontra-marinha
+Cachalote
+Peixe-gato
+Humano morto
+Feto
+Lambaris
+Água-viva
+Tubarão-lixa
+Polvo
+Manequim
+Tubarão-baleia
+Zumbis
+@102
+Qual põe ovos?
+Jacaré
+Galinhas
+Crocodilo
+Avestruz
+Pinguins
+Ornitorrinco
+Píton
+Tartarugas marinhas
+Elefantes
+Ganso
+Corça
+Chacal
+Canguru
+Lhama
+Galo
+Rato
+Lobo-cinzento
+Dálmata
+@103
+Qual palavra é um adjetivo?
+Assimétrico
+Azul-claro
+Rechonchudo
+Verde-musgo
+Perturbado
+Abissal
+Terapêutico
+Transparente
+Clorofila
+Todo mundo
+Flatulência
+Hambúrguer
+Incrivelmente
+Mastigação
+Narcisismo
+Santuário
+Sobre-humanamente
+Ruidosamente
+@104
+Qual flutua?
+Um encouraçado
+Uma mancha de óleo
+Um colete salva-vidas
+Um destróier
+Uma câmara de ar
+Bolhas
+Cubos de gelo
+Um cachorrão
+Sapatos de cimento
+Âncora suja
+Ovos de Páscoa
+Ferraduras
+Pesos grandes
+Pedrinhas
+Navios afundados
+Baús do tesouro
+Pedras feias
+O Wyoming
+@105
+Qual quica?
+Bebê menino
+Balões
+Bola de beisebol
+Bola de basquete
+Bola de borracha
+Borracha escolar
+Homem na Lua
+Bola de futebol
+Torta de maçã
+Cristal
+Cueca suja
+Ovos de ganso
+Uma placa de vidro
+Intestinos
+Um bloco de banha
+Um monte de tijolos
+Óleo vegetal
+Macarrão molhado
+@106
+Qual rola?
+Rolamentos de esferas
+Bola de beisebol
+Bola de basquete
+Bola de boliche
+Cães domésticos
+Ovos cozidos
+Seixos marrons
+Sua língua
+Fogo
+Água-viva
+Marmelada
+Omelete
+Panquecas
+Pirâmides
+Retângulos
+Triângulos
+Pêndulo
+Afeganistão
+@107
+Qual é grudento?
+Um catarro
+Um pote de mel
+Chiclete
+Cola
+Ferida purulenta
+Fita adesiva
+Pasta de dente
+Lenços usados
+Sabonete
+Penas
+Soluço
+Cubos de gelo
+O raio
+Pedrinhas
+Peixe seco
+Porcos engraxados
+Um monte de zebras
+Crianças agitadas
+@108
+Qual se decompõe?
+Um cadáver
+Peixe morto
+Músicos mortos
+Cocô de cachorro
+Salada de siri
+Carne estragada
+Gratinado de atum
+Zumbis
+Rochas
+Múmia
+Fósseis
+Olhos de vidro
+Mel
+Minerais
+Sacos plásticos
+Esqueletos
+Água
+Pedras amarelas
+@109
+Qual tem dedos?
+Chimpanzés
+Médicos
+Luvas
+Gorilas
+Humanos
+Lagartos
+Macacos
+Sua mãe
+Albatroz
+Bisão
+Dedos
+Abelhas assassinas
+Pinguins gentis
+Cabras órfãs
+Pés de porco
+Codorna
+Rinoceronte
+Gaivotas
+@110
+Qual é afiado?
+Espada larga
+Vidro quebrado
+Lâmina de barbear
+Faca de cozinha
+Facas
+Agulhas
+Lanças
+Estrelas ninja
+Um machado cego
+Lanças de borracha
+Espadas cegas
+Feridas abertas
+Pimentas fortes
+Rifles carregados
+Maionese
+Chagas abertas
+Patinhos feios
+Melancias
+@111
+Qual é comestível?
+Abobrinha frita
+Bananas geladas
+Nectarinas
+Ravióli
+Rigatoni
+Pretzels salgados
+Sementes de gergelim
+Melancia
+Macieiras
+Arbustos de amora
+Piadas sem graça
+Pé de cabra
+Cascas de ovo
+Pele arrepiada
+Esterco de porco
+Folhas de bordo
+Tinta laranja
+Plantação de abóboras
+@112
+Qual está vivo?
+Cobras mortais
+Vírus mortal
+Peixe dourado
+Vagens verdes
+Meninos em fase de crescimento
+Feijões saltadores
+Agente funerário
+Melancias
+Pastéis de maçã
+Fraldas de bebê
+Fígados de frango
+Elefantíase
+Cabeças de peixe
+Restos humanos
+Dinheiro de mentira
+Árvores petrificadas
+Torneira pingando
+Brisas do mar
+@113
+Qual tem pernas, patas ou pés?
+Cadeira
+Guepardos
+Frangos
+Crianças
+Sapos
+Calça
+Salamandras
+Mesa
+Uma salada de frango
+Bactérias
+Peixe sujo
+Peixe dourado
+Palhaço de mola
+Cabeça de lhama
+Larvas
+Minhoca
+Salada podre
+Lesmas do mar
+@114
+O que dá enjoo?
+Óleo de rícino
+Comer porco cru
+Ficar mareado
+Ler no carro
+Montanha-russa
+Cheirar vômito
+Girar sem parar
+A virose
+Dopamina
+Piadas boas
+Quizzes idiotas
+Beligerância
+Balões de hélio
+Limonada
+Tampas de bueiro
+Boatos sujos
+Concertos de órgão
+Macarrão molhado
+@115
+O que é maior que uma caixa de pão
+Uma padaria
+Um forno
+Um padeiro
+Automóveis
+Uma geladeira
+Uma cozinha
+Uma bola de praia
+A Califórnia
+1 muffin
+Pão
+Pãozinho
+Pão mofado
+Pão dormido
+Pão de centeio
+Pão encharcado
+Pão torrado
+Pão integral
+Infecção por fungos
+@116
+Qual comida é cozida?
+Pastel de maçã
+Bolo de banana
+Omeletes de queijo
+Cheesecake
+Fajita de frango
+Salada de frango
+Hambúrgueres
+Pão de passas
+Frutas secas
+Salada de frutas
+Salada verde
+Sorvete
+Alface
+Milk-shake
+Picles
+Sushi
+Melancia
+Iogurte
+@117
+Qual é uma planta?
+Macieiras
+Aspargos
+Bétula
+Brócolis
+Crisântemo
+Narcisos
+Hibisco
+Lírio-tigre
+Árvore genealógica
+Gorgonzola
+Iguana
+Licantropo
+Marshmallow
+Netuno
+Gambá
+Planta do pé
+Baleias feias
+Cheiro esquisito
+@118
+Qual tem a ver com piratas?
+Tesouro enterrado
+Canhões
+Sabres de abordagem
+Papagaios
+Pernas de pau
+Escorbuto
+A bandeira negra
+Andar na prancha
+Uma dedução fiscal
+Aranha de pernas longas
+Eletrólise
+Queima de móveis
+Fazer cooper
+Granadas de mão
+Ordenhar vacas
+Vegetarianos
+Barbas amarelas
+Ternos de poliéster
+@119
+O que cresce nas árvores?
+Maçãs
+Bananas
+Cerejas
+Folhas
+Limões
+Pêssegos
+Peras
+Pinhas
+Caspa
+Elefante
+Pulgas
+Uvas
+Chuvas fortes
+Malucos saltadores
+Dinheiro
+Enfeites
+Rimas
+Melancias
+@120
+Qual bebe sangue?
+Drácula
+Pulgas
+Carniçais
+Sanguessugas verdes
+Sanguessugas
+Mosquitos
+Carrapatos
+Morcegos-vampiros
+Anemia
+Tacos de beisebol
+Corvos
+Coelho da Páscoa
+Hipotermia
+Sorvete
+Advogados gentis
+Políticos
+Morsas
+Sua mãe
+@121
+Qual tem ossos?
+Um ratinho
+Um humano
+Um esqueleto
+Ursos-pardos
+Gambás mortos
+Linguados
+Lagarto
+Sua cabeça
+Bolo de chocolate
+Esmalte
+Fantasmas
+Hambúrgueres
+Águas-vivas
+Abelhas assassinas
+Lasanhas
+Radiação
+Marshmallow
+Televisões
+@122
+Qual sabe nadar?
+Serpentes marinhas
+Polvos
+Pinguins
+Ursos-polares
+Leões-marinhos
+Alguns cachorros
+Algumas pessoas
+Baleias
+Âncoras
+Bolas de praia
+Sopa de bagre
+Peixe morto
+Primeiro de abril
+Pesos pesados
+Sanduíche de atum
+Lemingues
+Larvas
+Filé de peixe
+@123
+O que não dá para fazer sozinho?
+Gabar-se do salário
+Terminar o namoro
+Fazer fila
+Viver em comunidade
+Conversar
+Brigar com o João
+Brincar de esconder
+Usar camisetas combinando
+Boxear com o ar
+Comer pão de alho
+Sair de fininho, bem rápido
+Fazer exercício
+Beliscar cozinhando
+Ir à igreja
+Correr para a porta
+Tomar um banho frio
+Chorar de alegria
+Dar à luz
+@124
+Qual é em geral um gás?
+Dióxido de carbono
+Ozônio
+Hélio
+Hidrogênio
+Nitrogênio
+Óxido nitroso
+Oxigênio
+Vapor d'água
+Aquário
+Barômetro
+Dogma
+Gasolina
+Nitrogênio líquido
+Mercúrio
+Vaselina
+Raiom
+Testosterona
+Gasolina sem chumbo
+@125
+Qual é doce?
+Chocolate
+Bolo
+Chiclete
+Bala
+Sorvete
+Pirulito
+Refri
+Açúcar
+Brócolis
+Água potável
+Frango frito
+Hot dogs
+Um limão
+Metal
+Suco de ameixa
+Água de colônia
+Fermento
+Abobrinha
+@126
+Qual rima com "pão"?
+Coração
+Balcão
+Trovão
+Limão
+Caixão
+Sabão
+Mão
+Muito bão
+Pau
+Pai
+Paz
+Boi
+Palhaço
+Caubói
+Futebol
+Cebola
+Panela
+Iogurte
+@127
+Quem nasceu primeiro?
+Cleópatra
+Gengis Khan
+Henrique VIII
+Joana d'Arc
+Júlio César
+Shakespeare
+Sócrates
+Tutancâmon
+Abraham Lincoln
+Einstein
+Benjamin Franklin
+Fidel Castro
+Madre Teresa
+Sua mãe
+Pocahontas
+Richard Nixon
+Drácula
+Washington
+@128
+Qual se acha na loja de música?
+Violoncelo
+Flauta
+Violão
+Gaita
+Piano
+Trombone
+Trompete
+Violino
+Ábaco
+Mixer
+Coxas de frango
+Batedores de ovos
+Britadeira
+Livros de caratê
+Lemingues
+Monges
+Telefone sexy
+Aspirador
+@129
+Qual é um prato chinês?
+Rolinhos
+Carne de Hunan
+Frango de Hunan
+Peixe de Hunan
+Frango mu shu
+Porco mu shu
+Frango com gergelim
+Carne de Sichuan
+Rolinho de ácido
+Waffle belga
+California roll
+Omelete de Denver
+Rabanada
+Barata kung pao
+Otário laqueado
+Hambúrguer de peru
+Suco de wonton
+Piolhos cantoneses
+@130
+Qual se come no café da manhã?
+Omelete de Denver
+Rosquinha
+Ovos com presunto
+Bolinhos de batata ralada
+Muffins
+Flocos de aveia
+Omeletes
+Waffles
+Sopa de amianto
+Gafe belga
+Assassino em cereal
+Ovos proibidos
+Sapo perdido
+Mingau de uva
+Baço grelhado
+Panquecas em pane
+Pernas mexidas
+Lesmas grelhadas
+@131
+Qual é uma boa salada?
+Salada de 3 feijões
+Salada César
+Salada do chef
+Salada de frango
+Salada de ovos
+Salada de camarão
+Salada de espinafre
+Salada de atum
+Salada de borboletas
+Salada de bolas de poeira
+Salada de mosquitinhos
+Salada de cabeça de cabra
+Salada de hamster
+Salada de siri ranzinza
+Salada macarena
+Salada de pinheiro
+Salada de carne crua
+Salada de cera
+@132
+Qual material para roupa íntima?
+Algodão
+100% seda
+100% algodão
+Algodão misto
+100% cetim
+Algodão bio
+Seda pura
+Algodão e seda
+Saco de juta
+Fita adesiva
+Escamas de peixe
+Cacos de vidro
+Ossos humanos
+Hera venenosa
+Animal atropelado
+Lixa de parede
+Percevejos
+Concreto fresco
+@134
+123546789
+Abracadáver
+Alamaba
+Alfabéthico
+Bicoitos para aminais
+Purrê de massãs
+Primeiro de arbil
+Atenssão por favô
+Cobra cascavelha
+Baklavalava
+Bananananana
+Churrasnojo
+Seja extremmamente cuiadoso
+Seja legal rebobibine
+Bugui ugui iupi
+Sutiã mitzvá
+Canibalística
+Num sei iscrevê
+Carvozido
+Cheesecrack
+Saca só essa galinha
+Chocólico
+Chocolatte
+Chrominio
+Macako boxexudo
+Chupacabra
+Fumopulação
+Miôlo de paum
+Cafente qué
+Cano derebral
+Atônito e confusionado
+Prejudiciciável
+Aicnalubma
+Elevavador
+Enchiladança
+Ambientemaníaco
+Este peixe cheira a peixe
+Moscas fritas
+Sapogurte
+Dor de cabeçalho
+Genitalização
+Clichete
+Sanduíxe de presumto
+Hurrrarra
+Sorvete de milho com creme
+Anaufabetos, univos
+Desculpe, senhor dinheiro
+Imaculoito
+Imploravável
+Jurassictapa
+Mó legau us kra
+Naum é erro de dijitassão
+Sitações
+La la la ra la
+Fona de dasa
+Traje esporte fimo
+Limomusine
+Pecepegopo
+Livin la vida dura
+M mm mmm m mm bom
+Mim não digitar bem
+Semespaçosaqui
+Onnnomatopopeia
+Pinguinguim
+Pnemonia
+Fliadélfia
+Tortadeabacaxi
+Plicploc
+Plecostomônio
+Plabeco
+Batatta
+Epsaguete ao môlio
+Rosivorter
+Flauta de limonada
+Barra de salada
+Bife salivacado
+Sanduíche de samale
+Atilador de erite
+Os duendes de Satã
+Esquizopiranha
+Dicxão paxtoja
+Cuschpindo ao falar
+Mergulho subdividido
+Se habla crédito
+Oratoroeuaroupa doreideroma
+Dieta de frutos do bar
+Anotaram a data da maratona
+Marshmallhama
+Tataque de ubarão
+Deslizorrego
+Atchimbúrguer
+Snowbocejo
+Surfe na porca
+Problema de dicçãoção
+Môlio espessial
+Esfinctespinafre
+Vitamina de bife
+Moramgo
+Açúca' e tempe'os
+Súper monstrão
+Porco ao suor agridoce
+Trenós falantes
+Tetrabiciclina
+Lertas tarnspostas
+Transilveia
+Enganadoríssimo
+Dijitar é dificiu
+Tiranossauro rixa
+Estados Umidos
+Urargh
+Pomorpodopomo
+S vgs smrm
+Caça à d'ninha
+O que foi isos?
+Quiquifoi
+E aí, belezaaa?
+Queim é seu papai?
+Cervejoqueijo
+Xizilofone
+Medrozão
+@135
+Leve este uísque velho ao juiz loiro
+Que fuma sem parar, e fuma, e fuma
+Até que o juiz, muito irritado,
+Morda o seu traseiro.
+@136
+Um amigo meu, zumbi, foi reprovado
+No exame de direção no fim de semana.
+Quer saber por que ele não passou?
+Deixou o pé no acelerador.
+@137
+Os zumbis enfim montaram um
+Time de hóquei, mas o
+Primeiro jogo foi cancelado.
+Um jogador perdeu a cara num canto.
+@138
+Outro dia, tinha uns
+Dois zumbis comendo um palhaço.
+Um vira para o outro e
+Diz: "Tem um gosto engraçado, né?"
+@139
+Como se chama um zumbi no banho?
+Um caldo de cultura, é claro.
+Como saber se um zumbi usou o
+Seu chuveiro? O sabonete engordou.
+@140
+Você sabia que, se terminar de
+Digitar este bloco de linhas todo,
+Vai ficar completamente
+Solteiro pelo resto da vida?
+@141
+Bater no vidro não é nada gentil.
+Se precisar, passe logo, obrigado.
+Senão, eu lhe peço, meu amigo,
+Fuja antes que eu solte um pum aqui!
+@142
+Com caras tortos vem minha urgência.
+Com um riso duro, você me olha.
+Ponho minha mão na sua, meu bem,
+E solto o pior pum que você verá.
+@143
+Olhem! O que será que é isso?
+É um homem? Acho que não.
+É uma mulher? Também não.
+Vamos ver que banheiro isso usa.
+@144
+Sem dizer nada ao meu irmão,
+Arranjei uma amante meio leviana.
+Mas quando voltei, que desgraça,
+Os dois tinham se achado, que beleza.
+@145
+Era uma vez um cara da fronteira
+Caidinho por uma moça de primeira.
+Para agradar, abriu a braguilha:
+Medida protetiva e muita canseira.
+@146
+Rosas vermelhas, violetas azuis
+Não, espera... não são azuis,
+Violetas são violeta, não azuis.
+Droga! E o que rima com violetas?
+@147
+Um dia, eu estava num elevador.
+Tinha acabado de comer feijão.
+A vontade era irresistível...
+Não fiz amigos naquele dia.
+@148
+Meu trabalho: dirigir um belo carro.
+Gente me segue de faróis acesos.
+Mas em geral consigo despistá-los
+Antes de chegarmos ao cemitério.
+@149
+Somos muito injustos com o gambá.
+Ele não é nada perto do tubarão.
+Será que os dois se dariam bem?
+Poderiam tomar um chá?
+@150
+Alexandre não era tão grande.
+Ivan não era lá tão terrível.
+Quer ver uma coisa terrível?
+Vou te mostrar minha irmã.
+@151
+Há certas coisas na vida
+Que eu não consigo entender.
+Por que as salsichas vêm de 10 em 10
+E os pães em pacotes de 8...
+@152
+Tem um cheiro estranho aqui.
+Será o chiclete no chão?
+Ou o peixe velho no canto?
+Talvez seja eu também. Eu fedo!
+@153
+Às vezes gosto de olhar borboletas.
+Elas voam, levadas pelo vento.
+Sempre me pergunto que gosto têm.
+Talvez gosto de frango.
+@154
+Você é filha do diabo?
+Porque seu visual é INFERNAL!
+Sua mãe é terrorista?
+Porque, gata, você é uma BOMBA!
+@155
+Meus pés me matam se ando demais.
+Meus olhos me matam quando jogo.
+Minha cabeça dói quando penso.
+Eu não devia fazer nada. Nunca.
+@156
+As coisas vão melhorando.
+Se a gente olhar bem de perto,
+Qualquer um pode parecer sexy.
+Obrigado, maquiagem.
+@157
+Tem algo suspeito na minha sopa.
+Cavei para ver melhor
+E que surpresa quando a colher
+Me olhou bem nos olhos.
+@158
+Estou sempre molhado e grudento, e
+Quando as luzes se apagam,
+Centenas de pessoas me tocam,
+Pois sou um chão de cinema.
+@159
+Diferenças culturais, que piada.
+Todo mundo é igual, por baixo.
+Ainda mais por baixo da roupa.
+Todos ficamos engraçados pelados.
+@160
+Meu gato caiu da cama.
+Meu gato voou pela janela.
+Estou apaixonado pelo meu gato.
+Mas acho que não faço o tipo dele.
+@161
+Esqueça o laquê - nada segura mais
+Que a boa e velha banha de antes.
+Ela mantém meu cabelo no lugar,
+Do jeitinho certo - ah, sim!
+@162
+Minha mãe... Ela se recusa a falar.
+Eu não sabia que, no Halloween,
+quando vesti uma fantasia de alien,
+Ela quase desmaiou de medo.
+@163
+Somos milhões numa longa viagem.
+Todos temos o mesmo alvo.
+Viajamos numa gosma primordial.
+Pois somos micróbios de espirro.
+@164
+Tocar em zumbis é nojento.
+Isso me lembra a minha infância.
+Andei descalço depois da chuva.
+Em dois caracóis e uma lesma.
+@165
+Cutucar casquinhas, meu passatempo.
+Isso me ocupa o dia inteiro.
+Não é cutucar que me anima.
+É ver o que cresce embaixo.
+@166
+Espero que isso não te assuste.
+Um adulto já comeu 8 aranhas em média.
+Elas gostam de cantos úmidos e escuros,
+Como a sua boca quando dorme.
+@167
+Quem madruga pega a minhoca, dizem.
+Eu gosto de dormir até o meio-dia.
+Não tem muita coisa que a gente
+Possa fazer com uma minhoca boba.
+@168
+Em nome de todos os zumbis, eu queria
+Fazer a seguinte declaração.
+Digitar não mata pessoas.
+Mas mata um monte de zumbis.
+@169
+Se eu fosse uma galinha bem curiosa,
+Diante de uma estrada sem passagem,
+E uma estrada realmente perigosa,
+Eu teria medo demais para atravessar.
+@170
+Sabe quando você se balança para trás,
+A cadeira começa a tombar,
+E você se segura bem a tempo?
+Sou eu quando danço na balada.
+@171
+Nada mais divertido do que entrar
+No elevador de um prédio de 50 andares,
+Apertar todos os botões,
+E sair no segundo andar.
+@172
+ME PERGUNTAM POR QUE EU SEMPRE GRITO.
+EU RESPONDO QUE NÃO GRITO!!!
+MINHA TECLA CAPS LOCK EMPERROU.
+NÃO SEI CONSERTAR. PRONTO.
+@173
+Todo mundo se perde no restaurante.
+Os homens olham para as mulheres.
+As mulheres olham para os homens.
+Troquei as placas dos banheiros.
+@174
+Está muito, muito quente mesmo.
+Mas ninguém nada na piscina.
+Não sei por que ninguém nada.
+Talvez fosse bom colocar água nela.
+@175
+Esse homenzinho esquisito saltita.
+Ele saltita numa perna só.
+Parece muito bravo, porque
+Costurei uma perna da calça dele.
+@176
+Quem veio antes, o ovo ou a galinha
+Não existe ovo sem uma galinha
+Mas a galinha vem de um ovo, é claro
+Tanto faz, gosto de comer os dois...
+@177
+Por que maluco tem parafuso a menos?
+Só as máquinas têm parafusos.
+E mandam os tímidos
+Saírem da casca. É loucura, né?
+@178
+Meu pai é cirurgião plástico...
+Ele deixa bonita a gente bem feia.
+Ele rejuvenesce os idosos.
+Mamãe queria que ele se operasse.
+@179
+Adoro quando a gente mexe no bolso
+E acha um maço gordo de notas.
+É bem melhor do que achar
+Um montão de lenços usados.
+@180
+Subi ao topo de uma montanha.
+Falei com um sábio muito velho.
+Ele me contou o sentido da vida...
+Mas não consigo mais descer.
+@181
+Um dia, no acampamento, bocejei e
+Um bicho mole voou para a minha boca.
+Dei um nome para ele: gmbubu
+Difícil falar com inseto na boca.
+@182
+Quando eu era bem pequeno,
+Perguntei ao vovô: por que é careca?
+A resposta foi bem lógica. Ele disse:
+"A vovó me deu muita dor de cabeça."
+@183
+Quem anda de moto tem
+Sempre muitos insetos nos dentes.
+Por que as aranhas não andam de moto?
+Não precisariam mais tecer teias.
+@184
+No meu aniversário, ganhei uma pinhata.
+Ela parecia uma colmeia.
+Bati: não era uma pinhata
+Meu pai era muito engraçado assim.
+@185
+A molecada da rua se deu mal.
+Não consigo parar de rir, pois
+Dei a eles um mapa do cemitério
+Dizendo que era um mapa do tesouro.
+@186
+Sou muito contra casaco de pele.
+Por causa da matança de animais.
+Sou mais contra ainda a pele falsa.
+Pois matam bichos de pelúcia.
+@187
+No aniversário da minha amiga,
+Mandei para ela um coelhinho.
+Ela ficou triste ao receber, pois
+Esqueci dos furos na caixa.
+@188
+Tive minha formatura do colégio.
+No fim da cerimônia, eu estava feliz.
+Joguei meu capelo para o alto, e
+Olhei para cima, e pá, no olho.
+@189
+Dois caras dão de cara com uma barra.
+O primeiro olha para o segundo
+E diz: "Você também não viu?"
+Sacou? Uma barra de metal! Ha ha!
+@190
+Se você tem uma mão e ganha outra,
+Você fica com duas mãos.
+Se você tem um pão e ganha outro,
+Você fica com dois pãos?
+@191
+Meu rosto está doendo muito hoje.
+Deve ser porque fiz a barba.
+Mas eu não achava meu barbeador.
+Então usei um ralador de queijo.
+@192
+Jogar este jogo é muito divertido.
+Sem controle, pistola ou volante.
+Digite com talento e mate o zumbi
+Senão, fuja correndo daqui!
+@193
+Era um equidna de Las Vegas,
+De penteado louco e cheio de ousadia,
+Aos guardas curiosos com seus dreads,
+Disse que a ideia era da Sega.
+@194
+Ao saber de seu fim iminente,
+O condenado perguntou: "Para quando?"
+Será que podia escolher em vida
+"Um túmulo, uma urna ou um jazigo?"
+@195
+Aqui vai um conselho para namoros.
+Quando paquerar uma garota,
+Olhe bem a mãe dela, pois é assim
+Que ela vai ficar mais tarde.
+@196
+O que gritam os zumbis jogadores,
+Quando marcam contra o adversário
+Mandando a bola para a rede?
+GOUUUUUUUUUUUUUUUUL!
+@197
+Sabe, as pessoas são como a água.
+Algumas são profundas, outras não.
+Algumas fazem ondinhas, ou ondas.
+Eu só gosto de puxar a tampa do ralo.
+@198
+O canibalismo é contra a natureza.
+Uma galinha nunca come ovos.
+Uma vaca nunca come bife.
+Um advogado nunca come cobra.
+@199
+Escove os dentes! Lave as mãos!
+Faça a lição! Vá para a escola!
+Arrume um emprego! Ainda não casou?
+Quando minha mãe vai me largar?
+@200
+Se eu fosse um apostador de 2000 anos,
+Presente na luta de Davi e Golias,
+Teria apostado no Golias.
+Ainda acho que foi marmelada.
+@201
+Tenho um carro esporte vermelho novo.
+Eu o mantenho sempre brilhando.
+Acho que vou ficar ao lado dele.
+E esperar que me notem.
+@202
+A natureza é cheia de predadores.
+Os leões caçam e matam as gazelas.
+Os tubarões devoram as focas.
+Moleques com lupa queimam formigas.
+@203
+Quantas vezes tenho de te dizer?
+E você ainda não entendeu!
+O que é que você não entende?
+Não quero devolver o seu dinheiro!
+@204
+Se ao menos eu fosse um pouco mais alto,
+Se ao menos eu fosse um pouco mais belo,
+Se ao menos eu fosse mais engraçado,
+Talvez eu tivesse mais confiança.
+@205
+Se o Joãozinho tem dez reais,
+E compra duas maçãs a 1 real cada,
+E dois maços de cigarro a 4 reais,
+Ele vai se meter em encrenca.
+@206
+Cuidado ao abastecer o carro.
+Desligue o motor. Não fume.
+Não use o lança-chamas
+Sem a supervisão adequada.
+@207
+Você precisa achar essa bela mulher.
+A única pista é o número do sapato.
+Não é meio arriscado, afinal?
+Ninguém se lembra do rosto dela?
+@208
+O que fazer com 10 bilhões de dólares?
+Eu subiria no alto de um prédio, e
+Jogaria um milhão por dia.
+Daria para continuar por 27 anos!
+@209
+Mãe, o Brian me deu um chute!
+Mentira, o Mark está mentindo!
+Mark, eu disse para não mentir.
+E Brian, chega de chutes.
+@210
+Criança, eu falava francês e sueco.
+Aprendi alemão e chinês.
+Também falo italiano e coreano.
+Por que fui gostar de um inglês?
+@211
+Olá, você ligou para 555-3928.
+Sua ligação é muito importante.
+Depois do clique e do sinal,
+Por favor, deixe seu nome e um recado.
+@212
+Muita gente malha na academia,
+Mas que desperdício de energia.
+Se ligassem geradores ali,
+Daria para abastecer uma cidadezinha.
+@213
+Mais esperto, eu seria cientista.
+Mais forte, jogaria rúgbi.
+Mais rápido, seria corredor.
+Mais preguiçoso, estaria em coma.
+@214
+Criança, eu era proibido de jogar.
+Adulto, consegui um cargo na SEGA.
+Sou vice-presidente, mas todo dia
+Papai pergunta do emprego de verdade.
+@215
+Nunca vamos entender as mulheres.
+Não é que a gente seja tão burro
+Nem que venha de planetas diferentes.
+É só que elas não querem.
+@216
+Se as mulheres sempre têm razão,
+E os homens estão sempre errados,
+O que acontece se duas mulheres
+Não concordam?
+@217
+Você às vezes sai do chuveiro
+E para na frente do espelho?
+Sabe, pelado? Todo molhado?
+Não? Deixa pra lá.
+@218
+Uma amiga minha odeia esporte.
+Ela odeia ficar cansada e suada.
+Mas ela adora nadar.
+Pelo menos não sua, diz ela.
+@219
+Obrigado por comprar este produto.
+Ele foi fabricado e embalado
+Com o maior cuidado, então trate
+De cuidar bem dele.
+@220
+Olá, o que vai querer?
+Certo, fritas para acompanhar?
+Não? Está de dieta ou o quê?
+Não vai adiantar nada.
+@221
+Adoro filmes de ficção científica.
+Os heróis exploram a galáxia.
+Encontram civilizações alienígenas,
+E depois acabam com elas a laser.
+@222
+Atenção: este jogo pode conter
+Cenas sangrentas e violentas.
+Se você tem 17 anos ou menos,
+Por favor, jogue de olhos fechados.
+@223
+Nas notícias de hoje, o Presidente
+Anunciou a criação
+De um novo comitê do governo
+Encarregado de dar nota aos maiôs.
+@224
+Meu irmão coleciona gibis.
+Ele diz que valem muito.
+Vai ficar feliz em saber
+Que eu pintei todos para ele.
+@225
+Você acha que devo comprar o casaco?
+Uma pechincha! 70% de desconto!
+Moro no Havaí, nunca vou usar.
+Mas com 70% a menos, tenho de comprar!
+@226
+Não estou a fim de ver televisão.
+Não consigo ler.
+Só consigo sentar e esperar.
+Ela ia ligar... ela disse...
+@227
+O urânio é um material importante,
+Mas sua radiação é perigosa.
+Manuseie com cuidado,
+E provavelmente evite lamber.
+@228
+Oi, sou eu. Ainda está bravo comigo?
+Por que ainda não fala comigo?
+Como diabos eu ia saber
+Que a garota beijada era sua irmã?
+@229
+A pequena Miss Muffet no banquinho
+Comia sua coalhada
+Uma aranha veio sentar ao lado
+E ela a comeu de sobremesa!
+@230
+Preguei uma pecinha no meu gato.
+Enchi a caixa dele de areia movediça.
+Não sei se ele gostou.
+Faz semanas que não o vejo.
+@231
+Qual é a diferença entre...
+Os neuróticos e os psicóticos?
+O neurótico constrói castelos no ar,
+E o psicótico mora neles.
+@232
+Cortar cebola me faz chorar.
+Cada vez que a faca desce,
+A tristeza toma conta de mim.
+É que fui criado por cebolas.
+@233
+Fui expulso do zoológico ontem.
+Esse povo do zoo não tem humor.
+Fui lá muito bem fantasiado...
+Estava vestido de caçador de safári.
+@234
+Com qual dos meus pais eu pareço?
+Tenho os olhos da minha mãe, e
+O nariz e as orelhas do meu pai.
+Guardo num pote embaixo da cama.
+@235
+Tremo ao pensar na minha bebida..
+Meus amigos dividiam, que gentileza,
+Lento demais, fico por último
+E 85% do final é baba.
+@236
+As pessoas me acham esquisito.
+Gosto de sentar e pensar.
+Como seria uma cadeira se
+Os joelhos dobrassem ao contrário?
+@237
+Acho que minha cadela está velha.
+Mamãe diz que ainda é filhote.
+Mas minha cadela cai o tempo todo.
+Ainda mais quando tento montar nela.
+@238
+Belo piquenique com minha namorada.
+Tínhamos muitas coisas gostosas.
+Passamos um tempo ótimo
+Até as formigas resolverem comê-la.
+@239
+Jack não é ágil nem rápido
+Jack quis pular o castiçal
+Jack pulou alto, a chama mais alto
+Agora, Jack dá a volta nele.
+@240
+Lembro do meu primeiro encontro,
+Mas ela nunca me ligou de volta.
+Parecia bom, mas ela não deve ter
+Gostado do meu boneco de ventríloquo.
+@241
+Meu cão fez barulho a noite inteira.
+Acho que não gosta dos vizinhos.
+Eles jogavam coisas nele.
+Eu entendo, ele toca piano mal.
+@242
+Não preciso mais fazer compras.
+Como todo tipo de ave.
+Mantenho a vidraça bem limpinha.
+E ponho o comedouro do lado de dentro.
+@243
+Disseram que eu tinha a cabeça dura
+Como pedra. Quis provar que não.
+Então bati em mim com pedras.
+Agora, não sei mais quem foi.
+@244
+Sabe, antes eu gostava de cobras.
+São legais, rastejam por aí.
+Mas um dia, fui ao zoológico.
+E um bando roubou meu carro!
+@245
+Dinossauros são legais, né?
+Eles viveram há muito tempo.
+Mas ninguém sabe como morreram.
+Um banho de piche parecia relaxante.
+@246
+Por que ele pega todas as mulheres?
+Será tão mais bonito do que eu?
+Será tão mais engraçado do que eu?
+Ah, entendi, é o irmão delas...
+@247
+Por que trabalho num sábado?
+O tempo está lindo! As flores abrem!
+Os pássaros cantam! Tudo está verde!
+Eu devia estar em casa vendo TV.
+@248
+Vejo eles o tempo todo no parque.
+Uns palhaços mudos presos em caixas
+Mas sabe, comigo eles falam.
+Porque eu jogo coisas neles.
+@249
+Adoro o colégio. Sou muito popular!
+Tenho um carro realmente incrível!
+Namoro a chefe das animadoras.
+Você sonha em ser eu, confesse.
+@250
+Não, obrigado, eu não como carne.
+Peixe? Não, de jeito nenhum.
+Também não gosto de legumes.
+Aliás, vocês não têm chocolate?
+@251
+Por favor, preciso de ajuda!
+Estou preso aqui há dias.
+Estou com fome e fedendo...
+Me tirem deste jogo de digitação!
+@252
+Comi pizza demais, mas tudo bem,
+Pois fui correr hoje de manhã.
+Vou pedir 5 sobremesas também,
+Porque corri hoje de manhã.
+@253
+Estou com fome... tanta fome...
+Fome demais para cozinhar algo.
+Fome demais para sair para comer.
+Vem, gatinho, gatinho...
+@254
+Meu irmão sempre me dá presentes.
+Aniversários, festas, e às vezes
+Sem nenhum motivo aparente.
+O que ele vai roubar da próxima vez?
+@255
+Adoro o treino de luta livre.
+Ainda não estou na equipe.
+Mas eu treino no shopping.
+Dou golpe do varal na escada rolante.
+@256
+Pensar em uvas-passas me faz sorrir.
+Elas são tão pequenas e enrugadas.
+Fico todo alegre só de pensar.
+Parecem a vovó de biquíni.
+@257
+Vou me sentar à beira da piscina,
+Dirigir meu carro esporte de ouro,
+E passar trotes no meu ex-chefe.
+As ações da empresa me fizeram bem.
+@258
+Jack e Jill subiram a colina,
+Para resolver uma briguinha...
+Jack caiu e rachou o crânio,
+E Jill pegou 5 anos por agressão.
+@259
+Por que todo mundo tem celular?
+É como uma coleira eletrônica
+Eu não tenho celular, mas eu
+Cuido que minha mulher tenha o dela.
+@260
+Outro dia, vi um tamanduá.
+Ele era muito, muito gordo mesmo.
+E fiquei pensando o que ele
+Comeria se estivesse de dieta.
+@261
+Na escola, os outros zombam de mim.
+Acabei de parar de comer cola.
+E também de parar de molhar a cama.
+Ufa, me formo daqui a uma semana.
+@262
+Veja minha namorada me pôr na caixa
+Veja ela enfiar espadas ali.
+Probleminha: ela não é mágica.
+Acho que preciso ver um médico!
+@263
+Acho que vou pedir demissão.
+Já não escuto muito bem.
+Meu peito e minha barriga doem.
+Testar coletes à prova de bala é ruim.
+@264
+Sou o vampiro mais azarado.
+Eu nunca devia ter me casado.
+Minha mulher se zangou e trocou
+Meu caixão por uma câmara solar.
+@265
+Ah, como eu gosto de bolo de festa,
+Mas às vezes ele queima minha boca.
+Eu devia esperar ele esfriar
+Ou soprar as velas antes de comer.
+@266
+Por que meu estômago está embrulhado?
+A resposta não é simples de achar.
+Devem ser os ovos com pasta de amendoim
+Ou o milk-shake de chocolate e anchova.
+@267
+Sobrado novo, bairro agradável,
+Com 4 quartos e 2 banheiros.
+Pátio ensolarado, cozinha nova,
+E masmorra toda equipada no porão.
+@268
+Tímido demais para falar com ela,
+Mas à noite posso sonhar com ela...
+Bem, só quando tenho sorte.
+Senão, sonho com macacos raivosos.
+@269
+Nenhuma taxa financeira será cobrada
+E nenhuma parcela mínima exigida
+Se você pagar tudo adiantado,
+E nos ceder carro, casa e filhos.
+@270
+O contrato de manutenção padrão
+Do seu carro novo cobre os danos
+Por 60 meses, 100000 km, ou
+Até sexta, o que acontecer primeiro.
+@271
+Perfil desejado: diploma superior,
+Excelente senso de comunicação,
+E sólida experiência em
+Bajulação, fofoca e golpes baixos.
+@272
+Quando você anda pela rua
+E reconhece alguém,
+É difícil saber quando dizer oi...
+Ainda mais se você for míope.
+@273
+Se eu me casar um dia, quero achar
+Alguém criado só pelo pai.
+Isso me pouparia ao menos o trabalho
+De desejar a morte da minha sogra.
+@274
+Queria que as vozes na minha cabeça
+Me deixassem enfim em paz!
+Menos aquela que me sopra
+As respostas das provas de história.
+@275
+Se os deuses gregos vivessem hoje,
+Que profissão eles teriam?
+Hermes poderia ser motoboy.
+Zeus poderia ser eletricista.
+@276
+De cara, minha família não agrada.
+No zoológico foi nossa reunião.
+Os macacos desceram para o chão.
+Quem era quem? Que confusão.
+@277
+Granulado colorido é o máximo!
+Eu levo para a praia.
+Gosto de jogar em quem toma sol.
+Porque gruda no protetor solar.
+@278
+Bem me quer, mal me quer,
+Bem me quer. Sim! Mal me quer. Oh
+Bem me quer! Sim! Ela me ama!
+Oh, vejam o que eu fiz com a aranha!
+@279
+Tive nojo ontem no café da manhã.
+Estava na última torrada com passas,
+Quando fiz uma bela descoberta.
+Não era pão de passas.
+@280
+Você já pensou em clonagem?
+Seria legal ter um clone, né?
+Só haveria um problema.
+Qual dos dois pagaria o leite?
+@281
+Uau, olha aquele trem ali.
+Ele vem muito, muito rápido e forte.
+Mas meu pé está preso no trilho.
+Adeus! Diga à mamãe que eu a amava!
+@282
+Humpty Dumpty sentou-se num muro,
+Humpty Dumpty levou um baita tombo.
+Todos os cavalos e homens do rei
+Tiveram um enorme café da manhã.
+@283
+Grito por socorro, ninguém me ouve.
+Estou preso dentro desta caixa.
+Começo a me arrepender de ter
+Largado a escola de mímica no dia 1.
+@284
+Marina
+Karina
+Sabina
+Martina
+Regina
+Paulina
+Cristina
+Celina
+Carolina
+Corina
+@285
+Mônica
+Sandra
+Júlia
+Ema
+Tânia
+Laura
+Paula
+Clara
+Angélica
+Maria
+@286
+Irritar
+Agitar
+Hesitar
+Debilitar
+Meditar
+Felicitar
+Imitar
+Habitar
+Precipitar
+Militar
+@287
+Dim-dom
+Pingue-pongue
+Blá-blá
+Bangue-bangue
+Ágar-ágar
+Zigue-zague
+Tra-lá-lá
+Tique-taque
+Esconde-esconde
+Tintim
+@288
+A gente se conhece?
+Estou atrasado?
+Tem um tempinho?
+Quer entrar?
+Vai aonde?
+Tem certeza?
+Você se chamava
+Te acordei?
+Me dá um beijo
+Tá pronto?
+@289
+Pocotó
+Au au
+Miau
+Uof uof
+Cocó
+Mé mé
+Piu piu
+Quá quá
+Croac croac
+Oinc oinc
+@290
+Tem um trocadinho aí?
+Me compra esse carro
+Dá dá dá
+Preciso de roupas novas
+Você deixa, vai?
+Paga meu aluguel, por favor
+Me leva para jantar
+Me compra uns gadgets
+Passa o seu dinheiro
+Põe isso na conta dele
+@291
+DNA
+BCG
+CO2
+DVD
+CPF
+FBI
+GPS
+ONU
+UTI
+JFK
+@292
+A vida é um inferno
+O tédio é um inferno
+Meu emprego é um inferno
+Comer é um inferno
+Viver é um inferno
+Sem economias
+Sem esperança
+Só tempo sobrando
+Nenhum objetivo
+Nem dá para morrer
+@293
+Olha o porco aí
+Mais um pouco?
+Está muito bom
+Pegue carne também
+Tome a sopa de missô
+Você ainda tem fome
+Uma pastilhinha de menta?
+Mastigue bem
+Pegue legumes
+Quem paga a conta?
+@294
+Quem é?
+Um ser humano
+Mediano
+Parece jovem
+Talvez jovem demais
+Está vivo
+Fofo demais
+Faz o meu tipo
+Sussurro
+Acho que ele gosta de mim
+@295
+Você me achou
+Vai me matar?
+Não atire!
+Espere um segundo
+Seu rato!
+Vai fundo
+Me pegue se puder
+Faça o que quiser
+Ai!
+Que loucura é essa
+@296
+Vontade de frango
+Frango com creme
+Frango teriyaki
+Frango frito
+Frango empanado
+Frango grelhado
+Frango na brasa
+Frango no vapor
+Frango caipira
+Mais vontade de frango
+@297
+Comprável
+Reciclável
+Requentável
+Condensável
+Dobrável
+Inabalável
+Formidável
+Inefável
+Condestável
+Mesa instável
+@298
+Droga!
+Ai ai ai
+Uau
+Ah, não!
+E agora?
+Puxa
+Minha nossa!
+Poxa
+Não pode ser
+Ops
+@299
+Abacaxi
+Anchova
+Tomate fresco
+Azeitona preta
+Calabresa fatiada
+Cogumelo
+Bacon crocante
+Pepperoni
+Queijo em dobro
+Nham nham
+@300
+Insolente
+Transparente
+Permanente
+Paciente
+Parente
+Inocente
+Descontente
+Inteligente
+Presidente
+Agente competente
+@301
+Lero-lero
+Boogie-woogie
+Mexe-mexe
+Lenga-lenga
+Reco-reco
+Corre-corre
+Oba-oba
+Zum-zum-zum
+Walkie-talkie
+Bate-boca
+@302
+Fascismo
+Terrorismo
+Mecanismo
+Biorritmo
+Corporativismo
+Algoritmo
+Maneirismo
+Darwinismo
+Barbarismo
+Ritmo de samba
+@303
+Acordo de financiamento
+Adiamento de pagamento
+Subdesenvolvimento
+Aperfeiçoamento
+Endividamento
+Fardamento
+Contra-argumento
+Abatimento
+Julgamento
+Constrangimento
+@304
+Malvado
+Tagarela
+Mentiroso
+Pão-duro
+Frouxo
+Ganancioso
+Covarde
+Ingênuo
+Magricela
+Puxa-saco
+@305
+Angústia
+Inquieto
+Palpitações
+Vertigem
+Paralisia
+Enxaqueca
+Indigestão
+Arrepio
+Ofegante
+Espasmo
+@306
+Seboso
+Nebuloso
+Furioso
+Nervoso
+Raivoso
+Lodoso
+Chuvoso
+Bondoso
+Luxuoso
+Famoso
+@307
+Tesouro
+Besouro
+Ouro velho
+Botão-de-ouro
+Touro
+Banhado a ouro
+Matadouro
+Bebedouro
+Isso vale ouro
+Que mau agouro
+@308
+Rolo compressor
+Rolo de moedas
+Rolo de pergaminho
+Rolo de fita adesiva
+Rolo de pintura
+Rolo de papel higiênico
+Rolo de macarrão
+Rock'n'roll
+Carroll
+Rolinho primavera
+@309
+Barão
+Gabão
+Balão
+Calção
+Monção
+Bufão
+Botão
+Gozação
+Foguetão
+Lua de mel no Japão
+@310
+E-mail
+Raio X
+Plano B
+Bomba H
+Dia D
+Vitamina C
+Gola V
+Curva em S
+Hora H
+T-bone malpassado
+@311
+Ah é
+Railway
+Segway
+Fairway
+Highway
+Steinway
+Subway
+Galloway
+Broadway
+Hemingway
+@312
+Segunda mão
+Mão na roda
+Mão de vaca
+Aperto de mão
+Mão-leve
+Mão de mestre
+Mão dupla
+Mão de obra
+Mão invisível
+Aplauda com as duas mãos
+@313
+Rabanete
+Casca de batata
+Tirinha de frango
+Mais um rabanete
+Anel de cebola
+Nachos
+Mais rabanete
+Pão de alho
+Tábua de queijos
+A conta, por favor
+@314
+Animais
+Tartarugas
+Macacos
+Lhamas
+Wallabies
+Polvos
+Alces
+Gansos
+Ornitorrincos
+Humanos
+@315
+João e Maria
+Bonnie e Clyde
+Jack e Jill
+Sonic e Knuckles
+Romeu e Julieta
+Hamlet e Yorick
+Aladim e a lâmpada
+Ahab e Moby Dick
+Presunto e queijo
+Sal e pimenta
+@316
+Terremotos
+Tornados
+Enxurradas
+Furacões
+Engavetamentos
+Avalanches
+Nuvem de gafanhotos
+Vulcões
+Fusão nuclear
+Baile de formatura
+@317
+Sentido
+À direita, cobrir
+Direita, volver
+Esquerda, volver
+Meia-volta, volver
+Em frente, marche
+Acelerado, marche
+Alto!
+Descansar
+Fora daqui
+@318
+Samurai
+Gueixa
+Camicase
+Haraquiri
+Sukiyaki
+Banzai
+Ninja
+Fujiyama
+Quimono
+Sayonara
+@319
+Venezuela
+Cinderela
+Muçarela
+Tequila
+Paella
+Chinchila
+Pérgola
+Tômbola
+Salmonela
+E olha ela
+@320
+Beleza
+Legal
+Genial
+Irado
+Demais
+Muito estiloso
+Chique
+Maneiro
+Show
+Massa
+@321
+Nu para ousar
+Ousar para amar
+Amar para usar
+Usar até gastar
+Puído até rasgar
+Ser tão cru
+Na rua todo nu
+Rasgue seu tutu
+Cara de urubu
+Modos de tatu
+@322
+Que cachorrada
+Isso é nada
+Brilha lavada
+Cruel demais
+E salgada
+Chega de ladainha
+Ela choraminga
+Banal Jacinta
+Que enxaqueca
+Bola e corrente
+@323
+Embargo
+Key Largo
+Cargo vago
+Escargot
+Passo largo
+Santiago
+Fandango
+Lumbago
+Vertigo
+Alter ego
+@324
+Chaves na mesa
+Mordido de surpresa
+Em costa irlandesa
+Sem delicadeza
+Barriga que pesa
+Boba com certeza
+Um pum, que tristeza
+Abraços na represa
+Agradar Teresa
+Doença francesa
+@325
+Fraco dançador
+Fino pensador
+Grande gastador
+Vil ofensor
+Bom lançador
+Falso defensor
+Velho censor
+Lento elevador
+Rap bajulador
+Neuromante
+@326
+Thomas Jefferson
+Abraham Lincoln
+George Washington
+John F. Kennedy
+Teddy Roosevelt
+Andrew Jackson
+John Quincy Adams
+Ulysses S. Grant
+Dwight D. Eisenhower
+Hillary Clinton
+@327
+Sociologia
+Oftalmologia
+Psicologia
+Entomologia
+Terminologia
+Bacteriologia
+Zoologia
+Cronologia
+Paleontologia
+Apologia
+@328
+Aspargo
+Brócolis
+Repolho
+Berinjela
+Alface
+Cogumelo
+Abóbora
+Abobrinha
+Nabo
+Sem carne aqui
+@329
+Roma amor
+Ator rota
+Odor rodo
+Missa assim
+Aroma amora
+Lava aval
+Orar raro
+Atlas salta
+Sapos sopas
+Animal lâmina
+@330
+Harpia
+Ciclope
+Medusa
+Kraken
+Pégaso
+Górgona
+Sereias
+Quimera
+Minotauro
+Hidra
+@331
+Centavo
+Tostão
+Moeda
+Dinheiro
+Ouro
+Banco
+Fort Knox
+Cheque
+Dólares
+Tarde de compras
+@332
+Ônibus
+Táxi
+Helicóptero
+Avião
+Limusine
+Trenó
+Bike
+Triciclo
+Monociclo
+Riquixá
+@333
+Narciso
+Boca-de-leão
+Buquê
+Azaleia
+Begônia
+Tulipa
+Orquídea
+Margarida
+Girassol
+Flower Power
+@334
+Capitalismo
+Nacionalismo
+Socialismo
+Imperialismo
+Feudalismo
+Comunismo
+Nepotismo
+Pontilhismo
+Anacronismo
+Dadaísmo
+@335
+Cientista
+Marxista
+Analista
+Harpista
+Pianista
+Masoquista
+Nudista
+Artista
+Copista
+Quisto
+@336
+Elfo
+Ogro
+Gnomo
+Anão
+Fada
+Duende
+Pequenino
+Orc
+Dragão
+Nerd!
+@337
+Espada
+Missão
+Cavaleiro
+Cavalo
+Busca
+Viagem
+Dragão
+Batalha
+Luta
+Cadáveres
+@338
+Escove os dentes
+Penteie o cabelo
+Arrume a cama
+Deu descarga?
+Olha a boca
+Coma as cenouras
+Arrume o quarto
+Faça a lição
+Lave as mãos
+Não sou sua mãe!
+@339
+Nem pensar
+Sim
+Talvez
+Sei lá
+Não sei bem
+É
+Tanto faz
+Tudo bem
+Jamais
+Hein?
+@340
+FTP
+DNS
+HTML
+BBS
+FAQ
+POP
+URL
+TCP
+HTTP
+PFV
+@341
+Escova
+Pente
+Mullet
+Frizz
+Laquê
+Lambido
+Musse
+Corte militar
+Topete
+Pontas duplas
+@342
+Estrada
+Viela
+Beco sem saída
+Praça
+Pátio
+Bulevar
+Rodovia
+Via expressa
+Avenida
+Gambá atropelado
+@343
+Choroso
+Chorão
+Deprimido
+Emburrado
+Tristonho
+Patético
+Aos berros
+Olho marejado
+Contrariado
+Recém-largado
+@344
+Espertinho
+Mau menino
+Linguarudo
+Esnobezinho
+Malandro
+Pestinha
+Criança mimada
+Valentão
+Moleque feio
+Jovem punk
+@345
+Fatalidade
+Maktub
+Estava escrito
+Predestinado
+Acaso
+Circunstância
+Nos astros
+Destino
+Sorte a minha
+Amaldiçoado
+@346
+Chá-chá-chá
+Foxtrote
+Charleston
+Rumba
+Mambo
+Polca
+Rock
+Salsa
+Tango
+2 pés esquerdos
+@347
+Lado oeste
+Carta
+Barba
+Farsa
+Zebra
+Grave
+Cabra
+Festa
+Verde
+Gaveta
+@348
+Julho
+Olho
+Milho
+Ninho
+Molho
+Junho
+Punho
+Pinho
+Pulo
+Nylon
+@349
+Brasil
+Abril
+Canil
+Mil
+Funil
+Barril
+Anil
+Vil
+Covil
+Pterodáctilo gentil
+@350
+Fileira de cima
+Porto
+Torre
+Peru
+Preto
+Perto
+Tipo
+Roteiro
+Europeu
+Território
+@351
+Estrela da manhã
+Espada
+Adaga
+Arco longo
+Besta
+Mangual
+Alabarda
+Bisarma
+Arma de haste
+Corra e se esconda
+@352
+Wensleydale
+Gouda
+Cheddar
+Brie
+Stilton
+Azul dinamarquês
+Feta
+Jarlsberg
+Queijo americano
+Gorgonzola
+@353
+Papagaio
+Cuco
+Pintarroxo
+Falcão
+Águia
+Gavião
+Abutre
+Gaivota
+Andorinha
+Pinguim
+@354
+Próstata
+Tireoide
+Intestino
+Duodeno
+Rim
+Baço
+Cerebelo
+Pâncreas
+Língua
+Esôfago
+@355
+Framboesa
+Morango
+Amora-framboesa
+Mirtilo
+Amora
+Oxicoco
+Groselha
+Sabugueiro
+Arando
+Rosa-canina
+@356
+Nítrico
+Fênico
+Acético
+Oxálico
+Lático
+Fólico
+Sulfúrico
+Nucleico
+Carbônico
+Estou com cólica
+@357
+Autocracia
+Teocracia
+Democracia
+Oligarquia
+Comunista
+Monarquia
+República
+Anarquia
+Ditadura
+Ginecocracia
+@358
+Flauta
+Trompete
+Oboé
+Saxofone
+Trompa
+Flautim
+Flauta doce
+Tuba
+Clarinete
+Haja fôlego
+@359
+Sonic the Hedgehog
+Jet Grind Radio
+Afterburner
+Crazy Taxi
+Sega Rally
+Virtua Fighter
+Typing of the Dead
+House of the Dead
+Space Harrier
+OUTTRIGGER
+@360
+O que o Dia dos Namorados lembra?
+Uma noite romântica a dois
+Um suplício para quem é solteiro
+Cuide da sua vida
+@361
+Descreva o último filme que você viu:
+Cheio de explosões e armas
+Um desenho de bichos desafinados
+Um dramalhão em que todo mundo morre
+@362
+Descreva seu prato preferido
+Saudável, leve e sem prazer nenhum
+Tive de pegá-lo e morder a cabeça dele
+Ainda estou mastigando
+@363
+Descreva a pessoa ao seu lado:
+Um vagabundo bobo que devia se mexer
+Minha metade. Minha alma gêmea
+Ninguém ao meu lado, pois eu fedo
+@364
+Qual é o seu animal de zoo preferido?
+Adoro os macacos que atiram cocô
+Ver os tigres devorando carne
+Eu prefiro os paquidermes
+@365
+O que você acha da sua família?
+Um bando de porcos ladrões
+Sem eles, eu não estaria aqui
+Pirada, completamente pirada
+@366
+Uma turba furiosa caça um cara. Você...
+Corre na hora para socorrê-lo
+Sente vontade de ir ao cabeleireiro
+Pega um pau e se junta à turba
+@367
+Uma revista pornô no chão, você...
+Queima na hora e corre para a igreja
+Debate pornô com alguém que passa
+Guarda na sua vasta coleção
+@368
+Você tirou zero no boletim, você...
+Ataca a editora do seu livro
+Sai do país e muda de nome
+Chantageia o professor por um 10
+@369
+3 marginais te abordam num beco...
+Você foge feito menininha assustada
+Você se faz de louco para te largarem
+Você abre uma caixa gigante de tapas
+@370
+Seus pais saem de férias, você...
+Limpa a casa para agradá-los
+Organiza uma festa de arromba!
+Revira a casa em busca de pornô
+@371
+Você cai por acaso num site adulto
+Céus! Oh, que vergonha!
+Favoritado, classificado e arquivado
+Sejamos francos, não foi por acaso
+@372
+O que são essas remelas de manhã?
+Só areia do João Pestana
+Prova de uma sonda anal alienígena
+O começo de um café da manhã saudável!
+@373
+Primeiro encontro e vontade de pum...
+Segura até o fim do encontro
+Corre ao banheiro e solta tudo
+Liberta suas magníficas entranhas
+@374
+O politicamente correto...
+É um oximoro!
+Deixa palavrinhas longas e bobas
+Oprime todos por igual, então tudo bem
+@375
+Seu par tem meleca no nariz, você...
+Esfrega discretamente o próprio nariz
+Grita: "Nossa! Tem meleca no seu nariz!"
+Não faz nada. É até sexy!
+@376
+O golfe é...
+Um jogo divertido baseado em destreza
+Corrida maluca em carrinhos de golfe!
+Eu diria dezessete buracos a mais
+@377
+Pior que um bicho na maçã...
+Achar metade de um bicho
+Descobri-lo na sua boca
+Bichos na sua axila!
+@378
+Como saber se seu cão está bem
+Cheio de energia e pelo brilhante
+Come feito ogro, corre feito cervo
+Ele te morde forte e dá risada
+@379
+O mais difícil de fazer...
+Comer atum fazendo 100 flexões
+Acordar cedo sem despertador
+Dizer ao seu pai que você o ama
+@380
+O que mais te dá medo...
+Fazer um discurso para uma multidão
+O bicho-papão no seu armário
+Aranhas aranhas aranhas aranhas
+@381
+O que você procura num parceiro?
+Beleza e credulidade
+Senso de humor e muito dinheiro
+Um cérebro e boa higiene
+@382
+Que nota você dá a este jogo?
+10 de 10, o melhor jogo do mundo!
+6 de 10, nada mau, eu acho...
+2 de 10, devolvam meu dinheiro!
+@383
+Aonde você vai depois?
+Para casa, para minha família querida
+Para casa, jogar videogame sozinho
+Não vou responder a essa pergunta
+@384
+Escolha seu chefe ideal
+Alguém que me pague muito bem!
+Um brincalhão com almofada de pum!
+Um que não me veja chegar atrasado
+@385
+Qual é a sua maior mentira?
+É só... uma feridinha de febre
+Você é única, só existe você para mim
+Eu me formei em Harvard
+@386
+Descreva-se quando era criança
+Eu gostava de decapitar insetos
+Eu falava com amigos imaginários
+Eu achava que meus pais eram aliens
+@387
+O que você adora odiar:
+Os modelos que agradam à sua metade
+Os atletas mais fortes que você
+O chefão Imperador deste jogo
+@388
+Como fazer sua mãe chorar:
+Dizer que você não a ama
+Dizer que ela logo vai ser vovó
+Cortar cebolas debaixo do nariz dela
+@389
+Motivos para não se sentar:
+Tem um chiclete no assento
+Sua bicicleta está sem selim
+Você acabou de levar umas palmadas
+@390
+O que você faz sozinho na cama:
+Uma cabana enorme com os lençóis
+Fingir que está no hospital
+Abraçar seu ursinho, oooh!
+@391
+Outro jeito de dizer "eu te amo":
+Deixar flores na penteadeira
+Dedicar uma música no rádio
+Berrar isso no ouvido do seu par!
+@392
+Provar que gosta das amigas dela?
+Um bilhete de obrigado a cada visita
+Preparar para elas um jantar fino
+Paquerá-las sem vergonha
+@393
+O que fazer quando bate o tédio:
+Ler aquele romance que espera há anos
+Passar trotes nos colegas chatos
+Procurar aquela última meia
+@394
+Você sabe que é um fracasso se...
+Você se nega a se dar seu número
+Seus dentes entram em greve
+Ninguém te ama... Fracasso!
+@395
+Na praia, você gosta de:
+Espiar os bípedes seminus
+Se bronzear e pegar câncer de pele
+Erguer castelos e brincar de gigante!
+@396
+Quando olha as nuvens, você vê...
+Animais enormes e fofinhos
+Estratos-cúmulos e cirros, ora essa
+Nada, olhei demais para o sol
+@397
+Fora do fliperama, você...
+Paquera as garotas de carro esporte
+Fantasia seus bichos e faz festa
+Fica em casa jogando videogame
+@398
+Qual é o seu objetivo na vida?
+Ficar rico e comprar a Europa
+Dominar o mundo e escravizar todos
+Contar os pelos da minha axila
+@399
+Como saber que sua mulher se zangou?
+Um silêncio pesado e olhares gelados
+Ela me atira móveis sem parar
+Hoje acordei com a cama em chamas
+@400
+Qual é a sua noite ideal?
+Um jantar calmo e um filme romântico
+Hambúrguer, cerveja e monster trucks
+Capuzes, armas e perseguição
+@401
+Por que você ainda não tem namorada?
+Como assim? Eu tenho namorada!
+Porque eu não quero de verdade
+Me deixa em paz, mãe?
+@402
+Quantos filhos você queria ter?
+Um só, para poupar tempo e dinheiro
+Dois, para fazerem companhia um ao outro
+Quatro, para luta livre em duplas
+@403
+Que superpoder você queria ter?
+Invisibilidade, para poupar em roupa
+Asas, para poupar no ônibus
+Telepatia, para poupar no telefone
+@404
+No meio do encontro, um pum. Você...
+Pede desculpa e muda de assunto
+Acusa a pessoa da mesa ao lado
+Acusa seu par em alto e bom som
+@405
+O título da sua autobiografia?
+Minha viagem para lugar nenhum
+Aventura e romance na cidade grande
+Como ser malvado sem ser punido
+@406
+Descreva seus talentos de lutador
+Força de borboleta, pressa de lesma
+Agilidade de ostra, graça de hipopótamo
+Fúria de coala, poder de coelho
+@407
+O sapo que você beija vira
+Príncipe, com cavalo e castelo
+Médico, com carrão e mansão
+Modelo, com absolutamente nada
+@408
+O que é pi?
+Uma coisa com círculo e uma razão
+Meio piu-piu de um passarinho
+3,14159265358979323...
+@409
+O que você arriscaria por amor?
+Meu dinheiro, emprego, futuro e vida
+Depende da pessoa, imagino...
+Até cinco dólares, não mais
+@410
+Você iria sozinho a um beco escuro?
+Sim, faixa preta em 3 artes marciais
+Sou velocista mundial, vai dar certo
+Claro! Assaltante é a minha profissão!
+@411
+Este vestido me engorda?
+Na verdade, é a gordura que te engorda
+Bem, hã, o que você chama de gorda?
+Eu, hã... AAH! Minha perna! Ambulância!
+@412
+Se fosse o fim do mundo, você...
+Saquearia tudo. Ué, hã, por que não?
+Pararia em vaga proibida. Intocável!
+Terminaria este jogo. Estou quase lá!
+@413
+Por que você joga este jogo?
+Para aprender a digitar e achar emprego
+Só porque os zumbis são fofos
+Achei que era House of the Dead 2
+@414
+O que você quer ser quando crescer?
+Super-herói. Ou então um dragão enorme
+Sei lá. Uma coisa legal, pelo menos
+Velho. Com barriga e menos cabelo
+@415
+Como você se sente agora?
+Bem, mas minhas mãos estão cansadas
+Estou com um começo de cãibra nos dedos
+Estou enjoado, mas quase acabei!
+@416
+O que você acha dos zumbis?
+Fofos, do tipo meigo e carinhoso
+Belos, do tipo vanguardista
+Sedutores, do tipo niilista
+@417
+O que você acha dos seus pais?
+Eu queria genes melhores
+Essa pergunta é pessoal demais
+Aliás, meu segundo nome é Édipo
+@418
+Você faz exercício suficiente?
+Eu devia correr um pouco mais todo dia
+Todo dia, jogo jogos de esporte
+Com certeza... a partir de amanhã
+@419
+Que esporte você praticaria?
+Rúgbi, contra um time de sumôs
+Futebol, contra um time de kickboxers
+Polo aquático, contra tubarões
+@420
+O que você faz pelo meio ambiente?
+Economizo água não tomando banho
+Vivo no escuro, sem eletricidade
+Produzo minha própria eletricidade
+@421
+Que tipo de soldado você seria?
+Valente em combate na linha de frente
+Corajosamente escondido atrás da pedra
+Fugindo bravamente a toda velocidade
+@422
+Qual teria o melhor gosto?
+Espaguete com iogurte como molho
+Frutas frescas, sorvete e carne moída
+Suco de laranja com creme e alho
+@423
+Que carro você preferiria dirigir?
+Superaceleração, mas sem freios
+Boa estabilidade, mas sem volante
+Bela pintura, mas também nos vidros
+@424
+Qual jogo é o mais irritante?
+3 semanas de jogo, 3 segundos de final
+Trava logo antes do chefão final
+Gráficos lindos, controles horríveis
+@425
+Você gosta de viver perigosamente?
+Sim, tiro soneca nos trilhos
+Todo meu dinheiro está em ações da web
+Sou sempre 100% franco com minha mulher
+@426
+Como você sabe que ela é a certa?
+Eu desmaio quando ela põe biquíni!
+A gente se dá bem e se diverte muito
+Ela me olhou! Ali, ela me olhou!
+@427
+O melhor jeito de seduzir as mulheres?
+Bem vestido, bem penteado, belo sorriso
+Usar as roupas dela e melhor que ela
+Beber muita cerveja e arrotar bem alto
+@428
+Se você fosse um animal, seria um...
+Abutre, atrás de carniça para beliscar
+Rato, fuçando nas cozinhas
+Cão, pois buscar a bolinha é legal
+@429
+Descreva suas férias de verão ideais
+Náufrago numa bela ilha do Pacífico
+Perdido no meio de uma selva exótica
+Jurado de um concurso de biquínis

@@ -1,0 +1,4887 @@
+# Typing of the Dead - pacchetto di parole italiano: i dizionari.
+# Parole e frasi italiane originali, smistate nei dizionari del gioco in base
+# alla difficoltà all'avvio. Le lettere accentate si digitano (e, per ora, si
+# vedono) come lettere semplici. Aggiungi pure le tue righe qui sotto.
+@words
+Re
+Tè
+Su
+Io
+Tu
+Ma
+No
+Là
+Eh
+Oh
+Ah
+Va
+Fa
+Sei
+Tre
+Due
+Uno
+Zio
+Zia
+Ape
+Oca
+Uva
+Ago
+Ala
+Oro
+Ora
+Ira
+Età
+Via
+Bar
+Gas
+Sci
+Gru
+Blu
+Più
+Giù
+Qui
+Qua
+Bue
+Dio
+Dea
+Ego
+Eco
+Era
+Evo
+Avo
+Mai
+Poi
+Chi
+Che
+Con
+Per
+Tra
+Fra
+Non
+Boh
+Mah
+Beh
+Ehi
+Ahi
+Uff
+Bau
+Muu
+Zoo
+Bis
+Tir
+Bus
+Est
+Sud
+Web
+Yak
+Emu
+Gnu
+Boa
+Pus
+Ufo
+Uso
+Reo
+Rio
+Mio
+Tuo
+Suo
+Lui
+Lei
+Voi
+Noi
+Zar
+Sub
+Gol
+Tic
+Tac
+Top
+Pio
+Olé
+Ali
+Duo
+Neo
+Afa
+Aia
+Ave
+Ode
+Api
+Ore
+Uve
+Ics
+Tot
+Gel
+Gin
+Jet
+Kit
+Led
+Mix
+Pop
+Pub
+Sos
+Tag
+Van
+Fan
+Fax
+Box
+Bit
+Lab
+Zip
+Zen
+Vip
+Rum
+Rap
+Sax
+Set
+Don
+Pro
+Dai
+Fai
+Sai
+Hai
+Vai
+Sto
+Sia
+Mie
+Tue
+Sue
+Ohi
+Ehm
+Mmm
+Bah
+Toh
+Amo
+Ami
+Odi
+Usa
+Osa
+Una
+Gli
+Dei
+Nei
+Sui
+Coi
+Già
+Ebe
+Ire
+Oli
+Ori
+Avi
+Rei
+Zii
+Zie
+Dee
+Bei
+Bel
+Ben
+Mal
+Tal
+Qual
+Cin
+Din
+Dan
+Zac
+Tum
+Pum
+Bum
+Gnè
+Bip
+Clic
+Toc
+Uhm
+Ops
+Sst
+Brr
+Zzz
+Olà
+Eva
+Ugo
+Ada
+Ivo
+Lia
+Pia
+Teo
+Leo
+Noè
+Ida
+Elfo
+Cane
+Lupo
+Orso
+Topo
+Rana
+Mulo
+Toro
+Pane
+Vino
+Sale
+Pepe
+Olio
+Riso
+Uova
+Uovo
+Mela
+Pera
+Fico
+Noce
+Rapa
+Fava
+Mais
+Orzo
+Sugo
+Ragù
+Cibo
+Cena
+Nano
+Mago
+Fata
+Orco
+Eroe
+Dama
+Diva
+Papa
+Capo
+Boia
+Spia
+Lama
+Arco
+Elmo
+Asta
+Nave
+Remo
+Vela
+Mare
+Lago
+Onda
+Riva
+Molo
+Duna
+Baia
+Rupe
+Neve
+Gelo
+Luna
+Sole
+Nube
+Buio
+Luce
+Alba
+Sera
+Anno
+Mese
+Ieri
+Oggi
+Dopo
+Vita
+Urlo
+Osso
+Ossa
+Dito
+Dita
+Mano
+Mani
+Naso
+Viso
+Nuca
+Gola
+Pelo
+Baci
+Bara
+Urna
+Odio
+Noia
+Fame
+Sete
+Nido
+Tana
+Coda
+Muso
+Ramo
+Seme
+Erba
+Rosa
+Pino
+Muro
+Casa
+Sala
+Vaso
+Filo
+Nodo
+Rete
+Cavo
+Tubo
+Foro
+Buco
+Peso
+Etto
+Otto
+Nove
+Zero
+Meta
+Moto
+Auto
+Tram
+Taxi
+Bici
+Jeep
+Gara
+Dado
+Asso
+Fila
+Coro
+Nota
+Tono
+Rock
+Jazz
+Solo
+Trio
+Arpa
+Oboe
+Tuba
+Film
+Foto
+Tela
+Arte
+Mito
+Rito
+Voto
+Dono
+Paga
+Euro
+Lira
+Rame
+Fumo
+Rogo
+Lava
+Male
+Bene
+Cura
+Pila
+Riga
+Rima
+Tema
+Idea
+Nome
+Voce
+Zona
+Area
+Lato
+Polo
+Asse
+Giro
+Volo
+Alto
+Raro
+Caro
+Vero
+Nudo
+Muto
+Cupo
+Fine
+Fino
+Vivo
+Sano
+Agro
+Acre
+Ciao
+Boom
+Bang
+Puff
+Gnam
+Brrr
+Uffa
+Ahia
+Oste
+Boss
+Orma
+Urto
+Lite
+Pace
+Yoga
+Judo
+Golf
+Sumo
+Surf
+Kiwi
+Tofu
+Soia
+Cola
+Yeti
+Gufo
+Foca
+Orca
+Pony
+Puma
+Iena
+Alce
+Loro
+Essi
+Egli
+Ella
+Cosa
+Come
+Dove
+Quel
+Ogni
+Poco
+Assai
+Mica
+Anzi
+Pure
+Quasi
+Gita
+Fuga
+Caos
+Guai
+Aiuto
+Buon
+Bava
+Baco
+Bile
+Botta
+Buca
+Bufalo
+Cava
+Cera
+Cima
+Coma
+Cono
+Cubo
+Culla
+Dose
+Duca
+Duce
+Epoca
+Erede
+Esca
+Etna
+Fama
+Faro
+Fase
+Fede
+Fiato
+Foce
+Foga
+Fune
+Gala
+Gamba
+Gesto
+Gnomo
+Gomma
+Gong
+Gota
+Grana
+Guru
+Halo
+Icona
+Idolo
+Inno
+Iride
+Lana
+Leva
+Lima
+Lino
+Lobo
+Lode
+Lotta
+Lupa
+Maga
+Mina
+Mira
+Moda
+Mola
+Mora
+Muco
+Mummia
+Musa
+Neon
+Nervo
+Nord
+Nozze
+Oasi
+Obolo
+Odore
+Onere
+Orda
+Orto
+Ozio
+Pala
+Palo
+Pece
+Pena
+Peto
+Pipa
+Pira
+Pisa
+Poema
+Pomo
+Posa
+Prua
+Pube
+Pugno
+Pupa
+Rada
+Raggio
+Rata
+Rene
+Resa
+Ressa
+Ruga
+Rullo
+Ruota
+Saga
+Saio
+Seta
+Sito
+Soma
+Sosia
+Sudore
+Tara
+Tata
+Teca
+Tifo
+Tino
+Tipo
+Tiro
+Toga
+Tomo
+Topa
+Tufo
+Unto
+Vago
+Vano
+Varo
+Vena
+Veto
+Vile
+Visa
+Vite
+Zebù
+Zeta
+Zolla
+Zuffa
+Gatto
+Capra
+Miele
+Aglio
+Tonno
+Burro
+Brodo
+Fiume
+Isola
+Golfo
+Colle
+Monte
+Valle
+Cielo
+Notte
+Paura
+Grido
+Pelle
+Dente
+Tomba
+Fossa
+Lutto
+Amore
+Gioia
+Sonno
+Pinna
+Zampa
+Fiore
+Viola
+Abete
+Edera
+Tetto
+Atrio
+Tazza
+Chilo
+Dieci
+Cento
+Mille
+Gioco
+Tassa
+Soldi
+Zinco
+Ferro
+Fuoco
+Tosse
+Tasto
+Passo
+Salto
+Tuffo
+Bello
+Morto
+Pazzo
+Zitto
+Goffo
+Buffo
+Furbo
+Lento
+Pigro
+Amaro
+Dolce
+Nonno
+Mamma
+Sposa
+Sposo
+Cuoco
+Ladro
+Latte
+Ragno
+Tigre
+Leone
+Lince
+Volpe
+Lepre
+Cervo
+Daino
+Asino
+Bruco
+Verme
+Mosca
+Vespa
+Pulce
+Tarma
+Tordo
+Merlo
+Corvo
+Gazza
+Cigno
+Pollo
+Gallo
+Cozza
+Trota
+Carpa
+Razza
+Polpo
+Zucca
+Pesca
+Mango
+Limone
+Prugna
+Pizza
+Pasta
+Gnocco
+Torta
+Panna
+Crema
+Zuppa
+Carne
+Manzo
+Lardo
+Fetta
+Morso
+Forno
+Brace
+Fiamma
+Vento
+Nebbia
+Bruma
+Tuono
+Lampo
+Pioggia
+Fango
+Sabbia
+Sasso
+Pietra
+Terra
+Prato
+Bosco
+Selva
+Siepe
+Radice
+Foglia
+Tronco
+Legno
+Carta
+Penna
+Libro
+Fiaba
+Sogno
+Incubo
+Ombra
+Mostro
+Zombi
+Ghoul
+Strega
+Demone
+Diavolo
+Angelo
+Santo
+Prete
+Suora
+Frate
+Monaco
+Abate
+Tempio
+Chiesa
+Torre
+Ponte
+Porta
+Scala
+Stanza
+Letto
+Sedia
+Banco
+Tavolo
+Piatto
+Coppa
+Calice
+Fiasco
+Botte
+Birra
+Grappa
+Succo
+Acqua
+Fonte
+Pozzo
+Secchio
+Corda
+Catena
+Gabbia
+Trappola
+Spada
+Lancia
+Scudo
+Ascia
+Mazza
+Pugnale
+Freccia
+Bomba
+Colpo
+Sparo
+Botto
+Scoppio
+Duello
+Rissa
+Guerra
+Tregua
+Regno
+Trono
+Corte
+Conte
+Servo
+Paggio
+Balia
+Zingara
+Pirata
+Barca
+Zattera
+Scafo
+Ancora
+Porto
+Rotta
+Mappa
+Tesoro
+Baule
+Scrigno
+Gemma
+Perla
+Rubino
+Argento
+Bronzo
+Piombo
+Stagno
+Vetro
+Gesso
+Marmo
+Creta
+Argilla
+Tegola
+Trave
+Chiodo
+Pinza
+Sega
+Trapano
+Zappa
+Vanga
+Falce
+Aratro
+Carro
+Sella
+Briglia
+Frusta
+Sperone
+Stalla
+Fieno
+Paglia
+Grano
+Farina
+Lievito
+Pagnotta
+Crosta
+Mollica
+Briciola
+Sazio
+Pieno
+Vuoto
+Tanto
+Nulla
+Tutto
+Sempre
+Forse
+Certo
+Bravo
+Brutto
+Magro
+Grasso
+Calvo
+Biondo
+Bruno
+Rosso
+Verde
+Giallo
+Nero
+Bianco
+Grigio
+Ocra
+Scuro
+Chiaro
+Opaco
+Lucido
+Liscio
+Ruvido
+Molle
+Duro
+Secco
+Umido
+Caldo
+Freddo
+Tiepido
+Gelido
+Afoso
+Mite
+Cauto
+Audace
+Fiero
+Umile
+Avaro
+Ricco
+Povero
+Misero
+Lieto
+Triste
+Allegro
+Serio
+Scemo
+Tonto
+Matto
+Savio
+Saggio
+Dotto
+Colto
+Rozzo
+Snello
+Tozzo
+Agile
+Svelto
+Tardo
+Lesto
+Pronto
+Stanco
+Sveglio
+Vispo
+Fiacco
+Forte
+Debole
+Sordo
+Cieco
+Zoppo
+Gobbo
+Monco
+Losco
+Bieco
+Torvo
+Truce
+Feroce
+Docile
+Mansueto
+Fido
+Leale
+Onesto
+Falso
+Finto
+Puro
+Sozzo
+Lindo
+Netto
+Lordo
+Cavolo
+Carota
+Cipolla
+Patata
+Fagiolo
+Pisello
+Sedano
+Tartufo
+Arancia
+Banana
+Ananas
+Papaia
+Fragola
+Melone
+Anguria
+Susina
+Nespola
+Dattero
+Castagna
+Nocciola
+Mandorla
+Biscotto
+Gelato
+Budino
+Frittata
+Polenta
+Risotto
+Lasagna
+Raviolo
+Salame
+Pancetta
+Ricotta
+Pecorino
+Yogurt
+Panino
+Focaccia
+Grissino
+Zucchero
+Tisana
+Spremuta
+Frullato
+Sorbetto
+Granita
+Ghiaccio
+Caraffa
+Brocca
+Tazzina
+Coltello
+Mestolo
+Padella
+Pentola
+Tegame
+Teglia
+Imbuto
+Setaccio
+Bilancia
+Fornello
+Lavello
+Spugna
+Straccio
+Sapone
+Shampoo
+Pettine
+Spazzola
+Rasoio
+Forbici
+Lametta
+Cerotto
+Siringa
+Pillola
+Sciroppo
+Pomata
+Ricetta
+Dottore
+Medico
+Barella
+Ospedale
+Clinica
+Febbre
+Brivido
+Starnuto
+Russare
+Sognare
+Dormire
+Sveglia
+Cuscino
+Coperta
+Lenzuolo
+Pigiama
+Ciabatta
+Calzino
+Scarpa
+Stivale
+Sandalo
+Camicia
+Maglia
+Maglione
+Giacca
+Cappotto
+Sciarpa
+Guanto
+Cappello
+Berretto
+Cintura
+Bretelle
+Cravatta
+Bottone
+Fodera
+Cerniera
+Stoffa
+Velluto
+Cotone
+Merletto
+Ricamo
+Gomitolo
+Ditale
+Spillo
+Bottega
+Negozio
+Mercato
+Prezzo
+Sconto
+Affare
+Cliente
+Commesso
+Padrone
+Operaio
+Collega
+Ufficio
+Riunione
+Sciopero
+Pensione
+Lavoro
+Fatica
+Riposo
+Vacanza
+Viaggio
+Valigia
+Binario
+Vagone
+Stazione
+Fermata
+Semaforo
+Incrocio
+Rotonda
+Vicolo
+Piazza
+Portico
+Fontana
+Statua
+Obelisco
+Castello
+Palazzo
+Capanna
+Baracca
+Grotta
+Caverna
+Abisso
+Burrone
+Vulcano
+Cratere
+Deserto
+Giungla
+Foresta
+Palude
+Ruscello
+Torrente
+Cascata
+Sorgente
+Laguna
+Scoglio
+Spiaggia
+Oceano
+Tempesta
+Uragano
+Bufera
+Grandine
+Rugiada
+Nuvola
+Fulmine
+Saetta
+Eclissi
+Cometa
+Stella
+Pianeta
+Galassia
+Missile
+Alieno
+Marziano
+Automa
+Androide
+Mutante
+Vampiro
+Fantasma
+Spettro
+Teschio
+Cadavere
+Zombie
+Becchino
+Cimitero
+Lapide
+Cripta
+Loculo
+Sudario
+Feretro
+Funerale
+Requiem
+Veglia
+Dannato
+Inferno
+Paradiso
+Aureola
+Miracolo
+Reliquia
+Rosario
+Altare
+Navata
+Campana
+Organo
+Cupola
+Chiostro
+Abbazia
+Convento
+Eremita
+Profeta
+Oracolo
+Indovino
+Veggente
+Sibilla
+Tarocchi
+Pendolo
+Amuleto
+Pozione
+Filtro
+Elisir
+Veleno
+Antidoto
+Incanto
+Fattura
+Stregone
+Megera
+Befana
+Folletto
+Gigante
+Ciclope
+Grifone
+Fenice
+Sirena
+Tritone
+Unicorno
+Centauro
+Chimera
+Sfinge
+Mannaro
+Cavallo
+Giraffa
+Gorilla
+Scimmia
+Babbuino
+Leopardo
+Pantera
+Giaguaro
+Ghepardo
+Elefante
+Ippopotamo
+Cammello
+Canguro
+Koala
+Bradipo
+Tapiro
+Cinghiale
+Maiale
+Pecora
+Agnello
+Montone
+Vitello
+Mucca
+Bufala
+Coniglio
+Criceto
+Scoiattolo
+Marmotta
+Castoro
+Lontra
+Donnola
+Faina
+Ermellino
+Puzzola
+Tasso
+Riccio
+Istrice
+Talpa
+Pipistrello
+Civetta
+Barbagianni
+Allocco
+Falco
+Aquila
+Avvoltoio
+Condor
+Gabbiano
+Pellicano
+Cormorano
+Airone
+Cicogna
+Fenicottero
+Pavone
+Fagiano
+Quaglia
+Pernice
+Tacchino
+Anatra
+Papera
+Gallina
+Pulcino
+Piccione
+Colomba
+Tortora
+Passero
+Rondine
+Usignolo
+Canarino
+Pappagallo
+Tucano
+Struzzo
+Pinguino
+Balena
+Delfino
+Squalo
+Tricheco
+Medusa
+Granchio
+Gambero
+Aragosta
+Scampo
+Vongola
+Ostrica
+Lumaca
+Chiocciola
+Lombrico
+Sanguisuga
+Zanzara
+Moscone
+Tafano
+Calabrone
+Formica
+Termite
+Cimice
+Zecca
+Pidocchio
+Scarafaggio
+Blatta
+Grillo
+Cicala
+Cavalletta
+Locusta
+Mantide
+Libellula
+Farfalla
+Falena
+Lucciola
+Coccinella
+Scorpione
+Tarantola
+Millepiedi
+Lucertola
+Geco
+Iguana
+Camaleonte
+Serpente
+Vipera
+Biscia
+Pitone
+Cobra
+Coccodrillo
+Caimano
+Tartaruga
+Rospo
+Ranocchio
+Girino
+Salamandra
+Anguilla
+Murena
+Sardina
+Acciuga
+Merluzzo
+Sogliola
+Spigola
+Orata
+Salmone
+Storione
+Luccio
+Pesce
+Branco
+Stormo
+Sciame
+Gregge
+Mandria
+Muta
+Covata
+Nidiata
+Testa
+Fronte
+Tempia
+Guancia
+Mento
+Mascella
+Labbro
+Lingua
+Palato
+Tonsille
+Ugola
+Narice
+Occhio
+Ciglio
+Palpebra
+Pupilla
+Orecchio
+Timpano
+Capello
+Ciocca
+Treccia
+Frangia
+Baffi
+Barba
+Basetta
+Collo
+Spalla
+Schiena
+Petto
+Costola
+Pancia
+Ombelico
+Fianco
+Anca
+Braccio
+Gomito
+Polso
+Palmo
+Pollice
+Mignolo
+Anulare
+Nocca
+Unghia
+Coscia
+Ginocchio
+Stinco
+Polpaccio
+Caviglia
+Tallone
+Alluce
+Piede
+Cuore
+Polmone
+Fegato
+Stomaco
+Milza
+Vescica
+Budella
+Trippa
+Cervello
+Midollo
+Muscolo
+Tendine
+Arteria
+Sangue
+Lacrima
+Saliva
+Moccio
+Cerume
+Forfora
+Livido
+Graffio
+Taglio
+Ferita
+Cicatrice
+Bernoccolo
+Brufolo
+Verruca
+Callo
+Piaga
+Bozzo
+Frattura
+Stampella
+Dentiera
+Parrucca
+Occhiali
+Monocolo
+Uncino
+Benda
+Correre
+Saltare
+Ballare
+Cantare
+Urlare
+Gridare
+Ridere
+Piangere
+Tremare
+Fuggire
+Scappare
+Mordere
+Graffiare
+Leccare
+Masticare
+Ingoiare
+Sputare
+Tossire
+Ruttare
+Annusare
+Grattare
+Pizzicare
+Spingere
+Tirare
+Lanciare
+Colpire
+Picchiare
+Calciare
+Schivare
+Parare
+Cadere
+Inciampare
+Scivolare
+Rotolare
+Strisciare
+Zoppicare
+Barcollare
+Vagare
+Errare
+Marciare
+Nuotare
+Affogare
+Annegare
+Galleggiare
+Volare
+Planare
+Atterrare
+Decollare
+Guidare
+Frenare
+Sbandare
+Sorpassare
+Parcheggiare
+Bussare
+Suonare
+Aprire
+Chiudere
+Sbattere
+Sfondare
+Rompere
+Spaccare
+Tagliare
+Affettare
+Tritare
+Bollire
+Friggere
+Arrostire
+Bruciare
+Fumare
+Soffiare
+Fischiare
+Sussurrare
+Mormorare
+Borbottare
+Brontolare
+Balbettare
+Biascicare
+Sbuffare
+Sospirare
+Sbadigliare
+Sonnecchiare
+Poltrire
+Oziare
+Lavorare
+Sgobbare
+Sudare
+Faticare
+Scavare
+Seppellire
+Riesumare
+Risorgere
+Infestare
+Spaventare
+Stregare
+Maledire
+Benedire
+Pregare
+Giurare
+Mentire
+Tradire
+Rubare
+Scassinare
+Truffare
+Imbrogliare
+Barare
+Vincere
+Perdere
+Pareggiare
+Giocare
+Scommettere
+Puntare
+Rischiare
+Osare
+Temere
+Sperare
+Amare
+Odiare
+Baciare
+Abbracciare
+Coccolare
+Viziare
+Sgridare
+Punire
+Perdonare
+Salutare
+Ringraziare
+Scusare
+Invitare
+Brindare
+Mangiare
+Divorare
+Sbranare
+Rosicchiare
+Sgranocchiare
+Bere
+Sorseggiare
+Tracannare
+Digerire
+Dimagrire
+Ingrassare
+Crescere
+Invecchiare
+Marcire
+Ammuffire
+Puzzare
+Profumare
+Brillare
+Luccicare
+Sparire
+Svanire
+Apparire
+Comparire
+Scrivere
+Digitare
+Leggere
+Contare
+Sbagliare
+Correggere
+Cancellare
+Stampare
+Copiare
+Incollare
+Salvare
+Spegnere
+Accendere
+Riavviare
+Gentile
+Cortese
+Scortese
+Maleducato
+Garbato
+Simpatico
+Antipatico
+Noioso
+Curioso
+Geloso
+Goloso
+Vanitoso
+Permaloso
+Timido
+Sfacciato
+Spavaldo
+Pauroso
+Fifone
+Codardo
+Coraggioso
+Prudente
+Avventato
+Testardo
+Cocciuto
+Paziente
+Nervoso
+Calmo
+Sereno
+Agitato
+Ansioso
+Felice
+Contento
+Beato
+Infelice
+Disperato
+Arrabbiato
+Furioso
+Irritato
+Seccato
+Stufo
+Annoiato
+Assonnato
+Affamato
+Assetato
+Ubriaco
+Sobrio
+Malato
+Guarito
+Ferito
+Illeso
+Pallido
+Smunto
+Verdastro
+Putrido
+Marcio
+Rancido
+Ammuffito
+Fetido
+Puzzolente
+Viscido
+Appiccicoso
+Sporco
+Pulito
+Lercio
+Lurido
+Lucente
+Splendente
+Tetro
+Lugubre
+Macabro
+Sinistro
+Spettrale
+Funesto
+Funebre
+Mortale
+Letale
+Fatale
+Maligno
+Malvagio
+Crudele
+Spietato
+Perfido
+Subdolo
+Infido
+Diabolico
+Demoniaco
+Maledetto
+Stregato
+Incantato
+Fatato
+Magico
+Arcano
+Occulto
+Segreto
+Nascosto
+Sepolto
+Sommerso
+Perduto
+Smarrito
+Dimenticato
+Antico
+Vecchio
+Decrepito
+Giovane
+Nuovo
+Fresco
+Stantio
+Recente
+Moderno
+Strano
+Bizzarro
+Assurdo
+Ridicolo
+Grottesco
+Enorme
+Immenso
+Gigantesco
+Minuscolo
+Piccolo
+Grande
+Grosso
+Sottile
+Spesso
+Largo
+Stretto
+Lungo
+Corto
+Storto
+Dritto
+Tondo
+Quadrato
+Gonfio
+Sgonfio
+Pesante
+Leggero
+Fragile
+Robusto
+Solido
+Liquido
+Gassoso
+Bollente
+Ghiacciato
+Rovente
+Tagliente
+Appuntito
+Spuntato
+Aguzzo
+Affilato
+Rotto
+Guasto
+Intatto
+Scheggiato
+Crepato
+Sbilenco
+Traballante
+Cigolante
+Silenzioso
+Rumoroso
+Chiassoso
+Stonato
+Intonato
+Rauco
+Squillante
+Cioccolato
+Marmellata
+Mozzarella
+Gorgonzola
+Parmigiano
+Mortadella
+Prosciutto
+Salsiccia
+Cotoletta
+Spezzatino
+Minestrone
+Tagliatelle
+Tortellini
+Cannelloni
+Spaghetti
+Maccheroni
+Bruschetta
+Melanzana
+Peperoncino
+Prezzemolo
+Basilico
+Rosmarino
+Finocchio
+Carciofo
+Asparago
+Barbabietola
+Cetriolo
+Zucchina
+Pomodoro
+Mandarino
+Pompelmo
+Albicocca
+Ciliegia
+Melagrana
+Mirtillo
+Lampone
+Pistacchio
+Arachide
+Liquirizia
+Caramella
+Cioccolatino
+Tiramisù
+Panettone
+Pandoro
+Torrone
+Zabaione
+Cappuccino
+Aranciata
+Limonata
+Camomilla
+Cannuccia
+Bicchiere
+Bottiglia
+Cucchiaio
+Forchetta
+Tovagliolo
+Tovaglia
+Apribottiglie
+Cavatappi
+Schiaccianoci
+Grattugia
+Scolapasta
+Mattarello
+Frigorifero
+Lavastoviglie
+Lavatrice
+Aspirapolvere
+Asciugacapelli
+Tostapane
+Frullatore
+Candeggina
+Detersivo
+Dentifricio
+Spazzolino
+Asciugamano
+Accappatoio
+Materasso
+Comodino
+Armadio
+Cassettiera
+Scrivania
+Libreria
+Poltrona
+Sgabello
+Lampadario
+Lampadina
+Interruttore
+Termosifone
+Caminetto
+Pavimento
+Soffitto
+Finestra
+Persiana
+Tapparella
+Ringhiera
+Pianerottolo
+Ascensore
+Cantina
+Soffitta
+Ripostiglio
+Corridoio
+Lavanderia
+Autorimessa
+Giardino
+Cancello
+Staccionata
+Spaventapasseri
+Annaffiatoio
+Carriola
+Rastrello
+Tosaerba
+Motosega
+Cacciavite
+Martello
+Tenaglia
+Scalpello
+Pennello
+Vernice
+Impalcatura
+Betoniera
+Grattacielo
+Condominio
+Portineria
+Citofono
+Campanello
+Zerbino
+Pianoforte
+Violoncello
+Contrabbasso
+Clarinetto
+Sassofono
+Fisarmonica
+Mandolino
+Tamburello
+Xilofono
+Batteria
+Orchestra
+Direttore
+Spartito
+Ritornello
+Filastrocca
+Ninnananna
+Scioglilingua
+Indovinello
+Barzelletta
+Pagliaccio
+Giocoliere
+Acrobata
+Trapezista
+Equilibrista
+Prestigiatore
+Illusionista
+Ventriloquo
+Burattino
+Marionetta
+Burattinaio
+Maschera
+Carnevale
+Coriandoli
+Stelle
+Girotondo
+Altalena
+Scivolo
+Giostra
+Ottovolante
+Autoscontro
+Bancarella
+Lotteria
+Tombolata
+Schedina
+Scommessa
+Giocatore
+Arbitro
+Portiere
+Attaccante
+Difensore
+Allenatore
+Tifoseria
+Campionato
+Classifica
+Medaglia
+Trofeo
+Spogliatoio
+Palestra
+Piscina
+Trampolino
+Maratona
+Staffetta
+Ciclismo
+Pallavolo
+Pallacanestro
+Pugilato
+Scherma
+Equitazione
+Alpinismo
+Paracadute
+Deltaplano
+Mongolfiera
+Dirigibile
+Elicottero
+Aeroplano
+Astronave
+Sottomarino
+Transatlantico
+Motoscafo
+Peschereccio
+Gommone
+Salvagente
+Bussola
+Cannocchiale
+Binocolo
+Telescopio
+Microscopio
+Termometro
+Barometro
+Cronometro
+Orologio
+Calendario
+Agenda
+Quaderno
+Taccuino
+Matita
+Pennarello
+Temperino
+Righello
+Compasso
+Lavagna
+Gessetto
+Cancellino
+Pagella
+Interrogazione
+Ricreazione
+Compito
+Supplente
+Bidello
+Preside
+Maestra
+Professore
+Studente
+Ripetente
+Secchione
+Somaro
+Universitario
+Laurea
+Diploma
+Biblioteca
+Dizionario
+Enciclopedia
+Vocabolario
+Alfabeto
+Grammatica
+Ortografia
+Punteggiatura
+Apostrofo
+Virgola
+Parentesi
+Maiuscola
+Minuscola
+Tastiera
+Dattilografo
+Dattilografia
+Stenografia
+Calligrafia
+Scarabocchio
+Geroglifico
+Pergamena
+Manoscritto
+Inchiostro
+Calamaio
+Francobollo
+Cartolina
+Raccomandata
+Telegramma
+Postino
+Portalettere
+Pacchetto
+Imballaggio
+Spedizione
+Magazzino
+Fabbrica
+Officina
+Meccanico
+Elettricista
+Idraulico
+Falegname
+Muratore
+Imbianchino
+Giardiniere
+Contadino
+Pastore
+Pescatore
+Cacciatore
+Boscaiolo
+Minatore
+Spazzacamino
+Netturbino
+Pompiere
+Poliziotto
+Carabiniere
+Investigatore
+Detective
+Commissario
+Ispettore
+Giudice
+Avvocato
+Notaio
+Testimone
+Imputato
+Colpevole
+Innocente
+Prigioniero
+Carceriere
+Evasione
+Latitante
+Borseggiatore
+Scassinatore
+Contrabbandiere
+Falsario
+Ricattatore
+Sicario
+Assassino
+Strangolatore
+Squartatore
+Avvelenatore
+Cannibale
+Antropofago
+Necrofago
+Tombarolo
+Profanatore
+Imbalsamatore
+Tassidermista
+Anatomista
+Chirurgo
+Dentista
+Farmacista
+Veterinario
+Infermiera
+Ambulanza
+Ambulatorio
+Radiografia
+Operazione
+Anestesia
+Trasfusione
+Quarantena
+Epidemia
+Contagio
+Pestilenza
+Pandemia
+Infezione
+Cancrena
+Putrefazione
+Decomposizione
+Mummificazione
+Resurrezione
+Reincarnazione
+Apparizione
+Possessione
+Esorcismo
+Esorcista
+Negromante
+Negromanzia
+Stregoneria
+Maleficio
+Incantesimo
+Sortilegio
+Scongiuro
+Superstizione
+Malocchio
+Portafortuna
+Quadrifoglio
+Talismano
+Pentacolo
+Candelabro
+Incensiere
+Acquasantiera
+Confessionale
+Campanile
+Cattedrale
+Monastero
+Catacomba
+Sarcofago
+Mausoleo
+Obitorio
+Crematorio
+Camposanto
+Sepoltura
+Tumulazione
+Epitaffio
+Necrologio
+Testamento
+Eredità
+Fantasmagorico
+Spaventoso
+Terrificante
+Agghiacciante
+Raccapricciante
+Orripilante
+Mostruoso
+Abominevole
+Ripugnante
+Disgustoso
+Nauseabondo
+Stomachevole
+Rivoltante
+Vomitevole
+Pestilenziale
+Cadaverico
+Scheletrico
+Sanguinario
+Sanguinolento
+Insanguinato
+Sbudellato
+Decapitato
+Smembrato
+Mutilato
+Sfigurato
+Putrefatto
+Decomposto
+Mummificato
+Imbalsamato
+Pietrificato
+Terrorizzato
+Paralizzato
+Ipnotizzato
+Indemoniato
+Posseduto
+Sonnambulo
+Insonne
+Allucinato
+Delirante
+Farneticante
+Squinternato
+Scombussolato
+Rimbambito
+Rincitrullito
+Imbambolato
+Addormentato
+Strampalato
+Stravagante
+Stralunato
+Sgangherato
+Sconclusionato
+Imprevedibile
+Inspiegabile
+Incredibile
+Impossibile
+Improbabile
+Indimenticabile
+Insopportabile
+Irresistibile
+Invincibile
+Immortale
+Indistruttibile
+Inarrestabile
+Instancabile
+Inesorabile
+Implacabile
+Precipitevolissimevolmente
+Velocissimamente
+Lentissimamente
+Silenziosamente
+Improvvisamente
+Misteriosamente
+Stranamente
+Purtroppo
+Fortunatamente
+Sfortunatamente
+Probabilmente
+Sicuramente
+Assolutamente
+Naturalmente
+Ovviamente
+Finalmente
+Esattamente
+Praticamente
+Temporaneamente
+Contemporaneamente
+Amante
+Anello
+Angolo
+Aprile
+Arnese
+Arrivo
+Astuto
+Attimo
+Autore
+Avanzo
+Avviso
+Azione
+Barile
+Baleno
+Bidone
+Boccia
+Bolide
+Bucato
+Cabina
+Calore
+Camino
+Canale
+Canino
+Canile
+Carico
+Casino
+Catino
+Cenere
+Chiave
+Cinema
+Codice
+Colore
+Coltre
+Comodo
+Coppia
+Corona
+Corteo
+Cranio
+Crollo
+Cugino
+Debito
+Denaro
+Dimora
+Dolore
+Domani
+Doppio
+Dubbio
+Eccome
+Editto
+Enigma
+Errore
+Esilio
+Estate
+Faccia
+Favola
+Favore
+Felino
+Figlio
+Finale
+Fiocco
+Fretta
+Frutto
+Fucile
+Furore
+Gelone
+Genero
+Gemito
+Giorno
+Grembo
+Idiota
+Impero
+Inizio
+Invito
+Lacuna
+Legame
+Limite
+Lumino
+Malore
+Manico
+Marito
+Minuto
+Modulo
+Moglie
+Morale
+Motivo
+Natale
+Nemico
+Nipote
+Numero
+Orario
+Orrore
+Ospite
+Pagina
+Parete
+Parola
+Patema
+Pedone
+Pelame
+Pianto
+Picnic
+Pilone
+Potere
+Pranzo
+Premio
+Rabbia
+Rancio
+Regalo
+Rumore
+Rovina
+Salice
+Saluto
+Schifo
+Scossa
+Sedile
+Sibilo
+Sicuro
+Soglia
+Spasso
+Storia
+Timore
+Titolo
+Tunnel
+Vapore
+Zigomo
+Zufolo
+Bivio
+Circo
+Guaio
+Melma
+Sfida
+Tonfo
+Varco
+Vizio
+Oh no
+Eh già
+Ma dai
+Su su
+Va be'
+Ah ecco
+Che fai
+Chi sei
+Dai su
+E poi
+Ho fame
+Ho sete
+Ho paura
+Ho sonno
+Ho freddo
+Sto bene
+Sto male
+Che noia
+Che barba
+Che schifo
+Che puzza
+Che paura
+Che fame
+Che botta
+Che guaio
+Che bello
+Che roba
+Che ridere
+Che figura
+Che disastro
+Che pasticcio
+Che spavento
+Che sfortuna
+Che fortuna
+Che fatica
+Che freddo
+Che caldo
+Che vergogna
+Che peccato
+Che casino
+Mamma mia
+Santo cielo
+Per carità
+Per favore
+Per sempre
+Per niente
+Per forza
+Per caso
+Per poco
+Per ora
+Mai dire mai
+Mai visto
+Mai più
+Non ora
+Non qui
+Non io
+Non mordere
+Non correre
+Non urlare
+Non toccare
+Non aprire
+Non guardare
+Non respirare
+Non svegliarlo
+Non mollare
+Non scherzo
+Niente panico
+Niente male
+Niente scuse
+Niente dolce
+Niente cena
+Tutto bene
+Tutto qui
+Tutto rotto
+Tutto storto
+Tutto tace
+Buona notte
+Buona sera
+Buona fortuna
+Buona fuga
+Buon viaggio
+Buon appetito
+Buon riposo
+Buon lavoro
+Buon anno
+Buone feste
+Bella roba
+Bella idea
+Bella botta
+Bella morte
+Bel colpo
+Bel tipo
+Bel tempo
+Brutto tempo
+Brutto sogno
+Brutta fine
+Brutta storia
+Brutta bestia
+Brutta piega
+Mal di testa
+Mal di mare
+Mal di denti
+Mal di pancia
+Mal di gola
+Occhio nero
+Occhio vigile
+Dente cariato
+Dente avvelenato
+Lingua lunga
+Mano morta
+Mano lesta
+Mani fredde
+Piede piatto
+Piedi dolci
+Gamba corta
+Braccio destro
+Testa dura
+Testa calda
+Testa vuota
+Testa matta
+Naso rosso
+Naso chiuso
+Pelle d'oca
+Pelle e ossa
+Sangue freddo
+Sangue blu
+Sangue marcio
+Cuore infranto
+Cuore tenero
+Cuore di pietra
+Fegato spappolato
+Stomaco forte
+Nervi saldi
+Nervi tesi
+Ossa rotte
+Osso duro
+Gatto nero
+Gatto morto
+Gatta morta
+Cane sciolto
+Cane bagnato
+Lupo solitario
+Lupo mannaro
+Topo morto
+Pecora nera
+Capro espiatorio
+Mosca bianca
+Oca giuliva
+Gallina vecchia
+Asino volante
+Cavallo pazzo
+Pesce lesso
+Pesce fuor d'acqua
+Verme solitario
+Ragno peloso
+Corvo parlante
+Gufo reale
+Rospo gonfio
+Serpe in seno
+Luna piena
+Luna storta
+Mezza luna
+Notte fonda
+Notte bianca
+Notte insonne
+Buio pesto
+Nebbia fitta
+Vento gelido
+Pioggia acida
+Cielo plumbeo
+Alba livida
+Ombra lunga
+Fuoco fatuo
+Acqua santa
+Acqua cheta
+Acqua sporca
+Terra bruciata
+Terra smossa
+Fossa comune
+Tomba vuota
+Tomba aperta
+Bara nuova
+Bara usata
+Lapide storta
+Cripta umida
+Casa stregata
+Casa infestata
+Porta cigolante
+Porta murata
+Scala a chiocciola
+Stanza segreta
+Soffitta buia
+Cantina allagata
+Specchio rotto
+Sedia a dondolo
+Letto sfatto
+Pozzo senza fondo
+Vicolo cieco
+Strada chiusa
+Ponte levatoio
+Torre pendente
+Castello in aria
+Villa abbandonata
+Paese fantasma
+Treno fantasma
+Nave fantasma
+Morto vivente
+Morto stecchito
+Morto di fame
+Morto di sonno
+Morto di noia
+Vivo e vegeto
+Vivo per miracolo
+Zombie affamato
+Zombie educato
+Zombie vegetariano
+Zombie pensionato
+Vampiro astemio
+Vampiro miope
+Fantasma timido
+Fantasma stonato
+Strega sdentata
+Mummia raffreddata
+Scheletro freddoloso
+Mostro peloso
+Demone pigro
+Diavolo zoppo
+Becchino allegro
+Boia gentile
+Orco goloso
+Troll scontroso
+Fata turchina
+Principe azzurro
+Cervello fritto
+Cervello fino
+Cervelli freschi
+Dita croccanti
+Occhi sbarrati
+Occhi iniettati
+Denti aguzzi
+Unghie lunghe
+Fiato corto
+Fiato pesante
+Alito mortale
+Urlo agghiacciante
+Risata malefica
+Sorriso storto
+Sguardo vitreo
+Passo felpato
+Colpo basso
+Colpo gobbo
+Colpo di scena
+Colpo di grazia
+Colpo di sonno
+Colpo di testa
+Colpo di fulmine
+Fuga precipitosa
+Corsa disperata
+Salto mortale
+Caduta libera
+Morso letale
+Bacio fatale
+Abbraccio mortale
+Ultimo respiro
+Ultima cena
+Ultima spiaggia
+Ultimo avviso
+Primo sangue
+Prima fila
+Seconda vita
+Terzo incomodo
+Quarta dimensione
+Sesto senso
+Settimo cielo
+Cento passi
+Mille grazie
+Mille scuse
+Zero assoluto
+Quattro gatti
+Due spicci
+Tre civette
+Pasta scotta
+Pasta al dente
+Pizza fredda
+Pane raffermo
+Pane e salame
+Uovo sodo
+Uova strapazzate
+Latte scaduto
+Brodo primordiale
+Zuppa tiepida
+Minestra riscaldata
+Carne cruda
+Carne trita
+Polpette sospette
+Sugo rappreso
+Formaggio puzzone
+Torta salata
+Dolce far niente
+Caffè corretto
+Caffè amaro
+Vino rosso
+Acqua frizzante
+Aglio e olio
+Sale grosso
+Pepe nero
+Zucchero a velo
+Patate bollenti
+Cavoli amari
+Fichi secchi
+Zucca vuota
+Rape rosse
+Frutta marcia
+Mela avvelenata
+Pera cotta
+Noce moscata
+Pollo arrosto
+Pollo spennato
+Fegato alla veneziana
+Trippa al sugo
+Lingua salmistrata
+Sanguinaccio dolce
+Ossobuco tenero
+Occhio di bue
+Cotto e mangiato
+Detto fatto
+Presto fatto
+Fatto bene
+Fatto male
+Vado via
+Torno subito
+Arrivo subito
+Scappo subito
+Aspetta qui
+Vieni qui
+Stai zitto
+Stai fermo
+Stai attento
+Fai piano
+Fai presto
+Fai finta
+Corri forte
+Scrivi veloce
+Scrivi meglio
+Mordi piano
+Mastica bene
+Respira piano
+Guarda dietro
+Chiudi tutto
+Spegni la luce
+Apri gli occhi
+Tieni duro
+Molla tutto
+Lascia stare
+Lascia perdere
+Senti questa
+Senti chi parla
+Chi va là
+Chi lo sa
+Chi si vede
+Chi è stato
+Cosa vuoi
+Cosa succede
+Dove vai
+Dove sei
+Come stai
+Come mai
+Quanto manca
+Quanto costa
+Perché io
+Perché no
+Chissà dove
+Chissà quando
+Magari domani
+Forse dopo
+Quasi morto
+Quasi pronto
+Quasi quasi
+Piano piano
+Zitto zitto
+Lemme lemme
+Via libera
+Via di fuga
+Senso unico
+Senso vietato
+Divieto di sosta
+Uscita d'emergenza
+Pericolo di morte
+Alta tensione
+Vernice fresca
+Attenti al cane
+Attenti al morto
+Lavori in corso
+Chiuso per lutto
+Torno tra poco
+Fuori servizio
+Tutto esaurito
+Posto libero
+Sala d'attesa
+Ufficio reclami
+Oggetti smarriti
+Arti smarriti
+Pronto soccorso
+Guardia medica
+Camera ardente
+Pompe funebri
+Onoranze funebri
+Riposo eterno
+Sonno profondo
+Pisolino eterno
+Vita eterna
+Vita spericolata
+Vita da cani
+Morte apparente
+Morte certa
+Fine corsa
+Fine turno
+Fine partita
+Partita persa
+Gioco finito
+Punteggio pieno
+Errore fatale
+Errore di battitura
+Tasto dolente
+Tasto incastrato
+Dita veloci
+Dita incrociate
+Mani in alto
+Mani in pasta
+Piedi per terra
+Gambe in spalla
+Testa a posto
+Naso all'aria
+Bocca cucita
+Acqua in bocca
+Orecchie da mercante
+Lacrime di coccodrillo
+Sudori freddi
+Brividi lungo la schiena
+Nodo alla gola
+Groppo in gola
+Farfalle nello stomaco
+Grilli per la testa
+Pulce nell'orecchio
+Rospo in gola
+Scheletro nell'armadio
+Fulmine a ciel sereno
+Ago nel pagliaio
+Bastone tra le ruote
+Castelli di sabbia
+Specchietto per allodole
+Uccello del malaugurio
+Canto del cigno
+Coda di paglia
+Faccia di bronzo
+Faccia tosta
+Faccia da schiaffi
+Anima in pena
+Anima persa
+Pace eterna
+Guerra lampo
+Tregua armata
+Patto col diavolo
+Avvocato del diavolo
+Povero diavolo
+Buon diavolo
+Santa pazienza
+Beata ignoranza
+Dolce attesa
+Amara sorpresa
+Brutta sorpresa
+Lieto fine
+Tragica fine
+Triste storia
+Storia vera
+Storia infinita
+Leggenda metropolitana
+Voce di corridoio
+Voce d'oltretomba
+Silenzio di tomba
+Silenzio assoluto
+Rumore sospetto
+Tonfo sordo
+Cigolio sinistro
+Passi nel buio
+Luce in fondo
+Ombra sul muro
+Mano sulla spalla
+Fiato sul collo
+Occhi nel buio
+Graffi sulla porta
+Sangue sul tappeto
+Impronte sul soffitto
+In bocca al lupo
+Crepi il lupo
+Chi dorme non piglia pesci
+Tra il dire e il fare
+Meglio tardi che mai
+Meglio soli che male accompagnati
+Chi la fa l'aspetti
+Chi cerca trova
+Chi tace acconsente
+Chi va piano va sano
+Chi si loda s'imbroda
+Chi troppo vuole nulla stringe
+Chi semina vento raccoglie tempesta
+Chi non risica non rosica
+Chi ha tempo non aspetti tempo
+Chi vivrà vedrà
+Chi muore giace
+Chi si accontenta gode
+Chi ben comincia è a metà dell'opera
+Il lupo perde il pelo
+Il diavolo fa le pentole
+Il mattino ha l'oro in bocca
+Il gioco è bello quando dura poco
+Il riso abbonda sulla bocca degli stolti
+Il silenzio è d'oro
+Il tempo è denaro
+Il morto è nel sacco
+L'abito non fa il monaco
+L'appetito vien mangiando
+L'erba del vicino è sempre verde
+L'ospite è come il pesce
+L'unione fa la forza
+L'occasione fa l'uomo ladro
+La notte porta consiglio
+La gatta frettolosa
+La fortuna è cieca
+La speranza è l'ultima a morire
+La calma è la virtù dei forti
+La curiosità uccise il gatto
+La lingua batte dove il dente duole
+Le bugie hanno le gambe corte
+Tutto fa brodo
+Tutto è bene quel che finisce bene
+Tutte le strade portano a Roma
+Tutti i nodi vengono al pettine
+Tanto va la gatta al lardo
+Ogni promessa è debito
+Ogni lasciata è persa
+Ogni scarrafone è bello
+Occhio non vede, cuore non duole
+Occhio per occhio
+Dente per dente
+Paese che vai, usanza che trovi
+Patti chiari, amicizia lunga
+Uomo avvisato, mezzo salvato
+Mal comune, mezzo gaudio
+Morto un papa se ne fa un altro
+Morte tua, vita mia
+Can che abbaia non morde
+Cane non mangia cane
+Gallina vecchia fa buon brodo
+Una rondine non fa primavera
+Una mela al giorno
+Una mano lava l'altra
+Sbagliando s'impara
+Volere è potere
+Ridere fa buon sangue
+Rosso di sera, bel tempo si spera
+Non tutto il male vien per nuocere
+Non è tutto oro quel che luccica
+Non svegliare il can che dorme
+Non dire gatto se non l'hai nel sacco
+Non c'è due senza tre
+Non c'è rosa senza spine
+Non c'è fumo senza arrosto
+Non si sa mai
+Non ci piove
+Non mi dire
+Non ci credo
+Non ci posso credere
+Non ci vedo dalla fame
+Non vedo l'ora
+Non sto nella pelle
+Non me ne importa un fico secco
+Non capisco un'acca
+Non fare lo gnorri
+Non fare storie
+Non fare il furbo
+Non fare il morto
+Non fate rumore
+Non perdere la testa
+Non perdere tempo
+Non aprite quella porta
+Non scendere in cantina
+Non voltarti indietro
+Non guardare sotto il letto
+Non dare da mangiare ai morti
+Non nutrire gli zombie
+Non parlare al becchino
+Non calpestare le tombe
+Non svegliate la mummia
+Avere le mani bucate
+Avere il braccino corto
+Avere un diavolo per capello
+Avere la testa tra le nuvole
+Avere il cuore in gola
+Avere un chiodo fisso
+Avere le traveggole
+Avere sette vite
+Avere la luna storta
+Avere fegato
+Avere naso
+Avere le ossa rotte
+Avere un piede nella fossa
+Avere il sangue amaro
+Avere le mani legate
+Avere gli occhi foderati di prosciutto
+Avere la pelle dura
+Avere una fame da lupi
+Avere una sete tremenda
+Essere al verde
+Essere in gamba
+Essere al settimo cielo
+Essere una frana
+Essere uno straccio
+Essere fuori di testa
+Essere a pezzi
+Essere a terra
+Essere nei guai
+Essere una tomba
+Essere pelle e ossa
+Essere un pezzo di pane
+Essere una buona forchetta
+Essere duro di comprendonio
+Essere bagnato fradicio
+Essere stanco morto
+Essere in alto mare
+Essere sulle spine
+Essere alla frutta
+Essere agli sgoccioli
+Fare il passo secondo la gamba
+Fare una figuraccia
+Fare un buco nell'acqua
+Fare quattro chiacchiere
+Fare due passi
+Fare orecchie da mercante
+Fare la pelle a qualcuno
+Fare le ore piccole
+Fare il diavolo a quattro
+Fare la gattamorta
+Fare il finto tonto
+Fare d'ogni erba un fascio
+Fare castelli in aria
+Fare fiasco
+Fare cilecca
+Fare fagotto
+Fare la scarpetta
+Fare il bis
+Fare un salto nel buio
+Fare un pisolino
+Fare buon viso a cattivo gioco
+Fare le cose alla carlona
+Fare di testa propria
+Farsi in quattro
+Farsi le ossa
+Farsela sotto
+Darsela a gambe
+Dare i numeri
+Dare una mano
+Dare nell'occhio
+Dare del filo da torcere
+Dare un colpo al cerchio
+Dare buca
+Dare fuori di matto
+Prendere fischi per fiaschi
+Prendere lucciole per lanterne
+Prendere un granchio
+Prendere il toro per le corna
+Prendere due piccioni con una fava
+Prendere in giro
+Prendere con le pinze
+Prendere sul serio
+Prendersela comoda
+Mettere il carro davanti ai buoi
+Mettere la pulce nell'orecchio
+Mettere i puntini sulle i
+Mettere il naso dappertutto
+Mettere le mani avanti
+Mettere una pietra sopra
+Mettersi il cuore in pace
+Mettercela tutta
+Perdere le staffe
+Perdere il filo
+Perdere la bussola
+Perdere colpi
+Perdere i pezzi
+Cadere dalle nuvole
+Cadere dalla padella nella brace
+Cadere in piedi
+Cadere a pezzi
+Cascare dal sonno
+Cascare male
+Piovere a catinelle
+Piovere sul bagnato
+Toccare ferro
+Toccare il fondo
+Toccare il cielo con un dito
+Tagliare la corda
+Tagliare corto
+Tagliare la testa al toro
+Tirare le cuoia
+Tirare a campare
+Tirare la cinghia
+Tirare troppo la corda
+Tirare i remi in barca
+Tenere duro
+Tenere il piede in due scarpe
+Tenere banco
+Rompere il ghiaccio
+Rompere le scatole
+Alzare il gomito
+Alzare i tacchi
+Alzare bandiera bianca
+Gettare la spugna
+Gettare la maschera
+Gettare fumo negli occhi
+Gettare olio sul fuoco
+Battere il ferro finché è caldo
+Battere la fiacca
+Battere i denti
+Sputare il rospo
+Sputare sentenze
+Ingoiare il rospo
+Vuotare il sacco
+Salvare capra e cavoli
+Salvare la pelle
+Lasciarci le penne
+Rimetterci l'osso del collo
+Vendere cara la pelle
+Vendere l'anima al diavolo
+Sudare sette camicie
+Sudare freddo
+Mangiare la foglia
+Mangiare la polvere
+Mangiarsi le mani
+Mangiarsi il fegato
+Rodersi il fegato
+Mordersi la lingua
+Leccarsi i baffi
+Leccarsi le ferite
+Arrampicarsi sugli specchi
+Cercare il pelo nell'uovo
+Cercare un ago in un pagliaio
+Menare il can per l'aia
+Cavare un ragno dal buco
+Cavare sangue da una rapa
+Saltare di palo in frasca
+Saltare il fosso
+Scoprire l'acqua calda
+Scoprire gli altarini
+Scavarsi la fossa
+Rivoltarsi nella tomba
+Portare iella
+Portare rogna
+Passare a miglior vita
+Passare la patata bollente
+Passare dalle stelle alle stalle
+Andare a gonfie vele
+Andare a rotoli
+Andare in fumo
+Andare in bestia
+Andare in tilt
+Andare a zonzo
+Andare all'altro mondo
+Andare a letto con le galline
+Andare coi piedi di piombo
+Andare su tutte le furie
+Restare di sasso
+Restare a bocca asciutta
+Restare con un pugno di mosche
+Restare al palo
+Stare con le mani in mano
+Stare sulle spine
+Stare in campana
+Stare fresco
+Dormire come un ghiro
+Dormire come un sasso
+Dormire sugli allori
+Dormire in piedi
+Mangiare come un bue
+Bere come una spugna
+Fumare come un turco
+Piangere come una fontana
+Ridere a crepapelle
+Ridere sotto i baffi
+Ridere per non piangere
+Correre a perdifiato
+Urlare a squarciagola
+Tremare come una foglia
+Sudare come una fontana
+Puzzare come una capra
+Muto come un pesce
+Sordo come una campana
+Cieco come una talpa
+Furbo come una volpe
+Lento come una lumaca
+Testardo come un mulo
+Sano come un pesce
+Solo come un cane
+Magro come un chiodo
+Bianco come un lenzuolo
+Rosso come un peperone
+Nero come la pece
+Freddo come il marmo
+Brutto come la fame
+Buono come il pane
+Bello come il sole
+Vecchio come il cucco
+Matto come un cavallo
+Forte come un toro
+Povero in canna
+Ricco sfondato
+Stanco morto
+Ubriaco fradicio
+Bagnato come un pulcino
+Liscio come l'olio
+Chiaro come il sole
+Dolce come il miele
+Amaro come il fiele
+Duro come un sasso
+Leggero come una piuma
+Pesante come un macigno
+Pallido come un cencio
+Pallido come un morto
+Zitto come una tomba
+Fresco come una rosa
+Vispo come un grillo
+Affamato come un lupo
+Cotto a puntino
+Al dente o niente
+A occhio e croce
+A lume di naso
+A lume di candela
+A rotta di collo
+A spron battuto
+A gambe levate
+A quattro zampe
+A mani nude
+A denti stretti
+A bocca aperta
+A cuor leggero
+A testa in giù
+A testa alta
+A pancia piena
+A stomaco vuoto
+A notte fonda
+A mezzanotte in punto
+A luci spente
+A porte chiuse
+A tutta birra
+A tutto gas
+A passo di lumaca
+A furia di morsi
+A colpi di tastiera
+A prova di zombie
+A prova di bomba
+Al calar del sole
+Al chiaro di luna
+Al primo canto del gallo
+Alla faccia tua
+Alla buon'ora
+Alla bell'e meglio
+Alla fine della fiera
+Di male in peggio
+Di punto in bianco
+Di buon mattino
+Di buona lena
+Di mano in mano
+Di tomba in tomba
+Di notte e di giorno
+Da capo a piedi
+Da cima a fondo
+Da morire dal ridere
+Da far paura
+Da far rizzare i capelli
+Da leccarsi i baffi
+Da che pulpito
+Da che mondo è mondo
+In fretta e furia
+In men che non si dica
+In quattro e quattr'otto
+In carne e ossa
+In fin di vita
+In punta di piedi
+In fila per sei
+In fila indiana
+In mezzo ai guai
+In un batter d'occhio
+In un mare di guai
+In fondo al pozzo
+In cima alla torre
+Con le mani nel sacco
+Con le ossa rotte
+Con la coda tra le gambe
+Con un piede nella fossa
+Con il cuore in mano
+Con i piedi per terra
+Con calma e sangue freddo
+Senza capo e coda
+Senza arte e parte
+Senza peli sulla lingua
+Senza infamia e senza lode
+Senza via di scampo
+Senza testa e senza fretta
+Sotto la pioggia
+Sotto il letto
+Sotto terra
+Sotto sopra
+Sopra le righe
+Sopra ogni sospetto
+Tra capo e collo
+Tra l'incudine e il martello
+Tra moglie e marito
+Tra una tomba e l'altra
+Oltre ogni limite
+Oltre la siepe
+Fino all'osso
+Fino all'ultimo dente
+Fino alla fine
+Fuori dai piedi
+Fuori dal comune
+Fuori come un balcone
+Dentro la bara
+Dietro la porta
+Dietro di te
+Davanti al cancello
+Lungo il fiume
+Verso il cimitero
+Vicino alla palude
+Lontano dagli occhi
+Giù le mani
+Giù la testa
+Su le mani
+Su col morale
+Via col vento
+Via di qua
+Ecco fatto
+Ecco il guaio
+Ecco perché
+Eccoci qua
+Eccomi qua
+Ci siamo quasi
+Ci risiamo
+Ci mancava solo questa
+Ci vediamo dopo
+Ci penso io
+Ci vuole pazienza
+Ci vuole fegato
+Ci sei cascato
+Ce l'ho fatta
+Ce la faremo
+Me la vedo brutta
+Me la batto
+Me ne vado
+Me ne frego
+Mi arrendo
+Mi fa un baffo
+Mi viene da ridere
+Mi scappa da ridere
+Mi tremano le gambe
+Mi gira la testa
+Mi prude il naso
+Mi fischiano le orecchie
+Mi hai fatto prendere un colpo
+Mi sono perso
+Mi manca un braccio
+Mi sento osservato
+Ti tengo d'occhio
+Ti faccio a fette
+Ti mangio in un boccone
+Ti vedo pallido
+Ti trovo bene
+Ti sta bene
+Ti pareva
+Si salvi chi vuole
+Si salvi chi corre
+Si fa quel che si deve
+Si chiude una porta
+Si apre un portone
+Se son rose fioriranno
+Se non è zuppa è pan bagnato
+Se lo dici tu
+Se ti prendo
+Se ne riparla domani
+Trentatré trentini entrarono a Trento
+Sopra la panca la capra campa
+Sotto la panca la capra crepa
+Apelle figlio di Apollo fece una palla
+Tre tigri contro tre tigri
+Sul tagliere l'aglio taglia
+Non tagliare la tovaglia
+Li vuoi quei kiwi?
+Caro conte chi ti canta tanto
+Stiamo bocconi cogliendo cotoni
+Porta aperta per chi porta
+Tito, tu m'hai ritinto il tetto
+Scopo la casa, la scopa si sciupa
+Sa chi sa se sa chi sa
+Una rara rana nera sulla rena
+Fra tre frati tre trote fritte
+Guglielmo coglie ghiaia dagli scogli
+Filo fine dentro il foro
+Il cuoco cuoce in cucina
+Tre stecchi secchi in tre strette tasche
+Paolo Pancia pittore poco pratico
+In un piatto poco cupo poco pepe cape
+Chi porta in porto le porte
+Sette zucche secche e storte
+Pisa pesa il pepe al papa
+Tre trote tristi in tre tetri tegami
+Sei zombie zoppi zappano zitti
+Otto ossa rotte sotto il letto
+Quattro teschi freschi sui deschi
+Cento becchini chini sui lumini
+Il vampiro vispo evita i vespri
+Molti morti mordono molto male
+Poche bare, parecchie gare
+Fantasmi fannulloni fanno fagotto
+Mummie mute mangiano mele mature
+Sette scheletri scendono le scale
+Tanti topi tra tante tombe
+Buonasera, sono il nuovo inquilino morto
+Il fantasma del terzo piano russa
+La nonna tiene una scure sotto il letto
+Il mostro dell'armadio paga l'affitto
+La lampada sul comodino ha paura del buio
+I morti vanno sempre a due a due
+Lotto: 6 numeri, 6 piedi sotto terra
+Senza offesa, ma conviene correre
+Fate rosolare la cipolla, non il morto
+L'orda fa la coda dal panettiere
+La mia bici cigola come una bara
+Fame da zombie, fine del paese
+Mangiate un solo vivo alla volta
+La mia gamba è rimasta sul tram
+Tenete gli arti in un luogo fresco
+Bilancio: 1 braccio rotto, 2 persi, bene!
+L'inverno sarà lungo, freddo e affamato
+Cerco il mio occhio sinistro da ieri
+Il vampiro ha paura del dentista
+Il mio letto ha mangiato un calzino
+Nessuno viene al mio funerale
+La stazione è infestata da un controllore
+Tornano ogni notte senza avvisare
+Cinque cani cacciano sei gatti
+La luna ride dietro una nuvola
+Come sta il suo piccolo tumore?
+Decesso: 1847, rientro: mercoledì, 8.30
+Controllate che il morto sia morto
+Chi vuole andare a vedere il contatore?
+Il cane del vicino sotterra le mie ossa
+Sulla mia lapide c'è un errore
+La mia sedia da ufficio è stregata
+Ricetta: 3 pisolini, 1 pala, 0 rumore
+Il vecchio pozzo restituisce i secchi
+Un troll sorveglia il ponte e il resto
+Si prega di non svegliare il morto
+L'eternità è lunga, specie verso la fine
+D'estate lo zombie puzza ancora di più
+Il lampione lampeggia in codice Morse
+Un pizzico di sale, due di cenere
+La mia mucca guarda passare i treni
+Quanto fa 2 morti più 2 morti? Troppi!
+Questo sformato di cervella è divino
+Voto: 1 stella, il fantasma russa troppo
+Letto 12, sala 3: paziente molto deceduto
+Scusate, non stringo più le mani
+Lontano dalle pale, lontano dal riposo
+Ride bene chi ride ultimo
+Bella giornata per vagare senza meta
+Denti: 3. Occhi: 1. Fascino: 100%!
+Il gobbo suona le campane troppo presto
+Tutto bene, è solo la fine del mondo
+Prego, ballate, disse lo scheletro
+Giorno 99: ho mangiato la pianta grassa
+Capitolo 7: l'eroe muore, di già?
+In questa insalata mancano le dita
+Il mio cuore non batte più, che pace
+La piscina comunale è piena di annegati
+Il cartellino ringhia al mattino
+Lasciate finire le frasi ai fantasmi
+Si muore una volta sola, salvo eccezioni
+Il tuo riflesso ti fa le boccacce
+Il mio collega dorme in piedi da martedì
+Mai prestare il proprio cranio a un amico
+Un dito di vino e due dita di piede
+In questo maniero mancano le finestre
+Troppi cuochi guastano la salsa
+La torta agli alluci esce dal forno
+La strega parcheggia la scopa di traverso
+Sarà il vento, oppure la cosa
+Le candele si spengono una a una
+Sono morto dal ridere, e poi morto
+Il fantasma è stato bocciato in spavento
+Ultimo treno: 23.47, binario dei dispersi
+Bella cera, per essere un vivo
+Non fidatevi mai dei pagliacci
+Vietato morire sul prato
+Vietato resuscitare dopo le 22
+Vietato l'ingresso ai vivi
+Vietato sporgersi dalla bara
+Vietato fumare, anche se bruciate
+Vietato mordere il personale
+Si prega di chiudere la cripta
+Si prega di non nutrire la mummia
+Si prega di gemere sottovoce
+Si prega di lasciare le ossa in ordine
+Suonare due volte per il maggiordomo
+Bussare piano, il conte riposa
+Attenti al gradino e alla botola
+Attenzione: pavimento scivoloso di sangue
+Attenzione: caduta teste
+Attenzione: zombie in attraversamento
+Avviso: la seduta spiritica è rinviata
+Avviso: il fantasma oggi è in ferie
+Avviso: l'ascensore morde
+Cercasi cervello, anche usato
+Cercasi mano, possibilmente destra
+Cercasi coinquilino, anche defunto
+Vendesi bara, usata pochissimo
+Vendesi castello con fantasma incluso
+Affittasi cripta, zona tranquilla
+Affittasi loculo vista cimitero
+Regalasi gattini neri a famiglia stregata
+Smarrita testa, lauta ricompensa
+Smarrito senno, riportare al manicomio
+Trovato braccio, chiedere al bar
+Offresi becchino con pala propria
+Lezioni private di ululato
+Corso serale di ipnosi per vampiri
+Corso di cucito per mostri ricuciti
+Sconto del 50% sulle bare doppie
+Paghi due lapidi, ne prendi tre
+Saldi di fine vita
+Offerta del mese: aglio a volontà
+Oggi sposi, domani spettri
+Dalle 9 alle 17 infesto l'ufficio
+Dopo le 18 non rispondo delle mie zanne
+Entro e non oltre la mezzanotte
+Aperto solo nelle notti di luna piena
+Chiuso per disinfestazione di fantasmi
+Torno subito, sono solo morto
+Il dottore è fuori, il paziente pure
+Il paziente del letto 4 è evaso
+Prendere due pillole e scappare
+Agitare bene prima di seppellire
+Conservare in luogo fresco e buio
+Tenere lontano dalla portata dei vivi
+Da consumarsi preferibilmente vivi
+Non contiene tracce di anima
+Ingredienti: acqua, sale, un dito
+Cuocere a fuoco lento per tre lune
+Servire freddo, come la vendetta
+A tavola non s'invecchia, si marcisce
+Il cuoco assaggia sempre il cliente
+C'è una mosca nella mia zuppa di occhi
+Questa bistecca mi ha fatto l'occhiolino
+Il polpo del sugo mi stringe la mano
+Il risotto si muove da solo
+Chi ha ordinato la testa di vitello?
+Il conto, prima che arrivi l'orda
+Mancia obbligatoria, pena il morso
+La cantina è piena di vino e di zii
+In soffitta qualcuno gioca a bocce
+In giardino spuntano mani, non tulipani
+Nel pozzo qualcuno canta stonato
+Dal lavandino esce una voce
+Sotto il tappeto c'è una botola
+Dietro il quadro c'è un occhio che guarda
+Nel frigo c'è una testa che sbadiglia
+Lo specchio riflette uno che non sono io
+Il ritratto del nonno ha cambiato posa
+La pendola batte tredici rintocchi
+Il gatto fissa un angolo vuoto
+Il cane abbaia al nulla da tre ore
+La bambola ha girato la testa
+Il carillon parte da solo alle tre
+La sedia a dondolo dondola da sola
+La porta si chiude a chiave da dentro
+Qualcuno ha respirato sul vetro
+C'è un'impronta di mano sul soffitto
+Le lenzuola sono uscite a fare un giro
+Il telefono squilla, ma è staccato
+Pronto? Chi parla? Nessuno? Di nuovo?
+Rispondo io, tanto sono morto
+Lasciate un messaggio dopo il rantolo
+Per parlare con un vivo, premere 9
+Tutti gli operatori sono deceduti
+La linea è caduta, e pure il tecnico
+Vorrei disdire l'abbonamento alla vita
+Mi hanno sepolto con il caricabatterie
+Ho dimenticato la password della cripta
+Il mio profilo dice: stato decomposto
+Mi piace: 0. Morsi: 12. Commenti: argh
+Zombie cerca anima gemella, o metà
+Scheletro snello cerca compagna in carne
+Vampiro serio cerca collo sincero
+Strega simpatica cerca calderone capiente
+Fantasma solo cerca casa da infestare
+Lupo mannaro cerca barbiere paziente
+Mummia elegante cerca sarto veloce
+Mostro di palude cerca terme tranquille
+Becchino romantico cerca chiaro di luna
+Boia in pensione vende cappuccio
+Il conte non riceve prima del tramonto
+La contessa dorme a testa in giù
+Il maggiordomo sa, ma non parla
+Il giardiniere seppellisce troppe cose
+La cuoca affila i coltelli cantando
+Il cocchiere non ha la testa a posto
+Il notaio legge il testamento tremando
+L'erede sviene alla seconda riga
+Lascio tutto al gatto, firmato: lo zio
+Lo zio è morto, ma viene a cena
+La zia defunta critica ancora il sugo
+Il nonno è tornato per il telecomando
+La suocera resiste anche all'aglio
+Mio cugino si è trasformato in nebbia
+Mia sorella esce solo con la luna piena
+Il mio vicino si scioglie quando piove
+Il lattaio lascia bottiglie di sangue
+Il parroco ha finito l'acqua santa
+Il sindaco inaugura la nuova fossa comune
+Il maestro interroga anche i trapassati
+Compito in classe: resuscitare una rana
+Gita scolastica alle catacombe
+Oggi a mensa: polpette di non si sa chi
+Chi ha paura del buio alzi la mano mozza
+Chi ride per ultimo non ha capito
+Chi trova un amico trova un pranzo
+Chi mangia da solo si strozza
+Chi di morso ferisce di morso perisce
+Chi muore si rivede
+Chi non muore si rivede
+Chi tardi arriva male alloggia
+Chi va con lo zoppo impara a zoppicare
+Chi va con lo zombie impara a mugugnare
+Chi fa da sé fa per tre
+Chi rompe paga e i cocci sono suoi
+Chi lascia la strada vecchia per la nuova
+Chi nasce tondo non muore quadrato
+Chi ha i denti non ha il pane
+Chi ha il pane non ha i denti
+Aiutati che il ciel t'aiuta
+Ambasciator non porta pena
+A caval donato non si guarda in bocca
+A buon intenditor poche parole
+A mali estremi, estremi rimedi
+Al cuor non si comanda
+Batti il ferro finché è caldo
+Bacco, tabacco e Venere
+Buon sangue non mente
+Campa cavallo che l'erba cresce
+Carta canta, villan dorme
+Cielo a pecorelle, acqua a catinelle
+Dagli amici mi guardi Iddio
+Dimmi con chi vai e ti dico chi sei
+Dio li fa e poi li accoppia
+Fatta la legge, trovato l'inganno
+Fidarsi è bene, non fidarsi è meglio
+Finché c'è vita c'è speranza
+Gente allegra il ciel l'aiuta
+Gioco di mano, gioco di villano
+I panni sporchi si lavano in casa
+Il bue che dice cornuto all'asino
+Il buongiorno si vede dal mattino
+Il sangue non è acqua
+Impara l'arte e mettila da parte
+In casa del boia non si parla di corda
+L'ozio è il padre dei vizi
+La gatta frettolosa fa i gattini ciechi
+La pratica vale più della grammatica
+Le disgrazie non vengono mai sole
+Lontano dagli occhi, lontano dal cuore
+Moglie e buoi dei paesi tuoi
+Natale con i tuoi, Pasqua con chi vuoi
+Nessuna nuova, buona nuova
+Non rimandare a domani
+Oggi a me, domani a te
+Ognuno tira l'acqua al suo mulino
+Peccato confessato è mezzo perdonato
+Quando il gatto non c'è i topi ballano
+Roma non fu fatta in un giorno
+Sacco vuoto non sta in piedi
+Tale padre, tale figlio
+Tra i due litiganti il terzo gode
+Troppa grazia, sant'Antonio
+Tutto il mondo è paese
+Una ciliegia tira l'altra
+Uno per tutti, tutti per uno
+Vedere per credere
+Vivi e lascia vivere
+Muori e lascia morire
+Mordi e fuggi
+Prima il dovere, poi il piacere
+Prima il cervello, poi il dessert
+Prima spara, poi scrivi
+Prima scrivi, poi scappa
+Scrivi come mangi
+Parla come mangi
+Scrivi bene o muori male
+Sbagli un tasto e sei il pasto
+Dita svelte, vita lunga
+Chi scrive piano finisce sbranato
+Una virgola ti salva la vita
+Un refuso e sei perduto
+La tastiera ferisce più della spada
+Dieci dita contro cento denti
+Batti i tasti, non i denti
+Niente panico, solo ortografia
+Maiuscole, minuscole, mostri
+Punto, a capo, e gambe in spalla
+Punto e virgola, poi un urlo
+Due punti: sono dietro di te
+Aperta parentesi (aiuto) chiusa parentesi
+Tra virgolette: "non sono morto"
+Punto esclamativo! Altro zombie!
+Punto di domanda? Chi ha spento la luce?
+Asterisco * vedi sotto la lapide
+Chiocciola @ cimitero punto com
+Cancelletto # zombie in arrivo
+Al 100% non ne esco vivo
+Il 99% dei morti resta morto
+Solo 9,99 $ per un posto in cripta
+Costo: 1 anima & 2 monete
+Ore 3: tutti svegli, tranne i vivi
+Ore 12: il sole picchia, il vampiro no
+Nel 1348 andava peggio, pare
+Dal 1666 non paga il condominio
+Camera 13, piano 13, niente finestre
+Fila 7, posto 7, accanto al fantasma
+Pagina 394: come scappare da un castello
+Volume 2: il ritorno del cognato
+Episodio 5: la mummia perde il filo
+Stagione 3: nessuno se lo aspettava
+Guarda, il gobbo cerca lavoro
+Guarda, il pirata cerca casa
+Perché lo scheletro arriva in ritardo?
+Il barone legge il giornale
+Il cadavere ha finito l'aglio al buio
+Lo zombie gioca a carte
+La mummia porta sfortuna
+Ogni tanto la mummia cuce un bottone
+Lo scheletro cerca lavoro
+Il gatto nero ha il singhiozzo
+Anche oggi il ragno affila i denti
+Il demone suda freddo
+Il gufo impasta il pane
+Il vampiro monta una tenda
+La nonna litiga con lo specchio
+Il notaio saluta tutti
+Lo stregone fa colazione
+Il boia affetta il salame
+L'uomo nero fa la fila
+Ogni tanto mia suocera gioca a bocce
+Perché il conte fa la maglia?
+Il cadavere beve troppo
+Il gufo fa la maglia di corsa
+Lo gnomo sviene subito
+Stanotte lo stregone conta le pecore
+Perché il mago si offende?
+Ogni tanto la nonna fa colazione
+Il troll sa di naftalina
+Il mago monta una tenda
+Il mostro si annoia
+Il fantasma va dal barbiere
+Il corvo ha finito l'aglio
+Il mago russa forte
+Il ghoul mangia la minestra
+La fata mangia in piedi
+E intanto il diavolo si morde la lingua
+Il mago ordina una pizza a pagamento
+Lo gnomo cigola un po'
+Il gigante cerca lavoro al buio
+Il conte si offende
+Il mago prova a volare
+Il boia sviene subito
+Il conte cuce un bottone
+Il maggiordomo va dal barbiere
+Il parroco starnutisce a mezzanotte
+Lo gnomo tinge i capelli
+Il cugino morto prova a volare di notte
+Il conte fa la fila sopra la bara
+Il notaio si perde in giardino
+Il mostro cambia casa
+L'orco spolvera la bara a Natale
+Il conte cerca casa
+Il clown puzza di muffa
+Lo gnomo conta le pecore
+Ogni tanto la strega affetta il salame
+Il vampiro sviene subito
+Il diavolo si vergogna
+Stanotte il gatto nero prende il tram
+Guarda, il cugino morto ha la tosse
+La befana piange sempre
+L'orco fa il bucato
+E intanto il gobbo fa colazione
+La nonna ha fame al buio
+Il vicino fa il bucato
+Ogni tanto il fantasma affila i denti
+Il clown ama le lasagne
+Il parroco fa ginnastica
+Il troll gioca a tombola al cimitero
+Il corvo saluta tutti tra le lapidi
+Perché la portinaia tifa per i vivi?
+Lo zio morto odia il sole
+Il postino paga le tasse
+Il barone starnutisce
+Ogni tanto il pipistrello lucida le ossa
+La portinaia rompe un vaso senza scarpe
+Di nuovo: il postino chiede un prestito
+Il vicino rompe un vaso
+Il mostro canta stonato
+Il troll pota le rose
+Pare strano, ma lo stregone cerca casa
+La fata fa la spesa
+Il diavolo ama le lasagne
+E intanto l'orco fa ginnastica
+Il gigante ulula alla luna senza motivo
+Mia suocera ha fame in segreto
+Il becchino si vergogna sopra la bara
+L'orco odia il sole in silenzio
+Il gufo porta sfortuna
+Il corvo ride di gusto
+La sirena cerca lavoro
+Il boia perde un dito
+Il gobbo puzza di muffa
+Il clown fa la maglia senza vergogna
+La zia defunta prende freddo
+Il fantasma cerca lavoro
+La zia defunta suda freddo per sbaglio
+La nonna rompe un vaso
+Pare strano, ma il troll cambia casa
+Il mago fa la dieta a mezzanotte
+Il custode teme i pagliacci da cent'anni
+Il corvo fa la spesa
+Guarda, il diavolo puzza di muffa
+Il dottore fa la fila di notte
+Il notaio lava i piatti
+Anche oggi la fata lucida le ossa
+L'orco fa la spesa
+La sirena si gratta la testa
+Zitti, lo gnomo fa il bucato
+Il mostro rompe un vaso
+La sirena fa la dieta
+Il vicino saluta tutti
+Il gufo vuole la mamma
+E intanto mia suocera fischietta in bagno
+Il clown paga le tasse
+Zitti, la sirena bussa tre volte
+Il cuoco si vergogna
+Il pirata non saluta mai
+L'orco sbaglia strada
+Anche oggi il troll cigola un po'
+Il maggiordomo ha paura dei topi
+E intanto mia suocera piange sempre
+La zia defunta teme i pagliacci
+Il gufo si vergogna
+L'uomo nero fa la dieta
+Lo stregone ha paura dei topi
+Anche oggi lo zombie ha finito l'aglio
+Il troll tifa per i vivi
+Il diavolo cambia casa
+Il cuoco fa tardi
+La befana si vergogna
+Guarda, il vicino scava una buca
+Il barone lucida le ossa
+Ogni tanto il clown beve camomilla
+Guarda, l'orco pota le rose
+Ogni tanto il mago brucia l'arrosto
+Il boia affila i denti
+La strega gioca a tombola
+Lo scheletro chiama l'idraulico
+Anche oggi il gobbo cigola un po'
+Il ghoul studia il latino
+E intanto la strega spolvera la bara
+Aiuto, il mostro pota le rose in pigiama
+Di nuovo: l'uomo nero si gratta la testa
+E intanto il troll litiga con lo specchio
+Il demone prende appunti
+Il demone litiga con lo specchio
+Perché il notaio impasta il pane?
+Anche oggi la mummia fa la fila
+La sirena ha la tosse
+Lo scheletro fa la spesa
+Il diavolo affila i denti in ciabatte
+Il custode mangia in piedi per dispetto
+Il postino si annoia
+Lo gnomo beve camomilla
+Lo spaventapasseri bara a carte
+La mummia sbaglia strada in cucina
+Il diavolo vuole la mamma
+Aiuto, l'orco ride di gusto in incognito
+Il becchino sbadiglia
+Il boia scrive poesie
+Di nuovo: il custode pesca nel fossato
+Il lupo mannaro chiama l'idraulico
+Il corvo bussa tre volte
+Il diavolo compra un ombrello
+Il maggiordomo ha la tosse
+Il gobbo mangia la minestra dopo cena
+Il gatto nero chiede il conto
+Perché l'uomo nero cuce un bottone?
+Il vampiro pesca nel fossato
+Mia suocera legge il giornale in silenzio
+Il boia ha la tosse
+Il cadavere ha fame
+L'orco rompe un vaso
+La mummia suda freddo
+Ogni tanto il pirata fa tardi
+Lo stregone fa la maglia
+Il boia scrive a macchina
+Il ghoul mette il pigiama
+Il diavolo fa i capricci
+Il clown borbotta in dialetto
+Il ragno bussa tre volte
+Il postino prende freddo
+Il parroco fa il bucato
+Il gobbo rompe un vaso
+Guarda, il cuoco ha la tosse
+Il barone fa la dieta tutto il giorno
+L'orco impara a nuotare
+Aiuto, il boia adora i gattini in cantina
+Anche oggi il pipistrello perde i denti
+Lo gnomo si pettina a colazione
+La fata ha il singhiozzo
+E intanto la zia defunta dorme in piedi
+Il notaio si offende
+Stanotte il mostro cerca moglie
+Il dottore lava i piatti senza scarpe
+Il becchino piange sempre
+L'orco russa forte
+Il corvo ha mal di denti ogni sera
+Zitti, lo zombie beve troppo
+Lo gnomo ha il singhiozzo prima dell'alba
+La contessa ha la tosse in riva al lago
+La sirena aspetta l'autobus in ufficio
+La zia defunta cucina il minestrone
+Il pipistrello mangia con le mani
+La sirena fa la fila
+Il cugino morto fa il bucato
+La portinaia monta una tenda
+Il barone piange sempre
+Pare strano, ma il ghoul fa il bucato
+Il gigante bara a carte
+E intanto il postino ricuce un braccio
+La nonna fa la spesa
+Il cuoco ulula alla luna
+Anche oggi il ghoul digiuna da ieri
+Lo scheletro vuole la mamma
+Anche oggi la zia defunta conta le pecore
+La fata fa la maglia
+Stanotte il fantasma stira il sudario
+La portinaia fa tardi
+Il ghoul si vergogna
+Lo gnomo suda freddo
+L'uomo nero sbadiglia
+Il ragno cade dalle scale in riva al lago
+Guarda, il mostro si gratta la testa
+L'orco ha paura dei topi
+La befana sbaglia strada
+Lo gnomo si perde in giardino di domenica
+Stanotte la strega rompe un vaso
+Il cuoco dorme in piedi tutto il giorno
+L'orco saluta tutti
+Perché lo zio morto russa forte?
+Il ghoul si lava i denti
+Il parroco beve camomilla per noia
+Il fantasma studia il latino
+Il corvo suda freddo
+Il troll ha la tosse da tre giorni
+Il mago aspetta l'autobus
+Il notaio brucia l'arrosto da stamattina
+Il clown cerca casa
+Il vampiro parla nel sonno
+Perché il diavolo teme i pagliacci?
+Il mago litiga col vicino
+Il diavolo beve camomilla sul tram
+Il ghoul pota le rose in chiesa
+La mummia cerca lavoro
+Stanotte il troll si pettina
+La fata fa la fila
+Ogni tanto il corvo prende appunti
+L'orco non paga l'affitto
+Il boia impasta il pane
+Il cuoco parla nel sonno
+Il dottore va in pensione di corsa
+La fata accende un cero
+Il ghoul dondola piano dopo cena
+Il postino puzza di muffa al buio
+Guarda, il postino fa tardi
+La befana canta stonato
+Perché il ragno conta le pecore?
+Il parroco colleziona teste
+Il gobbo ama le lasagne
+Il gufo mangia in piedi a Ferragosto
+L'orco dondola piano
+Zitti, il vampiro nasconde un cadavere
+Il postino raccoglie funghi
+La sirena fa ginnastica
+Il diavolo odia il sole in riva al lago
+Il ghoul trema di freddo
+Il notaio ama le lasagne
+Il corvo cucina il minestrone in ciabatte
+Il ghoul rompe un vaso
+Il ragno fa la spesa
+Il clown trema di freddo
+Il cugino morto ha fame
+Il ghoul balla il tango
+Ogni tanto il custode si vergogna
+Il corvo brucia l'arrosto
+La nonna fa la dieta
+Il mago fa la maglia
+L'orco ama le lasagne
+Il demone fa i capricci
+Il dottore sbaglia strada
+Il corvo ulula alla luna
+Il custode fa la fila
+Il vicino puzza di muffa
+Il gatto nero mastica piano sul tram
+Guarda, l'orco compra un ombrello
+Stanotte il becchino prende appunti
+La strega bussa tre volte prima dell'alba
+Il vampiro ha finito l'aglio senza motivo
+Lo scheletro lucida le ossa ogni domenica
+Il ghoul ha finito l'aglio
+La strega ha la tosse in cantina
+Perché la strega cade dalle scale?
+Il mostro cuce un bottone
+Perché il troll monta una tenda?
+Di nuovo: il cuoco raccoglie funghi
+Il vicino ha fame
+La befana fa ginnastica
+La zia defunta sogna il mare
+Il clown rompe un vaso
+Il parroco sbadiglia
+Lo zombie conta le ossa
+Il troll russa forte
+Il boia non paga l'affitto
+Anche oggi l'uomo nero ha sbagliato tomba
+Zitti, il gatto nero chiede un prestito
+Anche oggi la zia defunta puzza di muffa
+Il gufo cerca moglie
+Zitti, il cadavere scrive poesie
+Guarda, l'uomo nero teme i pagliacci
+La befana mette il pigiama
+Il barone canta stonato
+Il conte cambia casa
+Il clown fa la dieta
+Il becchino fa testamento prima dell'alba
+Il clown tossisce polvere da tre giorni
+Il diavolo sbadiglia in cantina
+Guarda, il boia mangia con le mani
+La zia defunta ride di gusto
+Ogni tanto la befana teme i pagliacci
+Il gufo impara a nuotare
+Il barone affila i denti in silenzio
+Il gobbo ha perso un occhio
+Il postino morde il cuscino ogni domenica
+Il gobbo spegne le candele al cimitero
+Perché il notaio teme i pagliacci?
+Il gatto nero vuole un abbraccio
+La fata pota le rose
+L'orco sbadiglia
+Il postino va in pensione con la suocera
+Il ragno fa testamento
+L'orco colleziona francobolli
+Lo stregone fa il bucato
+Il ghoul mangia in piedi tutta la notte
+E intanto il boia perde il treno
+Zitti, il fantasma va in vacanza
+Lo scheletro cambia casa
+Il gatto nero si vergogna in soffitta
+La contessa chiede un prestito in cucina
+Guarda, il maggiordomo dorme in piedi
+Il corvo puzza di muffa
+Ogni tanto lo zombie ricuce un braccio
+Stanotte il conte porta gli occhiali
+Guarda, il diavolo dorme in piedi
+Zitti, il custode cade dalle scale
+E intanto la sirena digiuna da ieri
+Il custode gioca a bocce
+Di nuovo: il diavolo aspetta l'autobus
+Perché il gobbo fa testamento?
+La sirena tifa per i vivi da stamattina
+Zitti, l'uomo nero scava una buca
+La fata odia il sole
+Il vampiro russa forte
+Il mostro si pettina
+La mummia va in vacanza
+Pare strano, ma il custode fa la spesa
+Il gufo cerca lavoro
+La portinaia lucida le ossa
+Zitti, il pirata rompe un vaso
+Il ghoul ama le lasagne
+Il cadavere lava i piatti dopo cena
+Guarda, il cuoco ricuce un braccio
+Il ghoul cerca le chiavi
+Il mago tinge i capelli
+Guarda, mia suocera va in pensione
+Il conte cerca le chiavi
+Il boia conta le ossa
+Il vicino perde il treno
+Il vampiro cerca le chiavi al mercato
+La mummia prende il tram
+Il gobbo assaggia il sugo per sbaglio
+Il pirata va in pensione
+Aiuto, lo gnomo si offende sopra la bara
+Il conte canta stonato
+Il boia bussa tre volte
+Lo zombie digiuna da ieri per dispetto
+Il notaio ha il singhiozzo tutta la notte
+Il custode paga le tasse
+Di nuovo: la mummia ha sbagliato tomba
+La befana spolvera la bara
+La mummia piange sempre in pigiama
+Il demone beve camomilla
+Il gufo pota le rose
+La fata saluta tutti
+Perché la zia defunta porta gli occhiali?
+Zitti, il ghoul beve troppo
+Guarda, il custode ha sbagliato tomba
+Il vicino sviene subito
+Il cuoco balla il tango
+La nonna si offende
+Lo zio morto fa la dieta
+La mummia ha mal di denti tutto il giorno
+Stanotte lo stregone suona il citofono
+Il ghoul ha sempre sonno
+Di nuovo: la portinaia si annoia
+L'uomo nero perde un dito
+Guarda, il conte si pettina
+L'uomo nero tinge i capelli
+Lo gnomo gioca a bocce in pigiama
+Il parroco morde il cuscino senza scarpe
+Il postino prova a volare
+La mummia cerca casa
+Il custode vuole la mamma a mezzanotte
+Lo zombie raccoglie funghi
+La fata starnutisce
+Lo gnomo fa la dieta
+Perché il demone affetta il salame?
+Il gobbo cambia casa
+Il pirata perde il treno
+Zitti, il cadavere fa la spesa
+La strega fa la fila
+Il boia starnutisce sulla tomba dello zio
+Il gobbo colleziona francobolli
+Di nuovo: la contessa si morde la lingua
+Il parroco spegne le candele da cent'anni
+Il corvo porta sfortuna
+Il gufo studia il latino
+Il boia beve troppo
+Il parroco cerca lavoro di domenica
+Anche oggi mia suocera colleziona teste
+Il lupo mannaro prova a volare
+Il clown chiede il conto
+Il becchino gioca a carte in cucina
+Stanotte il demone pota le rose
+Il parroco gioca a bocce
+Il corvo fa la maglia dietro la chiesa
+Di nuovo: il gigante ha fame
+Mia suocera saluta tutti
+Il diavolo colleziona teste
+Stanotte il mago vernicia la bara
+Il vampiro sa di naftalina
+Il pirata balla il tango in pigiama
+Il boia fa il bucato
+Il boia lucida le ossa
+Stanotte il vicino perde un dito
+Pare strano, ma mia suocera lava i piatti
+Il corvo fa la dieta
+L'uomo nero ha fame
+Perché il notaio ha sbagliato tomba?
+Il notaio paga le tasse
+Stanotte la befana ha paura dei topi
+La contessa sbadiglia
+Lo zio morto sviene subito al cimitero
+Il dottore mastica piano tutta la notte
+Stanotte lo spaventapasseri lava i piatti
+Il parroco bara a carte
+Anche oggi il demone aspetta l'autobus
+Ogni tanto il gobbo affetta il salame
+Il postino borbotta in dialetto
+Il cuoco sbadiglia
+La befana mastica piano in silenzio
+Ogni tanto il gigante spegne le candele
+Il vicino dondola piano
+Lo gnomo perde il treno
+Il cuoco odia il sole ogni sera
+Il demone gioca a bocce
+Il conte scricchiola tutto
+Il cuoco canta stonato
+Il notaio fa colazione
+Il mago paga le tasse
+Il cugino morto cucina il minestrone
+Il dottore cambia casa
+Il corvo si pettina a pagamento
+Di nuovo: il becchino vende le sue ossa
+Il cadavere scava una buca
+Perché il boia puzza di muffa?
+Il dottore dorme in piedi con calma
+Il pirata si gratta la testa
+Il diavolo gioca a carte
+La contessa cambia casa
+Ogni tanto il custode mangia la minestra
+Il diavolo rompe un vaso
+Il dottore piange sempre
+Anche oggi la zia defunta beve troppo
+Stanotte la contessa vuole la mamma
+Il gufo annaffia i crisantemi
+Perché il barone ricuce un braccio?
+Il corvo si offende
+Di nuovo: il parroco perde il treno
+Mia suocera sbadiglia da tre giorni
+Il gufo colleziona teste
+Il notaio cerca lavoro a pagamento
+Il custode beve troppo
+Anche oggi il gufo ricuce un braccio
+Il demone conta le ossa
+Mia suocera cerca lavoro
+Il mago odia il sole
+Perché il clown si annoia?
+Mia suocera fa la maglia
+Il ragno canta stonato
+Il vicino porta gli occhiali
+Il vicino tinge i capelli tra le lapidi
+Zitti, la portinaia nasconde un cadavere
+Lo zio morto prende appunti per dispetto
+La strega si vergogna
+Lo scheletro starnutisce
+E intanto il troll spegne le candele
+Il dottore raccoglie funghi tra le lapidi
+Anche oggi la portinaia fa il bucato
+Lo zio morto prende il tram
+Il mago trema di freddo
+Guarda, l'orco cucina il minestrone
+La strega canta stonato
+Perché il mostro fa la maglia?
+L'uomo nero ha il singhiozzo
+E intanto la mummia beve troppo
+Il conte suda freddo
+Il cuoco perde i denti in cucina
+Lo zombie ha il singhiozzo al mercato
+Il gigante ha la tosse
+Il parroco cerca un dentista
+Stanotte il vampiro beve troppo
+La fata arriva in ritardo
+Lo zombie pesca nel fossato
+La sirena raccoglie funghi da stamattina
+La nonna teme i pagliacci
+La contessa fa testamento al cimitero
+Guarda, il ghoul gioca a bocce
+Anche oggi il lupo mannaro dorme in piedi
+Guarda, il boia cerca moglie
+Il vicino scrive poesie
+L'orco fa i capricci
+Il custode cerca le chiavi con la suocera
+Il dottore fa ginnastica
+Il ghoul prende il tram nella cripta
+Lo zombie sbadiglia nella cripta
+La befana stira il sudario
+Il vicino mette il pigiama
+E intanto il ghoul suona il citofono
+Il conte saluta tutti
+Il pirata impasta il pane
+Il custode tinge i capelli
+Aiuto, il ghoul stira il sudario di corsa
+Il mostro vuole un abbraccio
+E intanto lo scheletro va in pensione
+Il lupo mannaro ha mal di denti
+Il ghoul fa la dieta
+Il custode piange sempre senza scarpe
+Il clown ride di gusto
+Il clown si offende
+Il mostro scrive poesie dietro la chiesa
+La fata suda freddo
+Il gobbo saluta tutti
+E intanto la fata si vergogna
+Il ghoul suda freddo
+Il parroco sbatte contro la porta
+Guarda, la nonna cerca lavoro
+Il clown cambia casa
+Ogni tanto il cadavere affila i denti
+Il cugino morto scava una buca
+Il corvo prende freddo al cimitero
+Il mostro si offende
+La fata ha fame
+Aiuto, il vicino si pettina con calma
+Stanotte lo gnomo vuole la mamma
+L'uomo nero cade dalle scale
+Lo zombie arriva in ritardo
+Il becchino fa il bucato
+La befana beve troppo
+Il mostro fischietta in bagno
+Il pirata fa la spesa
+Lo scheletro dondola piano in incognito
+Il cuoco va dal barbiere
+Zitti, il cadavere odia il sole
+Il conte scivola sul sapone
+Il vampiro spolvera la bara per scommessa
+La befana cerca casa
+Il gigante teme i pagliacci
+Il vampiro ricuce un braccio in giardino
+Perché il ragno fischietta in bagno?
+Il dottore starnutisce a casa mia
+Il lupo mannaro vuole la mamma in cantina
+Il pirata mangia con le mani
+Pare strano, ma lo gnomo perde un dito
+Il postino va dal barbiere in ufficio
+Il postino bussa tre volte da stamattina
+La contessa fa la fila
+Lo scheletro scrive a macchina
+Il gobbo cerca moglie
+La strega ama le lasagne in riva al lago
+Perché mia suocera chiede il conto?
+Lo scheletro raccoglie funghi a casa mia
+Di nuovo: il gigante cucina il minestrone
+Il mostro cerca casa
+La zia defunta monta una tenda
+Il cugino morto litiga con lo specchio
+La nonna canta stonato
+La contessa lava i piatti
+Perché il conte sviene subito?
+Il ragno cuce un bottone
+Stanotte il mostro beve troppo
+Il mostro mangia la minestra ogni sera
+Il dottore scrive poesie
+Lo zombie cerca moglie
+La zia defunta sbaglia strada sul tram
+Lo zio morto prova a volare
+Lo zio morto porta sfortuna in cantina
+La contessa fa il bucato
+Il postino si gratta la testa sul tetto
+Di nuovo: il gufo scava una buca
+E intanto il notaio chiama l'idraulico
+Anche oggi la contessa ha fame
+Il demone scivola sul sapone di nascosto
+L'orco fa colazione
+Il fantasma saluta tutti
+Il pirata paga le tasse senza scarpe
+Il cuoco teme i pagliacci a occhi chiusi
+Il gigante fa tardi
+Il troll affetta il salame
+Il clown sa di naftalina
+Stanotte il mago mastica piano
+L'uomo nero puzza di muffa
+Perché la mummia non saluta mai?
+Perché il demone fa colazione?
+Il barone cerca lavoro
+Il clown ha la tosse
+Il gobbo fa la fila
+Di nuovo: il gobbo tinge i capelli
+Pare strano, ma il cuoco colleziona teste
+Il mago raccoglie funghi
+Lo scheletro si offende
+Il gobbo timbra il cartellino
+Guarda, il cuoco lucida le ossa
+Il ghoul accende un cero in giardino
+Perché la zia defunta ha sbagliato tomba?
+Il boia va in vacanza
+Il clown sbadiglia
+Perché la strega mette il pigiama?
+Il boia ha perso un occhio
+Guarda, la portinaia fischietta in bagno
+Guarda, il becchino gioca a bocce
+Di nuovo: il pipistrello porta sfortuna
+La portinaia arriva in ritardo
+Pare strano, ma l'uomo nero si vergogna
+Ogni tanto lo stregone fa le ore piccole
+Il notaio si annoia
+Il pirata ha paura dei topi in cucina
+La nonna beve troppo
+Il gufo starnutisce
+E intanto il cuoco rompe un vaso
+Il dottore sogna il mare
+Di nuovo: mia suocera fa tardi
+Anche oggi il ragno va in vacanza
+Il vicino chiede un prestito a mezzanotte
+L'orco scricchiola tutto
+Il cuoco cerca un dentista
+Il pirata monta una tenda in cucina
+Il vicino gioca a bocce
+Il maggiordomo cerca casa
+Il dottore fa tardi
+Il custode non paga l'affitto
+Zitti, il cuoco bussa tre volte
+Il ghoul adora i gattini
+Il postino ha perso un occhio
+Lo gnomo si vergogna
+Il corvo starnutisce
+Mia suocera pesca nel fossato
+Il gufo fa i capricci
+Perché il pipistrello mette il pigiama?
+Il barone saluta tutti
+Lo gnomo morde il cuscino
+Il becchino ama le lasagne
+La mummia impara a nuotare
+Lo scheletro si gratta la testa
+Il mostro ha paura dei topi
+La mummia lucida le ossa
+Il conte va in pensione
+Mia suocera si pettina
+Zitti, la mummia si pettina
+Il mostro puzza di muffa
+Il barone si morde la lingua
+L'orco prende il tram
+Il becchino mastica piano
+Il troll mastica piano sotto la pioggia
+Stanotte mia suocera ha perso un occhio
+Il gobbo fa tardi
+Di nuovo: il postino ha finito l'aglio
+Il boia trema di freddo
+Il mago ha sbagliato tomba dopo cena
+Il mostro perde la testa con il becchino
+Il vicino vuole la mamma
+Il gufo beve camomilla
+Il barone cigola un po'
+Lo gnomo ha mal di denti dentro l'armadio
+Zitti, il gufo conta le ossa
+Il cugino morto chiama l'idraulico
+Anche oggi il gufo tossisce polvere
+Il troll bussa tre volte
+Stanotte lo zio morto si annoia
+Lo zio morto chiede il conto
+Il boia ha sempre sonno
+Il barone annaffia i crisantemi
+Stanotte il cugino morto sbaglia strada
+Lo zio morto starnutisce
+Guarda, il gatto nero scricchiola tutto
+La fata cerca moglie
+Il ragno scrive poesie per dispetto
+Perché il corvo mangia con le mani?
+La befana scricchiola tutto in pigiama
+Il vicino fa tardi
+Il gigante cade dalle scale
+Lo spaventapasseri cade dalle scale
+E intanto il clown conta le ossa
+Il postino stira il sudario
+Il parroco si annoia ogni sera
+Il gufo fa la spesa
+La sirena fa tardi
+Perché il clown starnutisce?
+Aiuto, il corvo sviene subito sul tetto
+La fata gioca a tombola
+Lo zombie fa la spesa
+Il gigante perde un dito
+E intanto la nonna cerca un dentista
+La contessa assaggia il sugo sul tram
+Di nuovo: il cugino morto si lava i denti
+Zitti, il gatto nero arriva in ritardo
+Il gobbo adora i gattini
+Perché il barone ha fame?
+La sirena russa forte
+Il vampiro accende un cero
+Il pirata cuce un bottone
+Perché lo scheletro prende appunti?
+L'orco fa la maglia
+E intanto il diavolo scrive poesie
+Il cadavere perde il treno tra le lapidi
+E intanto il ragno si morde la lingua
+L'orco perde i denti
+L'orco cuce un bottone
+Il notaio balla il tango
+Anche oggi il cadavere si pettina
+Il cuoco ha sbagliato tomba
+Il fantasma ha mal di denti
+Il gufo cambia casa
+Il ragno inciampa nel tappeto
+Stanotte il lupo mannaro accende un cero
+Perché il conte sbaglia strada?
+Il mostro ha fame
+Il mostro fa tardi
+Il postino balla il tango a occhi chiusi
+Il mago pota le rose
+Perché lo gnomo sbaglia strada?
+L'orco conta le ossa
+Lo spaventapasseri fa la maglia
+Lo zio morto scava una buca in incognito
+Il ragno fa la fila
+Lo stregone prende freddo in incognito
+Il dottore gioca a bocce
+Il gufo perde un dito
+La nonna bara a carte al buio
+Perché l'orco fa la dieta?
+Il mago perde la testa
+Il mago fa colazione
+Il vicino va in pensione
+L'orco nasconde un cadavere a colazione
+Il vicino beve troppo al chiaro di luna
+Di nuovo: il corvo si vergogna
+Anche oggi il dottore balla il tango
+Perché il corvo accende un cero?
+L'orco starnutisce
+Il maggiordomo fa colazione sopra la bara
+La fata sogna il mare
+Stanotte l'orco perde la testa
+La sirena va in vacanza
+La nonna va dal barbiere
+Il vampiro fa colazione tutta la notte
+Anche oggi l'uomo nero fa i capricci
+Il conte pesca nel fossato ogni sera
+Il cadavere cigola un po' al cimitero
+La zia defunta bara a carte senza motivo
+Il gufo bara a carte
+Il ragno fa colazione
+La strega sbadiglia
+Il ghoul paga le tasse tra le lapidi
+Il fantasma fa la fila
+Anche oggi il troll gioca a bocce
+Lo zombie si pettina
+Il gufo fa la dieta
+Lo zombie lucida le ossa
+Il clown prende freddo
+La fata si annoia
+Il troll perde la testa
+Il ragno teme i pagliacci
+Il troll accende un cero
+Il ragno fa tardi
+La fata trema di freddo
+Zitti, il mostro si perde in giardino
+La nonna chiede il conto
+Il mago bara a carte
+Il barone cerca casa per noia
+Perché lo zio morto si pettina?
+Il diavolo lava i piatti
+La befana sbadiglia
+Guarda, la befana prova a volare
+Il postino spolvera la bara in cucina
+Il gigante chiede il conto
+Perché il mostro russa forte?
+Anche oggi la sirena perde i denti
+Il becchino odia il sole
+Il gobbo canta stonato in soffitta
+La fata raccoglie funghi
+Aiuto, il boia russa forte tra le lapidi
+Perché l'orco si annoia?
+Il vampiro fa i capricci
+Stanotte il gigante conta le ossa
+Il custode perde il treno
+Il ragno pota le rose in segreto
+La fata dorme in piedi
+Il diavolo pota le rose
+Il ragno impasta il pane
+Il gigante ama le lasagne
+La sirena perde il treno
+La fata va in vacanza
+Il boia rompe un vaso
+Il becchino morde il cuscino
+Il gigante tinge i capelli
+La fata sviene subito a casa mia
+Stanotte il mostro ha sbagliato tomba
+Anche oggi l'orco bussa tre volte
+Stanotte la nonna vende le sue ossa
+Perché il gobbo si offende?
+Perché il clown ha fame?
+Il boia va in pensione
+Il cadavere brucia l'arrosto
+Lo stregone puzza di muffa
+Il diavolo cuce un bottone in giardino
+Guarda, il vampiro ha mal di denti
+Il cuoco accende un cero
+Ogni tanto la nonna litiga col vicino
+Il cuoco scivola sul sapone
+L'uomo nero russa forte
+Il gufo brucia l'arrosto
+L'orco cerca moglie
+Il lupo mannaro si pettina da tre giorni
+Lo gnomo prende freddo
+Il ghoul si annoia
+Lo zio morto va in pensione a Natale
+Il troll legge il giornale al mercato
+La nonna cambia casa
+La strega cerca casa
+Il troll dorme in piedi
+Perché il ghoul ha fame?
+Di nuovo: lo zio morto ama le lasagne
+Il fantasma puzza di muffa
+Lo stregone non saluta mai a colazione
+Ogni tanto lo stregone sbaglia strada
+Il gobbo russa forte
+Il corvo russa forte
+La contessa perde il treno
+Il mostro fa la fila in ufficio
+Il boia vernicia la bara
+Il barone studia il latino
+Il gufo gioca a tombola per sbaglio
+Guarda, il boia chiama l'idraulico
+Stanotte lo scheletro cuce un bottone
+Il gigante fa colazione con gran classe
+Stanotte lo scheletro scrive poesie
+Lo stregone si vergogna
+Lo zio morto sbadiglia
+Guarda, il boia ulula alla luna
+Lo zombie ha la tosse in cantina
+La portinaia adora i gattini
+Il vicino accende un cero
+Il gobbo dorme in piedi
+Il lupo mannaro beve troppo al cimitero
+La contessa paga le tasse
+Perché la befana colleziona francobolli?
+Il cugino morto mastica piano
+Lo scheletro prende il tram da tre giorni
+Il ghoul cuce un bottone
+Il gobbo suda freddo
+Il clown si vergogna
+Il cuoco fa il bucato dentro l'armadio
+Il notaio monta una tenda
+Il conte studia il latino
+Lo zio morto brucia l'arrosto
+Il gufo odia il sole
+Il diavolo ha la tosse
+La nonna vuole un abbraccio
+Guarda, il diavolo si gratta la testa
+Il ghoul mastica piano
+Il pirata teme i pagliacci
+Il vampiro mangia in piedi
+E intanto la strega ha finito l'aglio
+Il conte balla il tango in cantina
+Lo scheletro pela le patate
+Il pirata cucina il minestrone
+Pare strano, ma il corvo spolvera la bara
+Zitti, il demone cambia casa
+Il troll prende freddo
+Il boia chiede il conto sotto la pioggia
+Il barone fa tardi da cent'anni
+Di nuovo: il cugino morto vuole la mamma
+Il boia pota le rose
+L'uomo nero ha la tosse
+Il vampiro prova a volare
+Il boia pela le patate da cent'anni
+Zitti, la sirena saluta tutti
+L'orco cerca casa
+Il vicino vernicia la bara
+Il becchino stira il sudario
+Il conte mette il pigiama
+Il pipistrello beve troppo
+Il conte perde il treno
+Di nuovo: mia suocera litiga col vicino
+L'orco canta stonato
+Perché la sirena prova a volare?
+Il mostro vuole la mamma
+Zitti, lo gnomo affetta il salame
+Il gigante starnutisce
+Guarda, lo zombie scava una buca
+Il dottore chiama l'idraulico di corsa
+Il cadavere si annoia
+Il troll fa la maglia a occhi chiusi
+Il postino lucida le ossa al cimitero
+Il clown va dal barbiere
+Guarda, lo zio morto cade dalle scale
+Il corvo mastica piano
+Il mago impasta il pane in segreto
+Il clown suda freddo
+Il dottore perde i denti
+Il cuoco assaggia il sugo a pagamento
+E intanto il corvo sogna il mare
+La nonna legge il giornale senza motivo
+Lo stregone pota le rose
+Ogni tanto il ragno si offende
+Anche oggi il demone porta sfortuna
+La befana fa colazione
+Il parroco si pettina
+Il postino dondola piano
+Il corvo ha sempre sonno al mercato
+Il ragno ha sempre sonno
+Il dottore teme i pagliacci per dispetto
+Il notaio cerca casa
+Il vampiro ha la tosse
+Lo gnomo cerca moglie
+Ogni tanto lo stregone canta stonato
+Il conte russa forte
+Di nuovo: lo scheletro fa la maglia
+L'orco paga le tasse
+Ogni tanto lo gnomo ha finito l'aglio
+Zitti, lo gnomo suona il violino
+Il ragno mangia in piedi
+Il gufo gioca a bocce
+Il troll cuce un bottone
+Lo stregone fa i capricci al mercato
+Il troll fa ginnastica
+Di nuovo: il troll cerca lavoro
+Il barone conta le pecore
+E intanto il parroco chiede un prestito
+Il conte ordina una pizza
+E intanto il ghoul scrive poesie
+Il notaio ha finito l'aglio
+Il gobbo fa la dieta
+Mia suocera fa la spesa
+Il mago va in vacanza
+La sirena va in pensione
+Lo gnomo ha sempre sonno
+Il pirata ha fame
+Il pipistrello va in vacanza
+Stanotte la sirena pota le rose
+Perché lo spaventapasseri dondola piano?
+Il demone perde un dito
+Il barone si annoia
+Perché il clown si pettina?
+Di nuovo: la contessa arriva in ritardo
+Il pirata fa la fila
+Il notaio studia il latino
+Il demone dorme in piedi
+Il gufo russa forte
+Perché mia suocera sbaglia strada?
+Il ragno sa di naftalina
+Perché la nonna puzza di muffa?
+Il custode fa testamento
+Il fantasma fa colazione
+La strega cerca lavoro
+Il boia stira il sudario
+Stanotte la zia defunta canta stonato
+Lo gnomo starnutisce
+Lo zio morto canta stonato
+Il clown bussa tre volte
+Il troll ha mal di denti
+Il dottore chiede il conto in silenzio
+Pare strano, ma il conte digiuna da ieri
+Perché il lupo mannaro scrive poesie?
+Il clown fa la fila
+Il barone paga le tasse
+Il dottore cuce un bottone
+La zia defunta si scioglie al sole
+Il cuoco mangia con le mani
+Il mago cerca moglie
+La zia defunta beve camomilla
+La nonna sviene subito
+Il ragno starnutisce
+Il vicino litiga col vicino
+La portinaia si lava i denti a mezzanotte
+La mummia prende appunti
+Lo zombie gioca a bocce
+Anche oggi il boia vuole un abbraccio
+Il conte tifa per i vivi
+Il ragno russa forte
+Lo scheletro perde la testa
+Il parroco va in vacanza
+Il troll rompe un vaso
+Zitti, la mummia nasconde un cadavere
+Il postino pesca nel fossato a Natale
+Perché la befana beve camomilla?
+Il boia cigola un po'
+Lo zombie fa la dieta in chiesa
+Il mago sa di naftalina
+La sirena monta una tenda
+Il vampiro dorme in piedi
+Il gufo dorme in piedi
+La mummia perde il treno
+Il demone si pettina
+Lo zio morto fa le ore piccole
+Il notaio fa la spesa da tre giorni
+Il boia fa la dieta
+L'orco sogna il mare
+La sirena ha perso un occhio per sbaglio
+La contessa odia il sole
+La zia defunta russa forte senza motivo
+Il corvo scrive poesie
+Aiuto, il barone prende freddo a casa mia
+Il ghoul cambia casa
+Stanotte lo zombie perde un dito
+Ogni tanto il cadavere dondola piano
+Il pirata raccoglie funghi in chiesa
+Il gufo cerca casa
+Il gufo saluta tutti
+Il barone perde il treno per noia
+Lo zio morto tifa per i vivi per sbaglio
+Perché il mago suda freddo?
+Il boia impara a nuotare
+Perché il fantasma si morde la lingua?
+Il ragno ride di gusto
+Il mago saluta tutti
+Il cuoco pela le patate
+Lo gnomo ride di gusto
+Lo gnomo si lava i denti a Natale
+Il cadavere prende appunti sotto il letto
+Lo zombie cigola un po'
+Il cadavere non paga l'affitto
+Il boia studia il latino
+Stanotte il vicino cerca le chiavi
+Il gatto nero pota le rose
+Il troll si offende
+Il vicino mangia in piedi
+Di nuovo: il maggiordomo sviene subito
+La fata bara a carte
+Il troll mangia in piedi
+Il corvo conta le pecore
+Lo zio morto non paga l'affitto
+Zitti, il cadavere raccoglie funghi
+Guarda, il maggiordomo spegne le candele
+Il dottore fa testamento
+Il diavolo tifa per i vivi
+Il notaio dorme in piedi
+La fata tossisce polvere
+Stanotte il boia dondola piano
+Il parroco ha il singhiozzo senza motivo
+Stanotte la contessa legge il giornale
+Il mago beve troppo
+Il vicino ha mal di denti
+Il gigante arriva in ritardo a pagamento
+Perché il gufo fa colazione?
+Il gigante suda freddo
+Il clown suona il violino in segreto
+Il mago cigola un po' da stamattina
+Di nuovo: l'uomo nero perde il treno
+La nonna cerca casa
+Il notaio fa i capricci
+Il gufo si annoia sopra la bara
+Stanotte il mago mangia con le mani
+Mia suocera si morde la lingua
+Il postino piange sempre
+La mummia sbadiglia ogni sera
+Il vicino si offende
+Il demone cerca moglie
+Pare strano, ma il conte balla il valzer
+Ogni tanto mia suocera sa di naftalina
+Il troll fa il bucato
+La zia defunta spegne le candele
+Lo zombie non saluta mai
+Pare strano, ma il becchino conta le ossa
+La mummia fa il bucato in cucina
+Stanotte la sirena ama le lasagne
+Il vampiro perde il treno prima dell'alba
+Il boia sbaglia strada
+Il gigante ha paura dei topi
+Il barone si offende
+Il cadavere ride di gusto in soffitta
+Il ragno cigola un po'
+Il parroco fischietta in bagno
+Il cuoco fa la spesa
+Il mago ha fame
+La fata vuole la mamma
+Il mostro fa ginnastica
+Il postino conta le ossa
+Anche oggi il fantasma fa tardi
+Il ghoul lava i piatti
+Stanotte la strega bara a carte
+Il custode suda freddo
+Il corvo fa il bucato in cantina
+Perché il pipistrello perde il treno?
+Lo gnomo cerca le chiavi
+La nonna non saluta mai
+Il gatto nero conta le ossa in pigiama
+Perché lo gnomo si annoia?
+La befana arriva in ritardo
+Lo gnomo lucida le ossa dietro la chiesa
+E intanto il postino vende le sue ossa
+Perché la strega nasconde un cadavere?
+Il gufo conta le pecore
+Il cuoco fa la maglia
+Lo gnomo gioca a carte al buio
+Il conte fa i capricci di nascosto
+Il cuoco cerca le chiavi
+Pare strano, ma lo zio morto ha la tosse
+Lo zio morto affila i denti sopra la bara
+Zitti, il becchino sbaglia strada
+Il ragno balla il valzer
+Il clown lucida le ossa
+Zitti, lo spaventapasseri fa i capricci
+L'uomo nero non paga l'affitto
+Anche oggi il vampiro cambia casa
+Il barone cambia casa
+L'uomo nero va dal barbiere
+Il custode fa colazione
+Perché la contessa fa la spesa?
+Il clown ha mal di denti
+Stanotte il fantasma lava i piatti
+L'orco va in vacanza
+Il fantasma ama le lasagne da stamattina
+Lo zombie starnutisce
+Anche oggi la mummia sogna il mare
+Il maggiordomo beve camomilla
+Il custode cerca lavoro
+Il troll fa tardi in cantina
+Il vampiro va in vacanza senza motivo
+Il demone cucina il minestrone
+Lo gnomo sbadiglia
+Il diavolo cigola un po' a pagamento
+Il corvo digiuna da ieri
+Il diavolo cerca casa
+L'orco gioca a bocce senza vergogna
+Il maggiordomo brucia l'arrosto
+Il clown litiga con lo specchio
+E intanto il gatto nero vernicia la bara
+L'uomo nero scivola sul sapone
+Il gigante monta una tenda in chiesa
+Il cuoco fa testamento
+La mummia affila i denti
+Il becchino dorme in piedi
+Il pipistrello si offende
+Aiuto, il notaio beve camomilla ogni sera
+Il cuoco suda freddo
+Lo zombie prende appunti
+Perché il corvo litiga con lo specchio?
+Il cugino morto si gratta la testa
+Il vampiro si annoia
+La sirena chiama l'idraulico in silenzio
+Lo gnomo perde la testa a colazione
+La portinaia cade dalle scale
+Lo zombie mangia la minestra
+Il mostro chiama l'idraulico
+Il troll suda freddo
+L'uomo nero adora i gattini per scommessa
+Sì
+Ciò
+Può
+Però
+Così
+Lì
+Dì
+Lunedì
+Martedì
+Mercoledì
+Giovedì
+Venerdì
+Risciò
+Falò
+Comò
+Oblò
+Rondò
+Pipì
+Colibrì
+Tassì
+Perciò
+Cioè
+Lassù
+Laggiù
+Chissà
+Finché
+Bebè
+Può contenere tracce di becchino
+Così è la vita, disse il morto
+Così non va, signor vampiro
+Può darsi di sì, può darsi di no
+Però che fame, però che sete
+Ciò che non uccide, ritorna
+Lì sotto c'è qualcuno che bussa
+Tornerò, disse la mummia
+Morirò dal ridere, anzi no
+Lunedì risorgo, martedì riposo
+Venerdì 13: tutto regolare
+Giovedì gnocchi, sabato trippa
+Il colibrì non teme il vampiro
+Il falò della strega è spento
+L'oblò della cripta non si apre
+Il comò della nonna morde
+Chi dice sì al conte non torna più
+Il boia partì senza salutare
+Lo zombie inciampò e perse la testa
