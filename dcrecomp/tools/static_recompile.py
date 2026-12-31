@@ -672,6 +672,8 @@ class SH4Recompiler:
 
         # ---- MOV.L Rm, @-Rn ---- (0010nnnnmmmm0110)
         if (opcode & 0xF00F) == 0x2006:
+            if n == m:      # the value stored is the one before the decrement
+                return f"{{ uint32_t v = cpu->r[{m}]; cpu->r[{n}] -= 4; sh4_write32(cpu, cpu->r[{n}], v); }}", False, None, False
             return f"cpu->r[{n}] -= 4; sh4_write32(cpu, cpu->r[{n}], cpu->r[{m}]);", False, None, False
 
         # ---- MOV.L @Rm, Rn ----
@@ -681,7 +683,7 @@ class SH4Recompiler:
         # ---- MOV.L @Rm+, Rn ----
         if (opcode & 0xF00F) == 0x6006:
             if n == m:
-                return f"cpu->r[{n}] = sh4_read32(cpu, cpu->r[{m}]); cpu->r[{n}] += 4;", False, None, False
+                return f"cpu->r[{n}] = sh4_read32(cpu, cpu->r[{m}]); /* r{n}==r{m}: the load wins */", False, None, False
             return f"cpu->r[{n}] = sh4_read32(cpu, cpu->r[{m}]); cpu->r[{m}] += 4;", False, None, False
 
         # ---- MOV.L Rm, @(disp,Rn) ----
@@ -898,7 +900,7 @@ class SH4Recompiler:
             return (f"{{\n"
                     f"        int32_t shift = (int32_t)cpu->r[{m}];\n"
                     f"        if (shift >= 0) cpu->r[{n}] <<= (shift & 31);\n"
-                    f"        else if (shift > -32) cpu->r[{n}] = (uint32_t)((int32_t)cpu->r[{n}] >> (-shift));\n"
+                    f"        else if (shift & 31) cpu->r[{n}] = (uint32_t)((int32_t)cpu->r[{n}] >> (-shift & 31));\n"
                     f"        else cpu->r[{n}] = ((int32_t)cpu->r[{n}] < 0) ? 0xFFFFFFFFu : 0;\n"
                     f"    }}"), False, None, False
 
@@ -907,7 +909,7 @@ class SH4Recompiler:
             return (f"{{\n"
                     f"        int32_t shift = (int32_t)cpu->r[{m}];\n"
                     f"        if (shift >= 0) cpu->r[{n}] <<= (shift & 31);\n"
-                    f"        else if (shift > -32) cpu->r[{n}] >>= (-shift);\n"
+                    f"        else if (shift & 31) cpu->r[{n}] >>= (-shift & 31);\n"
                     f"        else cpu->r[{n}] = 0;\n"
                     f"    }}"), False, None, False
 
@@ -1092,7 +1094,7 @@ class SH4Recompiler:
             return (f"{{ union {{ uint32_t u; float f; }} conv; conv.u = cpu->fpul;\n"
                     f"    cpu->fr[{n}] = (float)(int32_t)cpu->fpul; }}"), False, None, False
         if (opcode & 0xF0FF) == 0xF03D:  # FTRC FRm, FPUL
-            return f"cpu->fpul = (uint32_t)(int32_t)cpu->fr[{n}]; /* ftrc */", False, None, False
+            return f"cpu->fpul = sh4_ftrc(cpu->fr[{n}]);", False, None, False
         if (opcode & 0xF0FF) == 0xF04D:  # FNEG
             return f"cpu->fr[{n}] = -cpu->fr[{n}];", False, None, False
         if (opcode & 0xF0FF) == 0xF05D:  # FABS
@@ -1112,8 +1114,7 @@ class SH4Recompiler:
 
         # FSRRA - reciprocal square root
         if (opcode & 0xF0FF) == 0xF07D:
-            return (f"cpu->fr[{n}] = (cpu->fr[{n}] > 0.0f) "
-                    f"? 1.0f / sqrtf(cpu->fr[{n}]) : cpu->fr[{n}];"), False, None, False
+            return f"cpu->fr[{n}] = 1.0f / sqrtf(cpu->fr[{n}]);", False, None, False
 
         # FRCHG and FSCHG share the 0xFnFD shape with FSCA and FTRV, so they
         # have to be recognised first.
