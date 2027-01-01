@@ -175,8 +175,35 @@ class SH4Recompiler:
         data, _ = sweep(())
         # References made from inside an accepted pool were never executed.
         data, ncand = sweep(data)
+        # Data that merely decodes as a load can point into the code right after
+        # a pool, where the test above cannot tell. What a function's own flow
+        # reaches is code.
+        data -= self._reachable(prologues)
         self.rejected_literals = ncand - len(data)
         return data
+
+    def _reachable(self, starts):
+        """Offsets of the instructions control flow reaches from `starts`,
+        following direct branches and calls; stops at unknown opcodes."""
+        self.literal_data = ()
+        seen, slots = set(), set()      # a delay slot can be a branch target too
+        todo = list(starts)
+        while todo:
+            offset = todo.pop()
+            while 0 <= offset < self.size - 3 and offset not in seen:
+                code, is_branch, target, has_delay = self.recompile_instruction(
+                    self.read_u16(offset), self.offset_to_addr(offset))
+                if "UNKNOWN" in code:
+                    break
+                seen.add(offset)
+                if isinstance(target, int):
+                    todo.append(self.addr_to_offset(target))
+                if has_delay:
+                    slots.add(offset + 2)
+                    if target in ("rts", "rte") or any(x in code for x in ("bra ", "jmp ", "braf ")):
+                        break
+                offset += 4 if has_delay else 2
+        return seen | slots
 
     def read_u16(self, offset):
         return struct.unpack_from('<H', self.data, offset)[0]
