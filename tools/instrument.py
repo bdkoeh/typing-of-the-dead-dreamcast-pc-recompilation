@@ -27,7 +27,7 @@ for f in glob.glob('src/game/game_code_*.c'):
     s=s.replace('void func_8C06A636(SH4CPU *cpu) {\n','void func_8C06A636_orig(SH4CPU *cpu) {\n')
     s=re.sub(r'(cpu->r\[(\d+)\] = 0x0C06F9D4u;[^\n]*\n)((?:.*\n){0,12}?.*/\* jsr @r\2 \*/\n.*\n    sh4_call_indirect\(cpu\);)', lambda m: m.group(1)+m.group(3).replace('sh4_call_indirect(cpu);','SH4_COSETJMP_CALL(cpu);'), s)
     s=s.replace('void func_8C06F960(SH4CPU *cpu) {\n','void func_8C06F960_orig(SH4CPU *cpu) {\n')
-    # set-perspective (angle, aspect): wrapped in src/gfx_win32.c for the widescreen setting
+    # set-perspective (angle, aspect): wrapped in src/gfx.c for the widescreen setting
     s=s.replace('void func_8C05B114(SH4CPU *cpu) {','void func_8C05B114_orig(SH4CPU *cpu) {')
     # scheduler loop: remember the last tasks run (printed if it ever calls a null task)
     sl='    cpu->pr = 0x8C05F2E6u; cpu->pc = cpu->r[3]; /* jsr @r3 */\n'

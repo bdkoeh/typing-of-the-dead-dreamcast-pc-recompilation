@@ -14,7 +14,10 @@ if(MSVC)
     add_compile_options(/W3 /fp:fast /MP)
     add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
 else()
-    add_compile_options(-Wall -Wextra -O2 -ffast-math)
+    # Recompiled SH-4 code leans on wrapping integer arithmetic and on reading
+    # floats as integers, and the game compares against NaN: no -ffast-math,
+    # no strict aliasing.
+    add_compile_options(-Wall -Wextra -O2 -fno-strict-aliasing -fwrapv)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         add_compile_options(-g -O0)
     endif()
@@ -63,6 +66,9 @@ if(GAME_SOURCES)
             )
             if(MSVC)
                 target_compile_options(${lib_name} PRIVATE /O1 /Zi)
+            else()
+                # generated code: thousands of unused labels and variables
+                target_compile_options(${lib_name} PRIVATE -O1 -w)
             endif()
             list(APPEND GAME_LIBS ${lib_name})
         endif()
@@ -75,29 +81,80 @@ else()
 endif()
 
 # ========== Main executable ==========
-add_executable(totd src/main.c src/gfx_win32.c src/audio_win32.c src/sh4_verify.c src/wordpack.c)
+# Portable: the game's boot code, renderer, input, settings, mixer, word packs.
+set(TOTD_SOURCES src/main.c src/gfx.c src/audio.c src/sh4_verify.c src/wordpack.c)
+
+# Platform layer (src/plat.h).
+if(WIN32)
+    set(TOTD_BACKEND "Win32 (window, WGL, waveOut)")
+    list(APPEND TOTD_SOURCES src/plat_win32.c src/audio_win32.c)
+    set(TOTD_PLATFORM_LIBS opengl32 gdi32 user32 winmm)
+else()
+    # Linux (experimental): SDL2 for the window, OpenGL context, keyboard and
+    # sound if its development package is installed, otherwise a headless
+    # build that runs the game with no picture and no sound device.
+    # -DTOTD_HEADLESS=ON forces the headless build.
+    option(TOTD_HEADLESS "Build without window, graphics or sound device" OFF)
+    set(TOTD_SDL2 OFF)
+    if(NOT TOTD_HEADLESS)
+        find_package(SDL2 QUIET CONFIG)
+        if(NOT SDL2_FOUND)
+            find_package(SDL2 QUIET)
+        endif()
+        if(SDL2_FOUND)
+            set(TOTD_SDL2 ON)
+        endif()
+    endif()
+    find_package(Threads REQUIRED)
+    list(APPEND TOTD_SOURCES src/plat_posix.c src/menu_soft.c)
+    set(TOTD_PLATFORM_LIBS Threads::Threads m)
+    if(TOTD_SDL2)
+        set(TOTD_BACKEND "SDL2 (window, OpenGL, sound)")
+        list(APPEND TOTD_SOURCES src/plat_sdl2.c)
+        if(TARGET SDL2::SDL2)
+            list(APPEND TOTD_PLATFORM_LIBS SDL2::SDL2)
+        else()
+            list(APPEND TOTD_PLATFORM_LIBS ${SDL2_LIBRARIES})
+        endif()
+    else()
+        set(TOTD_BACKEND "headless (no window, no sound device)")
+        list(APPEND TOTD_SOURCES src/plat_headless.c)
+    endif()
+endif()
+
+add_executable(totd ${TOTD_SOURCES})
 target_include_directories(totd PRIVATE
     ${CMAKE_SOURCE_DIR}/include
     ${DCRECOMP_INCLUDE_DIR}
 )
-target_link_libraries(totd dcrecomp_core ${GAME_LIBS} opengl32 gdi32 user32 winmm)
+if(NOT WIN32 AND TOTD_SDL2 AND NOT TARGET SDL2::SDL2)
+    target_include_directories(totd PRIVATE ${SDL2_INCLUDE_DIRS})
+endif()
+if(WIN32)
+    target_link_libraries(totd dcrecomp_core ${GAME_LIBS} ${TOTD_PLATFORM_LIBS})
+else()
+    # The batches of game code call into each other and into the runtime, and
+    # the runtime calls back: GNU ld reads each archive once unless told to
+    # go round again. -rdynamic puts the recompiled functions' names in crash
+    # backtraces.
+    target_link_libraries(totd -Wl,--start-group dcrecomp_core ${GAME_LIBS} -Wl,--end-group ${TOTD_PLATFORM_LIBS})
+    target_link_options(totd PRIVATE -rdynamic)
+endif()
 
-# Large stack for deep recompiled call chains
+# Large stack for deep recompiled call chains. Elsewhere the platform layer
+# runs the game on a stack it allocates itself (plat_run_main in plat_posix.c).
 if(MSVC)
     target_link_options(totd PRIVATE /STACK:536870912)  # 512MB: the scene graph traversal recurses deeply
-else()
-    target_link_options(totd PRIVATE -Wl,-z,stacksize=67108864)
+elseif(WIN32)
+    target_link_options(totd PRIVATE -Wl,--stack,536870912)
 endif()
 
-# SDL2main needed for WinMain entry point
-find_package(SDL2 QUIET CONFIG)
-if(SDL2_FOUND AND TARGET SDL2::SDL2main)
-    target_link_libraries(totd SDL2::SDL2main)
-endif()
-
-# Math library on Unix
-if(UNIX)
-    target_link_libraries(totd m)
+if(WIN32)
+    # SDL2main needed for WinMain entry point
+    find_package(SDL2 QUIET CONFIG)
+    if(SDL2_FOUND AND TARGET SDL2::SDL2main)
+        target_link_libraries(totd SDL2::SDL2main)
+    endif()
 endif()
 
 # ========== Install ==========
@@ -108,4 +165,5 @@ message(STATUS "")
 message(STATUS "=== Typing of the Dead Static Recompilation ===")
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 message(STATUS "Game code files: ${GAME_SOURCE_COUNT}")
+message(STATUS "Platform layer: ${TOTD_BACKEND}")
 message(STATUS "")

@@ -17,8 +17,8 @@
 #include <time.h>
 #include <stdlib.h>
 #include <string.h>
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+#include <ctype.h>
+#include "plat.h"
 static int totd_dbg_on(void) { static int v = -1; if (v < 0) v = getenv("TOTD_DBG") ? 1 : 0; return v; }
 
 #define DC_SCREEN_WIDTH  640
@@ -222,7 +222,8 @@ void func_8C06A636(SH4CPU *cpu) {
  * interrupt, setjmps and then longjmps into each thread that is due, and a
  * thread waits by setjmp-ing its own buffer and longjmp-ing back to the tick.
  * Jumping *into* a context like that is not an unwind, so host longjmp alone
- * cannot do it. Each guest thread therefore gets a Windows fiber:
+ * cannot do it. Each guest thread therefore gets a coroutine with a stack of
+ * its own (plat_co_*: a fiber on Windows, a ucontext elsewhere; "fiber" below):
  *   - a guest setjmp records a host jmp_buf and the fiber it was made on;
  *   - a guest longjmp to a buffer of this fiber is a host longjmp;
  *   - to a buffer of another fiber, a switch to it, which then longjmps;
@@ -238,8 +239,7 @@ static CoSlot *g_co_resume;
 static SH4CPU *g_co_cpu;
 static void co_init(void) {
     if (g_co_main) return;
-    g_co_main = ConvertThreadToFiber(NULL);
-    if (!g_co_main) g_co_main = GetCurrentFiber();
+    g_co_main = plat_co_current();
 }
 static CoSlot *co_find(uint32_t buf) {
     CoSlot *spare = NULL;
@@ -255,16 +255,16 @@ static CoSlot *co_find(uint32_t buf) {
 jmp_buf *totd_co_setjmp(SH4CPU *cpu) {
     co_init();
     CoSlot *s = co_find(cpu->r[4]);
-    s->sp = cpu->r[15]; s->pr = cpu->pr; s->fiber = GetCurrentFiber();
+    s->sp = cpu->r[15]; s->pr = cpu->pr; s->fiber = plat_co_current();
     return &s->host;
 }
-static void CALLBACK co_fiber_main(void *arg) {
+static void co_fiber_main(void *arg) {
     SH4CPU *cpu = g_co_cpu;
     (void)arg;
     cpu->pc = cpu->pr;                  /* the entry point the library put in the buffer */
     sh4_call_indirect(cpu);
     printf("[CO] a memory card thread returned from its entry point\n");
-    for (;;) SwitchToFiber(g_co_main);
+    for (;;) plat_co_switch(g_co_main);
 }
 /* Running again on this fiber: whoever switched here named the buffer to resume. */
 static void co_arrive(void) {
@@ -279,14 +279,14 @@ void func_8C06F960(SH4CPU *cpu) {
     func_8C06F960_orig(cpu);            /* restores the guest registers, sets r0 */
     CoSlot *s = co_find(buf);
     int live = s->fiber && s->sp == sh4_read32(cpu, buf) && s->pr == sh4_read32(cpu, buf + 8);
-    if (live && s->fiber == GetCurrentFiber()) longjmp(s->host, 1);
-    if (live) { g_co_resume = s; SwitchToFiber(s->fiber); co_arrive(); return; }
-    if (s->fiber && s->fiber != g_co_main && s->fiber != GetCurrentFiber()) DeleteFiber(s->fiber);
-    s->fiber = CreateFiber(1 << 20, co_fiber_main, NULL);
+    if (live && s->fiber == plat_co_current()) longjmp(s->host, 1);
+    if (live) { g_co_resume = s; plat_co_switch(s->fiber); co_arrive(); return; }
+    if (s->fiber && s->fiber != g_co_main && s->fiber != plat_co_current()) plat_co_delete(s->fiber);
+    s->fiber = plat_co_create(1 << 20, co_fiber_main, NULL);
     s->sp = s->pr = 0xFFFFFFFFu;        /* not resumable until the thread setjmps it itself */
     if (!s->fiber) { printf("[CO] cannot create a fiber\n"); return; }
     g_co_cpu = cpu; g_co_resume = NULL;
-    SwitchToFiber(s->fiber);
+    plat_co_switch(s->fiber);
     co_arrive();
 }
 
@@ -399,6 +399,27 @@ static void cc_irq_handler(SH4CPU *cpu) {
     func_8C101580(cpu);
 }
 
+/* dir/name with the name spelled the way it is on disk. Windows does not
+ * care about the case of file names; a disc dump made there can name a track
+ * "Track03.bin" in its .gdi and "track03.bin" in the folder. */
+typedef struct { const char *want; char found[300]; } NameMatch;
+static int name_match(const char *name, int is_dir, void *user) {
+    NameMatch *m = user; size_t i = 0;
+    (void)is_dir;
+    for (; name[i] && m->want[i]; i++) if (tolower((unsigned char)name[i]) != tolower((unsigned char)m->want[i])) return 0;
+    if (name[i] || m->want[i] || i >= sizeof m->found) return 0;
+    strcpy(m->found, name);
+    return 1;
+}
+static void disc_path(char *out, size_t cap, const char *dir, const char *name) {
+    snprintf(out, cap, "%s/%s", dir, name);
+    FILE *f = fopen(out, "rb");
+    if (f) { fclose(f); return; }
+    NameMatch m; m.want = name; m.found[0] = 0;
+    plat_list_dir(dir, name_match, &m);
+    if (m.found[0]) snprintf(out, cap, "%s/%s", dir, m.found);
+}
+
 static int load_game_binary(SH4CPU *cpu, const char *path) {
     FILE *f = fopen(path, "rb");
     if (!f) {
@@ -447,15 +468,20 @@ static void dc_bios_init(SH4CPU *cpu) {
 }
 
 /* Mount the data tracks named in <datadir>/gdi/<anything>.gdi. Returns how many. */
+static int gdi_match(const char *name, int is_dir, void *user) {       /* the first *.gdi */
+    NameMatch *m = user; size_t l = strlen(name);
+    if (is_dir || l < 4 || l >= sizeof m->found) return 0;
+    for (int i = 0; i < 4; i++) if (tolower((unsigned char)name[l - 4 + i]) != m->want[i]) return 0;
+    strcpy(m->found, name);
+    return 1;
+}
 static int totd_mount_gdi(const char *datadir) {
-    char pat[600], path[900], line[512];
+    char dir[600], path[900], line[512];
     int mounted = 0;
-    snprintf(pat, sizeof pat, "%s\\gdi\\*.gdi", datadir);
-    WIN32_FIND_DATAA fd;
-    HANDLE h = FindFirstFileA(pat, &fd);
-    if (h == INVALID_HANDLE_VALUE) return 0;
-    FindClose(h);
-    snprintf(path, sizeof path, "%s/gdi/%s", datadir, fd.cFileName);
+    NameMatch gdi; gdi.want = ".gdi"; gdi.found[0] = 0;
+    snprintf(dir, sizeof dir, "%s/gdi", datadir);
+    if (!plat_list_dir(dir, gdi_match, &gdi) || !gdi.found[0]) return 0;
+    snprintf(path, sizeof path, "%s/%s", dir, gdi.found);
     FILE *f = fopen(path, "r");
     if (!f) return 0;
     while (fgets(line, sizeof line, f)) {
@@ -463,9 +489,10 @@ static int totd_mount_gdi(const char *datadir) {
         /* <track> <lba> <type> <sector size> <file name, maybe quoted> <offset> */
         if (sscanf(line, "%d %d %d %d \"%299[^\"]\"", &num, &lba, &type, &ssz, name) != 5 &&
             sscanf(line, "%d %d %d %d %299s", &num, &lba, &type, &ssz, name) != 5) continue;
+        for (char *c = name + strlen(name); c > name && (c[-1] == '\r' || c[-1] == '\n'); ) *--c = 0;
         if (type != 4 || lba < 45000) continue;
         static char keep[8][900]; if (mounted >= 8) break;
-        snprintf(keep[mounted], sizeof keep[0], "%s/gdi/%s", datadir, name);
+        disc_path(keep[mounted], sizeof keep[0], dir, name);
         sh4_bios_set_gdrom_track(keep[mounted], (uint32_t)lba + 150);
         printf("[BOOT] disc track %d: %s at FAD %d\n", num, keep[mounted], lba + 150);
         mounted++;
@@ -474,7 +501,7 @@ static int totd_mount_gdi(const char *datadir) {
     return mounted;
 }
 
-int main(int argc, char *argv[]) {
+static int totd_main(int argc, char *argv[]) {
     const char *datadir = GAME_DATA_DIR;
 
     /* Unbuffered: this process is normally killed rather than exited, and a
@@ -518,13 +545,13 @@ int main(int argc, char *argv[]) {
     /* A memory card in that pad, kept in save\memcard.bin (TOTD_MEMCARD=path
      * to use another file, TOTD_MEMCARD=none for no card). */
     { const char *mc = getenv("TOTD_MEMCARD");
-      if (!mc) { CreateDirectoryA("save", NULL); { extern const char *totd_save_path(const char *, const char *); mc = totd_save_path("memcard", "bin"); } }
+      if (!mc) { plat_mkdir("save"); { extern const char *totd_save_path(const char *, const char *); mc = totd_save_path("memcard", "bin"); } }
       if (strcmp(mc, "none")) dc_maple_attach_vmu(g_hw, 2, mc); }
     dc_aica_init(g_hw);
     dc_gdrom_init(g_hw);
 
     char path[512];
-    snprintf(path, sizeof(path), "%s/1ST_READ.BIN", datadir);
+    disc_path(path, sizeof(path), datadir, "1ST_READ.BIN");
     printf("[BOOT] Loading game data from %s/...\n", datadir);
     if (load_game_binary(&g_cpu, path) < 0) {
         printf("\nNo game binary at '%s'.\n", path);
@@ -563,7 +590,7 @@ int main(int argc, char *argv[]) {
     { extern void totd_wordpack_init(void); totd_wordpack_init(); }   /* src/wordpack.c: words of another language */
 
     /* The sound driver runs on the AICA's ARM7, which dcrecomp executes, so the
-     * driver is the real one off the disc; src/audio_win32.c mixes the channels
+     * driver is the real one off the disc; src/audio.c mixes the channels
      * it programs. */
 
     /* Katana IRQ dispatcher: pushes r14..r8 at 0x8C101572, body at 0x8C101580. */
@@ -610,6 +637,10 @@ cleanup:
     printf("Goodbye!\n");
     return 0;
 }
+
+/* The recompiled code's call chains are deep: the game runs on a large stack
+ * (the linker's on Windows, one the platform layer makes elsewhere). */
+int main(int argc, char *argv[]) { return plat_run_main(totd_main, argc, argv); }
 
 void totd_dbg(SH4CPU *cpu, int id) {
     static int n; static unsigned calls;
