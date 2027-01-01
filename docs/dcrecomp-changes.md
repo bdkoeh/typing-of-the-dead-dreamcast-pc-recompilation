@@ -34,6 +34,10 @@ They are general fixes and could go upstream. Eight files differ from upstream
   queues and `QACR`. An interrupt landing in a delay slot used to redirect the
   interrupted jump.
 - Hooks: store-queue bursts, crash callback, memory watch.
+- Outside Windows: the crash callback, a signal handler that prints the SH-4
+  state and a `backtrace()` of the recompiled call chain, and
+  `sh4_dump_native_stack` (all three existed for Windows only, so the core did
+  not link anywhere else).
 - Diagnostics behind environment variables (`DCRECOMP_SQHIST`, `DCRECOMP_SQCHK`,
   `DCRECOMP_WATCH`).
 
@@ -56,4 +60,5 @@ They are general fixes and could go upstream. Eight files differ from upstream
 - AICA: register read/write hooks so an external mixer can follow channel state.
 - PVR2 tile accelerator: packet hook for an external renderer; CH2-DMA logging.
 - `CMakeLists.txt`: `DCRECOMP_EXTERNAL_BACKEND` to build the core without the
-  SDL2 platform layer.
+  SDL2 platform layer. With gcc or clang: `-fno-strict-aliasing -fwrapv` in
+  place of `-ffast-math`.

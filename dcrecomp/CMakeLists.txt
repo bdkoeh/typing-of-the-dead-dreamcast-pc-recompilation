@@ -14,7 +14,9 @@ if(MSVC)
     add_compile_options(/W3 /fp:fast /MP)
     add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
 else()
-    add_compile_options(-Wall -Wextra -O2 -ffast-math)
+    # No -ffast-math: SH-4 code compares against NaN and the recompiled code
+    # reads floats as integers and relies on wrapping arithmetic.
+    add_compile_options(-Wall -Wextra -O2 -fno-strict-aliasing -fwrapv)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         add_compile_options(-g -O0)
     endif()

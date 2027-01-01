@@ -104,7 +104,65 @@ void sh4_dump_native_stack(const char *tag) {
     printf("\n");
 }
 #else
-void sh4_dump_native_stack(const char *tag) { (void)tag; }
+/* Anything but Windows: signals, and glibc's backtrace where there is one.
+ * Link with -rdynamic to get function names instead of bare addresses. */
+#include <signal.h>
+#include <unistd.h>
+#if defined(__GLIBC__)
+#include <execinfo.h>
+#define HAVE_BACKTRACE 1
+#else
+#define HAVE_BACKTRACE 0
+#endif
+static SH4CPU *g_cpu_ref;
+
+void (*dcrecomp_crash_hook)(void) = NULL;
+
+void sh4_dump_native_stack(const char *tag) {
+    printf("[STACK %s]", tag);
+#if HAVE_BACKTRACE
+    { void *frames[40];
+      int n = backtrace(frames, 40);
+      char **names = backtrace_symbols(frames, n);
+      for (int i = 0; i < n; i++) {
+          if (names) printf(" %s", names[i]); else printf(" %p", frames[i]);
+      }
+      free(names); }
+#endif
+    printf("\n");
+}
+
+static void sh4_crash_signal(int sig, siginfo_t *info, void *ctx) {
+    (void)ctx;
+    if (dcrecomp_crash_hook) { void (*h)(void) = dcrecomp_crash_hook; dcrecomp_crash_hook = NULL; h(); }
+    printf("[CRASH] signal %d accessing %p\n", sig, info ? info->si_addr : NULL);
+    if (g_cpu_ref)
+        printf("[CRASH] sh4 pc=0x%08X pr=0x%08X sp=0x%08X sr=0x%08X\n",
+               g_cpu_ref->pc, g_cpu_ref->pr, g_cpu_ref->r[15], g_cpu_ref->sr);
+    fflush(stdout);
+    sh4_dump_native_stack("crash");
+    { void dcrecomp_dump_calltrace(int);
+      dcrecomp_dump_calltrace(24); }
+    fflush(stdout);
+    _exit(128 + sig);
+}
+
+void sh4_install_crash_handler(void) {
+    /* On a stack of its own: the usual way to die is running out of stack. */
+    static char alt[1 << 16];
+    stack_t ss;
+    struct sigaction sa;
+    ss.ss_sp = alt; ss.ss_size = sizeof alt; ss.ss_flags = 0;
+    sigaltstack(&ss, NULL);
+    memset(&sa, 0, sizeof sa);
+    sa.sa_sigaction = sh4_crash_signal;
+    sa.sa_flags = SA_SIGINFO | SA_ONSTACK | SA_RESETHAND;
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGSEGV, &sa, NULL);
+    sigaction(SIGBUS, &sa, NULL);
+    sigaction(SIGFPE, &sa, NULL);
+    sigaction(SIGILL, &sa, NULL);
+}
 #endif
 
 /* Write watchpoint. Set DCRECOMP_WATCH to an address (hex, 0x-prefixed) and
