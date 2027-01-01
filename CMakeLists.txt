@@ -82,7 +82,7 @@ endif()
 
 # ========== Main executable ==========
 # Portable: the game's boot code, renderer, input, settings, mixer, word packs.
-set(TOTD_SOURCES src/main.c src/gfx.c src/audio.c src/sh4_verify.c src/wordpack.c)
+set(TOTD_SOURCES src/main.c src/gfx.c src/audio.c src/sh4_verify.c src/wordpack.c src/accents.c)
 
 # Platform layer (src/plat.h).
 if(WIN32)

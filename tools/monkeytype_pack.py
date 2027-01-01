@@ -35,7 +35,7 @@ AGENT = {"User-Agent": "totd-word-pack-tool"}
 
 # What src/wordpack.c can show and type. Keep the three tables in step with it.
 PUNCT = "?!% '$#@.,-\"&/():*"
-ACCENTS = {  # characters the game folds to plain keys by itself
+ACCENTS = {  # characters the port takes: shown with their accent, typed as the plain letter
     0xE0, 0xE2, 0xE4, 0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xEE, 0xEF, 0xF4, 0xF6, 0xF9, 0xFB, 0xFC, 0xFF,
     0xC0, 0xC2, 0xC7, 0xC8, 0xC9, 0xCA, 0xCB, 0xCE, 0xCF, 0xD4, 0xD9, 0xDB, 0x153, 0x152, 0xE6, 0xC6,
     0x2019, 0xAB, 0xBB, 0xA0, 0x202F, 0x2026, 0x2013, 0x2014,
@@ -57,6 +57,8 @@ def plain(word, extra):
     """The word as the game can take it, or None. Letters the game does not know
     are written as their plain letter here, since it would refuse the line."""
     for a, b in extra:
+        if len(a) == 1 and ord(a) in ACCENTS:
+            continue                    # the game shows these with their accent
         word = word.replace(a, b)
     out = []
     for ch in unicodedata.normalize("NFC", word.strip()):

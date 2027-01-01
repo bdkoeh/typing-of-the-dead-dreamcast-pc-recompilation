@@ -23,7 +23,9 @@
  * A file the pack does not mention keeps the disc's words. Difficulty is the
  * sum of a cost per key, as on the disc; where a line replaces an entry of
  * the disc, that entry's hand-made bonus and answer flags are kept.
- * Accented letters are typed as their plain letter. */
+ * Accented letters are typed as their plain letter, and shown with their
+ * accent (src/accents.c draws them; "accents = 0" in save/settings.ini or
+ * TOTD_ACCENTS=0 shows the plain letter instead). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -98,8 +100,19 @@ static Accent g_accent[] = {
     { 0xBF, "", {0} }, { 0xA1, "", {0} },            /* inverted ? and !: not typed, not shown */
     { 0x2018, "'", {0} }, { 0x201C, "\"", {0} }, { 0x201D, "\"", {0} }, { 0x201E, "\"", {0} },
 };
-/* Convert a UTF-8 line to keys and glyphs. Returns the length, or -1 naming the bad character. */
-static int convert(const char *in, char *keys, uint8_t *glyphs, int max, uint32_t *bad) {
+/* The accent on a Latin-1 letter, as src/accents.c names them (0 = none it can draw). */
+int totd_accent_glyph(int base, int mark);
+static int g_show_accents = 1;
+static int mark_of(uint32_t cp) {
+    static const char marks[32] = { '`', '\'', '^', '~', ':', 'o', 0, ',', '`', '\'', '^', ':', '`', '\'', '^', ':',
+                                    0, '~', '`', '\'', '^', '~', ':', 0, 0, '`', '\'', '^', ':', '\'', 0, 0 };
+    if (cp == 0xFF) return ':';
+    if (cp < 0xC0 || cp > 0xFF) return 0;
+    return marks[cp & 0x1F];
+}
+/* Convert a UTF-8 line to keys and glyphs. Returns the length, or -1 naming the bad character.
+ * acc[i] is the accented letter to show for key i (see totd_accent_glyph), 0 for a plain one. */
+static int convert(const char *in, char *keys, uint8_t *glyphs, uint8_t *acc, int max, uint32_t *bad) {
     int n = 0;
     const unsigned char *p = (const unsigned char *)in;
     while (*p) {
@@ -113,7 +126,7 @@ static int convert(const char *in, char *keys, uint8_t *glyphs, int max, uint32_
         if (cp == '\\' && p[0] == 'x' && p[1] && p[2]) {       /* \xNN: glyph NN of the font, typed as 'e' (for testing) */
             char hx[3] = { (char)p[1], (char)p[2], 0 };
             if (n >= max - 1) { *bad = 0; return -1; }
-            keys[n] = 'e'; glyphs[n] = (uint8_t)strtoul(hx, NULL, 16); n++; p += 3;
+            keys[n] = 'e'; glyphs[n] = (uint8_t)strtoul(hx, NULL, 16); acc[n] = 0; n++; p += 3;
             continue;
         }
         if (cp < 0x80 && glyph_of((int)cp)) { one[0] = (char)cp; k = one; }
@@ -124,6 +137,8 @@ static int convert(const char *in, char *keys, uint8_t *glyphs, int max, uint32_
             if (n >= max - 1) { *bad = 0; return -1; }
             keys[n] = k[i];
             glyphs[n] = (g && g[i]) ? g[i] : glyph_of((unsigned char)k[i]);
+            acc[n] = 0;
+            if (g_show_accents && cp >= 0x80 && !k[1] && mark_of(cp)) acc[n] = (uint8_t)totd_accent_glyph((unsigned char)k[0], mark_of(cp));
             n++;
         }
     }
@@ -131,7 +146,8 @@ static int convert(const char *in, char *keys, uint8_t *glyphs, int max, uint32_
     return n;
 }
 
-typedef struct { uint32_t score; char keys[96]; uint8_t glyphs[96]; } Entry;
+typedef struct { uint32_t score; char keys[96]; uint8_t glyphs[96]; uint8_t acc[96]; } Entry;
+static int has_accent(const Entry *e) { for (size_t i = 0; e->keys[i]; i++) if (e->acc[i]) return 1; return 0; }
 typedef struct { Entry *e; int n, cap; int given; } Section;
 #define MAX_FILES 1024
 
@@ -166,7 +182,10 @@ static uint8_t *build_file(Section *s, const uint8_t *orig, uint32_t orig_len, u
     if (sorted && on > 3) qsort(s->e, (size_t)s->n, sizeof(Entry), cmp_entry);   /* a dictionary: ordered by difficulty */
 
     uint32_t size = (uint32_t)(s->n + 1) * 12;
-    for (int i = 0; i < s->n; i++) size += 2 * (((uint32_t)strlen(s->e[i].keys) + 1 + 3) & ~3u);
+    for (int i = 0; i < s->n; i++) {
+        uint32_t len = (uint32_t)strlen(s->e[i].keys) + 1;
+        size += ((len + 3) & ~3u) + ((len + (has_accent(&s->e[i]) ? 2 + len : 0) + 3) & ~3u);
+    }
     uint8_t *b = malloc(size);
     if (!b) return NULL;
     memset(b, 0xFF, size);
@@ -175,7 +194,14 @@ static uint8_t *build_file(Section *s, const uint8_t *orig, uint32_t orig_len, u
         uint32_t len = (uint32_t)strlen(s->e[i].keys) + 1, pad = (len + 3) & ~3u;
         wr32(b + i * 12, s->e[i].score);
         wr32(b + i * 12 + 4, at); memcpy(b + at, s->e[i].keys, len); at += pad;
-        wr32(b + i * 12 + 8, at); memcpy(b + at, s->e[i].glyphs, len); at += pad;
+        wr32(b + i * 12 + 8, at); memcpy(b + at, s->e[i].glyphs, len);
+        if (has_accent(&s->e[i])) {                 /* behind the text: FE FD, then the accented letter of each key */
+            uint8_t *x = b + at + len;
+            x[0] = 0xFE; x[1] = 0xFD;
+            for (uint32_t k = 0; k + 1 < len; k++) x[2 + k] = (uint8_t)(0x20 + s->e[i].acc[k]);
+            x[1 + len] = 0;
+            at += (len + 2 + len + 3) & ~3u;
+        } else at += pad;
     }
     wr32(b + s->n * 12, 0xFFFFFFFFu); wr32(b + s->n * 12 + 4, 0); wr32(b + s->n * 12 + 8, 0);
     *out_len = size;
@@ -206,24 +232,25 @@ static int find_file(const char *name, uint32_t *lba, uint32_t *bytes) {
 
 static void pick_language(char *out, size_t max) {
     out[0] = 0;
-    const char *e = getenv("TOTD_LANG");
-    if (e) { snprintf(out, max, "%s", e); return; }
+    const char *e = getenv("TOTD_LANG"), *ea = getenv("TOTD_ACCENTS");
+    if (e) snprintf(out, max, "%s", e);
     FILE *f = fopen("save/settings.ini", "r");
-    if (!f) return;
+    if (!f) { if (ea) g_show_accents = atoi(ea) != 0; return; }
     char line[256];
     while (fgets(line, sizeof line, f)) {
         char v[64];
-        if (sscanf(line, " language = %63[A-Za-z0-9_-]", v) == 1) snprintf(out, max, "%s", v);
+        if (!e && sscanf(line, " language = %63[A-Za-z0-9_-]", v) == 1) snprintf(out, max, "%s", v);
+        if (sscanf(line, " accents = %63[A-Za-z0-9_-]", v) == 1) g_show_accents = atoi(v) != 0;
     }
     fclose(f);
+    if (ea) g_show_accents = atoi(ea) != 0;
 }
 
-/* Optional lang/<name>/glyphs.txt: "U+00E9 E5" gives an accented letter its own glyph in the font. */
 void totd_wordpack_init(void) {
     char lang[64], path[256];
     pick_language(lang, sizeof lang);
-    /* German writes its umlauts out when it has none: Baer, schoen, muede. */
-    if (!strncmp(lang, "de", 2)) {
+    /* German writes its umlauts out when it cannot show them: Baer, schoen, muede. */
+    if (!g_show_accents && !strncmp(lang, "de", 2)) {
         static const struct { uint32_t cp; const char *keys; } de[] = {
             { 0xE4, "ae" }, { 0xF6, "oe" }, { 0xFC, "ue" }, { 0xC4, "Ae" }, { 0xD6, "Oe" }, { 0xDC, "Ue" } };
         for (size_t i = 0; i < sizeof de / sizeof de[0]; i++)
@@ -263,7 +290,7 @@ read_file:
         Section *s = &sec[cur];
         if (s->n == s->cap) { s->cap = s->cap ? s->cap * 2 : 32; s->e = realloc(s->e, (size_t)s->cap * sizeof(Entry)); }
         Entry *e = &s->e[s->n]; uint32_t bad = 0;
-        if (convert(p, e->keys, e->glyphs, sizeof e->keys, &bad) <= 0) {
+        if (convert(p, e->keys, e->glyphs, e->acc, sizeof e->keys, &bad) <= 0) {
             if (errors < 20) { if (bad) printf("[WORDS] %s:%d: no key for character U+%04X, line skipped\n", path, lineno, bad); else printf("[WORDS] %s:%d: line too long or empty, skipped\n", path, lineno); }
             errors++; continue;
         }
@@ -319,5 +346,6 @@ read_file:
     if (!ok) { free(out); return; }
     g_afs = out; g_afs_lba = lba; g_afs_secs = secs;
     dcrecomp_gd_sector_hook = hook;
-    printf("[WORDS] language '%s': %d entries in %d of %u word files replaced (%d lines skipped)\n", lang, total, replaced, nfiles, errors);
+    { int totd_accent_count(void);
+      printf("[WORDS] language '%s': %d entries in %d of %u word files replaced (%d lines skipped), %d accented letters\n", lang, total, replaced, nfiles, errors, totd_accent_count()); }
 }

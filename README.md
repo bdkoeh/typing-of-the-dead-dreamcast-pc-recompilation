@@ -96,6 +96,12 @@ it, Enter or F1 goes back to the game. Picture, speed and sound changes apply
 at once; the ones marked with a star apply the next time the game starts.
 Everything in the menu is also a line in `save\settings.ini`.
 
+## Chapter 6 from the start
+
+The chapter select screen normally shows chapter 6 as "can't play" until the
+game has been finished once. `all_chapters = 1` in `save\settings.ini` lets you
+pick it straight away. Off by default; it changes nothing in your save.
+
 ## Widescreen (experimental)
 
 `widescreen = 1` (or the line in the F1 menu) fills a wide window or screen
@@ -158,8 +164,8 @@ Six packs come with the port:
 | `language =` | Language | Notes |
 |---|---|---|
 | `fr` | French | |
-| `es` | Spanish | `ñ` shows as `n`; opening `¿` and `¡` are left out |
-| `de` | German | `ä ö ü ß` show and are typed as `ae oe ue ss` |
+| `es` | Spanish | opening `¿` and `¡` are left out |
+| `de` | German | `ä ö ü` are typed as `a o u`; `ß` shows and is typed as `ss` |
 | `it` | Italian | |
 | `pt` | Portuguese | |
 | `ja` | Japanese | romaji, typed on a Latin keyboard (`Arigatou`); the disc's font has no kana |
@@ -173,9 +179,14 @@ Set `language = en` (or delete the line) to go back to the disc's words.
 The packs were written for this port and have not been proofread by native
 speakers; corrections are welcome.
 
-Limits, for now: accented letters are typed and shown as the plain letter
-(`École` appears as `Ecole`), because the game's font has no accented glyphs
-and it derives the keys from the letters it shows. Menus, the tutorial, voices
+Accented letters are shown with their accent and typed as the plain letter:
+`École` is typed `Ecole`, `mañana` is typed `manana`. The game's font has no
+accented letters, so the port draws them itself from the game's own letters
+(acute, grave, circumflex, diaeresis, tilde, cedilla and ring, on capitals
+too). `accents = 0` in `save\settings.ini` shows the plain letters instead, as
+versions up to 1.1 did; German then writes `ae oe ue`.
+
+Limits, for now: menus, the tutorial, voices
 and the very first few two-letter warm-up words stay in English. The format,
 including how to replace the quiz and boss lines (`@number` sections, optional
 `script.txt`), is described at the top of `src/wordpack.c`.
@@ -322,6 +333,7 @@ Set as environment variables before starting `bin\totd.exe disc`:
 | `TOTD_RAMDUMP=1` | Save the 16 MB of game memory with every screenshot |
 | `TOTD_WIDE=1.3333` | Widescreen in a hidden test run: how much wider than 4:3 the picture is |
 | `TOTD_TEXDUMP=1` | Save every texture the game uses to `build\tex` |
+| `TOTD_TASTACK_TCW=tcw:ms:n` | After `ms`, print the game's call chain for the first `n` sprites or polygons drawn with texture word `tcw` (hex): finds the code that draws one thing on screen |
 | `TOTD_FONTLOG=1`, `TOTD_WIDELOG=40` | Log every 16x32 letter texture the first two frames it is drawn; log the flat 2D groups of every 40th frame (widescreen work) |
 | `TOTD_MENU_TEST=40,39`, `TOTD_MENU_AT=60000` | Settings menu tests: press these keys and save `build\menu.bmp`; open the menu at this time and save the window to `build\menu_window.ppm` |
 

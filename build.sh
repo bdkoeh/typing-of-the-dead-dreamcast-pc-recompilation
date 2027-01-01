@@ -16,6 +16,9 @@ if ! grep -q func_8C05B114_orig include/game/game_functions.h 2>/dev/null; then
   echo "The game code was recompiled by an older version of this port. Run: python3 tools/setup.py --only recompile"
   exit 1
 fi
+if ! grep -q func_8C0525EA_orig include/game/game_functions.h 2>/dev/null; then
+  python3 tools/instrument.py
+fi
 B=${TOTD_BUILD_DIR:-build/linux}
 GEN=
 command -v ninja >/dev/null 2>&1 && GEN="-G Ninja"

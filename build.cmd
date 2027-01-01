@@ -24,6 +24,10 @@ findstr /c:"func_8C05B114_orig" include\game\game_functions.h >nul 2>nul || (
   echo The game code was recompiled by an older version of this port. Run: python tools\setup.py --only recompile
   exit /b 1
 )
+rem Wrappers added since the game code was recompiled (a quick patch, no recompile needed).
+findstr /c:"func_8C0525EA_orig" include\game\game_functions.h >nul 2>nul || (
+  python tools\instrument.py || (echo Could not update the recompiled game code. Run: python tools\setup.py --only recompile & exit /b 1)
+)
 if "%ABI_CHECK%"=="" set ABI_CHECK=OFF
 cmake -S . -B build\cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DABI_CHECK=%ABI_CHECK% %* || exit /b 1
 cmake --build build\cmake || exit /b 1

@@ -2,9 +2,25 @@
 import re,glob
 hdr='include/game/game_functions.h'
 h=open(hdr).read()
+# Wrappers added by later versions of this port. Each is a plain rename that is
+# safe on code already patched by an older version, so these run every time.
+LATE = ['8C0525EA']     # draw one letter of a word box: wrapped in src/accents.c
+def late(h):
+    done = 0
+    for a in LATE:
+        if 'func_%s_orig' % a in h: continue
+        for f in glob.glob('src/game/game_code_*.c'):
+            s = open(f).read()
+            t = s.replace('void func_%s(SH4CPU *cpu) {' % a, 'void func_%s_orig(SH4CPU *cpu) {' % a)
+            if t != s: open(f, 'w').write(t)
+        h = h.replace('#endif /* GAME_FUNCTIONS_H */', 'void func_%s_orig(SH4CPU *cpu);\n#endif /* GAME_FUNCTIONS_H */' % a)
+        done += 1
+    if done: open(hdr, 'w').write(h)
+    return h, done
 # These patches must be applied exactly once to freshly recompiled code: a second pass breaks it.
 if 'func_8C05B114_orig' in h:
-    print('game code is already patched, nothing to do'); raise SystemExit(0)
+    h, done = late(h)
+    print('game code is already patched' + (', added %d newer wrapper(s)' % done if done else ', nothing to do')); raise SystemExit(0)
 if 'TRACE_FN' in h:
     raise SystemExit('The game code was recompiled by an older version of this port.\nRecompile it: python tools\\setup.py --only recompile')
 if 'TRACE_FN' not in h:
@@ -36,3 +52,4 @@ for f in glob.glob('src/game/game_code_*.c'):
     n+=k
     open(f,'w').write(s2)
 print('instrumented',n)
+late(open(hdr).read())

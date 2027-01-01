@@ -163,7 +163,7 @@ static uint64_t now_us(void) { return plat_ticks_us() - g_t0; }
 
 /* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
 extern PlatAtomic totd_audio_volume, totd_audio_paused;   /* audio.c */
-static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed, widescreen; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100, 0 };
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed, widescreen, accents, all_chapters; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100, 0, 1, 0 };
 static bool g_paused, g_auto_paused, g_want_shot, g_menu, g_menu_dirty, g_menu_test;
 static float g_wide, g_wide_test;    /* widescreen factor, defined below */
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
@@ -210,6 +210,8 @@ static void settings_load(void) {
         else if (!strcmp(key, "antialiasing")) g_set.antialiasing = v < 1 ? 1 : v > 2 ? 2 : v;
         else if (!strcmp(key, "game_speed")) g_set.game_speed = v < 50 ? 50 : v > 150 ? 150 : v;
         else if (!strcmp(key, "widescreen")) g_set.widescreen = v != 0;
+        else if (!strcmp(key, "accents")) g_set.accents = v != 0;
+        else if (!strcmp(key, "all_chapters")) g_set.all_chapters = v != 0;
     }
     fclose(f);
 }
@@ -233,9 +235,11 @@ static void settings_save(void) {
                "antialiasing = %d          # 2 = draw at twice the window's size and scale down (smooth edges), 1 = off\n"
                "game_speed = %d          # percent, 50-150: below 100 slows the game down for practice (music keeps its own pace)\n"
                "widescreen = %d            # experimental. 1 = fill a wide window or screen: the 3D view gets wider, menus and full-screen pictures are stretched\n"
+               "accents = %d               # 1 = word packs show accented letters (typed as the plain letter), 0 = show the plain letter\n"
+               "all_chapters = %d          # 1 = chapter select offers chapter 6 without finishing the game first\n"
                "profile = %s               # a name here gives that player their own save and typing log (save\\memcard-name.bin)\n",
             g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards, g_set.typing_log,
-            g_set.antialiasing, g_set.game_speed, g_set.widescreen, g_set_profile_set ? g_set_profile : totd_profile());
+            g_set.antialiasing, g_set.game_speed, g_set.widescreen, g_set.accents, g_set.all_chapters, g_set_profile_set ? g_set_profile : totd_profile());
     fclose(f);
 }
 
@@ -607,6 +611,12 @@ static void poke_poll(void) {
       static int at = -1, pct; extern unsigned dcrecomp_vblank_us;
       if (at == -1) { const char *e = getenv("TOTD_SPEED_AFTER"); at = -2; if (e && sscanf(e, "%d:%d", &at, &pct) != 2) at = -2; }
       if (at >= 0 && now_us() / 1000 >= (uint64_t)at && pct >= 10) { dcrecomp_vblank_us = 16000u * 100u / (unsigned)pct; at = -2; } }
+    /* all_chapters = 1: chapter select keeps one word per chapter at 0x8C2EE024,
+     * 2 where the chapter "can't play" yet (chapter 6 until the game is finished). */
+    { static int on = -1;
+      if (on < 0) { const char *e = getenv("TOTD_ALL_CHAPTERS"); on = e ? atoi(e) != 0 : g_set.all_chapters; }
+      if (on) { uint8_t *r = sh4_get_ram_ptr() + 0x2EE024;
+          for (int c = 0; c < 6; c++) { uint32_t v; memcpy(&v, r + c * 4, 4); if (v == 2) { v = 0; memcpy(r + c * 4, &v, 4); } } } }
     if (!n) return;
     uint32_t ms = (uint32_t)(now_us() / 1000);
     uint8_t *ram = sh4_get_ram_ptr();
@@ -1137,6 +1147,9 @@ static void ta_packet(const uint32_t *data) {
     { static int once = -1; static uint32_t want_w0; const char *e;
       if (once < 0) { e = getenv("TOTD_TASTACK"); once = e ? 0 : 1; if (e) want_w0 = (uint32_t)strtoul(e, NULL, 16); }
       if (!once && data[0] == want_w0) { once = 1; extern uint32_t dcrecomp_ta_src_addr; printf("[TASRC] %08X\n", dcrecomp_ta_src_addr); sh4_dump_native_stack("ta"); } }
+    { static int left = -1; static uint32_t tcw, from;     /* TOTD_TASTACK_TCW=tcw:ms:n  call chain of n headers with that texture word after ms */
+      if (left < 0) { const char *e = getenv("TOTD_TASTACK_TCW"); left = 0; if (e) sscanf(e, "%x:%u:%d", &tcw, &from, &left); }
+      if (left > 0 && data[3] == tcw && (data[0] >> 29) >= 4 && (uint32_t)(now_us() / 1000) >= from) { left--; extern uint32_t dcrecomp_ta_src_addr; printf("[TASRC] %08X frame %u w: %08X %08X %08X %08X %08X %08X %08X %08X\n", dcrecomp_ta_src_addr, g_frame_no, data[0], data[1], data[2], data[3], data[4], data[5], data[6], data[7]); sh4_dump_native_stack("ta"); } }
     { static int want = -2, n;
       if (want == -2) { const char *e = getenv("TOTD_TADUMP"); want = e ? atoi(e) : -1; }
       if ((int)g_frame_no == want && n < 6000) { n++;
@@ -1424,6 +1437,43 @@ static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
     return e->tex;
 }
 
+/* The second sheet of the word-box font: the accented letters of the word
+ * pack, composed by src/accents.c from the game's own font. Letters whose
+ * texture coordinates point below the font's last row are drawn from it. */
+extern uint32_t totd_accent_font_tcw;
+int totd_accent_count(void);
+void totd_accent_sheet(const uint32_t *font, uint32_t *out);
+/* A letter of the word-box font whose texture coordinates lie below its last row. */
+static int poly_accent(const Poly *p) {
+    return totd_accent_font_tcw && !((p->tcw ^ totd_accent_font_tcw) & 0x1FFFFF) && p->count >= 3 &&
+           fminf(g_vtx[p->first].v, fminf(g_vtx[p->first + 1].v, g_vtx[p->first + 2].v)) < -1.06f;
+}
+static GLuint accent_texture(uint32_t tsp, uint32_t tcw) {
+    static GLuint tex; static unsigned made_frame; static int made_count = -1; static uint32_t *buf;
+    if (tex && made_count == totd_accent_count() && g_frame - made_frame < 120) return tex;
+    int w, h;
+    decode_texture(tsp, tcw, &w, &h);
+    if (w != 256 || h != 256) return 0;
+    if (!buf) buf = malloc(65536 * 4);
+    if (!buf) return 0;
+    totd_accent_sheet(g_texbuf, buf);
+    if (!tex) glGenTextures(1, &tex);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 256, 256, 0, GL_RGBA, GL_UNSIGNED_BYTE, buf);
+    glGenerateMipmap(GL_TEXTURE_2D);
+    made_frame = g_frame; made_count = totd_accent_count();
+    { static int on = -1;                  /* TOTD_ACCENTDUMP=1: save both sheets to build\\tex */
+      if (on < 0) on = getenv("TOTD_ACCENTDUMP") ? 1 : 0;
+      if (on) { on = 0; plat_mkdir("build"); plat_mkdir("build/tex");
+          for (int k = 0; k < 2; k++) { const uint32_t *src = k ? buf : g_texbuf;
+              FILE *f = fopen(k ? "build/tex/accents.ppm" : "build/tex/font.ppm", "wb");
+              if (f) { fprintf(f, "P6\n256 256\n255\n");
+                  for (int y = 255; y >= 0; y--) for (int x = 0; x < 256; x++) { uint32_t c = src[y * 256 + x]; unsigned al = c >> 24;
+                      uint8_t o[3] = { (uint8_t)((c & 255) * al / 255), (uint8_t)(((c >> 8) & 255) * al / 255), (uint8_t)(((c >> 16) & 255) * al / 255) }; fwrite(o, 1, 3, f); }
+                  fclose(f); } } } }
+    return tex;
+}
+
 /* ------------------------------------------------------------------ */
 /* Renderer                                                            */
 /* ------------------------------------------------------------------ */
@@ -1597,6 +1647,10 @@ static void set_state(const Poly *p, int list) {
 
     if (tex) {
         GLuint t = get_texture(tsp, p->tcw);
+        if (poly_accent(p)) {
+            GLuint at = accent_texture(tsp, p->tcw);
+            if (at) t = at;
+        }
         glBindTexture(GL_TEXTURE_2D, t);
         int clamp_u = (tsp >> 16) & 1, clamp_v = (tsp >> 15) & 1;
         int flip_u = (tsp >> 18) & 1, flip_v = (tsp >> 17) & 1;
@@ -1628,7 +1682,8 @@ static void set_state(const Poly *p, int list) {
 
 static int same_state(const Poly *a, const Poly *b) {
     return a->tsp == b->tsp && a->tcw == b->tcw &&
-           ((a->pcw ^ b->pcw) & 0x0C) == 0 && ((a->isp ^ b->isp) & 0xFC000000u) == 0;
+           ((a->pcw ^ b->pcw) & 0x0C) == 0 && ((a->isp ^ b->isp) & 0xFC000000u) == 0 &&
+           (!totd_accent_font_tcw || poly_accent(a) == poly_accent(b));
 }
 
 static void draw_list(int list) {
@@ -1764,8 +1819,8 @@ void pvr2_render_frame(void) {
 /* Widescreen: the 640-wide frame is stretched across a wider picture. The 3D
  * scene was projected narrower by the game to match (see func_8C05B114), but
  * flat 2D pieces placed in screen coordinates (text, the HUD) would come out
- * fat. Each group of touching flat triangles is narrowed around its own centre,
- * so it keeps its place and its shape. Pictures that span the whole frame (backdrops, fades,
+ * fat. Each group of touching flat triangles (and each line of text) is narrowed
+ * around its own centre, so it keeps its place and its shape. Pictures that span the whole frame (backdrops, fades,
  * letterbox bars) are left stretched so they still cover everything. */
 static void wide_fix_2d(void) {
     if (g_wide < 1.01f && !getenv("TOTD_WIDELOG")) return;
@@ -1780,7 +1835,16 @@ static void wide_fix_2d(void) {
             for (int i = 1; i < 3; i++) { if (v[i].x < x0) x0 = v[i].x; if (v[i].x > x1) x1 = v[i].x; if (v[i].y < y0) y0 = v[i].y; if (v[i].y > y1) y1 = v[i].y; }
             if (x1 - x0 >= 600.0f) flat = 0;
         }
-        if (flat && gs >= 0 && x0 <= gx1 + 12 && x1 >= gx0 - 12 && y0 <= gy1 + 3 && y1 >= gy0 - 3) {
+        /* Letters of one line of text (subtitles) do not touch: the next piece on the same
+         * row and at the same depth, within a letter's height or so, belongs to the group,
+         * so the whole line is narrowed about its middle and not each letter about its own. */
+        float reach = 12.0f;
+        if (flat && gs >= 0 && g_vtx[t].z == g_vtx[gs].z && y0 >= gy0 - 3 && y1 <= gy1 + 3 && (y1 - y0) >= 0.6f * (gy1 - gy0)) {
+            reach = 1.4f * (y1 - y0);
+            if (reach < 12.0f) reach = 12.0f;
+            if (reach > 56.0f) reach = 56.0f;
+        }
+        if (flat && gs >= 0 && x0 <= gx1 + reach && x1 >= gx0 - reach && y0 <= gy1 + 3 && y1 >= gy0 - 3) {
             if (x0 < gx0) gx0 = x0; if (x1 > gx1) gx1 = x1; if (y0 < gy0) gy0 = y0; if (y1 > gy1) gy1 = y1;
             continue;
         }
@@ -1791,8 +1855,11 @@ static void wide_fix_2d(void) {
             /* Pieces the game sizes through its camera (word boxes and their letters, sparks: depth below 1)
              * arrive narrowed already. So do the letterbox bars of cutscenes, which must be widened back to cover. */
             float k = inv;
-            if (g_vtx[gs].z < 0.999f || gx1 - gx0 >= 600.0f) k = 1.0f;
-            else if (fabsf(cx - 320.0f) < 4.0f && (gx1 - gx0) * g_wide >= 620.0f) k = g_wide;
+            if (g_vtx[gs].z < 0.999f) k = 1.0f;
+            else if (gx1 - gx0 >= 600.0f) {                 /* a line of text as wide as the screen (long subtitles scroll): about the middle of the screen */
+                if (t - gs > 12) cx = 320.0f; else k = 1.0f;
+            }
+            else if (t - gs <= 6 && fabsf(cx - 320.0f) < 4.0f && (gx1 - gx0) * g_wide >= 620.0f) k = g_wide;   /* a bar, not a line of text */
             if (k != 1.0f) for (int i = gs; i < t; i++) g_vtx[i].x = cx + (g_vtx[i].x - cx) * k;
             gs = -1;
         }
