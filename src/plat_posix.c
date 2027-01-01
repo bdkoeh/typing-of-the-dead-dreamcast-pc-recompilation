@@ -88,6 +88,17 @@ static void *stack_map(size_t bytes) {
     return p;
 }
 
+/* A context that starts fn on that stack. (In a function of its own: the
+ * compiler treats getcontext like setjmp and frets about the caller's locals.) */
+static int context_make(ucontext_t *uc, void *stack, size_t bytes, void (*fn)(void), ucontext_t *back) {
+    if (getcontext(uc) != 0) return 0;
+    uc->uc_stack.ss_sp = stack;
+    uc->uc_stack.ss_size = bytes;
+    uc->uc_link = back;
+    makecontext(uc, fn, 0);
+    return 1;
+}
+
 /* The recompiled code recurses deeply (the scene graph traversal most of
  * all): Windows links with a 512 MB stack. A process's main stack is 8 MB
  * here and its limit is the user's to set, so the game gets a stack of its
@@ -104,15 +115,11 @@ int plat_run_main(int (*fn)(int, char **), int argc, char **argv) {
     const char *e = getenv("TOTD_STACK_MB");
     if (e && atoi(e) >= 16) mb = (size_t)atoi(e);
     void *stack = stack_map(mb << 20);
-    if (!stack || getcontext(&g_game) != 0) {
+    if (!stack || !context_make(&g_game, stack, mb << 20, game_entry, &g_back)) {
         fprintf(stderr, "[PLAT] cannot make a %zu MB stack, running on the default one\n", mb);
         return fn(argc, argv);
     }
     g_fn = fn; g_argc = argc; g_argv = argv;
-    g_game.uc_stack.ss_sp = stack;
-    g_game.uc_stack.ss_size = mb << 20;
-    g_game.uc_link = &g_back;
-    makecontext(&g_game, game_entry, 0);
     swapcontext(&g_back, &g_game);
     return g_result;
 }
@@ -139,12 +146,8 @@ void *plat_co_create(size_t stack_bytes, void (*fn)(void *), void *arg) {
     Co *c = calloc(1, sizeof *c);
     if (!c) return NULL;
     c->stack = stack_map(bytes);
-    if (!c->stack || getcontext(&c->uc) != 0) { if (c->stack) munmap(c->stack, bytes); free(c); return NULL; }
     c->bytes = bytes; c->fn = fn; c->arg = arg;
-    c->uc.uc_stack.ss_sp = c->stack;
-    c->uc.uc_stack.ss_size = bytes;
-    c->uc.uc_link = NULL;
-    makecontext(&c->uc, co_entry, 0);
+    if (!c->stack || !context_make(&c->uc, c->stack, bytes, co_entry, NULL)) { if (c->stack) munmap(c->stack, bytes); free(c); return NULL; }
     return c;
 }
 void plat_co_switch(void *co) {
