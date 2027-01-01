@@ -222,10 +222,12 @@ static uint64_t now_us(void) {
 
 /* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
 extern volatile LONG totd_audio_volume, totd_audio_paused;   /* audio_win32.c */
-static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100 };
-static bool g_paused, g_auto_paused, g_want_shot;
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed, widescreen; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100, 0 };
+static bool g_paused, g_auto_paused, g_want_shot, g_menu, g_menu_dirty, g_menu_test;
+static float g_wide, g_wide_test;    /* widescreen factor, defined below */
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
 static const char *const SETTINGS_PATH = "save/settings.ini";
+static char g_set_profile[32]; static int g_set_profile_set;   /* profile to write to the file (the menu can change it for the next start) */
 static char g_set_language[64] = "en";   /* read by src/wordpack.c at startup; kept here so saving does not lose it */
 
 /* profile = name in settings.ini gives that player their own memory card and
@@ -266,6 +268,7 @@ static void settings_load(void) {
         else if (!strcmp(key, "typing_log")) g_set.typing_log = v != 0;
         else if (!strcmp(key, "antialiasing")) g_set.antialiasing = v < 1 ? 1 : v > 2 ? 2 : v;
         else if (!strcmp(key, "game_speed")) g_set.game_speed = v < 50 ? 50 : v > 150 ? 150 : v;
+        else if (!strcmp(key, "widescreen")) g_set.widescreen = v != 0;
     }
     fclose(f);
 }
@@ -288,10 +291,33 @@ static void settings_save(void) {
                "typing_log = %d            # 1 = keep save\\typing-log.csv (every word) and save\\typing-sessions.csv (speed and accuracy per session)\n"
                "antialiasing = %d          # 2 = draw at twice the window's size and scale down (smooth edges), 1 = off\n"
                "game_speed = %d          # percent, 50-150: below 100 slows the game down for practice (music keeps its own pace)\n"
+               "widescreen = %d            # experimental. 1 = fill a wide window or screen: the 3D view gets wider, menus and full-screen pictures are stretched\n"
                "profile = %s               # a name here gives that player their own save and typing log (save\\memcard-name.bin)\n",
             g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards, g_set.typing_log,
-            g_set.antialiasing, g_set.game_speed, totd_profile());
+            g_set.antialiasing, g_set.game_speed, g_set.widescreen, g_set_profile_set ? g_set_profile : totd_profile());
     fclose(f);
+}
+
+/* ---- Widescreen (experimental). The game sets its 3D camera through one
+ * routine, 0x8C05B114(angle, aspect); tools/instrument.py renames the recompiled
+ * entry so this wrapper can change the aspect it is given. g_wide is the factor
+ * by which the picture is wider than 4:3 (1 = off). */
+static float g_wide = 1.0f;
+void func_8C05B114_orig(SH4CPU *cpu);
+void func_8C05B114(SH4CPU *cpu) {
+    if (g_wide != 1.0f) cpu->fr[4] *= g_wide;
+    func_8C05B114_orig(cpu);
+}
+static float g_wide_test;               /* TOTD_WIDE=1.3333: fixed factor for hidden test runs */
+/* The picture's size inside a w x h window: 4:3, or with widescreen on the
+ * window's own shape between 4:3 and 21:9. Sets g_wide to match. */
+static void view_size(int w, int h, int *vw, int *vh) {
+    float a = 4.0f / 3.0f;
+    if (g_wide_test > 0) a *= g_wide_test;
+    else if (g_set.widescreen && h > 0) { a = (float)w / (float)h; if (a < 4.0f / 3.0f) a = 4.0f / 3.0f; if (a > 64.0f / 27.0f) a = 64.0f / 27.0f; }
+    g_wide = a * 0.75f;
+    if ((float)w > (float)h * a) { *vh = h; *vw = (int)((float)h * a + 0.5f); }
+    else { *vw = w; *vh = (int)((float)w / a + 0.5f); }
 }
 
 static void apply_volume(void) {
@@ -301,7 +327,7 @@ static void apply_volume(void) {
 static void update_title(void) {
     char t[160];
     if (!g_hwnd) return;
-    snprintf(t, sizeof t, "The Typing of the Dead%s%s", g_paused ? "  -  paused (F9 to resume)" : "",
+    snprintf(t, sizeof t, "The Typing of the Dead%s%s", g_menu ? "  -  settings" : g_paused ? "  -  paused (F9 to resume)" : "",
              g_set.muted ? "  -  muted (F10)" : "");
     if (!g_paused && !g_set.muted && g_set.volume != 100) snprintf(t + strlen(t), sizeof t - strlen(t), "  -  volume %d", g_set.volume);
     SetWindowTextA(g_hwnd, t);
@@ -313,6 +339,135 @@ static void set_paused(bool on, bool automatic) {
     g_auto_paused = on && automatic;
     InterlockedExchange(&totd_audio_paused, on ? 1 : 0);
     update_title();
+}
+
+/* ---- Settings menu (F1). The game is paused while it is open; the panel is
+ * drawn with GDI into a bitmap and copied over the last frame. ---- */
+static void toggle_fullscreen(void);
+static int g_menu_sel;
+enum { MI_LANG, MI_WIDE, MI_AA, MI_SPEED, MI_VOL, MI_MUTE, MI_FULL, MI_FOCUS, MI_TWOKB, MI_LOG, MI_PROFILE, MI_COUNT };
+static const char *const g_menu_name[MI_COUNT] = { "Language of the words *", "Widescreen (experimental)", "Smooth edges (anti-aliasing)", "Game speed",
+    "Volume", "Sound", "Fullscreen", "Pause when another window is in front", "Two keyboards (two players) *", "Typing log *", "Player profile *" };
+/* Names found on disk: word packs in lang\, profiles as save\memcard-NAME.bin. */
+static int menu_names(int what, char out[][32], int max) {
+    int n = 0; WIN32_FIND_DATAA fd;
+    snprintf(out[n++], 32, "%s", what ? "" : "en");
+    HANDLE h = FindFirstFileA(what ? "save\\memcard-*.bin" : "lang\\*", &fd);
+    if (h == INVALID_HANDLE_VALUE) return n;
+    do {
+        char nm[32]; int ok = 1;
+        if (what) { size_t l = strlen(fd.cFileName); if (l < 13 || l - 12 >= sizeof nm) continue; memcpy(nm, fd.cFileName + 8, l - 12); nm[l - 12] = 0; }
+        else { if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || fd.cFileName[0] == '.' || strlen(fd.cFileName) >= sizeof nm) continue; strcpy(nm, fd.cFileName); }
+        for (char *c = nm; *c; c++) if (!isalnum((unsigned char)*c) && *c != '_' && *c != '-') ok = 0;
+        if (ok && n < max) strcpy(out[n++], nm);
+    } while (FindNextFileA(h, &fd));
+    FindClose(h);
+    return n;
+}
+static void menu_cycle(int what, char *cur, size_t cap, int dir) {
+    char names[24][32]; int n = menu_names(what, names, 24), at = -1;
+    for (int i = 0; i < n; i++) if (!strcmp(names[i], cur)) at = i;
+    if (at < 0) { if (n < 24) { strncpy(names[n], cur, 31); names[n][31] = 0; at = n++; } else at = 0; }
+    snprintf(cur, cap, "%s", names[(at + dir + n) % n]);
+}
+static void menu_value(int i, char *o, size_t cap) {
+    switch (i) {
+    case MI_LANG: { static const char *const k[][2] = { { "en", "English (the disc's own)" }, { "fr", "French" }, { "es", "Spanish" }, { "de", "German" },
+                        { "it", "Italian" }, { "pt", "Portuguese" }, { "ja", "Japanese (romaji)" } };
+        snprintf(o, cap, "%s", g_set_language);
+        for (int j = 0; j < 7; j++) if (!strcmp(g_set_language, k[j][0])) snprintf(o, cap, "%s", k[j][1]);
+        break; }
+    case MI_WIDE: snprintf(o, cap, "%s", g_set.widescreen ? "On" : "Off"); break;
+    case MI_AA: snprintf(o, cap, "%s", g_set.antialiasing == 2 ? "On" : "Off"); break;
+    case MI_SPEED: snprintf(o, cap, "%d%%", g_set.game_speed); break;
+    case MI_VOL: snprintf(o, cap, "%d", g_set.volume); break;
+    case MI_MUTE: snprintf(o, cap, "%s", g_set.muted ? "Muted" : "On"); break;
+    case MI_FULL: snprintf(o, cap, "%s", g_fullscreen ? "On" : "Off"); break;
+    case MI_FOCUS: snprintf(o, cap, "%s", g_set.pause_on_focus_loss ? "On" : "Off"); break;
+    case MI_TWOKB: snprintf(o, cap, "%s", g_set.two_keyboards ? "On" : "Off"); break;
+    case MI_LOG: snprintf(o, cap, "%s", g_set.typing_log ? "On" : "Off"); break;
+    case MI_PROFILE: snprintf(o, cap, "%s", *g_set_profile ? g_set_profile : "(none)"); break;
+    default: *o = 0;
+    }
+}
+static void menu_change(int i, int dir) {
+    switch (i) {
+    case MI_LANG: menu_cycle(0, g_set_language, sizeof g_set_language, dir); break;
+    case MI_WIDE: g_set.widescreen = !g_set.widescreen; break;
+    case MI_AA: g_set.antialiasing = g_set.antialiasing == 2 ? 1 : 2; break;
+    case MI_SPEED: g_set.game_speed += dir * 10; if (g_set.game_speed < 50) g_set.game_speed = 50; if (g_set.game_speed > 150) g_set.game_speed = 150;
+        { extern unsigned dcrecomp_vblank_us; dcrecomp_vblank_us = 16000u * 100u / (unsigned)g_set.game_speed; } break;
+    case MI_VOL: g_set.volume += dir * 10; if (g_set.volume < 0) g_set.volume = 0; if (g_set.volume > 100) g_set.volume = 100; g_set.muted = 0; apply_volume(); break;
+    case MI_MUTE: g_set.muted = !g_set.muted; apply_volume(); break;
+    case MI_FULL: toggle_fullscreen(); break;
+    case MI_FOCUS: g_set.pause_on_focus_loss = !g_set.pause_on_focus_loss; break;
+    case MI_TWOKB: g_set.two_keyboards = !g_set.two_keyboards; break;
+    case MI_LOG: g_set.typing_log = !g_set.typing_log; break;
+    case MI_PROFILE: menu_cycle(1, g_set_profile, sizeof g_set_profile, dir); g_set_profile_set = 1; break;
+    }
+}
+static void menu_open(bool on) {
+    if (!g_ui || on == g_menu) return;
+    if (on && !g_set_profile_set) { snprintf(g_set_profile, sizeof g_set_profile, "%s", totd_profile()); g_set_profile_set = 1; }
+    g_menu = on; g_menu_dirty = true;
+    if (on) set_paused(true, false);
+    else { settings_save(); set_paused(false, false); }
+    update_title();
+}
+/* A key while the menu is open. Returns false for keys it does not use. */
+static bool menu_key(WPARAM vk) {
+    if (vk == VK_UP) g_menu_sel = (g_menu_sel + MI_COUNT - 1) % MI_COUNT;
+    else if (vk == VK_DOWN) g_menu_sel = (g_menu_sel + 1) % MI_COUNT;
+    else if (vk == VK_LEFT) menu_change(g_menu_sel, -1);
+    else if (vk == VK_RIGHT || vk == VK_SPACE) menu_change(g_menu_sel, 1);
+    else if (vk == VK_RETURN || vk == VK_ESCAPE || vk == VK_F1) menu_open(false);
+    else return false;
+    g_menu_dirty = true;
+    return true;
+}
+#define MENU_W 760
+#define MENU_H 520
+/* Draw the panel; returns its pixels (BGRA, top row first), valid until the next call. */
+static const uint32_t *menu_paint(void) {
+    static HDC dc; static HBITMAP bmp; static uint32_t *px; static HFONT f_title, f_row, f_small;
+    if (!dc) {
+        BITMAPINFO bi; memset(&bi, 0, sizeof bi);
+        bi.bmiHeader.biSize = sizeof bi.bmiHeader; bi.bmiHeader.biWidth = MENU_W; bi.bmiHeader.biHeight = -MENU_H;
+        bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
+        dc = CreateCompatibleDC(NULL);
+        bmp = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, (void **)&px, NULL, 0);
+        if (!bmp) return NULL;
+        SelectObject(dc, bmp);
+        f_title = CreateFontA(-30, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, "Segoe UI");
+        f_row = CreateFontA(-21, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, "Segoe UI");
+        f_small = CreateFontA(-16, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, "Segoe UI");
+        SetBkMode(dc, TRANSPARENT);
+    }
+    if (!px) return NULL;
+    RECT all = { 0, 0, MENU_W, MENU_H };
+    HBRUSH bg = CreateSolidBrush(RGB(18, 18, 22)), hi = CreateSolidBrush(RGB(120, 24, 24)), edge = CreateSolidBrush(RGB(150, 150, 150));
+    FillRect(dc, &all, bg); FrameRect(dc, &all, edge);
+    SelectObject(dc, f_title); SetTextColor(dc, RGB(235, 235, 235));
+    RECT r = { 28, 14, MENU_W - 28, 60 };
+    DrawTextA(dc, "Settings", -1, &r, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    SelectObject(dc, f_row);
+    for (int i = 0; i < MI_COUNT; i++) {
+        char v[64]; menu_value(i, v, sizeof v);
+        RECT row = { 16, 70 + i * 34, MENU_W - 16, 70 + i * 34 + 32 };
+        if (i == g_menu_sel) FillRect(dc, &row, hi);
+        SetTextColor(dc, i == g_menu_sel ? RGB(255, 255, 255) : RGB(205, 205, 205));
+        RECT a = { 30, row.top, 470, row.bottom }, b = { 470, row.top, MENU_W - 30, row.bottom };
+        DrawTextA(dc, g_menu_name[i], -1, &a, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+        if (i == g_menu_sel) { char t[80]; snprintf(t, sizeof t, "<  %s  >", v); DrawTextA(dc, t, -1, &b, DT_RIGHT | DT_SINGLELINE | DT_VCENTER); }
+        else DrawTextA(dc, v, -1, &b, DT_RIGHT | DT_SINGLELINE | DT_VCENTER);
+    }
+    SelectObject(dc, f_small); SetTextColor(dc, RGB(160, 160, 160));
+    RECT f1 = { 30, MENU_H - 62, MENU_W - 30, MENU_H - 38 }, f2 = { 30, MENU_H - 36, MENU_W - 30, MENU_H - 12 };
+    DrawTextA(dc, "* takes effect the next time the game starts", -1, &f1, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    DrawTextA(dc, "Up / Down: choose     Left / Right: change     Enter or F1: back to the game", -1, &f2, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    DeleteObject(bg); DeleteObject(hi); DeleteObject(edge);
+    GdiFlush();
+    return px;
 }
 
 /* Virtual key (plus the extended-key flag) to USB HID usage code, which is
@@ -418,7 +573,7 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         if (g_set.pause_on_focus_loss) set_paused(true, true);
         return 0;
     case WM_SETFOCUS:
-        if (g_auto_paused) set_paused(false, false);
+        if (g_auto_paused && !g_menu) set_paused(false, false);
         return 0;
     case WM_SYSKEYDOWN:
         if (wp == VK_RETURN && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
@@ -427,6 +582,8 @@ static LRESULT CALLBACK wndproc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_KEYDOWN: {
         if (wp == VK_F11 && !(lp & (1 << 30))) { toggle_fullscreen(); return 0; }
         /* Keys the player's side keeps for itself; the game never sees them. */
+        if (wp == VK_F1 && !g_menu) { if (!(lp & (1 << 30))) menu_open(true); return 0; }
+        if (g_menu) { menu_key(wp); return 0; }
         if (wp == VK_F9) { if (!(lp & (1 << 30))) set_paused(!g_paused, false); return 0; }
         if (wp == VK_F10) { if (!(lp & (1 << 30))) { g_set.muted = !g_set.muted; apply_volume(); update_title(); settings_save(); } return 0; }
         if (wp == VK_F12) { if (!(lp & (1 << 30))) g_want_shot = true; return 0; }
@@ -487,6 +644,20 @@ int platform_init(int width, int height, const char *title) {
     g_hidden = getenv("TOTD_HIDDEN") != NULL;
     g_ui = !g_hidden || getenv("TOTD_TEST_UI") != NULL;
     if (g_ui) settings_load();
+    if (getenv("TOTD_WIDE")) g_wide_test = (float)atof(getenv("TOTD_WIDE"));
+    if (getenv("TOTD_MENU_TEST")) {         /* "40,40,39": press those virtual keys in the menu, save build\\menu.bmp, quit */
+        bool ui = g_ui; g_ui = false; g_menu = true;
+        snprintf(g_set_profile, sizeof g_set_profile, "%s", totd_profile()); g_set_profile_set = 1;
+        for (const char *e = getenv("TOTD_MENU_TEST"); *e; ) { char *end; long v = strtol(e, &end, 10); if (end == e) break; if (g_menu) menu_key((WPARAM)v); e = *end ? end + 1 : end; }
+        g_menu = true;
+        const uint32_t *px = menu_paint(); FILE *f = px ? fopen("build/menu.bmp", "wb") : NULL;
+        if (f) { uint8_t hd[54] = { 'B', 'M' }; uint32_t sz = MENU_W * MENU_H * 4, v;
+            v = 54 + sz; memcpy(hd + 2, &v, 4); v = 54; memcpy(hd + 10, &v, 4); v = 40; memcpy(hd + 14, &v, 4);
+            v = MENU_W; memcpy(hd + 18, &v, 4); v = (uint32_t)-MENU_H; memcpy(hd + 22, &v, 4); hd[26] = 1; hd[28] = 32; memcpy(hd + 34, &sz, 4);
+            fwrite(hd, 1, 54, f); fwrite(px, 4, MENU_W * MENU_H, f); fclose(f); }
+        printf("[MENU] test: lang=%s wide=%d aa=%d speed=%d vol=%d profile=%s\n", g_set_language, g_set.widescreen, g_set.antialiasing, g_set.game_speed, g_set.volume, g_set_profile);
+        fflush(stdout); g_menu = false; g_ui = ui; ExitProcess(0);
+    }
     if (getenv("TOTD_SPEED")) g_set.game_speed = atoi(getenv("TOTD_SPEED"));
     if (g_set.game_speed < 25 || g_set.game_speed > 400) g_set.game_speed = 100;
     { extern unsigned dcrecomp_vblank_us; dcrecomp_vblank_us = 16000u * 100u / (unsigned)g_set.game_speed; }
@@ -933,12 +1104,16 @@ bool platform_poll_events(DCHardware *hw) {
         TranslateMessage(&msg);
         DispatchMessage(&msg);
     }
+    { static long at = -1;                  /* TOTD_MENU_AT=ms (testing): open the menu then, save the window to build\menu_window.ppm, close it */
+      if (at == -1) at = getenv("TOTD_MENU_AT") ? atol(getenv("TOTD_MENU_AT")) : 0;
+      if (at > 0 && now_us() / 1000 >= (uint64_t)at) { at = 0; g_menu_sel = 3; menu_open(true); g_menu_test = true; } }
     if (g_paused && !g_quit) {
         /* Hold the whole machine here: no game code runs, and the time spent is
          * taken out of the clock everything else is paced by. */
         LARGE_INTEGER p0, p1;
         QueryPerformanceCounter(&p0);
         while (g_paused && !g_quit) {
+            if (g_menu_dirty) { g_menu_dirty = false; platform_swap_buffers(); }
             MsgWaitForMultipleObjects(0, NULL, FALSE, 100, QS_ALLINPUT);
             while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
                 if (msg.message == WM_QUIT) g_quit = true;
@@ -1430,6 +1605,16 @@ static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
         if (c->key == key) { e = c; break; }
     }
     if (!e) return 0;
+    { static int on = -1;                  /* TOTD_FONTLOG=1: every letter texture drawn, in drawing order, the first 2 frames it is seen */
+      if (on < 0) on = getenv("TOTD_FONTLOG") ? 1 : 0;
+      if (on && fmt == 5 && (tsp & 0x3F) == ((1 << 3) | 2)) {
+          static uint64_t seen[4096]; static uint8_t cnt[4096]; static int ns; static int lastf[4096];
+          uint32_t fa = ((tcw & 0x1FFFFF) << 3) & VRAM_MASK; uint64_t fh = hash_bytes(vram + fa, 256, 0xCBF29CE484222325ull);
+          int i; for (i = 0; i < ns; i++) if (seen[i] == fh) break;
+          if (i == ns && ns < 4096) { seen[ns] = fh; cnt[ns] = 0; lastf[ns] = -1; ns++; }
+          if (i < 4096 && cnt[i] < 2 && lastf[i] != (int)g_frame) { cnt[i]++; lastf[i] = (int)g_frame;
+              printf("[FONT] %u ms frame %d addr %06X hash %016llX\n", (unsigned)(now_us() / 1000), (int)g_frame, fa, (unsigned long long)fh); }
+      } }
     if (e->used && e->checked_frame == g_frame) return e->tex;
 
     uint32_t addr, bytes; int w, h;
@@ -1448,6 +1633,13 @@ static GLuint get_texture(uint32_t tsp, uint32_t tcw) {
     if (!e->used) { glGenTextures(1, &e->tex); e->used = 1; e->key = key; g_tex_count++; }
     e->hash = hsh;
     decode_texture(tsp, tcw, &e->w, &e->h);
+    { static int on = -1, n;               /* TOTD_TEXDUMP=1: save every decoded texture to build\tex (colour times alpha) */
+      if (on < 0) { on = getenv("TOTD_TEXDUMP") ? 1 : 0; if (on) { CreateDirectoryA("build", NULL); CreateDirectoryA("build\\tex", NULL); } }
+      if (on && n < 4000) { char path[96]; snprintf(path, sizeof path, "build/tex/%06X_%dx%d_f%d_%08X.ppm", (unsigned)((tcw & 0x1FFFFF) << 3), e->w, e->h, (int)((tcw >> 27) & 7), (unsigned)hsh);
+          FILE *f = fopen(path, "wb");
+          if (f) { n++; fprintf(f, "P6\n%d %d\n255\n", e->w, e->h);
+              for (int i = 0; i < e->w * e->h; i++) { uint32_t c = g_texbuf[i]; unsigned al = c >> 24; uint8_t o[3] = { (uint8_t)((c & 255) * al / 255), (uint8_t)(((c >> 8) & 255) * al / 255), (uint8_t)(((c >> 16) & 255) * al / 255) }; fwrite(o, 1, 3, f); }
+              fclose(f); } } }
     glBindTexture(GL_TEXTURE_2D, e->tex);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, e->w, e->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, g_texbuf);
     glGenerateMipmap(GL_TEXTURE_2D);
@@ -1521,18 +1713,17 @@ static GLuint compile(GLenum type, const char *src) {
 }
 
 static void fbo_ensure(void) {
-    /* Largest 4:3 area inside the window. */
-    int w = g_win_w, h = g_win_h;
-    if (w * 3 > h * 4) w = h * 4 / 3; else h = w * 3 / 4;
+    /* Largest 4:3 area inside the window (or the window's shape: view_size). */
+    int w, h;
+    if (g_hidden) view_size(100000, 960, &w, &h);
+    else view_size(g_win_w, g_win_h, &w, &h);
     if (w < 320) { w = 320; h = 240; }
-    if (g_hidden) { w = 1280; h = 960; }
     /* Anti-aliasing by drawing larger: at twice the size, the scale-down to the
      * window averages four samples a pixel, which smooths polygon edges and
      * the edges inside cut-out textures alike. */
-    { static int ss = 0, maxsz;
-      if (!ss) { ss = g_hidden ? (getenv("TOTD_AA") ? atoi(getenv("TOTD_AA")) : 1) : g_set.antialiasing;
-                 if (ss < 1) ss = 1; if (ss > 2) ss = 2;
-                 glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxsz); }
+    { static int maxsz; int ss = g_hidden ? (getenv("TOTD_AA") ? atoi(getenv("TOTD_AA")) : 1) : g_set.antialiasing;
+      if (ss < 1) ss = 1; if (ss > 2) ss = 2;
+      if (!maxsz) glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxsz);
       if (ss == 2 && w * 2 <= maxsz && h * 2 <= maxsz) { w *= 2; h *= 2; } }
     if (w == g_fbo_w && h == g_fbo_h) return;
     if (!g_fbo) { glGenFramebuffers(1, &g_fbo); glGenTextures(1, &g_fbo_tex); glGenRenderbuffers(1, &g_fbo_depth); }
@@ -1790,9 +1981,49 @@ void pvr2_render_frame(void) {
         }
     }
 }
+/* Widescreen: the 640-wide frame is stretched across a wider picture. The 3D
+ * scene was projected narrower by the game to match (see func_8C05B114), but
+ * flat 2D pieces placed in screen coordinates (text, the HUD) would come out
+ * fat. Each group of touching flat triangles is narrowed around its own centre,
+ * so it keeps its place and its shape. Pictures that span the whole frame (backdrops, fades,
+ * letterbox bars) are left stretched so they still cover everything. */
+static void wide_fix_2d(void) {
+    if (g_wide < 1.01f && !getenv("TOTD_WIDELOG")) return;
+    float inv = 1.0f / g_wide;
+    int gs = -1; float gx0 = 0, gx1 = 0, gy0 = 0, gy1 = 0;
+    for (int t = 0; t <= g_nvtx; t += 3) {
+        int flat = 0; float x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+        if (t < g_nvtx) {
+            Vtx *v = &g_vtx[t];
+            flat = v[0].z == v[1].z && v[1].z == v[2].z;
+            x0 = x1 = v[0].x; y0 = y1 = v[0].y;
+            for (int i = 1; i < 3; i++) { if (v[i].x < x0) x0 = v[i].x; if (v[i].x > x1) x1 = v[i].x; if (v[i].y < y0) y0 = v[i].y; if (v[i].y > y1) y1 = v[i].y; }
+            if (x1 - x0 >= 600.0f) flat = 0;
+        }
+        if (flat && gs >= 0 && x0 <= gx1 + 12 && x1 >= gx0 - 12 && y0 <= gy1 + 3 && y1 >= gy0 - 3) {
+            if (x0 < gx0) gx0 = x0; if (x1 > gx1) gx1 = x1; if (y0 < gy0) gy0 = y0; if (y1 > gy1) gy1 = y1;
+            continue;
+        }
+        if (gs >= 0) {
+            float cx = (gx0 + gx1) * 0.5f;
+            { static int lf = -1; if (lf < 0) lf = getenv("TOTD_WIDELOG") ? atoi(getenv("TOTD_WIDELOG")) : 0;
+              if (lf && (int)g_frame % lf == 0) printf("[WIDE] tris %d z=%g x %.1f..%.1f y %.1f..%.1f\n", (t - gs) / 3, g_vtx[gs].z, gx0, gx1, gy0, gy1); }
+            /* Pieces the game sizes through its camera (word boxes and their letters, sparks: depth below 1)
+             * arrive narrowed already. So do the letterbox bars of cutscenes, which must be widened back to cover. */
+            float k = inv;
+            if (g_vtx[gs].z < 0.999f || gx1 - gx0 >= 600.0f) k = 1.0f;
+            else if (fabsf(cx - 320.0f) < 4.0f && (gx1 - gx0) * g_wide >= 620.0f) k = g_wide;
+            if (k != 1.0f) for (int i = gs; i < t; i++) g_vtx[i].x = cx + (g_vtx[i].x - cx) * k;
+            gs = -1;
+        }
+        if (flat) { gs = t; gx0 = x0; gx1 = x1; gy0 = y0; gy1 = y1; }
+    }
+}
+
 static void pvr2_render_frame_(void) {
     g_frame++; g_frame_no = g_frame;
     fbo_ensure();
+    wide_fix_2d();
     glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
     glViewport(0, 0, g_fbo_w, g_fbo_h);
     float bg[3] = { 0, 0, 0 };
@@ -1945,8 +2176,8 @@ static void save_screenshot_bmp(void) {
 void platform_swap_buffers(void) {
     if (!g_hdc) return;
     if (g_have_frame && g_fbo) {
-        int w = g_win_w, h = g_win_h, vw = w, vh = h;
-        if (vw * 3 > vh * 4) vw = vh * 4 / 3; else vh = vw * 3 / 4;
+        int w = g_win_w, h = g_win_h, vw, vh;
+        view_size(w, h, &vw, &vh);
         int x0 = (w - vw) / 2, y0 = (h - vh) / 2;
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
         glViewport(0, 0, w, h);
@@ -1957,6 +2188,32 @@ void platform_swap_buffers(void) {
         glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
     }
     if (g_want_shot) { g_want_shot = false; save_screenshot_bmp(); }
+    if (g_menu) {
+        static GLuint tex, fbo;
+        const uint32_t *px = menu_paint();
+        if (px) {
+            if (!tex) { glGenTextures(1, &tex); glGenFramebuffers(1, &fbo); }
+            glBindTexture(GL_TEXTURE_2D, tex);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, MENU_W, MENU_H, 0, 0x80E1 /* GL_BGRA */, GL_UNSIGNED_BYTE, px);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo);
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            int w = g_win_w, h = g_win_h, ph = h * 3 / 4, pw = ph * MENU_W / MENU_H;
+            if (pw > w * 9 / 10) { pw = w * 9 / 10; ph = pw * MENU_H / MENU_W; }
+            int x0 = (w - pw) / 2, y0 = (h - ph) / 2;
+            glBlitFramebuffer(0, MENU_H, MENU_W, 0, x0, y0, x0 + pw, y0 + ph, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+        }
+        if (g_menu_test) {
+            int w = g_win_w, h = g_win_h; uint8_t *b = malloc((size_t)w * h * 3); FILE *f = fopen("build/menu_window.ppm", "wb");
+            glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, w, h, GL_RGB, GL_UNSIGNED_BYTE, b);
+            if (f && b) { fprintf(f, "P6\n%d %d\n255\n", w, h); for (int y = h - 1; y >= 0; y--) fwrite(b + (size_t)y * w * 3, 1, (size_t)w * 3, f); }
+            if (f) fclose(f);
+            free(b); g_menu_test = false; menu_open(false);
+        }
+    }
     SwapBuffers(g_hdc);
     if (g_lat_state == 2) {
         glFinish();

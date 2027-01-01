@@ -20,6 +20,8 @@ if not exist src\game\dispatch_table.c (
   echo The recompiled game code is missing. Run: python tools\setup.py ^<folder with your .gdi^>
   exit /b 1
 )
+rem Game code recompiled by an older version of this port: apply the newer patches (safe to repeat).
+findstr /c:"func_8C05B114_orig" include\game\game_functions.h >nul 2>nul || (python tools\instrument.py || exit /b 1)
 if "%ABI_CHECK%"=="" set ABI_CHECK=OFF
 cmake -S . -B build\cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DABI_CHECK=%ABI_CHECK% %* || exit /b 1
 cmake --build build\cmake || exit /b 1

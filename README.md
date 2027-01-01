@@ -66,6 +66,7 @@ Double-click `play.cmd`. A log is written to `build\play.log`.
 | Enter | Start, confirm, skip cutscene |
 | Letters, digits, punctuation | Type |
 | Arrow keys | Menus |
+| F1 | Settings menu (pauses the game) |
 | F11 or Alt+Enter | Fullscreen |
 | F9 | Pause / resume (the game also pauses by itself when another window is in front) |
 | F10 | Mute |
@@ -84,6 +85,31 @@ uses another file and `TOTD_MEMCARD=none` plays without a card.
 `save\settings.ini` keeps fullscreen, volume, mute, window size and whether to
 pause when the window loses focus. The game writes it; edit it while the game is
 closed.
+
+## Settings menu
+
+Press F1 in the game. The game pauses and a panel lists every setting: the
+language of the words, widescreen, anti-aliasing, game speed, volume,
+fullscreen, pausing when another window is in front, two keyboards, the typing
+log and the player profile. Up and Down choose a line, Left and Right change
+it, Enter or F1 goes back to the game. Picture, speed and sound changes apply
+at once; the ones marked with a star apply the next time the game starts.
+Everything in the menu is also a line in `save\settings.ini`.
+
+## Widescreen (experimental)
+
+`widescreen = 1` (or the line in the F1 menu) fills a wide window or screen
+instead of leaving black bars at the sides. Off by default.
+
+The game's own camera is told the picture is wider, so you see more of the
+scene to the left and right, at the right proportions: nothing is stretched or
+cropped in 3D. Word boxes, the HUD and subtitles keep their shape. Full-screen
+pictures (menu backdrops, the title, fades) are stretched to cover the wider
+picture. Any shape from 4:3 to 21:9 works; it follows the window.
+
+Known rough edges: some 2D pieces may sit a little off where the game meant
+them, and scenes were built for 4:3, so now and then something pops in at the
+sides. Tested unattended through chapter 1 only.
 
 ## Picture, speed and profiles
 
@@ -213,6 +239,23 @@ Set as environment variables before starting `bin\totd.exe disc`:
 | `TOTD_SPEED_AFTER=40000:50` | Change the game speed (percent) at this time in ms |
 | `TOTD_POKE=5000:8C2C08E0:5:4:40000` | Write a value into game memory every frame: `from_ms:address:value[:bytes[:until_ms]]`, hex |
 | `TOTD_RAMDUMP=1` | Save the 16 MB of game memory with every screenshot |
+| `TOTD_WIDE=1.3333` | Widescreen in a hidden test run: how much wider than 4:3 the picture is |
+| `TOTD_TEXDUMP=1` | Save every texture the game uses to `build\tex` |
+| `TOTD_FONTLOG=1`, `TOTD_WIDELOG=40` | Log every 16x32 letter texture the first two frames it is drawn; log the flat 2D groups of every 40th frame (widescreen work) |
+| `TOTD_MENU_TEST=40,39`, `TOTD_MENU_AT=60000` | Settings menu tests: press these keys and save `build\menu.bmp`; open the menu at this time and save the window to `build\menu_window.ppm` |
+
+## Regression runs
+
+`tools\regress.py` plays the game unattended (hidden, muted, auto-typist) and tells you whether a new build still behaves like one you trust.
+It needs only Python; everything it writes goes to `build\regress`, which git ignores.
+
+- `python tools\regress.py record --card finished.bin` plays every scenario twice with the current `bin\totd.exe` and stores a baseline: small grey thumbnails of the screenshots plus counts (about 11 minutes).
+- `python tools\regress.py check --card finished.bin` plays them once more, prints a table and exits with 0 (pass) or 1 (fail); on a failure it writes `differences.png`, baseline left and this run right (about 6 minutes).
+- Scenarios: `boot` (fresh memory card, the first 60 seconds: notices, logos, title, start of chapter 1) and five minutes each of chapters 1, 3 and 5 picked in Original mode (`--chapters`, `--minutes`).
+- Chapters above 1 need a memory card image on which they are unlocked. Bring your own finished save (`--card`; the tool only ever uses a copy); without one those chapters are skipped with a message.
+- Pictures are compared only up to the first word of a scenario, and only where the two recordings agreed. Play itself differs from run to run, so it is judged by words typed, frame rate (at least 55), blank frames, new error lines in the log and the time of the first word; its pictures only get a similarity figure.
+- Scripted keys go by the clock, so a busy PC (a build, other games) can make a run miss a menu. A failed scenario is played a second time before it counts (`pass*` in the table); use a quiet machine for `record`.
+- `--env NAME=VALUE` passes a debugging switch to the game, `--exe` tests another build, `--verbose` lists every screenshot.
 
 ## Legal
 
