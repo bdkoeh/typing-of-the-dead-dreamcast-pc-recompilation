@@ -220,6 +220,54 @@ from either keyboard. Leave the setting at 0 with one keyboard: some keyboards
 show up to Windows as more than one device, and would split themselves between
 the two players.
 
+## Linux (experimental)
+
+The port started on Windows and that is the only system it has been played
+on. The code is now split so that everything outside one platform file is
+the same everywhere, and there are two Linux builds. What is known today:
+
+| | |
+| --- | --- |
+| Game code on Linux (64-bit x86) | **Works, headless.** Built with gcc 13 on Ubuntu 24.04 (under WSL). The unattended run boots, reaches chapter 1, and the automatic typist plays it at 60 frames a second; the game creates its save on the memory card and the typing log is written |
+| Window, picture, keyboard, sound (SDL2) | **Written, never compiled or run.** `src/plat_sdl2.c` was written without SDL2 installed. Expect it to need fixes |
+| Steam Deck | Not tried. It needs the SDL2 build, and a keyboard |
+| Two keyboards | Not on Linux yet |
+| ARM and other processors | Not tried |
+| `tools/setup.py` on Linux | The disc and recompile steps are plain Python and should work, but have not been run on Linux; the check above used game code generated on Windows |
+
+To build, install a compiler, CMake and (for a window and sound) SDL2:
+
+```
+sudo apt install build-essential cmake ninja-build libsdl2-dev libgl1 python3
+```
+
+then, with your dump set up as in [Build](#build) (`python3 tools/setup.py "/path/to/folder with the .gdi"`
+does all three steps, or copy `disc/`, `src/game/` and `include/game/` from a
+Windows setup of the same version of this port):
+
+```
+./build.sh
+bin/totd disc
+```
+
+`build.sh` uses SDL2 if CMake finds it and says which it picked
+(`Platform layer: SDL2` or `headless`). `./build.sh -DTOTD_HEADLESS=ON` forces
+the headless build, which has no window, draws nothing and opens no sound
+device: it is for checking the game's code, with the test switches below, for
+example
+
+```
+TOTD_MUTE=1 TOTD_AUTOPLAY=1 TOTD_QUIT_MS=120000 bin/totd disc
+```
+
+Run the game from the repository's folder: `save/`, `lang/` and `screenshots/`
+are looked up there. The keys, the F1 menu, `save/settings.ini` and the
+memory card file are the same as on Windows.
+The F1 menu is drawn with a small built-in font.
+The game needs a large stack and makes its own (512 MB of address space, of
+which little is used; `TOTD_STACK_MB=256` changes it), so `ulimit -s` does not
+matter.
+
 ## How it works
 
 - **[dcrecomp](https://github.com/sp00nznet/dcrecomp)** (in `dcrecomp/`, patched —
@@ -230,13 +278,18 @@ the two players.
   (`PRG.AFS`: the game proper and a test menu) and six per-chapter boss programs
   (`BOSS.AFS`). Each is recompiled separately (`tools/build_overlay.py`) and the
   right set is switched in when the game loads it from disc.
-- `src/gfx_win32.c` — window, keyboard, and an OpenGL renderer for the PowerVR2
-  display lists (no SDL or other libraries: Win32, WGL and winmm only).
+- `src/gfx.c` — keyboard queue, settings, and an OpenGL renderer for the PowerVR2
+  display lists.
+- `src/plat.h` — what the port asks of the operating system: a window with an
+  OpenGL context, key events, a clock, threads, an audio device. On Windows that
+  is `src/plat_win32.c` and `src/audio_win32.c` (no SDL or other libraries:
+  Win32, WGL and winmm only); on Linux `src/plat_posix.c` with `src/plat_sdl2.c`
+  or `src/plat_headless.c`.
 - `src/main.c` — boot, the game's two interrupt dispatchers, and host-side
   support for the game's `setjmp`/`longjmp` use: its task scheduler unwinds with
   them, and its memory card library switches between cooperative threads with
-  them, which get a Windows fiber each.
-- `src/audio_win32.c` — 64-channel AICA mixer (PCM, ADPCM, looping, envelopes).
+  them, which get a Windows fiber each (a `ucontext` on Linux).
+- `src/audio.c` — 64-channel AICA mixer (PCM, ADPCM, looping, envelopes).
 - `src/sh4_verify.c` — a differential checker that runs recompiled functions
   against a reference interpreter, used to find recompiler bugs.
 - `entries.txt` — addresses of functions that are only reached through pointers,

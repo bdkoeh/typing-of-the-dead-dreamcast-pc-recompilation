@@ -7,7 +7,8 @@ Steps (each can be re-run on its own with --only):
   disc       copy the dump's .gdi and data tracks to disc/gdi and extract the
              program files the recompiler needs (1ST_READ.BIN, PRG.AFS, BOSS.AFS)
   recompile  translate the game's SH-4 code to C (src/game, include/game)
-  build      compile everything with MSVC into bin/totd.exe
+  build      compile everything with MSVC into bin/totd.exe (on Linux, with
+             build.sh into bin/totd)
 
 Nothing from the disc is part of this repository; all of it is produced here,
 on your machine, from your copy.
@@ -166,7 +167,10 @@ def step_recompile():
 
 
 def step_build():
-    run(['cmd', '/c', os.path.join(ROOT, 'build.cmd')])
+    if os.name == 'nt':
+        run(['cmd', '/c', os.path.join(ROOT, 'build.cmd')])
+    else:
+        run(['sh', os.path.join(ROOT, 'build.sh')])     # Linux (experimental): bin/totd
 
 
 if __name__ == '__main__':
@@ -183,4 +187,4 @@ if __name__ == '__main__':
         step_recompile()
     if a.only in (None, 'build'):
         step_build()
-        print('\nDone. Start the game with play.cmd')
+        print('\nDone. Start the game with play.cmd' if os.name == 'nt' else '\nDone. Start the game with: bin/totd disc')
