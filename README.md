@@ -15,7 +15,7 @@ your machine.
 
 ## Status
 
-Version 1.0. The whole game plays, from the title screen to the staff credits.
+Version 1.1. The whole game plays, from the title screen to the staff credits.
 
 | | |
 | --- | --- |
@@ -109,7 +109,9 @@ picture. Any shape from 4:3 to 21:9 works; it follows the window.
 
 Known rough edges: some 2D pieces may sit a little off where the game meant
 them, and scenes were built for 4:3, so now and then something pops in at the
-sides. Tested unattended through chapter 1 only.
+sides. Subtitles are spaced out more than they should be, and a very long
+line can run off both edges. Tested unattended through the first five minutes
+of chapters 1 to 5 at 16:9.
 
 ## Picture, speed and profiles
 
