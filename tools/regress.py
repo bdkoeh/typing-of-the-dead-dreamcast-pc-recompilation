@@ -54,6 +54,9 @@ ENTER, DOWN, RIGHT = '28', '51', '4F'
 # ---------------------------------------------------------------------------------------------
 # Pictures
 # ---------------------------------------------------------------------------------------------
+CUT_MIN_MS, CUT_MAX_MS, CUT_ALLOWED = 1000, 5000, 1
+
+
 def read_ppm(path):
     d = open(path, 'rb').read()
     p = d.split(b'\n', 3)
@@ -283,14 +286,22 @@ def run_scenario(sc, folder, run_root, exe, disc, extra_env):
          'shot_ms': sc['shots'], 'exit_code': code, 'timed_out': timed_out, 'wall_s': round(wall, 1),
          'extra_env': extra_env}
     words, first, fps, frames, kinds, vmu, ftimes = 0, None, None, 0, {}, [], []
+    cut, last = 0, None              # boss sentences taken away before they could be typed
     with open(log_path, 'r', encoding='latin-1') as f:
         for line in f:
             if line.startswith('[AUTO]'):
-                mm = re.match(r'\[AUTO\] (\d+) ms: word ', line)
+                mm = re.match(r'\[AUTO\] (\d+) ms: word "(.*)" \(task (\w+)\)', line)
                 if mm:
                     words += 1
                     if first is None:
                         first = int(mm.group(1))
+                    now = (int(mm.group(1)), mm.group(2), mm.group(3))
+                    # A boss keeps one task and shows a sentence at a time. A different
+                    # sentence on it a moment later means the first was taken away.
+                    if (last and ' ' in now[1] and ' ' in last[1] and now[2] == last[2] and now[1] != last[1]
+                            and CUT_MIN_MS < now[0] - last[0] < CUT_MAX_MS):
+                        cut += 1
+                    last = now
                 continue
             if line.startswith('[FRAME]'):
                 mm = re.match(r'\[FRAME\] (\d+) rendered, ([\d.]+) fps', line)
@@ -309,7 +320,7 @@ def run_scenario(sc, folder, run_root, exe, disc, extra_env):
         (f0, s0), (f1, s1) = ftimes[i], ftimes[i + SLOW_WINDOW]
         if s1 > s0 and s0 >= 5 and (slow is None or (f1 - f0) / (s1 - s0) < slow):
             slow, slow_at = (f1 - f0) / (s1 - s0), s0
-    m.update({'words': words, 'first_word_ms': first, 'fps': fps, 'frames': frames, 'error_kinds': kinds,
+    m.update({'cut_short': cut, 'words': words, 'first_word_ms': first, 'fps': fps, 'frames': frames, 'error_kinds': kinds,
               'vmu': vmu[:20], 'slowest_fps': round(slow, 1) if slow else None,
               'slowest_at_s': round(slow_at) if slow else None})
 
@@ -478,6 +489,9 @@ def compare(base, run, base_dir, run_dir, verbose=False):
     if run['words'] < need:
         fails.append('%d words typed, baseline %s (needs %d)' %
                      (run['words'], ' and '.join(map(str, pair['words'])), max(0, int(need + 0.999))))
+    if base.get('cut_short') is not None and run['cut_short'] > base['cut_short'] + CUT_ALLOWED:
+        fails.append('%d boss sentences were taken away within %d s of appearing, baseline %d (a boss that hits although the sentence was typed?)' %
+                     (run['cut_short'], CUT_MAX_MS // 1000, base['cut_short']))
     bf, rf = base['first_word_ms'], run['first_word_ms']
     if bf is not None and rf is None:
         fails.append('no word ever appeared (baseline: first word at %d ms)' % bf)

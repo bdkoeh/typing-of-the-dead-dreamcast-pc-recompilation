@@ -281,7 +281,7 @@ It needs only Python; everything it writes goes to `build\regress`, which git ig
 - Chapters above 1 need a memory card image on which they are unlocked. Bring your own finished save (`--card`; the tool only ever uses a copy); without one those chapters are skipped with a message.
 - Pictures are compared only up to the first word of a scenario, and only where the two recordings agreed. Play itself differs from run to run, so it is judged by words typed, frame rate (at least 55), blank frames, new error lines in the log and the time of the first word; its pictures only get a similarity figure.
 - Scripted keys go by the clock, so a busy PC (a build, other games) can make a run miss a menu. A failed scenario is played a second time before it counts (`pass*` in the table); use a quiet machine for `record`.
-- What it catches: hangs, crashes, slowdowns, a broken menu or start-up flow, words no longer appearing. What it does not: subtle changes to the 3D picture during play (turning fog, culling or sorting off all still pass).
+- What it catches: hangs, crashes, slowdowns, a broken menu or start-up flow, words no longer appearing, and a boss taking sentences away before they can be typed (the chapter 1 run reaches the knight). What it does not: subtle changes to the 3D picture during play (turning fog, culling or sorting off all still pass).
 - `--env NAME=VALUE` passes a debugging switch to the game, `--exe` tests another build, `--verbose` lists every screenshot.
 
 ## Legal
