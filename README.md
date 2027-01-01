@@ -178,6 +178,32 @@ and the very first few two-letter warm-up words stay in English. The format,
 including how to replace the quiz and boss lines (`@number` sections, optional
 `script.txt`), is described at the top of `src/wordpack.c`.
 
+### Monkeytype lists and lists of your own
+
+`tools\monkeytype_pack.py` makes a pack from any [Monkeytype](https://github.com/monkeytypegame/monkeytype)
+word list, or from a text file of your own with one word on each line:
+
+    python tools\monkeytype_pack.py --list english
+    python tools\monkeytype_pack.py english_1k
+    python tools\monkeytype_pack.py my_words.txt
+
+The first shows the list names that contain "english", the others write
+`lang\mt_english_1k\` and `lang\mt_my_words\`. Pick the pack with F1 in the game
+or with `language = mt_english_1k`; it loads the next time the game starts.
+
+A word list only reaches the game's easier dictionaries, so the harder ones are
+filled the way a Monkeytype test is, with runs of words from the list
+(`point school move general`). `--seed 2` gives different runs, `--capital`
+starts each entry with a capital letter, `--per-band 300` makes a bigger pack.
+Lists in other alphabets cannot be used: the game's font has Latin letters,
+digits and a little punctuation, and entries with anything else (the `_` and
+brackets of the code lists, for example) are left out. The quiz and boss lines,
+and the game's themed word sets, stay in English.
+
+Monkeytype's lists are downloaded to your machine when you run the tool. They
+belong to Monkeytype (GPL-3.0) and are not part of this repository; `lang\mt_*`
+is ignored by git.
+
 ## Two players
 
 Plug in a second keyboard and set this in `save\settings.ini`:

@@ -45,3 +45,6 @@ __pycache__/
 # Memory card, settings, screenshots
 save/
 screenshots/
+
+# Packs made by tools/monkeytype_pack.py (other people's word lists)
+lang/mt_*/
