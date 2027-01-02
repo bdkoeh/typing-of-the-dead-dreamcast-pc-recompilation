@@ -120,9 +120,12 @@ def emit_module(name, pre, addr):
     text = NAME.sub(ren, text)
     hdr = open(tmp(name) + '/include/game_functions.h').read()
     addrs = sorted({a for a in re.findall(r'void func_(8C[0-9A-F]{6})\(', hdr) if int(a, 16) >= addr})
+    defined = set(re.findall(r'(?m)^void %sfunc_(8C[0-9A-F]{6})\(SH4CPU \*cpu\) \{' % pre, text))
+    undefined = sorted(set(re.findall(r'\b%sfunc_(8C[0-9A-F]{6})\b' % pre, text)) - defined)
+    # Newer compilers reject a call without a declaration, so the stubs need one too.
     with open('include/game/%s_functions.h' % name, 'w') as f:
         f.write('#ifndef %s_FUNCTIONS_H\n#define %s_FUNCTIONS_H\n#include "game/game_functions.h"\n' % (name.upper(), name.upper()))
-        for a in addrs:
+        for a in sorted(set(addrs) | set(undefined)):
             f.write('void %sfunc_%s(SH4CPU *cpu);\n' % (pre, a))
         f.write('#endif\n')
     head = ('/* Auto-generated (%s module) - DO NOT EDIT */\n#include "recompiler/sh4_cpu.h"\n'
@@ -132,8 +135,6 @@ def emit_module(name, pre, addr):
     per = max(1, len(parts) // 3 + 1)
     for i in range(0, len(parts), per):
         open('src/game/game_code_%s_%02d.c' % (pre, i // per), 'w').write(head + ''.join(parts[i:i + per]))
-    defined = set(re.findall(r'(?m)^void %sfunc_(8C[0-9A-F]{6})\(SH4CPU \*cpu\) \{' % pre, text))
-    undefined = sorted(set(re.findall(r'\b%sfunc_(8C[0-9A-F]{6})\b' % pre, text)) - defined)
     with open('src/game/game_code_%s_dispatch.c' % pre, 'w') as f:
         f.write('/* Auto-generated (%s module dispatch) */\n#include "game/%s_functions.h"\n#include <stddef.h>\n\n' % (name, name))
         f.write('static const struct { uint32_t addr; void (*func)(SH4CPU *); } tbl[] = {\n')
