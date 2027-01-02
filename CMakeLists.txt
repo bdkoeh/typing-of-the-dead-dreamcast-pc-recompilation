@@ -82,13 +82,13 @@ endif()
 
 # ========== Main executable ==========
 # Portable: the game's boot code, renderer, input, settings, mixer, word packs.
-set(TOTD_SOURCES src/main.c src/gfx.c src/audio.c src/sh4_verify.c src/wordpack.c src/accents.c)
+set(TOTD_SOURCES src/main.c src/gfx.c src/audio.c src/sh4_verify.c src/wordpack.c src/accents.c src/menu_soft.c)
 
 # Platform layer (src/plat.h).
 if(WIN32)
     set(TOTD_BACKEND "Win32 (window, WGL, waveOut)")
     list(APPEND TOTD_SOURCES src/plat_win32.c src/audio_win32.c)
-    set(TOTD_PLATFORM_LIBS opengl32 gdi32 user32 winmm)
+    set(TOTD_PLATFORM_LIBS opengl32 gdi32 user32 winmm shell32)
 else()
     # Linux (experimental): SDL2 for the window, OpenGL context, keyboard and
     # sound if its development package is installed, otherwise a headless
@@ -106,7 +106,7 @@ else()
         endif()
     endif()
     find_package(Threads REQUIRED)
-    list(APPEND TOTD_SOURCES src/plat_posix.c src/menu_soft.c)
+    list(APPEND TOTD_SOURCES src/plat_posix.c)
     set(TOTD_PLATFORM_LIBS Threads::Threads m)
     if(TOTD_SDL2)
         set(TOTD_BACKEND "SDL2 (window, OpenGL, sound)")

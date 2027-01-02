@@ -163,7 +163,7 @@ static uint64_t now_us(void) { return plat_ticks_us() - g_t0; }
 
 /* ---- Player settings (save\settings.ini), pause, volume, screenshots ---- */
 extern PlatAtomic totd_audio_volume, totd_audio_paused;   /* audio.c */
-static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed, widescreen, accents, all_chapters; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100, 0, 1, 0 };
+static struct { int fullscreen, volume, muted, pause_on_focus_loss, width, height, two_keyboards, typing_log, antialiasing, game_speed, widescreen, accents, all_chapters, aniso, vsync, show_fps; } g_set = { 0, 100, 0, 1, 0, 0, 0, 1, 2, 100, 0, 1, 0, 16, 0, 0 };
 static bool g_paused, g_auto_paused, g_want_shot, g_menu, g_menu_dirty, g_menu_test;
 static float g_wide, g_wide_test;    /* widescreen factor, defined below */
 static bool g_ui;                    /* settings and pause are live (off for hidden test runs; TOTD_TEST_UI=1 forces them on) */
@@ -212,6 +212,9 @@ static void settings_load(void) {
         else if (!strcmp(key, "widescreen")) g_set.widescreen = v != 0;
         else if (!strcmp(key, "accents")) g_set.accents = v != 0;
         else if (!strcmp(key, "all_chapters")) g_set.all_chapters = v != 0;
+        else if (!strcmp(key, "texture_sharpness")) g_set.aniso = v < 2 ? 0 : v > 16 ? 16 : v;
+        else if (!strcmp(key, "vsync")) g_set.vsync = v != 0;
+        else if (!strcmp(key, "show_fps")) g_set.show_fps = v != 0;
     }
     fclose(f);
 }
@@ -237,9 +240,12 @@ static void settings_save(void) {
                "widescreen = %d            # experimental. 1 = fill a wide window or screen: the 3D view gets wider, menus and full-screen pictures are stretched\n"
                "accents = %d               # 1 = word packs show accented letters (typed as the plain letter), 0 = show the plain letter\n"
                "all_chapters = %d          # 1 = chapter select offers chapter 6 without finishing the game first\n"
+               "texture_sharpness = %d    # anisotropic filtering: 16, 8, 4, 2, or 0 for the Dreamcast's own look\n"
+               "vsync = %d                 # 1 = no tearing, 0 = shortest delay from key to screen\n"
+               "show_fps = %d              # 1 = frames per second in the window's title\n"
                "profile = %s               # a name here gives that player their own save and typing log (save\\memcard-name.bin)\n",
             g_fullscreen ? 1 : 0, g_set.volume, g_set.muted, g_set.pause_on_focus_loss, g_set.width, g_set.height, g_set_language, g_set.two_keyboards, g_set.typing_log,
-            g_set.antialiasing, g_set.game_speed, g_set.widescreen, g_set.accents, g_set.all_chapters, g_set_profile_set ? g_set_profile : totd_profile());
+            g_set.antialiasing, g_set.game_speed, g_set.widescreen, g_set.accents, g_set.all_chapters, g_set.aniso, g_set.vsync, g_set.show_fps, g_set_profile_set ? g_set_profile : totd_profile());
     fclose(f);
 }
 
@@ -269,11 +275,13 @@ static void apply_volume(void) {
     plat_xchg(&totd_audio_volume, g_set.muted ? 0 : g_set.volume);
 }
 
+static int g_fps;                    /* frames shown in the last second */
 static void update_title(void) {
     char t[160];
     snprintf(t, sizeof t, "The Typing of the Dead%s%s", g_menu ? "  -  settings" : g_paused ? "  -  paused (F9 to resume)" : "",
              g_set.muted ? "  -  muted (F10)" : "");
     if (!g_paused && !g_set.muted && g_set.volume != 100) snprintf(t + strlen(t), sizeof t - strlen(t), "  -  volume %d", g_set.volume);
+    if (g_set.show_fps && !g_paused && g_fps > 0) snprintf(t + strlen(t), sizeof t - strlen(t), "  -  %d fps", g_fps);
     plat_set_title(t);
 }
 
@@ -287,12 +295,59 @@ static void set_paused(bool on, bool automatic) {
 
 /* ---- Settings menu (F1). The game is paused while it is open; the platform
  * draws the panel into a bitmap (plat_menu_paint), which is copied over the
- * last frame. ---- */
+ * last frame. Pages of options, each with a line of explanation; an option
+ * marked "restart" is read once when the game starts. ---- */
 static void toggle_fullscreen(void);
-static int g_menu_sel;
-enum { MI_LANG, MI_WIDE, MI_AA, MI_SPEED, MI_VOL, MI_MUTE, MI_FULL, MI_FOCUS, MI_TWOKB, MI_LOG, MI_PROFILE, MI_COUNT };
-static const char *const g_menu_name[MI_COUNT] = { "Language of the words *", "Widescreen (experimental)", "Smooth edges (anti-aliasing)", "Game speed",
-    "Volume", "Sound", "Fullscreen", "Pause when another window is in front", "Two keyboards (two players) *", "Typing log *", "Player profile *" };
+static void settings_defaults(void);
+enum { TAB_GAME, TAB_DISPLAY, TAB_SOUND, TAB_SYSTEM, TAB_KEYS, TAB_COUNT };
+static const char *const g_tab_name[TAB_COUNT] = { "Game", "Display", "Sound", "System", "Keys" };
+enum { MI_LANG, MI_ACCENTS, MI_CHAPTERS, MI_SPEED, MI_TWOKB, MI_LOG, MI_PROFILE,
+       MI_FULL, MI_SIZE, MI_WIDE, MI_AA, MI_ANISO, MI_VSYNC, MI_FPS,
+       MI_VOL, MI_MUTE,
+       MI_FOCUS, MI_DIR_SAVE, MI_DIR_LANG, MI_DIR_SHOTS, MI_DEFAULTS, MI_QUIT,
+       MI_KEY0, MI_KEY1, MI_KEY2, MI_KEY3, MI_KEY4, MI_KEY5, MI_KEY6, MI_KEY7,
+       MI_COUNT };
+typedef struct { int tab, kind, restart; const char *name, *desc; } MenuItem;
+static const MenuItem g_item[MI_COUNT] = {
+    [MI_LANG]     = { TAB_GAME, PLAT_MENU_OPTION, 1, "Words to type", "The disc's own English words, or a word pack from the lang folder." },
+    [MI_ACCENTS]  = { TAB_GAME, PLAT_MENU_OPTION, 1, "Accented letters", "Word packs show accents (e with an accent is typed as e). Off shows the plain letter." },
+    [MI_CHAPTERS] = { TAB_GAME, PLAT_MENU_OPTION, 0, "Chapter 6 unlocked", "Chapter select offers chapter 6 without finishing the game first." },
+    [MI_SPEED]    = { TAB_GAME, PLAT_MENU_OPTION, 0, "Game speed", "Below 100% slows the whole game down for practice. Music keeps its own pace." },
+    [MI_TWOKB]    = { TAB_GAME, PLAT_MENU_OPTION, 1, "Two keyboards", "Two players: the first keyboard a key is pressed on is player 1's, the second is player 2's." },
+    [MI_LOG]      = { TAB_GAME, PLAT_MENU_OPTION, 1, "Typing log", "Keeps every word, your speed and your accuracy in spreadsheet files in the save folder." },
+    [MI_PROFILE]  = { TAB_GAME, PLAT_MENU_OPTION, 1, "Player profile", "Each profile has its own memory card and typing log. Add one in save\\settings.ini." },
+    [MI_FULL]     = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Window mode", "Fullscreen uses the whole screen at its own resolution. F11 or Alt+Enter also switch." },
+    [MI_SIZE]     = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Window size", "Whole multiples of the Dreamcast's 640 x 480 picture. The window can also be dragged to any size." },
+    [MI_WIDE]     = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Aspect ratio", "Original is 4:3. Widescreen (experimental) fills a wide window: the 3D view gets wider." },
+    [MI_AA]       = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Anti-aliasing", "Draws at twice the size and scales down, which smooths jagged edges. Costs graphics power." },
+    [MI_ANISO]    = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Texture sharpness", "Anisotropic filtering keeps floors and walls sharp at a distance. Off is the Dreamcast's look." },
+    [MI_VSYNC]    = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Vertical sync", "On removes tearing. Off shows each frame at once, for the shortest delay from key to screen." },
+    [MI_FPS]      = { TAB_DISPLAY, PLAT_MENU_OPTION, 0, "Show frame rate", "Frames per second in the window's title bar." },
+    [MI_VOL]      = { TAB_SOUND, PLAT_MENU_OPTION, 0, "Volume", "Ctrl+Up and Ctrl+Down change it during the game." },
+    [MI_MUTE]     = { TAB_SOUND, PLAT_MENU_OPTION, 0, "Sound", "F10 also switches the sound off and on." },
+    [MI_FOCUS]    = { TAB_SYSTEM, PLAT_MENU_OPTION, 0, "Pause in the background", "Pauses the game while another window is in front." },
+    [MI_DIR_SAVE] = { TAB_SYSTEM, PLAT_MENU_BUTTON, 0, "Open the save folder", "Memory cards, settings.ini and the typing logs." },
+    [MI_DIR_LANG] = { TAB_SYSTEM, PLAT_MENU_BUTTON, 0, "Open the word pack folder", "One folder per word pack. See the README for how to make your own." },
+    [MI_DIR_SHOTS]= { TAB_SYSTEM, PLAT_MENU_BUTTON, 0, "Open the screenshots folder", "F12 saves the picture on screen there." },
+    [MI_DEFAULTS] = { TAB_SYSTEM, PLAT_MENU_BUTTON, 0, "Restore default settings", "Everything on these pages except the player profile. Saves are not touched." },
+    [MI_QUIT]     = { TAB_SYSTEM, PLAT_MENU_BUTTON, 0, "Quit the game", "Closes the game. Progress is saved the way the game saves it: to the memory card." },
+    [MI_KEY0]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "F1", "This menu" },
+    [MI_KEY1]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "F9", "Pause and resume" },
+    [MI_KEY2]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "F10", "Sound off and on" },
+    [MI_KEY3]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "F11 or Alt+Enter", "Fullscreen" },
+    [MI_KEY4]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "F12", "Save a screenshot" },
+    [MI_KEY5]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "Ctrl+Up / Ctrl+Down", "Volume" },
+    [MI_KEY6]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "Alt+F4", "Quit" },
+    [MI_KEY7]     = { TAB_KEYS, PLAT_MENU_INFO, 0, "Everything else", "Goes to the game: type the words" },
+};
+static int g_menu_tab, g_menu_sel, g_menu_confirm = -1;
+static char g_menu_note[96];
+/* The items of one page, in order. */
+static int menu_rows(int tab, int *ids) {
+    int n = 0;
+    for (int i = 0; i < MI_COUNT; i++) if (g_item[i].tab == tab) ids[n++] = i;
+    return n;
+}
 /* Names found on disk: word packs in lang\, profiles as save\memcard-NAME.bin. */
 typedef struct { int what, n, max; char (*out)[32]; } MenuNames;
 static int menu_names_entry(const char *name, int is_dir, void *user) {
@@ -321,6 +376,19 @@ static void menu_cycle(int what, char *cur, size_t cap, int dir) {
     if (at < 0) { if (n < 24) { strncpy(names[n], cur, 31); names[n][31] = 0; at = n++; } else at = 0; }
     snprintf(cur, cap, "%s", names[(at + dir + n) % n]);
 }
+/* Window sizes on offer: the picture at 1x, 1.5x, 2x ... as far as the screen
+ * goes, 4:3 or 16:9 to match the aspect ratio setting. */
+static int menu_sizes(int out[][2], int max) {
+    static const int H[] = { 480, 720, 960, 1200, 1440, 1920, 2400 };
+    int sw = 0, sh = 0, n = 0;
+    plat_screen_size(&sw, &sh);
+    for (int i = 0; i < 7 && n < max; i++) {
+        int h = H[i], w = g_set.widescreen ? (h * 16 + 4) / 9 : h * 4 / 3;
+        if (n && (w > sw || h > sh)) break;
+        out[n][0] = w; out[n][1] = h; n++;
+    }
+    return n;
+}
 static void menu_value(int i, char *o, size_t cap) {
     switch (i) {
     case MI_LANG: { static const char *const k[][2] = { { "en", "English (the disc's own)" }, { "fr", "French" }, { "es", "Spanish" }, { "de", "German" },
@@ -328,74 +396,156 @@ static void menu_value(int i, char *o, size_t cap) {
         snprintf(o, cap, "%s", g_set_language);
         for (int j = 0; j < 7; j++) if (!strcmp(g_set_language, k[j][0])) snprintf(o, cap, "%s", k[j][1]);
         break; }
-    case MI_WIDE: snprintf(o, cap, "%s", g_set.widescreen ? "On" : "Off"); break;
-    case MI_AA: snprintf(o, cap, "%s", g_set.antialiasing == 2 ? "On" : "Off"); break;
+    case MI_ACCENTS: snprintf(o, cap, "%s", g_set.accents ? "On" : "Off"); break;
+    case MI_CHAPTERS: snprintf(o, cap, "%s", g_set.all_chapters ? "On" : "Off"); break;
     case MI_SPEED: snprintf(o, cap, "%d%%", g_set.game_speed); break;
-    case MI_VOL: snprintf(o, cap, "%d", g_set.volume); break;
-    case MI_MUTE: snprintf(o, cap, "%s", g_set.muted ? "Muted" : "On"); break;
-    case MI_FULL: snprintf(o, cap, "%s", g_fullscreen ? "On" : "Off"); break;
-    case MI_FOCUS: snprintf(o, cap, "%s", g_set.pause_on_focus_loss ? "On" : "Off"); break;
     case MI_TWOKB: snprintf(o, cap, "%s", g_set.two_keyboards ? "On" : "Off"); break;
     case MI_LOG: snprintf(o, cap, "%s", g_set.typing_log ? "On" : "Off"); break;
     case MI_PROFILE: snprintf(o, cap, "%s", *g_set_profile ? g_set_profile : "(none)"); break;
-    default: *o = 0;
+    case MI_FULL: snprintf(o, cap, "%s", g_fullscreen ? "Fullscreen" : "Windowed"); break;
+    case MI_SIZE:
+        if (g_fullscreen) snprintf(o, cap, "(fullscreen)");
+        else { int s[8][2], n = menu_sizes(s, 8), hit = 0;
+            for (int j = 0; j < n; j++) if (s[j][0] == g_win_w && s[j][1] == g_win_h) hit = 1;
+            snprintf(o, cap, "%d x %d%s", g_win_w, g_win_h, hit ? (g_win_h == 480 ? " (original)" : "") : " (custom)"); }
+        break;
+    case MI_WIDE: snprintf(o, cap, "%s", g_set.widescreen ? "Widescreen" : "Original (4:3)"); break;
+    case MI_AA: snprintf(o, cap, "%s", g_set.antialiasing == 2 ? "On (2x)" : "Off"); break;
+    case MI_ANISO: if (g_set.aniso > 1) snprintf(o, cap, "%dx", g_set.aniso); else snprintf(o, cap, "Off"); break;
+    case MI_VSYNC: snprintf(o, cap, "%s", g_set.vsync ? "On" : "Off"); break;
+    case MI_FPS: snprintf(o, cap, "%s", g_set.show_fps ? "On" : "Off"); break;
+    case MI_VOL: snprintf(o, cap, "%d", g_set.volume); break;
+    case MI_MUTE: snprintf(o, cap, "%s", g_set.muted ? "Muted" : "On"); break;
+    case MI_FOCUS: snprintf(o, cap, "%s", g_set.pause_on_focus_loss ? "On" : "Off"); break;
+    default: snprintf(o, cap, "%s", g_item[i].kind == PLAT_MENU_INFO ? g_item[i].desc : "");
     }
+}
+/* Slider position 0-100 for the options that have one, else -1. */
+static int menu_bar(int i) {
+    if (i == MI_VOL) return g_set.volume;
+    if (i == MI_SPEED) return g_set.game_speed - 50;
+    return -1;
 }
 static void menu_change(int i, int dir) {
     switch (i) {
     case MI_LANG: menu_cycle(0, g_set_language, sizeof g_set_language, dir); break;
-    case MI_WIDE: g_set.widescreen = !g_set.widescreen; break;
-    case MI_AA: g_set.antialiasing = g_set.antialiasing == 2 ? 1 : 2; break;
+    case MI_ACCENTS: g_set.accents = !g_set.accents; break;
+    case MI_CHAPTERS: g_set.all_chapters = !g_set.all_chapters; break;
     case MI_SPEED: g_set.game_speed += dir * 10; if (g_set.game_speed < 50) g_set.game_speed = 50; if (g_set.game_speed > 150) g_set.game_speed = 150;
         { extern unsigned dcrecomp_vblank_us; dcrecomp_vblank_us = 16000u * 100u / (unsigned)g_set.game_speed; } break;
-    case MI_VOL: g_set.volume += dir * 10; if (g_set.volume < 0) g_set.volume = 0; if (g_set.volume > 100) g_set.volume = 100; g_set.muted = 0; apply_volume(); break;
-    case MI_MUTE: g_set.muted = !g_set.muted; apply_volume(); break;
-    case MI_FULL: toggle_fullscreen(); break;
-    case MI_FOCUS: g_set.pause_on_focus_loss = !g_set.pause_on_focus_loss; break;
     case MI_TWOKB: g_set.two_keyboards = !g_set.two_keyboards; break;
     case MI_LOG: g_set.typing_log = !g_set.typing_log; break;
     case MI_PROFILE: menu_cycle(1, g_set_profile, sizeof g_set_profile, dir); g_set_profile_set = 1; break;
+    case MI_FULL: toggle_fullscreen(); break;
+    case MI_SIZE:
+        if (!g_fullscreen) { int s[8][2], n = menu_sizes(s, 8), at = 0;
+            /* from a size that is not on the list: the nearest one in the direction asked for */
+            if (dir > 0) { at = n - 1; for (int j = n - 1; j >= 0; j--) if (s[j][1] > g_win_h || (s[j][1] == g_win_h && s[j][0] > g_win_w)) at = j; }
+            else { at = 0; for (int j = 0; j < n; j++) if (s[j][1] < g_win_h || (s[j][1] == g_win_h && s[j][0] < g_win_w)) at = j; }
+            plat_set_window_size(s[at][0], s[at][1]); plat_pump_events(); }
+        break;
+    case MI_WIDE: g_set.widescreen = !g_set.widescreen; break;
+    case MI_AA: g_set.antialiasing = g_set.antialiasing == 2 ? 1 : 2; break;
+    case MI_ANISO: { static const int L[] = { 0, 2, 4, 8, 16 }; int at = 0;
+        for (int j = 0; j < 5; j++) if (L[j] <= g_set.aniso) at = j;
+        g_set.aniso = L[(at + dir + 5) % 5]; break; }
+    case MI_VSYNC: g_set.vsync = !g_set.vsync; if (!g_nogfx) plat_gl_swap_interval(g_set.vsync); break;
+    case MI_FPS: g_set.show_fps = !g_set.show_fps; break;
+    case MI_VOL: g_set.volume += dir * 10; if (g_set.volume < 0) g_set.volume = 0; if (g_set.volume > 100) g_set.volume = 100; g_set.muted = 0; apply_volume(); break;
+    case MI_MUTE: g_set.muted = !g_set.muted; apply_volume(); break;
+    case MI_FOCUS: g_set.pause_on_focus_loss = !g_set.pause_on_focus_loss; break;
+    }
+}
+static void menu_open(bool on);
+/* Enter on a button. The two that cannot be taken back ask first. */
+static void menu_press(int i) {
+    static const char *const DIR[] = { "save", "lang", "screenshots" };
+    if ((i == MI_DEFAULTS || i == MI_QUIT) && g_menu_confirm != i) { g_menu_confirm = i; return; }
+    g_menu_confirm = -1;
+    switch (i) {
+    case MI_DIR_SAVE: case MI_DIR_LANG: case MI_DIR_SHOTS:
+        if (g_fullscreen) toggle_fullscreen();          /* or the folder opens behind the game */
+        plat_mkdir(DIR[i - MI_DIR_SAVE]); plat_open_folder(DIR[i - MI_DIR_SAVE]);
+        snprintf(g_menu_note, sizeof g_menu_note, "Opened the %s folder.", DIR[i - MI_DIR_SAVE]);
+        break;
+    case MI_DEFAULTS: settings_defaults(); snprintf(g_menu_note, sizeof g_menu_note, "Default settings restored."); break;
+    case MI_QUIT: settings_save(); g_quit = true; break;
     }
 }
 static void menu_open(bool on) {
     if (!g_ui || on == g_menu) return;
     if (on && !g_set_profile_set) { snprintf(g_set_profile, sizeof g_set_profile, "%s", totd_profile()); g_set_profile_set = 1; }
-    g_menu = on; g_menu_dirty = true;
+    g_menu = on; g_menu_dirty = true; g_menu_confirm = -1; g_menu_note[0] = 0;
     if (on) set_paused(true, false);
     else { settings_save(); set_paused(false, false); }
     update_title();
 }
 /* Keys by their HID usage code. */
-enum { K_RETURN = 0x28, K_ESCAPE = 0x29, K_SPACE = 0x2C, K_F1 = 0x3A, K_F4 = 0x3D, K_F9 = 0x42, K_F10 = 0x43, K_F11 = 0x44, K_F12 = 0x45,
-       K_RIGHT = 0x4F, K_LEFT = 0x50, K_DOWN = 0x51, K_UP = 0x52, K_KP_ENTER = 0x58 };
+enum { K_E = 0x08, K_Q = 0x14, K_RETURN = 0x28, K_ESCAPE = 0x29, K_TAB = 0x2B, K_SPACE = 0x2C, K_F1 = 0x3A, K_F4 = 0x3D, K_F9 = 0x42, K_F10 = 0x43,
+       K_F11 = 0x44, K_F12 = 0x45, K_PGUP = 0x4B, K_PGDN = 0x4E, K_RIGHT = 0x4F, K_LEFT = 0x50, K_DOWN = 0x51, K_UP = 0x52, K_KP_ENTER = 0x58 };
 /* A key while the menu is open. Returns false for keys it does not use. */
 static bool menu_key(int hid) {
-    if (hid == K_UP) g_menu_sel = (g_menu_sel + MI_COUNT - 1) % MI_COUNT;
-    else if (hid == K_DOWN) g_menu_sel = (g_menu_sel + 1) % MI_COUNT;
-    else if (hid == K_LEFT) menu_change(g_menu_sel, -1);
-    else if (hid == K_RIGHT || hid == K_SPACE) menu_change(g_menu_sel, 1);
-    else if (hid == K_RETURN || hid == K_KP_ENTER || hid == K_ESCAPE || hid == K_F1) menu_open(false);
+    int ids[MI_COUNT], n = menu_rows(g_menu_tab, ids);
+    int item = ids[g_menu_sel < n ? g_menu_sel : 0], kind = g_item[item].kind;
+    bool enter = hid == K_RETURN || hid == K_KP_ENTER;
+    if (g_menu_confirm >= 0 && !enter) { g_menu_confirm = -1; g_menu_dirty = true; if (hid == K_ESCAPE) return true; }
+    g_menu_note[0] = 0;
+    if (hid == K_UP) g_menu_sel = (g_menu_sel + n - 1) % n;
+    else if (hid == K_DOWN) g_menu_sel = (g_menu_sel + 1) % n;
+    else if (hid == K_TAB || hid == K_E || hid == K_PGDN) { g_menu_tab = (g_menu_tab + 1) % TAB_COUNT; g_menu_sel = 0; }
+    else if (hid == K_Q || hid == K_PGUP) { g_menu_tab = (g_menu_tab + TAB_COUNT - 1) % TAB_COUNT; g_menu_sel = 0; }
+    else if (hid == K_LEFT) { if (kind == PLAT_MENU_OPTION) menu_change(item, -1); }
+    else if (hid == K_RIGHT || hid == K_SPACE) { if (kind == PLAT_MENU_OPTION) menu_change(item, 1); }
+    else if (enter) { if (kind == PLAT_MENU_OPTION) menu_change(item, 1); else if (kind == PLAT_MENU_BUTTON) menu_press(item); }
+    else if (hid == K_ESCAPE || hid == K_F1) menu_open(false);
     else return false;
     g_menu_dirty = true;
     return true;
 }
 /* Draw the panel; returns its pixels (BGRA, top row first), valid until the next call. */
 static const uint32_t *menu_paint(void) {
-    static char val[MI_COUNT][80]; static const char *vp[MI_COUNT];
-    PlatMenu m = { "Settings", MI_COUNT, g_menu_sel, g_menu_name, vp,
-                   "* takes effect the next time the game starts",
-                   "Up / Down: choose     Left / Right: change     Enter or F1: back to the game" };
-    for (int i = 0; i < MI_COUNT; i++) {
-        char v[64]; menu_value(i, v, sizeof v);
-        if (i == g_menu_sel) snprintf(val[i], sizeof val[i], "<  %s  >", v);
+    static char val[MI_COUNT][80]; static const char *vp[MI_COUNT], *np[MI_COUNT]; static int bar[MI_COUNT], kind[MI_COUNT];
+    int ids[MI_COUNT], n = menu_rows(g_menu_tab, ids);
+    if (g_menu_sel >= n) g_menu_sel = 0;
+    int item = ids[g_menu_sel];
+    PlatMenu m; memset(&m, 0, sizeof m);
+    m.title = "Settings"; m.version = "The Typing of the Dead  -  PC recompilation";
+    m.tabs = TAB_COUNT; m.tab = g_menu_tab; m.tab_name = g_tab_name;
+    m.rows = n; m.sel = g_menu_tab == TAB_KEYS ? -1 : g_menu_sel;
+    m.name = np; m.value = vp; m.bar = bar; m.kind = kind;
+    for (int i = 0; i < n; i++) {
+        char v[64]; menu_value(ids[i], v, sizeof v);
+        np[i] = g_item[ids[i]].name; kind[i] = g_item[ids[i]].kind; bar[i] = menu_bar(ids[i]);
+        if (i == m.sel && kind[i] == PLAT_MENU_OPTION) snprintf(val[i], sizeof val[i], "<  %s  >", v);
+        else if (i == m.sel && kind[i] == PLAT_MENU_BUTTON) snprintf(val[i], sizeof val[i], "%s", g_menu_confirm == ids[i] ? "Press Enter again" : "Press Enter");
         else snprintf(val[i], sizeof val[i], "%s", v);
         vp[i] = val[i];
     }
+    if (g_menu_tab == TAB_KEYS) m.desc = "These keys work at any time, also while the game is running.";
+    else if (g_menu_confirm == MI_QUIT) m.desc = "Quit the game? Press Enter again to quit, any other key to stay.";
+    else if (g_menu_confirm == MI_DEFAULTS) m.desc = "Restore the default settings? Press Enter again to do it, any other key to keep yours.";
+    else m.desc = g_item[item].desc;
+    m.note = g_menu_note[0] ? g_menu_note : g_menu_tab != TAB_KEYS && g_item[item].restart ? "Takes effect the next time the game starts." : "";
+    m.hint = "Up / Down: choose     Left / Right: change     Enter: select     Q / E: page     Esc or F1: back";
     return plat_menu_paint(&m);
 }
 
 static void toggle_fullscreen(void) {
     g_fullscreen = plat_set_fullscreen(!g_fullscreen) != 0;
+    settings_save();
+}
+/* Everything back to what a first start has, but for the player profile and
+ * where the window is. */
+static void settings_defaults(void) {
+    int w = g_set.width, h = g_set.height;
+    if (g_fullscreen) toggle_fullscreen();
+    memset(&g_set, 0, sizeof g_set);
+    g_set.volume = 100; g_set.pause_on_focus_loss = 1; g_set.typing_log = 1; g_set.antialiasing = 2; g_set.game_speed = 100;
+    g_set.accents = 1; g_set.aniso = 16; g_set.width = w; g_set.height = h;
+    snprintf(g_set_language, sizeof g_set_language, "en");
+    apply_volume();
+    { extern unsigned dcrecomp_vblank_us; dcrecomp_vblank_us = 16000u; }
+    if (!g_nogfx) plat_gl_swap_interval(0);
     settings_save();
 }
 
@@ -466,7 +616,7 @@ int platform_init(int width, int height, const char *title) {
         snprintf(g_set_profile, sizeof g_set_profile, "%s", totd_profile()); g_set_profile_set = 1;
         for (const char *e = getenv("TOTD_MENU_TEST"); *e; ) { char *end; long v = strtol(e, &end, 10); if (end == e) break;
             /* the numbers are Windows virtual-key codes, on every platform */
-            int k = v == 38 ? K_UP : v == 40 ? K_DOWN : v == 37 ? K_LEFT : v == 39 ? K_RIGHT : v == 32 ? K_SPACE : v == 13 ? K_RETURN : v == 27 ? K_ESCAPE : v == 112 ? K_F1 : 0;
+            int k = v == 38 ? K_UP : v == 40 ? K_DOWN : v == 37 ? K_LEFT : v == 39 ? K_RIGHT : v == 32 ? K_SPACE : v == 13 ? K_RETURN : v == 27 ? K_ESCAPE : v == 112 ? K_F1 : v == 9 ? K_TAB : v == 81 ? K_Q : v == 69 ? K_E : 0;
             if (g_menu) menu_key(k); e = *end ? end + 1 : end; }
         g_menu = true;
         const uint32_t *px = menu_paint(); FILE *f = px ? fopen("build/menu.bmp", "wb") : NULL;
@@ -503,7 +653,7 @@ int platform_init(int width, int height, const char *title) {
     { int ok = load_gl();
       if (glGetString) printf("[GFX] OpenGL %s on %s\n", (const char *)glGetString(GL_VERSION), (const char *)glGetString(GL_RENDERER));
       if (!ok) return -1; }
-    plat_gl_swap_interval(0);
+    plat_gl_swap_interval(g_hidden ? 0 : g_set.vsync);
     if (!g_hidden) {
         plat_window_show();
         if (g_set.fullscreen) toggle_fullscreen();
@@ -613,9 +763,9 @@ static void poke_poll(void) {
       if (at >= 0 && now_us() / 1000 >= (uint64_t)at && pct >= 10) { dcrecomp_vblank_us = 16000u * 100u / (unsigned)pct; at = -2; } }
     /* all_chapters = 1: chapter select keeps one word per chapter at 0x8C2EE024,
      * 2 where the chapter "can't play" yet (chapter 6 until the game is finished). */
-    { static int on = -1;
-      if (on < 0) { const char *e = getenv("TOTD_ALL_CHAPTERS"); on = e ? atoi(e) != 0 : g_set.all_chapters; }
-      if (on) { uint8_t *r = sh4_get_ram_ptr() + 0x2EE024;
+    { static int env = -2;
+      if (env == -2) { const char *e = getenv("TOTD_ALL_CHAPTERS"); env = e ? atoi(e) != 0 : -1; }
+      if (env >= 0 ? env : g_set.all_chapters) { uint8_t *r = sh4_get_ram_ptr() + 0x2EE024;
           for (int c = 0; c < 6; c++) { uint32_t v; memcpy(&v, r + c * 4, 4); if (v == 2) { v = 0; memcpy(r + c * 4, &v, 4); } } } }
     if (!n) return;
     uint32_t ms = (uint32_t)(now_us() / 1000);
@@ -900,7 +1050,7 @@ bool platform_poll_events(DCHardware *hw) {
     plat_pump_events();
     { static long at = -1;                  /* TOTD_MENU_AT=ms (testing): open the menu then, save the window to build\menu_window.ppm, close it */
       if (at == -1) at = getenv("TOTD_MENU_AT") ? atol(getenv("TOTD_MENU_AT")) : 0;
-      if (at > 0 && now_us() / 1000 >= (uint64_t)at) { at = 0; g_menu_sel = 3; menu_open(true); g_menu_test = true; } }
+      if (at > 0 && now_us() / 1000 >= (uint64_t)at) { at = 0; g_menu_tab = getenv("TOTD_MENU_TAB") ? atoi(getenv("TOTD_MENU_TAB")) % TAB_COUNT : 0; g_menu_sel = 3; menu_open(true); g_menu_test = true; } }
     if (g_paused && !g_quit) {
         /* Hold the whole machine here: no game code runs, and the time spent is
          * taken out of the clock everything else is paced by. */
@@ -967,6 +1117,7 @@ bool platform_poll_events(DCHardware *hw) {
         if (held[i]) g_extra[g_extra_n++] = (uint8_t)i;
     g_extra_mods = auto_mods;
     dcrecomp_maple_kb_hook = kb_read;
+    { extern uint32_t (*dcrecomp_romfont_hook)(SH4CPU *); uint32_t totd_bios_font(void *); dcrecomp_romfont_hook = (uint32_t (*)(SH4CPU *))totd_bios_font; }
     (void)hw;
     return true;
 }
@@ -1663,7 +1814,7 @@ static void set_state(const Poly *p, int list) {
         } else {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-            if (g_aniso) glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, g_aniso);
+            if (g_aniso) glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, g_set.aniso < 2 ? 1 : g_set.aniso < g_aniso ? g_set.aniso : g_aniso);
         }
     }
 
@@ -1804,6 +1955,10 @@ static void pvr2_render_frame_(void);
 void pvr2_render_frame(void) {
     static double last;
     if (g_nogfx) return;
+    { static int on = -1; static uint32_t seen[64]; static int ns;   /* TOTD_RTLOG=1: each new render target (FB_W_SOF1) and its clip */
+      if (on < 0) on = getenv("TOTD_RTLOG") ? 1 : 0;
+      if (on) { uint32_t sof = REG(0x005F8060); int k; for (k = 0; k < ns; k++) if (seen[k] == sof) break;
+          if (k == ns && ns < 64) { seen[ns++] = sof; printf("[RT] %u ms frame %d: FB_W_SOF1=%08X FB_W_CTRL=%08X X_CLIP=%08X Y_CLIP=%08X LINESTRIDE=%08X\n", (unsigned)(now_us() / 1000), g_frame, sof, REG(0x005F8048), REG(0x005F8068), REG(0x005F806C), REG(0x005F804C)); } } }
     double t = perf_now();
     pvr2_render_frame_();
     if (g_perf_on > 0) {
@@ -2035,6 +2190,8 @@ void platform_swap_buffers(void) {
         glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
     }
     if (g_want_shot) { g_want_shot = false; save_screenshot_bmp(); }
+    if (g_set.show_fps && !g_paused) { static uint64_t t0; static int n; uint64_t t = plat_ticks_us();
+        n++; if (t - t0 >= 1000000) { g_fps = t0 ? (int)(((uint64_t)n * 1000000 + (t - t0) / 2) / (t - t0)) : 0; n = 0; t0 = t; update_title(); } }
     if (g_menu) {
         static GLuint tex, fbo;
         const uint32_t *px = menu_paint();

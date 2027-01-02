@@ -178,7 +178,13 @@ class SH4Recompiler:
         # Data that merely decodes as a load can point into the code right after
         # a pool, where the test above cannot tell. What a function's own flow
         # reaches is code.
-        data -= self._reachable(prologues)
+        # Seeds: the prologues above and every `sts.l pr,@-r15` (a function
+        # that saves only PR has no register push to mark it). Entry points
+        # from --entries are not used: a list made by observation can hold an
+        # address inside a pool, and that would turn real literals into code.
+        seeds = set(prologues)
+        seeds.update(o for o in range(0, size - 1, 2) if word(o) == 0x4F22)
+        data -= self._reachable(seeds)
         self.rejected_literals = ncand - len(data)
         return data
 

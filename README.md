@@ -88,12 +88,20 @@ closed.
 
 ## Settings menu
 
-Press F1 in the game. The game pauses and a panel lists every setting: the
-language of the words, widescreen, anti-aliasing, game speed, volume,
-fullscreen, pausing when another window is in front, two keyboards, the typing
-log and the player profile. Up and Down choose a line, Left and Right change
-it, Enter or F1 goes back to the game. Picture, speed and sound changes apply
-at once; the ones marked with a star apply the next time the game starts.
+Press F1 in the game. The game pauses and a panel opens with five pages:
+
+| Page | What is on it |
+|---|---|
+| Game | Words to type (word pack), accented letters, chapter 6 unlocked, game speed, two keyboards, typing log, player profile |
+| Display | Window mode, window size (640 x 480 and its multiples), aspect ratio, anti-aliasing, texture sharpness (anisotropic filtering), vertical sync, frame rate in the title bar |
+| Sound | Volume, sound on or muted |
+| System | Pause in the background, open the save / word pack / screenshots folder, restore default settings, quit |
+| Keys | The keys listed above, to look up |
+
+Up and Down choose a line, Left and Right change it, Enter presses a button,
+Q and E (or Tab) turn the page, Esc or F1 goes back to the game. The line under
+the list says what the highlighted option does, and whether it only takes
+effect the next time the game starts. Everything else applies at once.
 Everything in the menu is also a line in `save\settings.ini`.
 
 ## Chapter 6 from the start

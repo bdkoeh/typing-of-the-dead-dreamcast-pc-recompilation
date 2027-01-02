@@ -8,6 +8,7 @@
  */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <shellapi.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -280,6 +281,28 @@ void plat_window_close(void) {
 
 void plat_set_title(const char *title) { if (g_hwnd) SetWindowTextA(g_hwnd, title); }
 
+void plat_set_window_size(int w, int h) {
+    if (!g_hwnd || g_fullscreen) return;
+    if (IsZoomed(g_hwnd) || IsIconic(g_hwnd)) ShowWindow(g_hwnd, SW_RESTORE);
+    RECT r = { 0, 0, w, h };
+    AdjustWindowRect(&r, (DWORD)GetWindowLongPtr(g_hwnd, GWL_STYLE), FALSE);
+    int ww = r.right - r.left, wh = r.bottom - r.top;
+    MONITORINFO mi = { sizeof mi }; RECT now;
+    GetWindowRect(g_hwnd, &now);
+    int x = now.left, y = now.top;
+    if (GetMonitorInfo(MonitorFromWindow(g_hwnd, MONITOR_DEFAULTTOPRIMARY), &mi)) {    /* centred on the screen it is on */
+        x = mi.rcWork.left + (mi.rcWork.right - mi.rcWork.left - ww) / 2;
+        y = mi.rcWork.top + (mi.rcWork.bottom - mi.rcWork.top - wh) / 2;
+        if (y < mi.rcWork.top) y = mi.rcWork.top;
+    }
+    SetWindowPos(g_hwnd, NULL, x, y, ww, wh, SWP_NOZORDER | SWP_NOOWNERZORDER);
+}
+
+void plat_open_folder(const char *path) {
+    char full[MAX_PATH];
+    if (GetFullPathNameA(path, sizeof full, full, NULL)) ShellExecuteA(NULL, "open", full, NULL, NULL, SW_SHOWNORMAL);
+}
+
 int plat_set_fullscreen(int on) {
     if (!g_hwnd || (on != 0) == g_fullscreen) return g_fullscreen;
     DWORD style = (DWORD)GetWindowLongPtr(g_hwnd, GWL_STYLE);
@@ -322,6 +345,37 @@ int plat_post_key(int vk, int down) {
     return 1;
 }
 
+/* One character for the stand-in BIOS font (menu_soft.c): a bold serif, to
+ * sit with the game's own lettering, without smoothing since the font is one
+ * bit per pixel. */
+int plat_font_glyph(int ch, int w, int h, uint8_t *out) {
+    static HDC dc; static HBITMAP bmp; static uint32_t *px; static HFONT f_wide, f_half;
+    if (w > 24 || h > 24) return 0;
+    if (!dc) {
+        BITMAPINFO bi; memset(&bi, 0, sizeof bi);
+        bi.bmiHeader.biSize = sizeof bi.bmiHeader; bi.bmiHeader.biWidth = 24; bi.bmiHeader.biHeight = -24;
+        bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
+        dc = CreateCompatibleDC(NULL);
+        bmp = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, (void **)&px, NULL, 0);
+        if (!bmp) return 0;
+        SelectObject(dc, bmp);
+        f_wide = CreateFontA(-22, 0, 0, 0, FW_BOLD, 0, 0, 0, ANSI_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, "Times New Roman");
+        f_half = CreateFontA(-22, 5, 0, 0, FW_BOLD, 0, 0, 0, ANSI_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, "Times New Roman");
+        SetBkMode(dc, TRANSPARENT); SetTextColor(dc, RGB(0, 0, 0)); SetTextAlign(dc, TA_BASELINE | TA_LEFT);
+    }
+    if (!px) return 0;
+    RECT all = { 0, 0, 24, 24 };
+    FillRect(dc, &all, (HBRUSH)GetStockObject(WHITE_BRUSH));
+    SelectObject(dc, w >= 24 ? f_wide : f_half);
+    char c = (char)ch; SIZE sz = { 0, 0 };
+    GetTextExtentPoint32A(dc, &c, 1, &sz);
+    TextOutA(dc, sz.cx < w ? (w - sz.cx) / 2 : 0, h - 6, &c, 1);
+    GdiFlush();
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++) out[y * w + x] = (px[y * 24 + x] & 0xFF) < 128;
+    return 1;
+}
+
 /* ------------------------------------------------------------------ */
 /* Settings panel, drawn with GDI                                      */
 /* ------------------------------------------------------------------ */
@@ -341,26 +395,62 @@ const uint32_t *plat_menu_paint(const PlatMenu *m) {
         SetBkMode(dc, TRANSPARENT);
     }
     if (!px) return NULL;
+    const COLORREF BG = RGB(18, 18, 22), RED = RGB(132, 26, 26), DIM = RGB(150, 150, 156), TEXT = RGB(208, 208, 212), WHITE = RGB(255, 255, 255);
     RECT all = { 0, 0, MENU_W, MENU_H };
-    HBRUSH bg = CreateSolidBrush(RGB(18, 18, 22)), hi = CreateSolidBrush(RGB(120, 24, 24)), edge = CreateSolidBrush(RGB(150, 150, 150));
+    HBRUSH bg = CreateSolidBrush(BG), hi = CreateSolidBrush(RED), edge = CreateSolidBrush(DIM),
+           line = CreateSolidBrush(RGB(62, 62, 70)), track = CreateSolidBrush(RGB(58, 58, 66)), fill = CreateSolidBrush(RGB(214, 78, 78));
     FillRect(dc, &all, bg); FrameRect(dc, &all, edge);
-    SelectObject(dc, f_title); SetTextColor(dc, RGB(235, 235, 235));
-    RECT r = { 28, 14, MENU_W - 28, 60 };
+    /* title, and what this is on the right */
+    SelectObject(dc, f_title); SetTextColor(dc, RGB(236, 236, 236));
+    RECT r = { 28, 10, 300, 54 };
     DrawTextA(dc, m->title, -1, &r, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    SelectObject(dc, f_small); SetTextColor(dc, DIM);
+    RECT rv = { 300, 18, MENU_W - 28, 54 };
+    if (m->version) DrawTextA(dc, m->version, -1, &rv, DT_RIGHT | DT_SINGLELINE | DT_VCENTER);
+    /* the pages */
     SelectObject(dc, f_row);
-    for (int i = 0; i < m->rows; i++) {
-        RECT row = { 16, 70 + i * 34, MENU_W - 16, 70 + i * 34 + 32 };
-        if (i == m->sel) FillRect(dc, &row, hi);
-        SetTextColor(dc, i == m->sel ? RGB(255, 255, 255) : RGB(205, 205, 205));
-        RECT a = { 30, row.top, 470, row.bottom }, b = { 470, row.top, MENU_W - 30, row.bottom };
-        DrawTextA(dc, m->name[i], -1, &a, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
-        DrawTextA(dc, m->value[i], -1, &b, DT_RIGHT | DT_SINGLELINE | DT_VCENTER);
+    for (int i = 0; i < m->tabs; i++) {
+        int tw = (MENU_W - 32) / m->tabs;
+        RECT t = { 16 + i * tw, 60, 16 + (i + 1) * tw, 94 };
+        if (i == m->tab) FillRect(dc, &t, hi);
+        SetTextColor(dc, i == m->tab ? WHITE : DIM);
+        DrawTextA(dc, m->tab_name[i], -1, &t, DT_CENTER | DT_SINGLELINE | DT_VCENTER);
     }
-    SelectObject(dc, f_small); SetTextColor(dc, RGB(160, 160, 160));
-    RECT f1 = { 30, MENU_H - 62, MENU_W - 30, MENU_H - 38 }, f2 = { 30, MENU_H - 36, MENU_W - 30, MENU_H - 12 };
-    DrawTextA(dc, m->foot1, -1, &f1, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
-    DrawTextA(dc, m->foot2, -1, &f2, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
-    DeleteObject(bg); DeleteObject(hi); DeleteObject(edge);
+    RECT under = { 16, 94, MENU_W - 16, 96 };
+    FillRect(dc, &under, hi);
+    /* the rows */
+    for (int i = 0; i < m->rows; i++) {
+        RECT row = { 16, 106 + i * 34, MENU_W - 16, 106 + i * 34 + 32 };
+        int sel = i == m->sel, info = m->kind && m->kind[i] == PLAT_MENU_INFO;
+        if (sel) FillRect(dc, &row, hi);
+        SetTextColor(dc, sel ? WHITE : TEXT);
+        RECT a = { 30, row.top, info ? 300 : 400, row.bottom }, b = { info ? 300 : 400, row.top, MENU_W - 30, row.bottom };
+        DrawTextA(dc, m->name[i], -1, &a, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+        if (info) SetTextColor(dc, DIM);
+        if (m->bar && m->bar[i] >= 0) {         /* a slider, with its value to the right */
+            int x0 = 430, x1 = 610, y = (row.top + row.bottom) / 2, at = x0 + (x1 - x0) * (m->bar[i] > 100 ? 100 : m->bar[i]) / 100;
+            RECT tr = { x0, y - 4, x1, y + 4 }, fl = { x0, y - 4, at, y + 4 }, knob = { at - 4, y - 10, at + 4, y + 10 };
+            HBRUSH kb = CreateSolidBrush(sel ? WHITE : TEXT);
+            FillRect(dc, &tr, track); FillRect(dc, &fl, sel ? kb : fill); FillRect(dc, &knob, kb);
+            DeleteObject(kb);
+            b.left = 620;
+        }
+        DrawTextA(dc, m->value[i], -1, &b, (info ? DT_LEFT : DT_RIGHT) | DT_SINGLELINE | DT_VCENTER);
+    }
+    /* about the highlighted row */
+    RECT sep = { 16, 420, MENU_W - 16, 421 };
+    FillRect(dc, &sep, line);
+    SelectObject(dc, f_small);
+    SetTextColor(dc, TEXT);
+    RECT d = { 30, 426, MENU_W - 30, 466 };
+    if (m->desc) DrawTextA(dc, m->desc, -1, &d, DT_LEFT | DT_WORDBREAK);
+    SetTextColor(dc, RGB(236, 176, 92));
+    RECT n = { 30, 466, MENU_W - 30, 486 };
+    if (m->note) DrawTextA(dc, m->note, -1, &n, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    SetTextColor(dc, DIM);
+    RECT h = { 16, 490, MENU_W - 16, 514 };
+    if (m->hint) DrawTextA(dc, m->hint, -1, &h, DT_CENTER | DT_SINGLELINE | DT_VCENTER);
+    DeleteObject(bg); DeleteObject(hi); DeleteObject(edge); DeleteObject(line); DeleteObject(track); DeleteObject(fill);
     GdiFlush();
     return px;
 }

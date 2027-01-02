@@ -36,6 +36,7 @@ void plat_window_show(void) { }
 void plat_window_close(void) { }
 void plat_set_title(const char *title) { (void)title; }
 int plat_set_fullscreen(int on) { (void)on; return 0; }
+void plat_set_window_size(int w, int h) { (void)w; (void)h; }
 
 void plat_pump_events(void) { if (g_stop) { g_stop = 0; totd_ev_close(); } }
 void plat_wait_events(uint32_t ms) { plat_sleep_ms(ms); }

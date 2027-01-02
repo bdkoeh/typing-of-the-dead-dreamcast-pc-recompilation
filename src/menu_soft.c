@@ -109,6 +109,61 @@ static const uint8_t FONT[95][7] = {
     { 0x00, 0x00, 0x08, 0x15, 0x02, 0x00, 0x00 },   /* ~ */
 };
 
+/* ---- A stand-in for the Dreamcast's BIOS font, which the game uses for the
+ * name on the name entry screen and which is not ours to ship. Same layout as
+ * the real one: 288 half-width glyphs of 12x24 (36 bytes, glyph = character
+ * - 32), then full-width glyphs of 24x24 (72 bytes) in JIS order, of which the
+ * first three rows are made (punctuation, and row 3: digits and letters - the
+ * game draws names in full-width letters). One bit per pixel, rows packed end
+ * to end, leftmost pixel in the top bit. Glyphs come from the platform's own
+ * text drawing when it has one, else from the 5x7 table above. Served from
+ * the boot ROM address the real font lives at. ---- */
+extern const uint8_t *dcrecomp_rom_data; extern uint32_t dcrecomp_rom_phys, dcrecomp_rom_len;
+
+static void glyph_soft(int ch, int w, int h, uint8_t *px) {
+    int sx = w >= 24 ? 4 : 2, sy = 3, x0 = (w - 5 * sx) / 2;
+    int y0 = (ch == 'g' || ch == 'p' || ch == 'q' || ch == 'y') ? 3 : 1;
+    memset(px, 0, (size_t)(w * h));
+    for (int r = 0; r < 7; r++)
+        for (int c = 0; c < 5; c++)
+            if (FONT[ch - 32][r] & (0x10 >> c))
+                for (int y = 0; y < sy; y++)
+                    for (int x = 0; x < sx - 1; x++)
+                        px[(y0 + r * sy + y) * w + x0 + c * sx + x] = 1;
+}
+
+static void glyph_put(uint8_t *dst, int ch, int w, int h) {
+    uint8_t px[24 * 24];
+    if (!plat_font_glyph(ch, w, h, px)) glyph_soft(ch, w, h, px);
+    memset(dst, 0, (size_t)(w * h / 8));
+    for (int i = 0; i < w * h; i++) if (px[i]) dst[i >> 3] |= (uint8_t)(0x80 >> (i & 7));
+}
+
+uint32_t totd_bios_font(void *cpu) {
+    enum { WIDE0 = 288 * 36, LEN = WIDE0 + 3 * 94 * 72 };
+    static uint8_t rom[LEN + 8]; static int made;
+    /* JIS row 1 positions of the ASCII punctuation, in ASCII order from '!' */
+    static const struct { char c; uint8_t ten; } SYM[] = {
+        {'!',0x2A},{'"',0x49},{'#',0x74},{'$',0x70},{'%',0x73},{'&',0x75},{'\'',0x47},{'(',0x4A},{')',0x4B},
+        {'*',0x76},{'+',0x5C},{',',0x24},{'-',0x5D},{'.',0x25},{'/',0x3F},{':',0x27},{';',0x28},{'<',0x63},
+        {'=',0x61},{'>',0x64},{'?',0x29},{'@',0x77},{'[',0x4E},{'\\',0x40},{']',0x4F},{'^',0x30},{'_',0x32},
+        {'`',0x2E},{'{',0x50},{'|',0x43},{'}',0x51},{'~',0x41} };
+    (void)cpu;
+    if (!made) {
+        made = 1;
+        for (int ch = 33; ch <= 126; ch++) {
+            glyph_put(rom + (ch - 32) * 36, ch, 12, 24);
+            int alnum = (ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
+            int kuten = -1;
+            if (alnum) kuten = 2 * 94 + ch - 0x21;
+            else for (unsigned k = 0; k < sizeof SYM / sizeof SYM[0]; k++) if (SYM[k].c == ch) kuten = SYM[k].ten - 0x21;
+            if (kuten >= 0) glyph_put(rom + WIDE0 + kuten * 72, ch, 24, 24);
+        }
+        dcrecomp_rom_data = rom; dcrecomp_rom_phys = 0x00100020; dcrecomp_rom_len = LEN;
+    }
+    return 0xA0100020u;
+}
+
 static uint32_t g_px[MENU_W * MENU_H];
 
 #define RGB_(r, g, b) (((uint32_t)(r) << 16) | ((uint32_t)(g) << 8) | (uint32_t)(b))    /* BGRA in memory */
@@ -164,21 +219,48 @@ static int footer(int x, int y, const char *s, int scale, uint32_t c, int max_w)
     return y;
 }
 
-const uint32_t *menu_soft_paint(const PlatMenu *m) {
-    fill(0, 0, MENU_W, MENU_H, RGB_(18, 18, 22));
-    fill(0, 0, MENU_W, 1, RGB_(150, 150, 150)); fill(0, MENU_H - 1, MENU_W, MENU_H, RGB_(150, 150, 150));
-    fill(0, 0, 1, MENU_H, RGB_(150, 150, 150)); fill(MENU_W - 1, 0, MENU_W, MENU_H, RGB_(150, 150, 150));
-    text(28, 23, m->title, 4, RGB_(235, 235, 235));
-    for (int i = 0; i < m->rows; i++) {
-        int top = 70 + i * 34;
-        uint32_t c = i == m->sel ? RGB_(255, 255, 255) : RGB_(205, 205, 205);
-        if (i == m->sel) fill(16, top, MENU_W - 16, top + 32, RGB_(120, 24, 24));
-        text(30, top + 9, m->name[i], 2, c);
-        text(MENU_W - 30 - text_w(m->value[i], 2), top + 9, m->value[i], 2, c);
+/* Text broken between words to fit max_w, at most max_lines lines. */
+static void wrap(int x, int y, const char *s, int scale, uint32_t c, int max_w, int max_lines) {
+    int per = max_w / (6 * scale);
+    char line[160];
+    if (per > (int)sizeof line - 1) per = (int)sizeof line - 1;
+    while (*s && max_lines-- > 0) {
+        int n = (int)strlen(s);
+        if (n > per) { n = per; while (n > 0 && s[n] != ' ') n--; if (!n) n = per; }
+        memcpy(line, s, (size_t)n); line[n] = 0;
+        text(x, y, line, scale, c); y += 11 * scale;
+        s += n; while (*s == ' ') s++;
     }
-    int y = 70 + m->rows * 34 + 4;
-    if (y < MENU_H - 72) y = MENU_H - 72;
-    y = footer(30, y, m->foot1, 2, RGB_(160, 160, 160), MENU_W - 60);
-    footer(30, y, m->foot2, 2, RGB_(160, 160, 160), MENU_W - 60);
+}
+
+const uint32_t *menu_soft_paint(const PlatMenu *m) {
+    const uint32_t RED = RGB_(132, 26, 26), DIM = RGB_(150, 150, 156), TEXT = RGB_(208, 208, 212), WHITE = RGB_(255, 255, 255);
+    fill(0, 0, MENU_W, MENU_H, RGB_(18, 18, 22));
+    fill(0, 0, MENU_W, 1, DIM); fill(0, MENU_H - 1, MENU_W, MENU_H, DIM);
+    fill(0, 0, 1, MENU_H, DIM); fill(MENU_W - 1, 0, MENU_W, MENU_H, DIM);
+    text(28, 16, m->title, 4, RGB_(236, 236, 236));
+    for (int i = 0; i < m->tabs; i++) {
+        int tw = (MENU_W - 32) / m->tabs, x = 16 + i * tw;
+        if (i == m->tab) fill(x, 58, x + tw, 90, RED);
+        text(x + (tw - text_w(m->tab_name[i], 2)) / 2, 67, m->tab_name[i], 2, i == m->tab ? WHITE : DIM);
+    }
+    fill(16, 90, MENU_W - 16, 92, RED);
+    for (int i = 0; i < m->rows; i++) {
+        int top = 100 + i * 32, sel = i == m->sel, info = m->kind && m->kind[i] == PLAT_MENU_INFO;
+        uint32_t c = sel ? WHITE : TEXT;
+        if (sel) fill(16, top, MENU_W - 16, top + 30, RED);
+        text(30, top + 8, m->name[i], 2, c);
+        if (info) { text(300, top + 8, m->value[i], 2, DIM); continue; }
+        if (m->bar && m->bar[i] >= 0) {
+            int x0 = 400, x1 = 560, y = top + 15, at = x0 + (x1 - x0) * (m->bar[i] > 100 ? 100 : m->bar[i]) / 100;
+            fill(x0, y - 4, x1, y + 4, RGB_(58, 58, 66)); fill(x0, y - 4, at, y + 4, sel ? WHITE : RGB_(214, 78, 78));
+            fill(at - 4, y - 10, at + 4, y + 10, c);
+        }
+        text(MENU_W - 30 - text_w(m->value[i], 2), top + 8, m->value[i], 2, c);
+    }
+    fill(16, 392, MENU_W - 16, 393, RGB_(62, 62, 70));
+    if (m->desc) wrap(30, 400, m->desc, 2, TEXT, MENU_W - 60, 2);
+    if (m->note) text(30, 446, m->note, 2, RGB_(236, 176, 92));
+    if (m->hint) footer(30, 470, m->hint, 2, DIM, MENU_W - 60);
     return g_px;
 }

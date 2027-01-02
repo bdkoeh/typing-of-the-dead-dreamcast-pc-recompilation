@@ -98,6 +98,13 @@ void plat_window_close(void) {
 
 void plat_set_title(const char *title) { if (g_win) SDL_SetWindowTitle(g_win, title); }
 
+void plat_set_window_size(int w, int h) {
+    if (!g_win || g_fullscreen) return;
+    SDL_SetWindowSize(g_win, w, h);
+    SDL_SetWindowPosition(g_win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+    report_size();
+}
+
 int plat_set_fullscreen(int on) {
     if (!g_win || (on != 0) == g_fullscreen) return g_fullscreen;
     /* The desktop's own mode: no mode switch, and what a Steam Deck expects. */

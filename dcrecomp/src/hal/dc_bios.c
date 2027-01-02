@@ -119,10 +119,16 @@ static int syscall_sysinfo(SH4CPU *cpu) {
     }
 }
 
+/* The BIOS ROM font is Sega's and is not shipped. A host can supply a font of
+ * its own in the same layout (12x24 glyphs, 36 bytes each, index = character
+ * - 32): it returns the guest address it put it at. */
+uint32_t (*dcrecomp_romfont_hook)(SH4CPU *cpu);
+
 static int syscall_romfont(SH4CPU *cpu) {
-    switch (cpu->r[7]) {
-    case 0:     /* address of the ROM font. We have none; say so. */
-        return 0;
+    switch (cpu->r[1]) {
+    case 0:     /* address of the ROM font */
+        { static int said; if (!said) { said = 1; printf("[BIOS] romfont address requested%s\n", dcrecomp_romfont_hook ? "" : " (no font: text drawn with it stays blank)"); } }
+        return dcrecomp_romfont_hook ? (int)dcrecomp_romfont_hook(cpu) : 0;
     case 1:     /* lock */
         return 0;
     case 2:     /* unlock */
@@ -329,7 +335,7 @@ static int gdc_exec(SH4CPU *cpu, uint32_t cmd, uint32_t param) {
                 sh4_write8(cpu, dst + i, (uint8_t)ver[i]);
         return 0;
     }
-    case 37:    /* REQ_MODE: speed, standby, read flags, read retry */
+    case 30:    /* REQ_MODE: speed, standby, read flags, read retry */
         if (param && sh4_read32(cpu, param)) {
             uint32_t dst = sh4_read32(cpu, param);
             sh4_write32(cpu, dst + 0, 0);
@@ -338,7 +344,7 @@ static int gdc_exec(SH4CPU *cpu, uint32_t cmd, uint32_t param) {
             sh4_write32(cpu, dst + 12, 0x08);
         }
         return 0;
-    case 38:    /* SET_MODE */
+    case 31:    /* SET_MODE */
     case 27:    /* SEEK */
     case 22:    /* PAUSE */
     case 33:    /* STOP */
@@ -401,6 +407,8 @@ static int syscall_gdrom(SH4CPU *cpu) {
             for (int i = 0; i < 4; i++)
                 sh4_write32(cpu, cpu->r[5] + i * 4, 0);
         }
+        /* Id 0 is what a refused ReqCmd returns: no such request. */
+        if (cpu->r[4] == 0) return 0;   /* NO_ACTIVE */
         /* Report PROCESSING once, then COMPLETED. A driver written against a
          * real drive watches for the busy->done transition; handing it
          * COMPLETED on the first ask means that edge never happens, and the
@@ -424,6 +432,10 @@ static int syscall_gdrom(SH4CPU *cpu) {
     case 3:     /* InitSystem */
         g_gdc_next_id = 1;
         g_gdc_active_id = 0;
+        return 0;
+    case 8:     /* AbortCommand(id) */
+    case 9:     /* Reset */
+        g_gdc_active_id = 0;    /* nothing is left to collect */
         return 0;
     case 5: {   /* G1DmaEnd(func, param): called from the driver's interrupt
                  * handler. Acknowledges the transfer-end interrupt, then runs

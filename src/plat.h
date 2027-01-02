@@ -73,6 +73,8 @@ void plat_window_show(void);
 void plat_window_close(void);
 void plat_set_title(const char *title);
 int plat_set_fullscreen(int on);            /* returns the state afterwards (unchanged if it failed) */
+void plat_set_window_size(int w, int h);    /* client size, when not fullscreen; the new size arrives as a resize event */
+void plat_open_folder(const char *path);    /* show a folder in the system's file manager */
 
 /* ---- Events. plat_pump_events delivers what has arrived through the totd_ev_*
  * functions below; plat_wait_events sleeps until something arrives or the
@@ -105,14 +107,25 @@ void totd_ev_raw_key(void *device, int hid, int down, unsigned mod_bit);
  * valid until the next call; NULL if it cannot be drawn. ---- */
 #define MENU_W 760
 #define MENU_H 520
+enum { PLAT_MENU_OPTION, PLAT_MENU_BUTTON, PLAT_MENU_INFO };
 typedef struct {
-    const char *title;
-    int rows, sel;                          /* sel: the highlighted row */
+    const char *title, *version;            /* top left, top right */
+    int tabs, tab;                          /* the pages, and the one shown */
+    const char *const *tab_name;            /* [tabs] */
+    int rows, sel;                          /* sel: the highlighted row, -1 for none */
     const char *const *name;                /* [rows] left column */
     const char *const *value;               /* [rows] right column, as it should be shown */
-    const char *foot1, *foot2;
+    const int *bar;                         /* [rows] a slider filled 0-100 beside the value, or -1 */
+    const int *kind;                        /* [rows] PLAT_MENU_OPTION, _BUTTON or _INFO (a line to read, never highlighted) */
+    const char *desc;                       /* about the highlighted row; wrapped over two lines */
+    const char *note;                       /* one highlighted line under it, or "" */
+    const char *hint;                       /* the keys; three or more spaces mark where it may break */
 } PlatMenu;
 const uint32_t *plat_menu_paint(const PlatMenu *m);
+/* One character drawn into a w x h cell, a byte per pixel (non-zero = ink).
+ * Returns 0 if the platform has no text drawing; the caller then uses its
+ * own bitmap font. */
+int plat_font_glyph(int ch, int w, int h, uint8_t *px);
 /* The built-in bitmap font version (menu_soft.c), for platforms without a text API. */
 const uint32_t *menu_soft_paint(const PlatMenu *m);
 

@@ -184,7 +184,8 @@ static void watch_check(uint32_t addr, uint32_t val) {
           if (e) { lo = (uint32_t)strtoul(e, NULL, 0); hi = lo + 0x20; rl = 1; }
           else rl = 0; }
       if (rl == 1) { uint32_t a = addr & 0x1FFFFFFF;
-          if (val && a >= (lo & 0x1FFFFFFF) && a < (hi & 0x1FFFFFFF)) {
+          static long r_after = -1; if (r_after < 0) { const char *e2 = getenv("DCRECOMP_WATCH_AFTER_MS"); r_after = e2 ? atol(e2) : 0; }
+          if (val && a >= (lo & 0x1FFFFFFF) && a < (hi & 0x1FFFFFFF) && (long)(platform_get_ticks_us() / 1000) >= r_after) {
               static int n = 0;
               if (++n < 24) {
                   printf("[RANGE] 0x%08X = 0x%08X\n", addr, val);
@@ -199,6 +200,11 @@ static void watch_check(uint32_t addr, uint32_t val) {
     }
     int hit = (g_watch_addr  && (addr & 0x1FFFFFFF) == (g_watch_addr  & 0x1FFFFFFF))
            || (g_watch_addr2 && (addr & 0x1FFFFFFF) == (g_watch_addr2 & 0x1FFFFFFF));
+    /* DCRECOMP_WATCH_AFTER_MS=n: ignore hits in the first n ms (the address is
+     * often reused for something else earlier in the run). */
+    if (hit) { static long after = -1; static uint64_t t0; extern uint64_t platform_get_ticks_us(void);
+        if (after < 0) { const char *e = getenv("DCRECOMP_WATCH_AFTER_MS"); after = e ? atol(e) : 0; t0 = platform_get_ticks_us(); }
+        if (after > 0 && (platform_get_ticks_us() - t0) / 1000 < (uint64_t)after) hit = 0; }
     { static int wv_init = 0; static uint32_t wv = 0; static int wv_on = 0;
       if (!wv_init) { const char *e = getenv("DCRECOMP_WATCHVAL"); wv_init = 1; if (e) { wv = (uint32_t)strtoul(e, NULL, 0); wv_on = 1; } }
       if (wv_on && val != wv) hit = 0; }
@@ -232,8 +238,11 @@ static uint64_t tmu_write_time_ms[3] = {0, 0, 0};
  * whole architectural register file, which covers the banked half plus r8-r15
  * and the FP state.
  *
- * Deliberately NOT saved: dmac_regs, tmu_regs, sq/qacr, cycles and running.
+ * Deliberately NOT saved: dmac_regs, tmu_regs, cycles and running.
  * Those are hardware side effects the handler is supposed to leave behind.
+ * The store queues and QACR are kept across the handler (locals in
+ * sh4_poll_irq), which real hardware does not do: here an interrupt can land
+ * in the middle of a burst the interrupted code is filling.
  */
 typedef struct {
     uint32_t r[16];
@@ -836,6 +845,11 @@ static bool is_hw_register(uint32_t phys_addr) {
  * interrupts, ticks the 60Hz clock and runs the sound processor. */
 static uint32_t g_read_seq = 0;
 
+/* Boot ROM overlay. The boot ROM area reads as zero here; a host may back a
+ * piece of it with bytes of its own (a stand-in for the BIOS font at
+ * 0x00100020, say). The buffer must be readable 4 bytes past the length. */
+const uint8_t *dcrecomp_rom_data; uint32_t dcrecomp_rom_phys, dcrecomp_rom_len;
+
 uint8_t sh4_read8(SH4CPU *cpu, uint32_t addr) {
     if ((++g_read_seq & 0xFF) == 0) sh4_poll_irq(cpu);
     uint32_t phys = translate_addr(addr);
@@ -858,6 +872,7 @@ uint8_t sh4_read8(SH4CPU *cpu, uint32_t addr) {
         int shift = (phys & 3) * 8;
         return (val >> shift) & 0xFF;
     }
+    if (phys - dcrecomp_rom_phys < dcrecomp_rom_len) return dcrecomp_rom_data[phys - dcrecomp_rom_phys];
     return 0;
 }
 
@@ -883,6 +898,7 @@ uint16_t sh4_read16(SH4CPU *cpu, uint32_t addr) {
         int shift = (phys & 2) * 8;
         return (val >> shift) & 0xFFFF;
     }
+    if (phys - dcrecomp_rom_phys < dcrecomp_rom_len) return *(const uint16_t *)(dcrecomp_rom_data + (phys - dcrecomp_rom_phys));
     return 0;
 }
 
@@ -1041,6 +1057,7 @@ uint32_t sh4_read32(SH4CPU *cpu, uint32_t addr) {
     if (is_hw_register(phys) && g_hardware) {
         return dc_hw_read32(g_hardware, phys);
     }
+    if (phys - dcrecomp_rom_phys < dcrecomp_rom_len) return *(const uint32_t *)(dcrecomp_rom_data + (phys - dcrecomp_rom_phys));
     return 0;
 }
 
@@ -1313,6 +1330,12 @@ void sh4_sq_prefetch(SH4CPU *cpu, uint32_t addr) {
             printf("[SQCHK] burst to RAM 0x%08X addr=%08X qacr=%08X in_irq=%d pr=%08X w0=%08X\n", dest, addr, qacr, (int)g_in_irq, cpu->pr, cpu->sq[sq_idx][0]); }
         if (qacr != lastq && nlog < 40 && g_in_irq) { nlog++; printf("[SQCHK] qacr %08X -> %08X inside irq handler\n", lastq, qacr); }
         lastq = qacr; } }
+    /* DCRECOMP_SQDEST=hex[:ms]: store-queue bursts whose low 23 address bits fall
+     * in the 0x3000 bytes from there (a texture in VRAM), after ms. */
+    { static long lo = -2, after; static int n;
+      if (lo == -2) { const char *e = getenv("DCRECOMP_SQDEST"); lo = e ? (long)strtoul(e, NULL, 16) : -1; const char *c = e ? strchr(e, ':') : NULL; after = c ? atol(c + 1) : 0; }
+      if (lo >= 0 && (long)(dest & 0x7FFFFF) >= lo && (long)(dest & 0x7FFFFF) < lo + 0x3000 && n < 12 && (long)(platform_get_ticks_us() / 1000) >= after) { n++;
+          printf("[SQDEST] dest=%08X pr=%08X w0=%08X w1=%08X\n", dest, cpu->pr, cpu->sq[sq_idx][0], cpu->sq[sq_idx][1]); sh4_dump_native_stack("sqdest"); } }
     if (dcrecomp_sq_hook) dcrecomp_sq_hook(dest, cpu->sq[sq_idx]);
 
     if (dest >= 0x10000000 && dest < 0x10800000) {

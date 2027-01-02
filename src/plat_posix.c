@@ -39,6 +39,13 @@ void plat_sleep_ms(uint32_t ms) {
 }
 
 void plat_mkdir(const char *path) { mkdir(path, 0777); }
+/* Only ever given the game's own folder names. */
+void plat_open_folder(const char *path) {
+    char cmd[300];
+    snprintf(cmd, sizeof cmd, "xdg-open '%s' >/dev/null 2>&1 &", path);
+    if (system(cmd)) { /* no file manager: nothing to do */ }
+}
+int plat_font_glyph(int ch, int w, int h, uint8_t *px) { (void)ch; (void)w; (void)h; (void)px; return 0; }
 
 void plat_exit(int code) { fflush(NULL); _exit(code); }
 

@@ -39,10 +39,17 @@ They are general fixes and could go upstream. Eight files differ from upstream
   `sh4_dump_native_stack` (all three existed for Windows only, so the core did
   not link anywhere else).
 - Diagnostics behind environment variables (`DCRECOMP_SQHIST`, `DCRECOMP_SQCHK`,
-  `DCRECOMP_WATCH`).
+  `DCRECOMP_WATCH`, with `DCRECOMP_WATCH_AFTER_MS` to skip the start of a run,
+  and `DCRECOMP_SQDEST` for store-queue bursts into one texture).
 
 ## Hardware layer (`src/hal/`)
 
+- The ROM font call (vector `0x8C0000B4`) takes its function number in r1; it
+  was read from r7, so the font address request was never recognised. With
+  `dcrecomp_romfont_hook` the front end answers it, and `dcrecomp_rom_data` /
+  `_phys` / `_len` (in `sh4_cpu.c`) let it back a piece of the boot ROM area
+  with bytes of its own. The game draws the name on the name entry screen from
+  that font; the front end supplies a stand-in (Sega's font is not shipped).
 - `dcrecomp_maple_kb_hook`, called before each keyboard read is answered, so the
   front end can present key presses in typed order, one per read.
 - Maple replies carry the addresses the right way round: recipient (the host),
