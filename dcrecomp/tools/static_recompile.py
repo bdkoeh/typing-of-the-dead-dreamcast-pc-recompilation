@@ -678,6 +678,8 @@ class SH4Recompiler:
 
         # ---- MOV.L Rm, @-Rn ---- (0010nnnnmmmm0110)
         if (opcode & 0xF00F) == 0x2006:
+            if n == m:      # the value stored is the one before the decrement
+                return f"{{ uint32_t v = cpu->r[{m}]; cpu->r[{n}] -= 4; sh4_write32(cpu, cpu->r[{n}], v); }}", False, None, False
             return f"cpu->r[{n}] -= 4; sh4_write32(cpu, cpu->r[{n}], cpu->r[{m}]);", False, None, False
 
         # ---- MOV.L @Rm, Rn ----
@@ -687,7 +689,7 @@ class SH4Recompiler:
         # ---- MOV.L @Rm+, Rn ----
         if (opcode & 0xF00F) == 0x6006:
             if n == m:
-                return f"cpu->r[{n}] = sh4_read32(cpu, cpu->r[{m}]); cpu->r[{n}] += 4;", False, None, False
+                return f"cpu->r[{n}] = sh4_read32(cpu, cpu->r[{m}]); /* r{n}==r{m}: the load wins */", False, None, False
             return f"cpu->r[{n}] = sh4_read32(cpu, cpu->r[{m}]); cpu->r[{m}] += 4;", False, None, False
 
         # ---- MOV.L Rm, @(disp,Rn) ----
@@ -904,7 +906,7 @@ class SH4Recompiler:
             return (f"{{\n"
                     f"        int32_t shift = (int32_t)cpu->r[{m}];\n"
                     f"        if (shift >= 0) cpu->r[{n}] <<= (shift & 31);\n"
-                    f"        else if (shift > -32) cpu->r[{n}] = (uint32_t)((int32_t)cpu->r[{n}] >> (-shift));\n"
+                    f"        else if (shift & 31) cpu->r[{n}] = (uint32_t)((int32_t)cpu->r[{n}] >> (-shift & 31));\n"
                     f"        else cpu->r[{n}] = ((int32_t)cpu->r[{n}] < 0) ? 0xFFFFFFFFu : 0;\n"
                     f"    }}"), False, None, False
 
@@ -913,7 +915,7 @@ class SH4Recompiler:
             return (f"{{\n"
                     f"        int32_t shift = (int32_t)cpu->r[{m}];\n"
                     f"        if (shift >= 0) cpu->r[{n}] <<= (shift & 31);\n"
-                    f"        else if (shift > -32) cpu->r[{n}] >>= (-shift);\n"
+                    f"        else if (shift & 31) cpu->r[{n}] >>= (-shift & 31);\n"
                     f"        else cpu->r[{n}] = 0;\n"
                     f"    }}"), False, None, False
 
@@ -993,18 +995,17 @@ class SH4Recompiler:
             return f"sh4_set_fpscr(cpu, sh4_read32(cpu, cpu->r[{n}])); cpu->r[{n}] += 4;", False, None, False
 
         # ---- STC/LDC (control registers) ----
-        if (opcode & 0xF0FF) == 0x0002:  # STC SR, Rn
-            return f"cpu->r[{n}] = cpu->sr;", False, None, False
-        if (opcode & 0xF0FF) == 0x0012:  # STC GBR, Rn
-            return f"cpu->r[{n}] = cpu->gbr;", False, None, False
-        if (opcode & 0xF0FF) == 0x0022:  # STC VBR, Rn
-            return f"cpu->r[{n}] = cpu->vbr;", False, None, False
-        if (opcode & 0xF0FF) == 0x400E:  # LDC Rm, SR
-            return f"cpu->sr = cpu->r[{n}];", False, None, False
-        if (opcode & 0xF0FF) == 0x401E:  # LDC Rm, GBR
-            return f"cpu->gbr = cpu->r[{n}];", False, None, False
-        if (opcode & 0xF0FF) == 0x402E:  # LDC Rm, VBR
-            return f"cpu->vbr = cpu->r[{n}];", False, None, False
+        ctrl = (f"r_bank[{m & 7}]" if m >= 8
+                else ("sr", "gbr", "vbr", "ssr", "spc")[m] if m < 5 else None)
+        if ctrl:
+            if (opcode & 0xF00F) == 0x0002:  # STC ctrl, Rn
+                return f"cpu->r[{n}] = cpu->{ctrl};", False, None, False
+            if (opcode & 0xF00F) == 0x400E:  # LDC Rm, ctrl
+                return f"cpu->{ctrl} = cpu->r[{n}];", False, None, False
+            if (opcode & 0xF00F) == 0x4003:  # STC.L ctrl, @-Rn
+                return f"cpu->r[{n}] -= 4; sh4_write32(cpu, cpu->r[{n}], cpu->{ctrl});", False, None, False
+            if (opcode & 0xF00F) == 0x4007:  # LDC.L @Rm+, ctrl
+                return f"cpu->{ctrl} = sh4_read32(cpu, cpu->r[{n}]); cpu->r[{n}] += 4;", False, None, False
 
         # ---- DT Rn (decrement and test) ----
         if (opcode & 0xF0FF) == 0x4010:
@@ -1098,7 +1099,7 @@ class SH4Recompiler:
             return (f"{{ union {{ uint32_t u; float f; }} conv; conv.u = cpu->fpul;\n"
                     f"    cpu->fr[{n}] = (float)(int32_t)cpu->fpul; }}"), False, None, False
         if (opcode & 0xF0FF) == 0xF03D:  # FTRC FRm, FPUL
-            return f"cpu->fpul = (uint32_t)(int32_t)cpu->fr[{n}]; /* ftrc */", False, None, False
+            return f"cpu->fpul = sh4_ftrc(cpu->fr[{n}]);", False, None, False
         if (opcode & 0xF0FF) == 0xF04D:  # FNEG
             return f"cpu->fr[{n}] = -cpu->fr[{n}];", False, None, False
         if (opcode & 0xF0FF) == 0xF05D:  # FABS
@@ -1118,8 +1119,7 @@ class SH4Recompiler:
 
         # FSRRA - reciprocal square root
         if (opcode & 0xF0FF) == 0xF07D:
-            return (f"cpu->fr[{n}] = (cpu->fr[{n}] > 0.0f) "
-                    f"? 1.0f / sqrtf(cpu->fr[{n}]) : cpu->fr[{n}];"), False, None, False
+            return f"cpu->fr[{n}] = 1.0f / sqrtf(cpu->fr[{n}]);", False, None, False
 
         # FRCHG and FSCHG share the 0xFnFD shape with FSCA and FTRV, so they
         # have to be recognised first.
@@ -1130,10 +1130,7 @@ class SH4Recompiler:
 
         # FSCA FPUL, DRn - sine and cosine of an angle, 65536 to the turn
         if (opcode & 0xF1FF) == 0xF0FD:
-            base = n & 0xE
-            return (f"{{ float a = (float)(cpu->fpul & 0xFFFF) "
-                    f"* (2.0f * 3.14159265358979323846f / 65536.0f);\n"
-                    f"    cpu->fr[{base}] = sinf(a); cpu->fr[{base + 1}] = cosf(a); }} /* fsca */"), False, None, False
+            return f"sh4_fsca(cpu, {n & 0xE});", False, None, False
 
         # FTRV XMTRX, FVn
         if (opcode & 0xF3FF) == 0xF1FD:
@@ -1159,9 +1156,9 @@ class SH4Recompiler:
                     f"cpu->fr[{vm_base+2}]*cpu->fr[{vn_base+2}] + "
                     f"cpu->fr[{vm_base+3}]*cpu->fr[{vn_base+3}]; /* fipr */"), False, None, False
 
-        # FMAC FR0, FRm, FRn
+        # FMAC FR0, FRm, FRn - rounded once; a product of floats is exact in double
         if (opcode & 0xF00F) == 0xF00E:
-            return f"cpu->fr[{n}] += cpu->fr[0] * cpu->fr[{m}];", False, None, False
+            return f"cpu->fr[{n}] = (float)((double)cpu->fr[0] * cpu->fr[{m}] + cpu->fr[{n}]);", False, None, False
 
         # ---- Division ----
         # The SH-4 divides by stepping: DIV0S or DIV0U to set up, then one DIV1

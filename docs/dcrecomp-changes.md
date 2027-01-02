@@ -26,6 +26,11 @@ They are general fixes and could go upstream. Eight files differ from upstream
   for whether the knight was just hit: he attacked although the sentence was
   typed).
 - `braf` jump tables are emitted as an inline `switch`.
+- `mov.l @Rn+,Rn` keeps the loaded value, `mov.l Rn,@-Rn` stores the value from
+  before the decrement, `shad`/`shld` use the low five bits of a negative count,
+  `ftrc` saturates, `fsrra` of zero is infinity - all as `src/sh4_verify.c` has it.
+- `fmac` rounds once; `fsca` gives exactly 0 and 1 on the axes.
+- `stc`/`ldc` and their memory forms also handle SSR, SPC and the banked registers.
 
 ## Runtime (`src/recompiler/sh4_cpu.c`, `include/recompiler/sh4_cpu.h`)
 

@@ -209,9 +209,20 @@ static inline void sh4_set_fpscr(SH4CPU *cpu, uint32_t val) {
     cpu->fpscr = val & 0x003FFFFFu;
 }
 
+/* FTRC: float to integer, truncating. The SH-4 saturates where C leaves the
+ * result undefined (x86 gives 0x80000000 for a large positive number). */
+static inline uint32_t sh4_ftrc(float f) {
+    if (f >= 2147483648.0f) return 0x7FFFFFFFu;
+    if (f > -2147483648.0f) return (uint32_t)(int32_t)f;
+    return 0x80000000u;                 /* large negative, and NaN */
+}
+
 /* One step of restoring division: DIV1 Rm,Rn. The SH-4 has no divide
  * instruction - DIV0S or DIV0U sets up, then thirty-two of these. */
 void sh4_div1(SH4CPU *cpu, int n, int m);
+
+/* FSCA FPUL,DRn: sine and cosine. */
+void sh4_fsca(SH4CPU *cpu, int n);
 
 /* Account for time a device took that we did not. A GD-ROM needs about a
  * second for a megabyte and a half; the game gets sixty frames in that time,

@@ -444,7 +444,7 @@ static uint32_t step(Interp *s, uint32_t pc, int slot) {
             case 0x3: FR[n] /= FR[m]; break;
             case 0x4: SETT(FR[n] == FR[m]); break;
             case 0x5: SETT(FR[n] > FR[m]); break;
-            case 0xE: FR[n] = FR[0] * FR[m] + FR[n]; break;
+            case 0xE: FR[n] = (float)((double)FR[0] * FR[m] + FR[n]); break;   /* rounded once */
             case 0xD:
                 switch (m) {
                 case 0x0: memcpy(&FR[n], &s->c.fpul, 4); break;
@@ -472,8 +472,7 @@ static uint32_t step(Interp *s, uint32_t pc, int slot) {
                         for (int i = 0; i < 4; i++)
                             FR[b + i] = XF[i] * v[0] + XF[4 + i] * v[1] + XF[8 + i] * v[2] + XF[12 + i] * v[3];
                     } else if ((n & 1) == 0) {
-                        float a = (float)(s->c.fpul & 0xFFFF) * (6.283185307179586f / 65536.0f);
-                        FR[n] = sinf(a); FR[n + 1] = cosf(a);
+                        sh4_fsca(&s->c, n);
                     } else goto bad;
                     break;
                 default: goto bad;
